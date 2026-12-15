@@ -25,6 +25,7 @@
     "0050568463D31FD1BAB075C2A173E000",
     "0050568463D31FD1BB90A408E861C000",
     "0050568463D31FD1BB94C9365EBA2000",
+    "0050568463D31FD1BB977C17F18BC000",
     "0050568463D31FD1BBA8D92834708000",
     "0050568463D31FD1BBAA2489EBC0E000",
     "0050568463D31FD1BBAA43DDD03E4000",
@@ -52,6 +53,8 @@
     "0050568463D31FD1BCF48EA62C06C000",
     "0050568463D31FD1BD8D5C2D28366000",
     "0050568463D31FD1BDA4E975B4920000",
+    "0050568463D31FD1BDF2AFD4B0F8C000",
+    "0050568463D31FD1BDF8169926C40000",
     "00505684AF8F1FE0B1BEA9CB0413EF15",
     "00505684E5641FD1AB9B8E4F82608000",
     "00505684E5641FD1B79CA9C5BCD24000",
@@ -116,6 +119,8 @@
     "00505684ED691FD1BCF53D500D966000",
     "00505684ED691FD1BCF866D2003B8000",
     "00505684ED691FD1BD8C427360C84000",
+    "00505684ED691FD1BDF6D58D00948000",
+    "00505684ED691FD1BDF7316455500000",
     "00505684EFE71EDFACDEFA3A743FE108",
     "00505684EFE71FD09B8F41C64435A108"
   ],
@@ -127,6 +132,7 @@
   ],
   "eu": [
     "data-protection-assistant_en",
+    "ip-specialist-mf_en",
     "legal-assistant-2_en",
     "legal-officer-15_en",
     "legal-officer-16_en",
@@ -136,7 +142,20 @@
     "esm-388"
   ],
   "fintech": [
-    "https://jobs.smartrecruiters.com/Wise/744000159447951"
+    "https://job-boards.greenhouse.io/adyen/jobs/8225779",
+    "https://job-boards.greenhouse.io/adyen/jobs/8346680",
+    "https://job-boards.greenhouse.io/adyen/jobs/8406203",
+    "https://job-boards.greenhouse.io/adyen/jobs/8412175",
+    "https://job-boards.greenhouse.io/adyen/jobs/8433464",
+    "https://jobs.ashbyhq.com/mollie/538bdf21-d604-4823-9dff-93a0cd6813e3",
+    "https://jobs.smartrecruiters.com/Wise/744000159447951",
+    "https://jobs.smartrecruiters.com/Wise/744000159624469",
+    "https://jobs.smartrecruiters.com/Wise/744000162118049",
+    "https://n26.com/en-eu/careers/positions/8184791?gh_jid=8184791",
+    "https://n26.com/en-eu/careers/positions/8200510?gh_jid=8200510",
+    "https://n26.com/en-eu/careers/positions/8370910?gh_jid=8370910",
+    "https://n26.com/en-eu/careers/positions/8436991?gh_jid=8436991",
+    "https://stripe.com/jobs/search?gh_jid=8466019"
   ],
   "krypto": [
     "https://job-boards.eu.greenhouse.io/bybit/jobs/5073256101",
@@ -159,6 +178,8 @@
     "brz-3346"
   ],
   "manual:E-Control": [
+    "ec-jurist",
+    "ec-jurist-energierecht",
     "ec0",
     "ec1"
   ],
@@ -270,6 +291,7 @@
     "oegk-2488",
     "oegk-2496",
     "oegk-2507",
+    "oegk-2511",
     "oegk-410",
     "oegk-422",
     "oegk-430",
@@ -498,6 +520,14 @@
     "60385",
     "60387",
     "60392",
-    "60395"
+    "60395",
+    "60416",
+    "60423",
+    "60425",
+    "60429",
+    "60431",
+    "60440",
+    "60452",
+    "60454"
   ]
 }
