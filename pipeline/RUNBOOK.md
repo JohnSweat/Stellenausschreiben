@@ -229,7 +229,8 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 
 ### Abgleich bei Quellen mit fertigen Datensätzen
 - Bekannte Stellen behalten ihre gepflegten Felder (`t`, `g`, `d`, `b`, `c`, `a`, `m`, `s`, `u`, `o`, `bef`, `p`, `l`, `l2`) und ihre `id`.
-  Übernommen werden die Frist `f` (wenn die Quelle eine nennt) und Felder, die bisher leer waren (z. B. `pd`, `sal`).
+  Übernommen werden die Frist `f` (wenn die Quelle eine nennt) und Felder, die bisher leer waren (z. B. `sal`). `pd` wird nur bei neuen Stellen gesetzt
+  (SuccessFactors-Portale zeigen ein Datum, das bei Neu-Veröffentlichung springt; Test 15.12.2026: BVAEB).
 - Zuordnung neu ↔ bekannt: gleiche `id`, sonst gleicher Link, sonst gleicher normalisierter Titel, sonst gleiches Aktenzeichen (z. B. `Europol/2026/TA/AD7/786`), jeweils nur bei eindeutigem Treffer.
 - Filter (Post-Hilfsjobs, AT-Banken-Fachbereiche, BIG/WrWKS-Bereiche, Initiativbewerbungen) gelten nur für **neue** Stellen. Bekannte Stellen bleiben, solange sie online sind.
 - Neue Stellen: Gruppe `g` = Bereich laut Quelle, sonst Name des Trägers. Kategorie `c` aus dem Titel (`pipeline/fetch/cat.py`). `pd` nur, wenn die Quelle ein Datum zeigt.

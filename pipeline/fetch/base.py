@@ -95,7 +95,8 @@ class RecordGroup:
     name: str
     src: str
     parts: list = field(default_factory=list)
-    keep_fields: tuple = ("t", "g", "d", "b", "c", "a", "m", "s", "u", "o", "bef", "p", "l", "l2")
+    # pd wird bei bekannten Stellen nie nachgetragen: manche Portale zeigen ein Datum, das bei Neu-Veröffentlichung springt
+    keep_fields: tuple = ("t", "g", "d", "b", "c", "a", "m", "s", "u", "o", "bef", "p", "l", "l2", "pd", "pv")
     update_fields: tuple = ("f",)
 
     def owner(self, j):
