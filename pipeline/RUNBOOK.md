@@ -210,7 +210,7 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 ## 12 Automatischer Tageslauf (GitHub Actions, ohne KI)
 
 ### Ablauf
-- Workflow `.github/workflows/tageslauf.yml`: Mo–Fr 12:43 und 19:43 Wiener Zeit (zwei Cron-Zeilen für Winter-/Sommerzeit; GitHub startet geplante Läufe nur auf dem Standard-Branch `main` und oft einige Minuten später).
+- Workflow `.github/workflows/tageslauf.yml`: täglich (Mo–So) 8:00 Wiener Zeit (Wunsch des Nutzers 15.12.2026; zwei Cron-Zeilen für Winter-/Sommerzeit, die jeweils falsche endet sofort; GitHub startet geplante Läufe nur auf dem Standard-Branch `main` und oft einige Minuten später).
   Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf).
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
   (diff → Details nur für neue Stellen → prune → add → update, bzw. replace), danach `finalize`.

@@ -1,13 +1,13 @@
 # Tageslauf ohne KI: ruft alle Quellen ab, gleicht mit tool.py ab, schreibt jobs.json + jobs-data.js zurück ins Repository.
-# Zeitplan wie bisher: Mo–Fr 12:43 und 19:43 Wiener Zeit. GitHub-Cron rechnet in UTC, darum zwei Zeilen
+# Zeitplan: täglich (Mo–So) 8:00 Wiener Zeit. GitHub-Cron rechnet in UTC, darum zwei Zeilen
 # (Winterzeit/Sommerzeit); der erste Schritt beendet die jeweils falsche Zeile sofort.
 # Geplante Läufe startet GitHub nur auf dem Standard-Branch (main).
 name: Tageslauf
 
 on:
   schedule:
-    - cron: "43 11,18 * * 1-5"   # MEZ (UTC+1): 12:43 und 19:43 Wien
-    - cron: "43 10,17 * * 1-5"   # MESZ (UTC+2): 12:43 und 19:43 Wien
+    - cron: "0 7 * * *"   # MEZ (UTC+1): 8:00 Wien
+    - cron: "0 6 * * *"   # MESZ (UTC+2): 8:00 Wien
   workflow_dispatch:
     inputs:
       quellen:
@@ -37,7 +37,7 @@ jobs:
         run: |
           off=$(TZ=Europe/Vienna date +%z)
           s="${{ github.event.schedule }}"
-          if [ -n "$s" ] && { { [ "$off" = "+0100" ] && [ "$s" != "43 11,18 * * 1-5" ]; } || { [ "$off" = "+0200" ] && [ "$s" != "43 10,17 * * 1-5" ]; }; }; then
+          if [ -n "$s" ] && { { [ "$off" = "+0100" ] && [ "$s" != "0 7 * * *" ]; } || { [ "$off" = "+0200" ] && [ "$s" != "0 6 * * *" ]; }; }; then
             echo "Falsche Zeile für die aktuelle Wiener Zeit ($off) – Ende."; echo "los=nein" >> "$GITHUB_OUTPUT"
           else
             echo "los=ja" >> "$GITHUB_OUTPUT"
