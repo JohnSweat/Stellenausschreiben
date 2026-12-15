@@ -1,0 +1,8 @@
+# status 200
+User-agent: *
+Disallow: /api/
+Disallow: /Application/
+Disallow: /Auth/
+Disallow: /*/PurgeCache
+Disallow: /Postings/Error
+Sitemap: https://jobfeed.oebb.at/sitemap.xml

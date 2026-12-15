@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <!-- Basic page info -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <title>Stellenangebote | RTR</title>
+    
+    <!-- Website icon -->
+    <link rel="icon" type="image/png" href="/static/rtrwebsite/files/img/logos/favicon.ico">
+    <!-- Canonical URLs -->
+    <link rel="canonical" href="https://www.rtr.at/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Karriere.de.html" />
+    <!-- CSS includes -->
+    <link href="/static/rtrwebsite/files/css/opensans.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/rtrwebsite/files/css/style.css?d=15122026">
+    
+    <!-- Meta information --><meta name="description" content="Wenn Sie sich für rechtliche, wirtschaftliche und technologische Herausforderungen und Aufgabenstellungen in den Bereichen Medien, Telekommunikation und Post interessieren, dann würden wir Ihnen gern ein wenig mehr über uns sagen. Vielleicht kommen wir danach miteinander ins Gespräch. Freie Stellen, Stellengesuche, Stellenanzeigen" /><meta name="robots" content="index, follow"><!-- Social media (frontend only) -->
+    <meta property="og:site_name" content="RTR" />
+    
+    <meta property="og:title" content="Stellenangebote" />
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.rtr.at">
+    <meta property="og:url" content="https://www.rtr.at/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Karriere.de.html" /><meta property="og:description" content="Wenn Sie sich für rechtliche, wirtschaftliche und technologische Herausforderungen und Aufgabenstellungen in den Bereichen Medien, Telekommunikation und Post interessieren, dann würden wir Ihnen gern ein wenig mehr über uns sagen. Vielleicht kommen wir danach miteinander ins Gespräch. Freie Stellen, Stellengesuche, Stellenanzeigen" /><meta property="og:locale" content="de_DE">
+    
+    
+    <script src="/static/rtrwebsite/files/js/gcmconfig.js"></script>
+    <script src="/static/rtrwebsite/files/js/rtr.at_GCM.min.js"></script>
+    <script>window.GCM.init('JSONCONFIG', 'de', 1, true);</script>
+    <!--FriendlyCaptcha-->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/friendly-challenge@0.9.14/widget.module.min.js" async
+        defer></script>
+</head>
+
+<body class=" blue">
+
+<div class="tm-page">
+    <!-- Toolbar -->
+<div class="tm-toolbar tm-toolbar-default" uk-sticky="media: @l" style="background-color:">
+<style>
+.tm-toolbar .w100 input.uk-search-input {
+    font-size: 1rem;
+    color: white;
+}
+
+.tm-toolbar .w100 input.uk-search-input::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+  color: white;
+  opacity: 1; /* Firefox */
+}
+
+.tm-toolbar .w100 input.uk-search-input:-ms-input-placeholder { /* Internet Explorer 10-11 */
+  color: white;
+}
+
+.tm-toolbar .w100 input.uk-search-input::-ms-input-placeholder { /* Microsoft Edge */
+  color: white;
+}
+.quicklinks ul {
+    position: absolute;
+    top: 40px;
+    width: 500px;
+    right: 0px!important;
+    background: #fff;
+    list-style: none;
+    z-index: 2;
+    margin-right: -20px;
+    font-size: 1rem;
+    box-shadow: 0 2px 4px 0 hsl(0deg 0% 67% / 50%);
+}
+.quicklinks ul li {
+    color: black;
+}
+.red .quicklinks ul li a {
+    color: #cd1236
+}
+.red .quicklinks ul li a:hover {
+    background: #cd1236;
+    border-color: #cd1236;
+    color: #fff;
+}
+.green .quicklinks ul li a {
+    color: #2f5f00;
+}
+.green .quicklinks ul li a:hover {
+    border-color: #2f5f00;
+    background: #2f5f00;
+    color: #fff;
+}
+.blue .quicklinks ul li a {
+    color: #0071d7;
+}
+.blue .quicklinks ul li a:hover {
+    border-color: #0071d7;
+    background: #0071d7;
+    color: #fff;
+}
+</style>
+<div class="uk-navbar-container">
+    <div class="w100">
+        <div class="uk-container uk-container-large">
+                <nav uk-navbar="mode: click;boundary-align:true;dropbar:true;dropbar-anchor:!.uk-navbar-container;dropbar-mode:slide" class="uk-navbar">
+                    <div class="uk-navbar-left">
+                        <div id="icontoggle" class="uk-grid">
+                            
+                                <div class="uk-inline">
+                                    
+                                        <button class="uk-button uk-button-top" type="button" aria-label="Bereich wechseln">
+                                            
+                                                
+                                            
+                                                
+                                            
+                                                
+                                                    Über uns
+                                                
+                                            
+                                            <span class="uk-margin-small-right chevdown" uk-icon="chevron-down"></span>
+                                            <span class="uk-margin-small-right chevup" uk-icon="chevron-up"></span>
+                                        </button>
+                                    
+                                    <div class="uk-navbar-dropdown" uk-drop="mode:click;offset:0;duration:100;delay-show:0;boundary: !.uk-container; boundary-align: true; pos: bottom-justify;">
+                                        <div class="uk-container uk-container-large">
+                                            <ul class="uk-subnav uk-list-divider">
+                                                
+                                                    
+                                                        <li><a href="/TKP/startseite.de.html" class="area-switch">Telekommunikation und Post</a>
+                                                        </li>
+                                                    
+                                                
+                                                    
+                                                        <li><a href="/medien/startseite_medien.de.html" class="area-switch">Medien</a>
+                                                        </li>
+                                                    
+                                                
+                                                    
+                                                
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                            <div class="uk-inline">
+                                <button class="uk-button uk-button-top" type="button">DE<span
+                                        class="uk-margin-small-right chevdown" uk-icon="chevron-down"></span><span
+                                        class="uk-margin-small-right  chevup" uk-icon="chevron-up"></span></button>
+                                <div class="uk-navbar-dropdown" uk-drop="mode:click;offset:0;duration:100;delay-show:0;boundary: !.uk-container; boundary-align: true; pos: bottom-justify;">
+                                    <div class="uk-container uk-container-large">
+                                        <ul class="uk-subnav uk-list-divider">
+                                            
+                                            <li><a href="/api/language?lang=en&redirect=/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_2/Karriere.en.html">
+                                                
+                                                    Englisch
+                                                
+                                            
+                                            <li><a href="/api/language?lang=de&redirect=/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Karriere.de.html">
+                                                
+                                                    Deutsch
+                                                
+                                            </a>
+                                        </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav-overlay uk-navbar-right" style="margin-right: -15px;">
+                        
+                            <a class="uk-navbar-toggle" uk-search-icon uk-toggle="target: .nav-overlay; animation: uk-animation-fade" href="#"><span class="uk-invisible">Suche öffnen</span></a>
+                        
+                    </div>
+                    
+                        <div class="nav-overlay uk-navbar-left uk-flex-1" hidden>
+                            <div class="uk-navbar-item uk-width-expand">
+                                <form class="uk-search uk-search-navbar uk-width-1-1 uk-text-right" action="/rtr/Suchergebnis.de.html">
+                                    <input class="uk-search-input uk-text-right" name="q" type="search" placeholder="Suchen nach..." autofocus autocomplete="off" aria-label="Suche">
+                                    <div class="quicklinks">
+    <ul class="uk-padding">
+    	<li>Quicklinks</li>
+		<li><a href="/rtr/service/ertr/eRTR.de.html">eRTR-Portal der RTR</a></li><li><a href="/rtr/Kontakt/Amtstafel.de.html">Kontakt und Amtstafel</a></li><li><a href="/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Karriere.de.html">Offene Stellen</a></li>	</ul>
+</div>
+
+                                    <div class="search-autocomplete quicklinks" style="display:none;">
+                                        <ul class="uk-padding">
+                                        </ul>
+                                    </div>
+                                </form>
+                            </div>
+                            <a class="uk-navbar-toggle" uk-close uk-toggle="target: .nav-overlay; animation: uk-animation-fade" href="#"></a>
+                        </div>
+                    
+                </nav>
+        </div>
+    </div>
+</div>
+</div>
+
+    <div class="tm-header-mobile uk-hidden@l">
+    <div sel-target=".uk-navbar-container">
+        <div class="uk-navbar-container">
+            <nav uk-navbar>
+                <div class="uk-navbar-left">
+                    <div class="uk-grid-small uk-text-center logos-mobile uk-grid" uk-grid>
+                            <div class="uk-first-column">
+        <a href="/rtr/startseite.de.html">
+            <picture>
+                                <source media="(min-width: 1440px)" srcset="https://www.rtr.at/GenticsImageStore/auto/50/prop/rtr/RTR_Logo_B_RGB_20.png">
+                                <source media="(min-width: 766px)" srcset="https://www.rtr.at/GenticsImageStore/auto/39/prop/rtr/RTR_Logo_B_RGB_20.png">
+                                <source media="(min-width: 320px)" srcset="https://www.rtr.at/GenticsImageStore/auto/30/prop/rtr/RTR_Logo_B_RGB_20.png">
+                                <img src='https://www.rtr.at/GenticsImageStore/auto/30/prop/rtr/RTR_Logo_B_RGB_20.png' alt="Über die Rundfunk und Telekom Regulierungs-GmbH" title="&copy; RTR-GmbH">
+            </picture>
+        </a>
+    </div>
+
+                    </div>
+                </div>
+                <div class="uk-navbar-right">
+                    <!--
+                    
+                        <a class="uk-navbar-toggle" uk-search-icon uk-toggle="target: .nav-overlay; animation: uk-animation-fade" href="#"></a>
+                    
+                -->
+                    <button type="button" id="mobmenu" class="uk-navbar-toggle" href="#tm-mobile" uk-toggle="animation: true;" aria-label="Mobiles Menü" aria-expanded="false">
+                        <div class="toggleopen uk-icon uk-navbar-toggle-icon" uk-navbar-toggle-icon="">
+                            <svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="navbar-toggle-icon">
+                                <rect y="9" width="20" height="2"></rect>
+                                <rect y="3" width="20" height="2"></rect>
+                                <rect y="15" width="20" height="2"></rect>
+                            </svg>
+                        </div>
+                        <span class="menclose uk-icon" uk-icon="icon: close; ratio: 1.8">
+                            <svg width="36" height="36" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="close">
+                                <path fill="none" stroke="#000" stroke-width="1.06" d="M16,16 L4,4"></path>
+                                <path fill="none" stroke="#000" stroke-width="1.06" d="M16,4 L4,16"></path>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+        <!--
+        
+            <div class="nav-overlay uk-navbar-left uk-flex-1" hidden>
+                <div class="uk-navbar-item uk-width-expand uk-padding-none uk-padding-remove-left">
+                    <form class="uk-search uk-search-navbar uk-width-1-1" action="/rtr/Suchergebnis.de.html">
+                        <input class="uk-search-input" name="q" type="search" placeholder="Suchen nach..." autofocus>
+                    </form>
+                </div>
+                <a class="uk-navbar-toggle" uk-close uk-toggle="target: .nav-overlay; animation: uk-animation-fade" href="#"></a>
+            </div>
+        
+    -->
+
+<!--
+        <div class="quicklinks nav-overlay" hidden>
+            <ul class="uk-padding uk-padding-remove-top uk-margin-remove-bottom" style="list-style: none;">
+                <li>Quicklinks</li>
+                <li><a href="#">Quicklink Nummer 1</a></li>
+                <li><a href="#">Noch ein Quicklink steht hier</a></li>
+                <li><a href="#">Häufig gestellte Fragen Quicklink</a></li>
+            </ul>
+        </div>
+-->
+        <div id="tm-mobile" class="" hidden>
+            <div class="uk-background-default uk-padding">
+                <div class="uk-child-width-1-1" uk-grid>
+                    <div>
+                        <div class="uk-panel" id="module-menu-mobile">
+                            <ul class="uk-nav uk-nav-default uk-list uk-list-divider">
+                                
+                                    
+                                
+                                    
+                                
+                                    
+                                        
+                                            
+                                                
+                                                    <li class=" uk-active">
+                                                        <a href="/rtr/was_wir_tun/startseite.de.html">Was wir tun</a>
+                                                    </li>
+                                                
+                                            
+                                                
+                                                    <li class="uk-parent">
+                                                        <div class="uk-navbar-container uk-navbar" uk-navbar="dropbar: true; dropbar-mode: push;mode: click">
+                                                            <ul class="uk-navbar-nav second-level-nav">
+                                                                <li class="uk-parent">
+                                                                    <a href="#" aria-expanded="false">Wer wir sind
+                                                                        <span class="icon-drop uk-icon" uk-icon="icon: chevron-down; ratio: 1.5">
+                                                                            <svg width="30" height="30" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="chevron-down">
+                                                                                <polyline fill="none" stroke="#000" stroke-width="1.03" points="16 7 10 13 4 7"></polyline>
+                                                                            </svg>
+                                                                        </span>
+                                                                    </a>
+                                                                    <div class="uk-navbar-dropdown">
+    <ul class="uk-nav uk-navbar-dropdown-nav">
+        
+            <li><a href="/rtr/wer_wir_sind/koa/KommAustria.de.html" title="KommAustria">KommAustria</a></li>
+        
+            <li><a href="/rtr/wer_wir_sind/tkk/TKK.de.html" title="TKK">TKK</a></li>
+        
+            <li><a href="/rtr/wer_wir_sind/pck/Startseite.de.html" title="PCK">PCK</a></li>
+        
+            <li><a href="/rtr/wer_wir_sind/Organisation/Organisation.de.html" title="RTR">RTR</a></li>
+        
+            <li><a href="/rtr/wer_wir_sind/Aufsichtsrat/Aufsichtsrat.de.html" title="Aufsichtsrat">Aufsichtsrat</a></li>
+        
+    </ul>
+</div>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                
+                                            
+                                                
+                                                    <li class="uk-parent">
+                                                        <div class="uk-navbar-container uk-navbar" uk-navbar="dropbar: true; dropbar-mode: push;mode: click">
+                                                            <ul class="uk-navbar-nav second-level-nav">
+                                                                <li class="uk-parent">
+                                                                    <a href="#" aria-expanded="false">Karriere
+                                                                        <span class="icon-drop uk-icon" uk-icon="icon: chevron-down; ratio: 1.5">
+                                                                            <svg width="30" height="30" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="chevron-down">
+                                                                                <polyline fill="none" stroke="#000" stroke-width="1.03" points="16 7 10 13 4 7"></polyline>
+                                                                            </svg>
+                                                                        </span>
+                                                                    </a>
+                                                                    <div class="uk-navbar-dropdown">
+    <ul class="uk-nav uk-navbar-dropdown-nav">
+        
+            <li><a href="/rtr/karriere/unsere_mission/allgemein.de.html" title="Unsere Mission">Unsere Mission</a></li>
+        
+            <li><a href="/rtr/karriere/Was_Sie_erwartet/Was-Sie-erwartet.de.html" title="Was Sie erwartet">Was Sie erwartet</a></li>
+        
+            <li><a href="/rtr/karriere/wen_wir_suchen/Wen-wir-suchen.de.html" title="Wen wir suchen">Wen wir suchen</a></li>
+        
+            <li><a href="/rtr/karriere/Benefits/Benefits.de.html" title="Was wir Ihnen bieten">Was wir Ihnen bieten</a></li>
+        
+            <li><a href="/rtr/karriere/offene_stellen/Karriere.de.html" title="Offene Stellen">Offene Stellen</a></li>
+        
+    </ul>
+</div>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                
+                                            
+                                                
+                                                    <li class="uk-parent">
+                                                        <div class="uk-navbar-container uk-navbar" uk-navbar="dropbar: true; dropbar-mode: push;mode: click">
+                                                            <ul class="uk-navbar-nav second-level-nav">
+                                                                <li class="uk-parent">
+                                                                    <a href="#" aria-expanded="false">Kontakt
+                                                                        <span class="icon-drop uk-icon" uk-icon="icon: chevron-down; ratio: 1.5">
+                                                                            <svg width="30" height="30" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="chevron-down">
+                                                                                <polyline fill="none" stroke="#000" stroke-width="1.03" points="16 7 10 13 4 7"></polyline>
+                                                                            </svg>
+                                                                        </span>
+                                                                    </a>
+                                                                    <div class="uk-navbar-dropdown">
+    <ul class="uk-nav uk-navbar-dropdown-nav">
+        
+            <li><a href="/rtr/Kontakt/kontakt_amtstafel/Amtstafel.de.html" title="Kontakt und Amtstafel">Kontakt und Amtstafel</a></li>
+        
+            <li><a href="/rtr/Kontakt/presse/presse.de.html" title="Presse">Presse</a></li>
+        
+    </ul>
+</div>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                
+                                            
+                                        
+                                    
+                                
+                                <li>
+                                    <a href="/rtr/service/startseite.de.html">
+                                        Unsere Services
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Desktop -->
+<div class="tm-header uk-visible@l" uk-header="">
+    <div uk-sticky="offset: 38" media="@l" cls-active="uk-navbar-sticky" sel-target=".uk-navbar-container">
+        <div class="uk-navbar-container">
+            <div class="uk-container uk-container-large">
+                <nav uk-navbar="mode: click;boundary-align:true;dropbar:true;dropbar-anchor:!.uk-navbar-container;dropbar-mode:slide" class="uk-navbar">
+                    <div class="uk-navbar-left">
+                        <div class="uk-child-width-expand@s uk-text-center logos uk-grid-small uk-grid" uk-grid="">
+                            
+                                    <div class="uk-first-column">
+        <a href="/rtr/startseite.de.html">
+            <picture>
+                                <source media="(min-width: 1440px)" srcset="https://www.rtr.at/GenticsImageStore/auto/50/prop/rtr/RTR_Logo_B_RGB_20.png">
+                                <source media="(min-width: 766px)" srcset="https://www.rtr.at/GenticsImageStore/auto/39/prop/rtr/RTR_Logo_B_RGB_20.png">
+                                <source media="(min-width: 320px)" srcset="https://www.rtr.at/GenticsImageStore/auto/30/prop/rtr/RTR_Logo_B_RGB_20.png">
+                                <img src='https://www.rtr.at/GenticsImageStore/auto/30/prop/rtr/RTR_Logo_B_RGB_20.png' alt="Über die Rundfunk und Telekom Regulierungs-GmbH" title="&copy; RTR-GmbH">
+            </picture>
+        </a>
+    </div>
+
+                            
+                        </div>
+                    </div>
+                    <div class="uk-navbar-right">
+                        <ul class="uk-navbar-nav">
+                            
+                            
+                            
+                                
+                            
+                                
+                            
+                                
+                                    
+                                        
+                                            
+                                                <li class=" uk-active">
+                                                    <a href="/rtr/was_wir_tun/startseite.de.html">Was wir tun</a>
+                                                </li>
+                                            
+                                        
+                                            
+                                                <li class="">
+                                                    <a href="#" aria-expanded="false">Wer wir sind
+                                                        <span uk-icon="chevron-down"></span>
+                                                    </a>
+                                                    <div class="uk-navbar-dropdown">
+    <div class="uk-navbar-dropdown-grid uk-child-width-1-3 uk-grid uk-grid-stack" uk-grid="">
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/wer_wir_sind/koa/KommAustria.de.html" title="KommAustria">KommAustria</a></li>
+                </ul>
+            </div>
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/wer_wir_sind/tkk/TKK.de.html" title="TKK">TKK</a></li>
+                </ul>
+            </div>
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/wer_wir_sind/pck/Startseite.de.html" title="PCK">PCK</a></li>
+                </ul>
+            </div>
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/wer_wir_sind/Organisation/Organisation.de.html" title="RTR">RTR</a></li>
+                </ul>
+            </div>
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/wer_wir_sind/Aufsichtsrat/Aufsichtsrat.de.html" title="Aufsichtsrat">Aufsichtsrat</a></li>
+                </ul>
+            </div>
+        
+    </div>
+</div>
+                                                </li>
+                                            
+                                        
+                                            
+                                                <li class="">
+                                                    <a href="#" aria-expanded="false">Karriere
+                                                        <span uk-icon="chevron-down"></span>
+                                                    </a>
+                                                    <div class="uk-navbar-dropdown">
+    <div class="uk-navbar-dropdown-grid uk-child-width-1-3 uk-grid uk-grid-stack" uk-grid="">
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/karriere/unsere_mission/allgemein.de.html" title="Unsere Mission">Unsere Mission</a></li>
+                </ul>
+            </div>
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/karriere/Was_Sie_erwartet/Was-Sie-erwartet.de.html" title="Was Sie erwartet">Was Sie erwartet</a></li>
+                </ul>
+            </div>
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/karriere/wen_wir_suchen/Wen-wir-suchen.de.html" title="Wen wir suchen">Wen wir suchen</a></li>
+                </ul>
+            </div>
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/karriere/Benefits/Benefits.de.html" title="Was wir Ihnen bieten">Was wir Ihnen bieten</a></li>
+                </ul>
+            </div>
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/karriere/offene_stellen/Karriere.de.html" title="Offene Stellen">Offene Stellen</a></li>
+                </ul>
+            </div>
+        
+    </div>
+</div>
+                                                </li>
+                                            
+                                        
+                                            
+                                                <li class="">
+                                                    <a href="#" aria-expanded="false">Kontakt
+                                                        <span uk-icon="chevron-down"></span>
+                                                    </a>
+                                                    <div class="uk-navbar-dropdown">
+    <div class="uk-navbar-dropdown-grid uk-child-width-1-3 uk-grid uk-grid-stack" uk-grid="">
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/Kontakt/kontakt_amtstafel/Amtstafel.de.html" title="Kontakt und Amtstafel">Kontakt und Amtstafel</a></li>
+                </ul>
+            </div>
+        
+            <div>
+                <ul class="uk-nav uk-navbar-dropdown-nav">
+                    <li><a href="/rtr/Kontakt/presse/presse.de.html" title="Presse">Presse</a></li>
+                </ul>
+            </div>
+        
+    </div>
+</div>
+                                                </li>
+                                            
+                                        
+                                    
+                                
+                            
+                            
+                                <li class="nav-button"><a href="/rtr/service/startseite.de.html" class="uk-button uk-button-default">Unsere Services</a></li>
+                            
+                        </ul>
+                        <!--
+                        
+                            <a class="uk-navbar-toggle" uk-search-icon uk-toggle="target: .nav-overlay; animation: uk-animation-fade" href="#"></a>
+                        
+                    -->
+                    </div>
+                    <!--
+                    
+                        <div class="nav-overlay uk-navbar-left uk-flex-1" hidden>
+                            <div class="uk-navbar-item uk-width-expand">
+                                <form class="uk-search uk-search-navbar uk-width-1-1 uk-padding uk-text-right" action="/rtr/Suchergebnis.de.html">
+                                    <input class="uk-search-input uk-text-right" name="q" type="search" placeholder="Suchen nach..." autofocus>
+                                    <div class="quicklinks">
+                                        <ul class="uk-padding uk-box-shadow-small" style="
+                                            position: absolute;
+                                            top: 70px;
+                                            width: 500px;
+                                            right: 0px!important;
+                                            background: #fff;
+                                            list-style: none;
+                                        ">
+                                            <li>Quicklinks</li>
+                                            <li><a href="#">Quicklink Nummer 1</a></li>
+                                            <li><a href="#">Noch ein Quicklink steht hier</a></li>
+                                            <li><a href="#">Häufig gestellte Fragen Quicklink</a></li>
+                                        </ul>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <a class="uk-navbar-toggle" uk-close uk-toggle="target: .nav-overlay; animation: uk-animation-fade" href="#"></a>
+                        </div>
+                    
+                -->
+                </nav>
+            </div>
+        </div>
+    </div>
+    <div class="uk-sticky-placeholder" style="height: 70px; margin: 0px;" hidden=""></div>
+</div>
+    <div class="uk-section-default uk-section uk-section-xsmall">
+    <div class="uk-container uk-container-large">
+        <ul class="uk-breadcrumb">
+            
+                    
+                        <li>
+                            
+                                <a href="/rtr/startseite.de.html" title="Über uns" aria-label="Über uns">Über uns</a>
+                            
+                        </li>
+                    
+            
+                    
+                        <li>
+                            
+                                <a href="/rtr/was_wir_tun/startseite.de.html" title="Was wir tun" aria-label="Was wir tun">Was wir tun</a>
+                            
+                        </li>
+                    
+            
+                    
+                        <li>
+                            
+                                <a href="/rtr/was_wir_tun/Arbeiten_in_der_RTR/Arbeiten_in_der_RTR.de.html" title="Arbeiten in der RTR" aria-label="Arbeiten in der RTR">Arbeiten in der RTR</a>
+                            
+                        </li>
+                    
+            
+                    
+                        <li>
+                            
+                                <span>Karriere</span>
+                            
+                        </li>
+                    
+            
+        </ul>
+    </div>
+</div>
+
+    
+            <!-- Hero with picture tag-->
+    <div class="content-hero uk-section-default uk-light uk-position-relative" uk-scrollspy="target: [uk-scrollspy-class]; cls: uk-animation-fade; delay: false;" tm-header-transparent="light">
+        <div class="uk-grid-margin uk-grid uk-grid-stack">
+            <div class="uk-flex-auto uk-width-1-1 uk-first-column" title="&copy; adobe.stock.com ">
+                <picture>
+                    <source media="(min-width:1140px)" srcset="https://www.rtr.at/GenticsImageStore/1180/290/cropandresize/smart/0/1/1799/442/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_2/Stellenangebot-Header_Blau.jpg">
+                    <source media="(min-width:640px)" srcset="https://www.rtr.at/GenticsImageStore/699/290/cropandresize/smart/364/0/1070/444/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_2/Stellenangebot-Header_Blau.jpg">
+                    <source media="(min-width:200px)" srcset="https://www.rtr.at/GenticsImageStore/320/327/cropandresize/smart/682/0/434/444/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_2/Stellenangebot-Header_Blau.jpg">
+                    <img src="https://www.rtr.at/GenticsImageStore/1180/290/cropandresize/smart/0/1/1799/442/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_2/Stellenangebot-Header_Blau.jpg" alt="Menschen in Besprechungssituation" style="width:100%;">
+                </picture>
+                                    <div class="overlay">
+                        <div class="uk-container">
+                            <div class="uk-grid-margin uk-grid uk-grid-stack" uk-grid="">
+                                <div class="text uk-first-column">
+                                    <h1  style="  color:#FFFFFF;">Offene Stellen</h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                            </div>
+            <div class="uk-flex-auto uk-width-1-4@m">
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Content -->
+    <div class="uk-section-default uk-section content">
+    <div class="uk-container">
+        <div class="uk-grid-margin uk-container-rtr" uk-grid="">
+            <div class="uk-flex-auto"><p>Als Mitarbeiter:in der RTR wirken Sie an der Entwicklung der Märkte für Medien, Telekommunikation und Post an entscheidender Stelle mit. Vielleicht suchen wir genau Sie!</p><p>Ihre Bewerbung - auf unten angeführte Ausschreibung oder initiativ - senden Sie gerne an <a title='E-Mail an bewerbungen@rtr.at' target='_blank' class='' data-gentics-gcn-url='mailto:bewerbungen@rtr.at' rel='noopener noreferrer'  href="mailto:bewerbungen@rtr.at" tabindex="-1">bewerbungen@rtr.at</a>.</p></div>
+        </div>
+    </div>
+</div>
+<div class="uk-section-default uk-section content">
+    <div class="uk-container">
+        <div class="uk-grid-margin uk-container-rtr" uk-grid="">
+            <div class="uk-flex-auto"><div class="conBoxWrapper medien blue">
+    <div class="uk-container uk-container-large download uk-section" style="padding:0;">
+        <div class="uk-grid-margin-large uk-grid uk-grid-stack" uk-grid="">
+            <div class="uk-flex-auto uk-width-1-1@m uk-first-column">
+                <div class="uk-margin-large bdownloads">
+                    <div class="uk-child-width-1-1 uk-child-width-1-3@m uk-grid-medium uk-grid-match uk-grid" uk-grid="">
+                        <div class="w100 linklistcon">
+                            <div class="uk-card uk-card-secondary" style="padding:30px;">
+                                <div class="el-item">
+                                    <h3 id="heading_linklist_219273" class="el-title uk-card-title uk-margin-remove-bottom">Stellenangebote</h3>
+                                    <div class="el-content uk-panel uk-margin-top">
+                                        <ul>
+                                                                                        <li>
+                                                <a href="/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Stellenangebote_aktiv/Assistenz-Netzneutralitaet-Kundenvertraege.de.html">
+                                                    <span class="uk-margin-small-right uk-icon" uk-icon="icon: enter">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" data-svg="enter">
+                                                        <g class="nc-icon-wrapper" stroke-width="1" fill="none" stroke="#cd1236"
+                                                            stroke-linecap="round" stroke-linejoin="round">
+                                                            <polyline points="3.5 3.5 8.5 3.5 8.5 8.5" data-color="color-2"></polyline>
+                                                            <line x1="8.5" y1="3.5" x2=".5" y2="11.5" data-color="color-2"></line>
+                                                            <path d="M4.5,11.5h6a1,1,0,0,0,1-1v-9a1,1,0,0,0-1-1h-8a1,1,0,0,0-1,1v4"
+                                                                stroke="#cd1236"></path>
+                                                        </g>
+                                                        </svg>
+                                                    </span>
+                                                      Assistenz Team Netzneutralität &amp; Kundenverträge (m/w/d) - 20 Wochenstunden|  Wien | ab sofort
+                                                </a>
+                                            </li>
+                                                                                        <li>
+                                                <a href="/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Stellenangebote_aktiv/Expert-in-fuer-elektronische-Signaturen-und-Vertraue.de.html">
+                                                    <span class="uk-margin-small-right uk-icon" uk-icon="icon: enter">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" data-svg="enter">
+                                                        <g class="nc-icon-wrapper" stroke-width="1" fill="none" stroke="#cd1236"
+                                                            stroke-linecap="round" stroke-linejoin="round">
+                                                            <polyline points="3.5 3.5 8.5 3.5 8.5 8.5" data-color="color-2"></polyline>
+                                                            <line x1="8.5" y1="3.5" x2=".5" y2="11.5" data-color="color-2"></line>
+                                                            <path d="M4.5,11.5h6a1,1,0,0,0,1-1v-9a1,1,0,0,0-1-1h-8a1,1,0,0,0-1,1v4"
+                                                                stroke="#cd1236"></path>
+                                                        </g>
+                                                        </svg>
+                                                    </span>
+                                                    Expert:in für elektronische Signaturen und Vertrauensdienste (m/w/d) - Vollzeit |  Wien | ab Dezember 2026
+                                                </a>
+                                            </li>
+                                                                                        <li>
+                                                <a href="/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Stellenangebote_aktiv/Leitung-Finanzen.de.html">
+                                                    <span class="uk-margin-small-right uk-icon" uk-icon="icon: enter">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" data-svg="enter">
+                                                        <g class="nc-icon-wrapper" stroke-width="1" fill="none" stroke="#cd1236"
+                                                            stroke-linecap="round" stroke-linejoin="round">
+                                                            <polyline points="3.5 3.5 8.5 3.5 8.5 8.5" data-color="color-2"></polyline>
+                                                            <line x1="8.5" y1="3.5" x2=".5" y2="11.5" data-color="color-2"></line>
+                                                            <path d="M4.5,11.5h6a1,1,0,0,0,1-1v-9a1,1,0,0,0-1-1h-8a1,1,0,0,0-1,1v4"
+                                                                stroke="#cd1236"></path>
+                                                        </g>
+                                                        </svg>
+                                                    </span>
+                                                    Leitung des Teams "Finanzen" (m/w/d) - Vollzeit |  Wien | ab sofort
+                                                </a>
+                                            </li>
+                                                                                        <li>
+                                                <a href="/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Stellenangebote_aktiv/Reisemanagement.de.html">
+                                                    <span class="uk-margin-small-right uk-icon" uk-icon="icon: enter">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" data-svg="enter">
+                                                        <g class="nc-icon-wrapper" stroke-width="1" fill="none" stroke="#cd1236"
+                                                            stroke-linecap="round" stroke-linejoin="round">
+                                                            <polyline points="3.5 3.5 8.5 3.5 8.5 8.5" data-color="color-2"></polyline>
+                                                            <line x1="8.5" y1="3.5" x2=".5" y2="11.5" data-color="color-2"></line>
+                                                            <path d="M4.5,11.5h6a1,1,0,0,0,1-1v-9a1,1,0,0,0-1-1h-8a1,1,0,0,0-1,1v4"
+                                                                stroke="#cd1236"></path>
+                                                        </g>
+                                                        </svg>
+                                                    </span>
+                                                    Mitarbeiter:in im Bereich Reisemanagement / Empfang (m/w/d) - Vollzeit |  Wien | ab sofort
+                                                </a>
+                                            </li>
+                                                                                    </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<p><br/></p><p> </p></div>
+        </div>
+    </div>
+</div>
+<div class="uk-section-default uk-section content">
+    <div class="uk-container">
+        <div class="uk-grid-margin uk-container-rtr" uk-grid="">
+            <div class="uk-flex-auto"><p>Informationen zu unserem Umgang mit Ihren personenbezogenen Daten im Rahmen des Bewerbungsprozesses finden Sie in unserer <a title='Link &#246;ffnet Datenschutzerkl&#228;rung' target='_self' class='' data-gentics-gcn-url='https://www.rtr.at/rtr/footer/Datenschutz.de.html''  href="https://www.rtr.at/rtr/footer/Datenschutz.de.html#heading__heading_Bewerbung_bei_der_RTR_GmbHBewerbung_bei_der_RTR_GmbH" tabindex="-1">Datenschutzerklärung</a>. <br/></p></div>
+        </div>
+    </div>
+</div>
+
+    <div id="footer" class="uk-section-default uk-section uk-section-small">
+    <div class="uk-container uk-container-large">
+        <div class="uk-grid-margin uk-grid" uk-grid="" uk-height-match="target: .uk-card; row: false">
+            <div class="uk-flex-auto uk-width-1-2@s uk-first-column m1">
+                <div class="uk-margin"><p><b>RUNDFUNK UND TELEKOM<br/>REGULIERUNGS-GMBH</b><br/><br/>A-1060 Wien, Mariahilfer Straße 77-79<br/>Tel.: +<a target='_self' class='' data-gentics-gcn-url='tel:+431580580''  href="tel:+431580580" tabindex="-1">43 1 58058-0</a><br/></p></div>
+                <div class="uk-margin">
+                    <div class="uk-child-width-auto uk-grid-small uk-grid" uk-grid="">
+                        
+                            <div class="uk-first-column">
+                                <a class="el-link uk-icon-button uk-icon" rel="noreferrer" href="mailto:rtr@rtr.at" uk-icon="icon: mail;" aria-label="Mail" title="Mail">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="mail">
+                                        <polyline fill="none" stroke="#000" points="1.4,6.5 10,11 18.6,6.5"></polyline>
+                                        <path d="M 1,4 1,16 19,16 19,4 1,4 Z M 18,15 2,15 2,5 18,5 18,15 Z"></path>
+                                    </svg>
+                                </a>
+                           </div>
+                        
+                        
+                            <div>
+                                <a class="el-link uk-icon-button uk-icon" rel="noreferrer" href="https://x.com/rtrgmbh" uk-icon="icon: twitter;" aria-label="Twitter" title="Twitter">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" data-svg="twitter">
+                                        <g>
+                                            <path d="M 15.75 0.960938 L 18.816406 0.960938 L 12.117188 8.621094 L 20 19.039062 L 13.828125 19.039062 L 8.996094 12.71875 L 3.464844 19.039062 L 0.394531 19.039062 L 7.5625 10.847656 L 0 0.960938 L 6.328125 0.960938 L 10.699219 6.738281 Z M 14.675781 17.203125 L 16.375 17.203125 L 5.40625 2.699219 L 3.582031 2.699219 Z M 14.675781 17.203125 "/>
+                                        </g>
+                                    </svg>
+                                </a>
+                            </div>
+                        
+                        
+                            <div>
+                                <a class="el-link uk-icon-button uk-icon" rel="noreferrer" href="https://at.linkedin.com/company/rtr" uk-icon="icon: linkedin;" aria-label="Linkedin" title="Linkedin">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="linkedin">
+                                        <path d="M5.77,17.89 L5.77,7.17 L2.21,7.17 L2.21,17.89 L5.77,17.89 L5.77,17.89 Z M3.99,5.71 C5.23,5.71 6.01,4.89 6.01,3.86 C5.99,2.8 5.24,2 4.02,2 C2.8,2 2,2.8 2,3.85 C2,4.88 2.77,5.7 3.97,5.7 L3.99,5.7 L3.99,5.71 L3.99,5.71 Z"></path><path d="M7.75,17.89 L11.31,17.89 L11.31,11.9 C11.31,11.58 11.33,11.26 11.43,11.03 C11.69,10.39 12.27,9.73 13.26,9.73 C14.55,9.73 15.06,10.71 15.06,12.15 L15.06,17.89 L18.62,17.89 L18.62,11.74 C18.62,8.45 16.86,6.92 14.52,6.92 C12.6,6.92 11.75,7.99 11.28,8.73 L11.3,8.73 L11.3,7.17 L7.75,7.17 C7.79,8.17 7.75,17.89 7.75,17.89 L7.75,17.89 L7.75,17.89 Z"/></path>
+                                    </svg>
+                                </a>
+                           </div>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="uk-flex-auto uk-width-1-2 uk-width-1-4@s m2 uk-hidden@l">
+                <ul class="uk-list">            <li>
+            <a href="/rtr/Kontakt/Amtstafel.de.html">Kontakt</a>
+        </li>
+            <li>
+            <a href="/rtr/footer/impressum.de.html">Impressum</a>
+        </li>
+            <li>
+            <a href="/rtr/footer/Datenschutz.de.html">Datenschutz</a>
+        </li>
+            <li>
+            <a href="/rtr/footer/hinweisgeber_innen-plattform.de.html">Hinweisgeber:innen</a>
+        </li>
+            <li>
+            <a href="/rtr/footer/Barrierefreiheit.de.html">Barrierefreiheit</a>
+        </li>
+                <li>
+            <a href="#cookie-einstellungen" uk-toggle>Cookie Präferenzen</a>
+        <li>
+    </ul>
+            </div>
+            <div class="uk-flex-auto uk-width-1-2 uk-width-1-4@s m3 uk-hidden@l">
+                <ul class="uk-list">            <li>
+            <a href="/rtr/service/opendata/OpenData.de.html">Open Data / IFG</a>
+        </li>
+            <li>
+            <a href="/rtr/service/ertr/eRTR.de.html">eRTR</a>
+        </li>
+            <li>
+            <a href="/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Karriere.de.html">Offene Stellen</a>
+        </li>
+        </ul>
+            </div>
+            <div class="uk-flex-auto uk-width-1-2 uk-width-1-4@s footer-large uk-visible@l">
+                <ul class="uk-list">            <li>
+            <a href="/rtr/service/opendata/OpenData.de.html">Open Data / IFG</a>
+        </li>
+            <li>
+            <a href="/rtr/service/ertr/eRTR.de.html">eRTR</a>
+        </li>
+            <li>
+            <a href="/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Karriere.de.html">Offene Stellen</a>
+        </li>
+        </ul>
+                <ul class="uk-list">            <li>
+            <a href="/rtr/Kontakt/Amtstafel.de.html">Kontakt</a>
+        </li>
+            <li>
+            <a href="/rtr/footer/impressum.de.html">Impressum</a>
+        </li>
+            <li>
+            <a href="/rtr/footer/Datenschutz.de.html">Datenschutz</a>
+        </li>
+            <li>
+            <a href="/rtr/footer/hinweisgeber_innen-plattform.de.html">Hinweisgeber:innen</a>
+        </li>
+            <li>
+            <a href="/rtr/footer/Barrierefreiheit.de.html">Barrierefreiheit</a>
+        </li>
+                <li>
+            <a href="#cookie-einstellungen" uk-toggle>Cookie Präferenzen</a>
+        <li>
+    </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script src="/static/rtrwebsite/files/js/app.js"></script>
+<script src="/static/rtrwebsite/files/js/gtx-RTRWEB.js?d=15122026"></script>
+
+
+
+
+<script>
+    window.GCMText = {
+        "cookiePopUp_FirstModalDescription": 'Diese Website verwendet Cookies - nähere Informationen dazu und zu Ihren Rechten als Benutzer finden Sie in unserer Datenschutzerklärung.',
+        "cookiePopUp_FirstModalAgreeButtonText":'Allen Cookies zustimmen',
+        "cookiePopUp_FirstModalCookieSettingsButtonText":'Cookie Einstellungen',
+        "cookiePopUp_FirstModalAcceptNecessary":'Nur technisch notwendige Cookies akzeptieren',
+        "cookiePopUp_FirstModalDataPrivacy":'Datenschutzerklärung',
+        "cookiePopUp_FirstModalDataPrivacyUrl":'/rtr/footer/Datenschutz.de.html',
+        "cookiePopUp_FirstModalImpressum":'Impressum',
+        "cookiePopUp_FirstModalImpressumUrl":'/rtr/footer/impressum.de.html',
+        "cookiePopUp_SecondModalTitle":'Cookie Einstellungen',
+        "cookiePopUp_SecondModalSelectAllCheckbox":'Alle auswählen',
+        "cookiePopUp_SecondModalDescription": 'Hier finden Sie eine Übersicht über alle verwendeten Cookies. Sie können Ihre Einwilligung zu ganzen Kategorien geben oder sich weitere Informationen anzeigen lassen und so nur bestimmte Cookies auswählen.',
+        "cookiePopUp_SecondModalSaveSettingsButtonText":'Einstellungen speichern',
+        "youtubeOverlayMarkup": "<p>Zum Aktivieren des Youtube-Videos müssen Sie den untenstehenden „Video aktivieren“-Link anklicken. Damit stimmen Sie zu, dass Daten an Youtube übermittelt, Inhalte geladen und auch Cookies von Youtube gesetzt werden. Zu Details vgl. die <a target='_self' class='' data-gentics-aloha-repository='com.gentics.aloha.GCN.Page' data-gentics-aloha-object-id='10007.27731' data-gentics-aloha-object-online='true''  href=\"/rtr/footer/Datenschutz.de.html\" tabindex=\"-1\">Datenschutzerklärung</a>.</p>",
+        "youtubeOverlayBtnText": "Video akzeptieren",
+        "vimeoOverlayMarkup": "<p>Zum Aktivieren des Vimeo-Videos müssen Sie den untenstehenden „Video aktivieren“-Link anklicken. Damit stimmen Sie zu, dass Daten an Vimeo übermittelt, Inhalte geladen und auch Cookies von Vimeo gesetzt werden. Zu Details vgl. die <a target='_self' class='' data-gentics-aloha-repository='com.gentics.aloha.GCN.Page' data-gentics-aloha-object-id='10007.27731' data-gentics-aloha-object-online='true''  href=\"/rtr/footer/Datenschutz.de.html\" tabindex=\"-1\">Datenschutzerklärung</a>.</p>",
+        "vimeoOverlayBtnText": "Video akzeptieren"
+    };
+</script>
+<script src="/static/rtrwebsite/files/js/cookie.js"></script>
+
+<script>
+// Matomo
+var _paq = window._paq || [];
+/* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+_paq.push(['trackPageView']);
+_paq.push(['enableLinkTracking']);
+
+var initMatomoTracking = function() {
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push([
+        "setDomains",
+        [
+            "*.www.rtr.at",
+            "*.digitaler-rundfunk.at",
+            "*.digitalerrundfunk.at",
+            "*.egov.rtr.at",
+            "*.egov.rtr.gv.at",
+            "*.fernsehfonds.at",
+            "*.kommaustria.at",
+            "*.medienbehoerde.at",
+            "*.medienbehörde.at",
+            "*.netztest.at",
+            "*.signatur.rtr.at",
+            "*.www.fernsehfonds.at",
+            "*.www.kommaustria.at",
+            "*.www.medienbehoerde.at",
+            "*.www.medienbehörde.at",
+            "*.www.netztest.at",
+            "*.egov.rtr.at",
+            "*.egov.rtr.gv.at",
+            "*.fernsehfonds.at",
+            "*.kommaustria.at",
+            "*.medienbehoerde.at",
+            "*.medienbehörde.at",
+            "*.netztest.at",
+            "*.signatur.rtr.at",
+            "*.www.fernsehfonds.at",
+            "*.www.kommaustria.at",
+            "*.www.medienbehoerde.at",
+            "*.www.medienbehörde.at",
+            "*.www.netztest.at",
+            "*.www.rtr.at"
+        ]
+    ]);
+    (function() {
+        var u = "https://piwik.rtr.at/";
+        _paq.push([
+            'setTrackerUrl',
+            u + 'matomo.php'
+        ]);
+        _paq.push(['setSiteId', '1']);
+        var d = document,
+            g = d.createElement('script'),
+            s = d.getElementsByTagName('script')[0];
+        g.type = 'text/javascript';
+        g.async = true;
+        g.defer = true;
+        g.src = u + 'matomo.js';
+        s.parentNode.insertBefore(g, s);
+    })();
+};
+
+$(document).ready(() => {
+    window.GCM.apps.whenAllowed("matomo", initMatomoTracking);
+});
+</script>
+
+
+</body>
+</html>

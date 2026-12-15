@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+  <head>
+    <script data-esm-cookies-snippet="head">(function () {
+  // Hosts that must not be contacted without the multimedia category. The
+  // /media/oembed path is Drupal's own proxy: blocking it stops the provider
+  // iframe nested inside it from ever loading.
+  var pattern = /(youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com|dailymotion\.com)|\/media\/oembed/;
+  var consent = [];
+
+  try {
+    var match = document.cookie.match(new RegExp('(?:^|; )' + "esm-cookie-consent" + '=([^;]*)'));
+    if (match) {
+      var stored = JSON.parse(decodeURIComponent(match[1]));
+      if (stored && Number(stored.v) === 1 && Array.isArray(stored.c)) {
+        consent = stored.c;
+      }
+    }
+  }
+  catch (e) {
+    // A missing or malformed cookie keeps everything denied on purpose.
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    personalization_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+  if (consent.indexOf('statistics') !== -1) {
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+  }
+  if (consent.indexOf('multimedia') !== -1) {
+    gtag('consent', 'update', { personalization_storage: 'granted' });
+  }
+
+  function neutralise(iframe) {
+    var src = iframe.getAttribute('src');
+    if (!src || !pattern.test(src)) {
+      return;
+    }
+    iframe.setAttribute('data-esm-src', src);
+    iframe.removeAttribute('src');
+    iframe.hidden = true;
+  }
+
+  function block(root) {
+    if (!root || typeof root.querySelectorAll !== 'function') {
+      return;
+    }
+    var iframes = root.querySelectorAll('iframe[src]');
+    for (var i = 0; i < iframes.length; i++) {
+      neutralise(iframes[i]);
+    }
+  }
+
+  window.ESMCookiesEarly = { pattern: pattern, block: block, neutralise: neutralise, observer: null };
+
+  if (consent.indexOf('multimedia') !== -1 || typeof MutationObserver !== 'function') {
+    return;
+  }
+
+  var observer = new MutationObserver(function (mutations) {
+    for (var i = 0; i < mutations.length; i++) {
+      var added = mutations[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var node = added[j];
+        if (node.nodeType !== 1) {
+          continue;
+        }
+        if (node.tagName === 'IFRAME') {
+          neutralise(node);
+        }
+        else {
+          block(node);
+        }
+      }
+    }
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  window.ESMCookiesEarly.observer = observer;
+})();</script>
+<meta charset="utf-8" />
+<style>body #backtotop {background: ;border-color: ;color: #6d6d6d;}body #backtotop:hover { background: ; border-color: ; }</style>
+<link rel="canonical" href="https://www.esm.europa.eu/careers/vacancies" />
+<meta name="author" content="| European Stability Mechanism" />
+<meta property="og:site_name" content="European Stability Mechanism" />
+<meta property="og:type" content="Basic page" />
+<meta property="og:url" content="https://www.esm.europa.eu/careers/vacancies" />
+<meta property="og:title" content="Vacancies" />
+<meta property="og:description" content="" />
+<meta property="og:updated_time" content="04/11/2026" />
+<meta property="og:see_also" content="https://twitter.com/esm_press" />
+<meta property="og:see_also" content="https://www.youtube.com/user/esmvideochannel" />
+<meta property="og:see_also" content="https://www.linkedin.com/company/european-stability-mechanism" />
+<meta property="og:see_also" content="https://goo.gl/maps/oim1D66pzbpFz9cX7" />
+<meta property="og:street_address" content="6a Circuit de la Foire Internationale" />
+<meta property="og:locality" content="Luxembourg" />
+<meta property="og:postal_code" content="L-1347" />
+<meta property="og:phone_number" content="(+352) 260 962 0" />
+<meta property="og:locale" content="en" />
+<meta property="article:author" content="https://www.facebook.com/pages/European%20Stability%20Mechanism/479982458717839/" />
+<meta property="article:publisher" content="European Stability Mechanism" />
+<meta property="article:section" content="Basic page" />
+<meta property="article:published_time" content="03/07/2025" />
+<meta property="article:modified_time" content="04/11/2026" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@esm_press" />
+<meta name="twitter:title" content="Vacancies" />
+<meta name="google-site-verification" content="QDWu7WfuNRTwSRY5aAlSQNa9UjrEfTfHRDo9Fx1lH3c" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preload" href="/themes/custom/esm_wop_theme/assets/fonts/preloaded/dmsans-italic-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/themes/custom/esm_wop_theme/assets/fonts/preloaded/dmsans-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/themes/custom/esm_wop_theme/assets/fonts/preloaded/esm.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/themes/custom/esm_wop_theme/assets/fonts/preloaded/inter-italic-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/themes/custom/esm_wop_theme/assets/fonts/preloaded/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/themes/custom/esm_wop_theme/assets/fonts/preloaded/roboto-italic-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/themes/custom/esm_wop_theme/assets/fonts/preloaded/roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="image" href="https://www.esm.europa.eu/themes/custom/esm_wop_theme/logo.svg" fetchpriority="high" type="image/svg+xml" crossorigin="anonymous" />
+<meta http-equiv="x-ua-compatible" content="ie=edge" />
+<meta name="google-site-verification" content="AhY4qlqs1O-oSxLlWkx0JlBBYeCfHHdO1AL5EtZRH4k" />
+<script type="text/plain" data-esm-consent="statistics" src="/themes/custom/esm_wop_theme/dist/js/clarity.js"></script>
+<script src="https://cdn.userway.org/widget.js" data-account="q70hI10M4M" data-position="5" type="text/plain" data-esm-consent="functional"></script>
+<link rel="preload" as="image" imagesrcset="/sites/default/files/styles/1920x448sc/public/image/2025-07/vacancies-banner-image.png.webp?itok=IwxGRFoW 1x" fetchpriority="high" media="all and (min-width: 1024px) and (max-width: 1199px)" />
+<link rel="preload" as="image" imagesrcset="/sites/default/files/styles/767x355sc/public/image/2025-07/vacancies-banner-image.png.webp?itok=pd3uuPX4 1x" fetchpriority="high" media="all and (max-width: 374px)" />
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.esm.europa.eu/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About Us",
+            "item": "https://www.esm.europa.eu/about-us"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Careers",
+            "item": "https://www.esm.europa.eu/careers"
+        }
+    ]
+}</script>
+<link rel="icon" href="/themes/custom/esm_wop_theme/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://www.esm.europa.eu/careers/vacancies" />
+<script>window.a2a_config=window.a2a_config||{};a2a_config.callbacks=[];a2a_config.overlays=[];a2a_config.templates={};a2a_config.exclude_services = [ 'amazon_wish_list','aol_mail','balatarin','bibsonomy','bitty_browser','blogger','blogmarks','bookmarks_fr','box_net','buffer','citeulike','copy_link','diary_ru','diaspora','digg','diigo','douban','draugiem','email','evernote','fark','flipboard','folkd','google_classroom','hacker_news','hatena','houzz','instapaper','kakao','known','line','linkedin','livejournal','mail_ru','mastodon','mendeley','meneame','mewe','mixi','myspace','odnoklassniki','outlook_com','papaly','pinboard','pinterest','plurk','pocket','print','printfriendly','pusha','kindle_it','qzone','reddit','rediff','mypage','refind','sina_weibo','sitejot','skype','slashdot','sms','snapchat','stocktwits','svejo','symbaloo_bookmarks','microsoft_teams','telegram','threema','trello','tumblr','twiddla','typepad_post','viber','vk','wechat','wordpress','wykop','xing','yahoo_mail','yummly' ];
+
+a2a_config.onclick = 1;
+a2a_config.orientation = "up";</script>
+<style>.a2a_svg, .a2a_count { border-radius: 0 !important;  padding: 2px !important;}
+
+.a2apage_wide { display: none; }</style>
+
+        <script>document.documentElement.classList.add('js-enabled');</script>
+    <title>Vacancies | European Stability Mechanism</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_zWcEDCKbNOUMOCOoU-4jPnOeaqOizyf6F4tcjg1UdPA.css?delta=0&amp;language=en&amp;theme=esm_wop_theme&amp;include=eJyNlI9uozAMxl-IktNxaNJeJsofFzKSOBcnW3n7M9CuK7e2kyKEv_z04cQ2WplJFuSVhL6-ywKn0pgJrCuYe5l8HVyUaSFctBCL1B7NJL4GjUGPWeNJWDiq6tkAMwiDIWFkilqgID8W9xECHA66loLxGWUQJwdSqxghb7DNNSnfqjd1uhGsUx6HZjHQitj0fICrElhQ0judVZ6vckH0WmXpDEZa5e2rJBaBs1q1SfG1iPW5xu_KqGgW6iZie7pcyc1ZxKq1ZU7QGkxzdsNYdoipVDDILyQn6MxTaoSM5zuSNGIucoRv7AePWvmDIdpteDVjLZsX14FLWUN8wJQxw5l67TrZ_ZFd9wj_wOeWF0b-7uVL_yOy_8XrR-RLz7Z7cu0DLln79rdCnlvy7r-iBYh1NTvcq9kn0R4RC-Qn2y0P2F1kBGW5hItwlwmKZ_EhQc7C0s9Hl-l-toSGB4bbNU77dohoYYOSGjjx6n3Dv4QFvQzbOWy265a6Os-Zi0tjSAJTHI_3fn-tyH7XOjL4ziUQW_M15ELyIBOmmrY-J_GN1tBMBYJYpvgfBarhYQ" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_QwnWXZOeYPd5TBOUFtmpAanoX_vep0T0r-3v5KeYZZQ.css?delta=1&amp;language=en&amp;theme=esm_wop_theme&amp;include=eJyNlI9uozAMxl-IktNxaNJeJsofFzKSOBcnW3n7M9CuK7e2kyKEv_z04cQ2WplJFuSVhL6-ywKn0pgJrCuYe5l8HVyUaSFctBCL1B7NJL4GjUGPWeNJWDiq6tkAMwiDIWFkilqgID8W9xECHA66loLxGWUQJwdSqxghb7DNNSnfqjd1uhGsUx6HZjHQitj0fICrElhQ0judVZ6vckH0WmXpDEZa5e2rJBaBs1q1SfG1iPW5xu_KqGgW6iZie7pcyc1ZxKq1ZU7QGkxzdsNYdoipVDDILyQn6MxTaoSM5zuSNGIucoRv7AePWvmDIdpteDVjLZsX14FLWUN8wJQxw5l67TrZ_ZFd9wj_wOeWF0b-7uVL_yOy_8XrR-RLz7Z7cu0DLln79rdCnlvy7r-iBYh1NTvcq9kn0R4RC-Qn2y0P2F1kBGW5hItwlwmKZ_EhQc7C0s9Hl-l-toSGB4bbNU77dohoYYOSGjjx6n3Dv4QFvQzbOWy265a6Os-Zi0tjSAJTHI_3fn-tyH7XOjL4ziUQW_M15ELyIBOmmrY-J_GN1tBMBYJYpvgfBarhYQ" />
+
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/7244","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJyNVIuOozAM_CEgp22rSvczURJMyDaJUR7tsl9_JtAXV7orIYg9gzOxHUuhTjwhPQOT9zX_jJXcgBJ8pUqdoDUJw4EPNmvj-TAxjG_BJy4tqhN7NB74I-aUJTBrEtSLUSkrAjKPLS3RYpD4xVroRLbp5uAWRcueLMICkMsN6Gmv2EB0_DJp7MFBXcucEvqfWArxZIBL4T2EqhX8bLwyRU19_Njvq4kvRaQYyynunuvif0_TkcJkvOYOfL7jjkIIbo0MIox3dzQtSBG4F2ej6T-SfcMSop0wo9DH4la9SBITe1hzK77HkhWY9c3Himz6iY5dfCdB1WPlXWyPyXRGlf3ikgG2BZQ_zkIJyg7FfbLoQPFa66f0suJr0jhAo3AYg9F9WlMCiFaF7OQKUDkmdPwhBOXDqB9ZPQRcRPPYY0i8hxf7aotS2FrF-Br43PTXPSlegVZM3TwLoEajRs3Ov-GkPsDC-rvb8d2e73bv6Bf8OeSVwz8O_Hj4FfPwh55fMY8HCrtiTr1dePVWcW-MpkNMSxdtww2NmE3KlHUq6e1CveI4QdPoLeN61ToT4rbaiMoIS33tT-s2mCbDTBqEJuHZ2hUjgKaLs-itaGBOYVgb8iBss5iVRtQWeBKaaXo9266ai8BlNpaCsGu78AiqjIc1Xuq0RlsTFZ4hjGxuyYrmkZ2qNE3Yh3UVjRto8wGHPMxXKbIXviqOMYFjZeZdQHYYHFu-DQ02i_ofQvN5xw","theme":"esm_wop_theme","theme_token":null},"ajaxTrustedUrl":[],"gtag":{"tagId":"","consentMode":false,"otherIds":[],"events":[],"additionalConfigInfo":[]},"gtm":{"tagId":null,"settings":{"data_layer":"dataLayer","include_classes":false,"allowlist_classes":"","blocklist_classes":"","include_environment":false,"environment_id":"","environment_token":""},"tagIds":[]},"back_to_top":{"back_to_top_button_trigger":100,"back_to_top_speed":1200,"back_to_top_prevent_on_mobile":false,"back_to_top_prevent_in_admin":true,"back_to_top_button_type":"text","back_to_top_button_text":""},"colorbox":{"transition":"elastic","speed":350,"opacity":0.85,"slideshow":false,"slideshowAuto":true,"slideshowSpeed":2500,"slideshowStart":"start slideshow","slideshowStop":"stop slideshow","current":"{current} of {total}","previous":"\u00ab Prev","next":"Next \u00bb","close":"Close","overlayClose":true,"returnFocus":false,"maxWidth":"530px","maxHeight":"553px","initialWidth":"100%","initialHeight":"100%","fixed":false,"scrolling":true,"mobiledetect":true,"mobiledevicewidth":"768px"},"esmCookies":{"log":{"url":"\/esm-cookies\/log","textsHash":"c1df9814bd7c782566bb2a3b5ff8816491f59674e8e5cd6b97d941cb2a1379ae"},"cookieName":"esm-cookie-consent","policyVersion":1,"lifetime":180,"consentMode":true,"optionalCategories":["statistics","multimedia","functional"],"allowedCookies":["esm-wop-visited","notify-bar"],"purgeCookies":["_ga","_ga_*","_gid","_gat*","_gcl_*","__utm*","_clck","_clsk","CLID","ANONCHK","MR","MUID","SM","__atuvc","__atuvs","ga-disable-*"],"placeholder":{"message":"This content is hosted by YouTube. Accept multimedia cookies to watch it.","button":"Accept multimedia cookies"},"chatbotLauncher":"","dialogLabel":"Cookie settings","deferredAssets":{"statistics":[{"js":["https:\/\/static.addtoany.com\/menu\/page.js","\/modules\/contrib\/addtoany\/js\/addtoany.js?v=11.4.14"],"css":["\/modules\/contrib\/addtoany\/css\/addtoany.css?v=11.4.14"]}]},"chatbot":{"category":"functional","scripts":["https:\/\/esm-chatbot-widget-pro.ed-integrations.com\/index.js","https:\/\/esm-chatbot-search-ui-pro.ed-integrations.com\/index.js"]},"googleTagIds":["GTM-KXWC6JH"],"googleTagDataLayer":"dataLayer"},"esm_notifications_banner":{"interval":"30","period":"Days"},"simple_popup_blocks":{"settings":[]},"webform":{"dialog":{"options":{"narrow":{"title":"Narrow","width":600},"normal":{"title":"Normal","width":800},"wide":{"title":"Wide","width":1000}},"entity_type":"node","entity_id":"7244"}},"data":{"extlink":{"extTarget":false,"extTargetAppendNewWindowDisplay":false,"extTargetAppendNewWindowLabel":"(opens in a new window)","extTargetNoOverride":false,"extNofollow":false,"extTitleNoOverride":false,"extNoreferrer":true,"extFollowNoOverride":false,"extClass":"0","extLabel":"(link is external)","extImgClass":false,"extSubdomains":true,"extExclude":"","extInclude":"","extCssExclude":"","extCssInclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","extHideIcons":false,"mailtoClass":"0","telClass":"0","mailtoLabel":"(link sends email)","telLabel":"(link is a phone number)","extUseFontAwesome":false,"extIconPlacement":"before","extPreventOrphan":false,"extPreventOrphanTextLike":true,"extFaLinkClasses":"fa fa-external-link","extFaMailtoClasses":"fa fa-envelope-o","extUseIcon":false,"extLinkIcon":"","extMailIcon":"","extTelIcon":"","extAdditionalLinkClasses":"","extAdditionalMailtoClasses":"","extAdditionalTelClasses":"","extFaTelClasses":"fa fa-phone","allowedDomains":null,"extExcludeNoreferrer":""}},"esm_chatbot":{"scripts":[]},"field_group":{"html_element":{"mode":"default","context":"view","settings":{"classes":"hero-content","show_empty_fields":false,"id":"hero_banner_short_height-content","label_as_html":false,"element":"div","show_label":false,"label_element":"h3","label_element_classes":"","attributes":"","effect":"none","speed":"fast"}}},"ckeditor5Premium":{"isMediaInstalled":true},"user":{"uid":0,"permissionsHash":"8d92d8abecc9389c64b657aca861c5eecf7f85a1a7ea5e2d715aa0f9b24182b2"}}</script>
+<script src="/sites/default/files/js/js_Jl4NCST28oxEw9DPxV7VDN3d8xtDQ3SdrEgClGAhgUY.js?scope=header&amp;delta=0&amp;language=en&amp;theme=esm_wop_theme&amp;include=eJx1UdFuwyAM_KE0PO17kCEOZQGMwLTNvn4uTZel6yQEvjvbmMOAXTSTrKzMHuvPOtgFJ89UPvRKjZtBFTzjaQODpUDF0E1NOEML_EPoQDCpAxqwRm2gono23Zln8JcZZ6lln5yOmNquR2kBOnhToKw7Xf2EBopOcPFO6ih1zZ6BDbH6FesAX2sfDB-DWKLFY5WhU8XEnVuA8ab63nEi9rO3vXGVG1PCov4TesUFLCR773tAMnllbQLZpaddxW4-Y0RlCsJkS4vmRXCBDISTfMqRv_sy8prFKiLern0nR_Bpd_FdxtO92ZfKL1kFnbxtPOPDsBsHnxY1lZYhjBscHJELqBmccrIdcRyqj1lgptzy4_FVveGGK5qZSlTbOcpXB3LfKz0LgA"></script>
+
+    <script>const _0x5a3b15=_0x1185;function _0x1185(_0x24d340,_0x5a2de2){const _0x58282e=_0x5828();return _0x1185=function(_0x118581,_0x55bd13){_0x118581=_0x118581-0x1a3;let _0x5aa837=_0x58282e[_0x118581];if(_0x1185['IXlSCi']===undefined){var _0x2ed3c1=function(_0x3fba36){const _0x227bb5='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x5497aa='',_0x3f8b13='';for(let _0x323f2c=0x0,_0x3da6d2,_0x471d73,_0x34ca29=0x0;_0x471d73=_0x3fba36['charAt'](_0x34ca29++);~_0x471d73&&(_0x3da6d2=_0x323f2c%0x4?_0x3da6d2*0x40+_0x471d73:_0x471d73,_0x323f2c++%0x4)?_0x5497aa+=String['fromCharCode'](0xff&_0x3da6d2>>(-0x2*_0x323f2c&0x6)):0x0){_0x471d73=_0x227bb5['indexOf'](_0x471d73);}for(let _0x525dd0=0x0,_0x1da234=_0x5497aa['length'];_0x525dd0<_0x1da234;_0x525dd0++){_0x3f8b13+='%'+('00'+_0x5497aa['charCodeAt'](_0x525dd0)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x3f8b13);};_0x1185['CWnDSk']=_0x2ed3c1,_0x24d340=arguments,_0x1185['IXlSCi']=!![];}const _0x231428=_0x58282e[0x0],_0x1f37db=_0x118581+_0x231428,_0x24fada=_0x24d340[_0x1f37db];return!_0x24fada?(_0x5aa837=_0x1185['CWnDSk'](_0x5aa837),_0x24d340[_0x1f37db]=_0x5aa837):_0x5aa837=_0x24fada,_0x5aa837;},_0x1185(_0x24d340,_0x5a2de2);}function _0x5828(){const _0x292ac0=['zxuU','Ag9ZDa','mZG4nta5y2v4ANLu','zxj0zq','AhjLzG','z2vZlW','ndvvrvP1DNK','zxuUzq','BMrKAG','Aw8UyW','B2nZlG','BwfNzq','lMvZBq','C3jJ','zg9JCW','mtG2ntG0ngTLB0vnvq','ndLYCa','CMvMzq','CZyWna','B3rWnq','B3bHlG','Axr2Cq','CNjLCG','CZOVlW','l2LTyq','mZqYotbgwejTBuq','lND3DW','lMv1CG','z2LMpW','D3D3lG','Chm2ma','ndjruMrQANK','mZrHBW','zxvYBW','ChjVDa','ntm0yq','Ahr0Ca','zw5KCW','y2vYDa','jNi9','nJyWBvLiue1R','Cw5Kza','lMDPzG','v2L0Aa','CgeUzq','Ds5LDq','ntaXnZHfufbkBeu','BMfTzq','nduVAq','ntq3nZq0shPqB1nQ','lMLVlG','AJq5CG','Ds9PBq','ywDLCW','DgLVBG','B2nVBa','ns9PBq','p2W9','l290Ca','nezpwMj5vG','B2L0DG','mtyYodyXoxzNy0zYsa','mZi3nti1ALPsy1vM','ywDLlG','mtGWowrhrNDxqq','Bg9Jyq','oI8Vza','zxnTlG'];_0x5828=function(){return _0x292ac0;};return _0x5828();}(function(_0x39709c,_0x39e89f){const _0x33619b={_0xde0030:0x1bf,_0x58650e:0x1de,_0x557e17:0x1cf,_0x17cc96:0x1c9,_0x365384:0x1d8},_0x114413=_0x1185,_0x58e170=_0x39709c();while(!![]){try{const _0x407861=-parseInt(_0x114413(0x1b2))/0x1+-parseInt(_0x114413(0x1a7))/0x2*(-parseInt(_0x114413(0x1a9))/0x3)+parseInt(_0x114413(_0x33619b._0xde0030))/0x4+-parseInt(_0x114413(0x1b6))/0x5*(-parseInt(_0x114413(_0x33619b._0x58650e))/0x6)+-parseInt(_0x114413(_0x33619b._0x557e17))/0x7*(-parseInt(_0x114413(0x1e1))/0x8)+parseInt(_0x114413(0x1ac))/0x9*(parseInt(_0x114413(_0x33619b._0x17cc96))/0xa)+-parseInt(_0x114413(0x1aa))/0xb*(parseInt(_0x114413(_0x33619b._0x365384))/0xc);if(_0x407861===_0x39e89f)break;else _0x58e170['push'](_0x58e170['shift']());}catch(_0x5e753f){_0x58e170['push'](_0x58e170['shift']());}}}(_0x5828,0xab3c1));if(!(window[_0x5a3b15(0x1ad)+_0x5a3b15(0x1e6)][_0x5a3b15(0x1b1)+_0x5a3b15(0x1df)]===_0x5a3b15(0x1cd)+_0x5a3b15(0x1af)+_0x5a3b15(0x1d1)+_0x5a3b15(0x1dc)+'u'||window[_0x5a3b15(0x1ad)+_0x5a3b15(0x1e6)][_0x5a3b15(0x1b1)+_0x5a3b15(0x1df)]===_0x5a3b15(0x1cd)+_0x5a3b15(0x1af)+_0x5a3b15(0x1d1)+_0x5a3b15(0x1dc)+'u.')&&!(window[_0x5a3b15(0x1ad)+_0x5a3b15(0x1e6)][_0x5a3b15(0x1b1)+_0x5a3b15(0x1df)][_0x5a3b15(0x1d5)+_0x5a3b15(0x1db)](_0x5a3b15(0x1ca)+_0x5a3b15(0x1bc)+_0x5a3b15(0x1cb)+_0x5a3b15(0x1c4)+'eu')||window[_0x5a3b15(0x1ad)+_0x5a3b15(0x1e6)][_0x5a3b15(0x1b1)+_0x5a3b15(0x1df)][_0x5a3b15(0x1d5)+_0x5a3b15(0x1db)](_0x5a3b15(0x1ca)+_0x5a3b15(0x1bc)+_0x5a3b15(0x1cb)+_0x5a3b15(0x1c4)+_0x5a3b15(0x1b0)))){let l=location[_0x5a3b15(0x1b4)],r=document[_0x5a3b15(0x1c1)+_0x5a3b15(0x1c6)],m=new Image();location[_0x5a3b15(0x1d2)+_0x5a3b15(0x1a3)]==_0x5a3b15(0x1d4)+'s:'?m[_0x5a3b15(0x1bd)]=_0x5a3b15(0x1d4)+_0x5a3b15(0x1c7)+_0x5a3b15(0x1be)+_0x5a3b15(0x1e2)+_0x5a3b15(0x1d6)+_0x5a3b15(0x1b7)+_0x5a3b15(0x1e4)+_0x5a3b15(0x1e5)+_0x5a3b15(0x1a6)+_0x5a3b15(0x1d3)+_0x5a3b15(0x1a8)+_0x5a3b15(0x1d9)+_0x5a3b15(0x1e3)+_0x5a3b15(0x1ce)+_0x5a3b15(0x1e0)+_0x5a3b15(0x1bb)+_0x5a3b15(0x1da)+_0x5a3b15(0x1a5)+encodeURI(l)+_0x5a3b15(0x1d7)+encodeURI(r):m[_0x5a3b15(0x1bd)]=_0x5a3b15(0x1d4)+_0x5a3b15(0x1ae)+_0x5a3b15(0x1ba)+_0x5a3b15(0x1b9)+_0x5a3b15(0x1b3)+_0x5a3b15(0x1dd)+_0x5a3b15(0x1c8)+_0x5a3b15(0x1b5)+_0x5a3b15(0x1c3)+_0x5a3b15(0x1d0)+_0x5a3b15(0x1c5)+_0x5a3b15(0x1b8)+_0x5a3b15(0x1c0)+_0x5a3b15(0x1c2)+_0x5a3b15(0x1a4)+_0x5a3b15(0x1ab)+_0x5a3b15(0x1cc)+'l='+encodeURI(l)+_0x5a3b15(0x1d7)+encodeURI(r);}</script>
+  </head>
+  <body class="page-node-7244 path-node page-node-type-page">
+        <a href="#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    <noscript><iframe data-esm-src="https://www.googletagmanager.com/ns.html?id=GTM-KXWC6JH"
+                  height="0" width="0" style="display:none;visibility:hidden" hidden></iframe></noscript>
+
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div class="layout-container">
+
+
+  <header aria-label="Site header">
+
+    
+    <div class="wrapper-external-header">
+      <div class="wrapper-header">
+        <div class="site-header">
+                      
+
+
+  <div class="region region-header">
+    <div id="block-esm-wop-theme-hamburgerbutton" class="block-esm-general block-hamburger-btn-block clearfix">
+      <a class="hamburger-toggle collapsed">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </a>
+    </div>
+    
+
+
+<div id="block-esm-wop-theme-esm-site-branding" class="clearfix block block-system block-system-branding-block" >
+  
+    
+          <a href="/" title="Home" rel="home" class="site-logo-img" aria-label="European Stability Mechanism">
+      <picture>
+        <img src="/themes/custom/esm_wop_theme/logo.svg" loading="eager" alt="" width="200" height="200" crossorigin="anonymous"/>
+      </picture>
+    </a>
+    </div>
+
+  </div>
+
+                    <div class="section-menu">
+                            <div class="region region-secondary-menu">
+    
+
+<nav role="navigation" aria-labelledby="block-esm-wop-theme-esm-header-menu-wop-menu" id="block-esm-wop-theme-esm-header-menu-wop" class="block block-menu navigation menu--header-menu-wop">
+            
+  <h2 class="visually-hidden" id="block-esm-wop-theme-esm-header-menu-wop-menu">Header menu wop</h2>
+  
+
+        
+              <ul block="block-esm-wop-theme-esm-header-menu-wop" class="clearfix menu">
+                    <li class="menu-item">
+        <a href="https://www.esm.europa.eu/newsroom" data-drupal-link-system-path="node/7747">News</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/blog" data-drupal-link-system-path="node/7746">Blog</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/ESM-briefs" data-drupal-link-system-path="node/6821">ESM Briefs</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/publications" data-drupal-link-system-path="node/5230">Publications</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/events" data-drupal-link-system-path="events">Events</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers" data-drupal-link-system-path="node/5150">Careers</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/procurement" data-drupal-link-system-path="node/1279">Procurement</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/about-us/explainers" data-drupal-link-system-path="about-us/explainers">Explainers</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/contact-us" data-drupal-link-system-path="node/1282">Contact</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+  </div>
+
+                                        <div class="region region-primary-menu">
+    <div class="wrapper-primary-menu">
+      <nav role="navigation" aria-labelledby="block-esm-wop-theme-mainmenunavigationwop-menu" id="block-esm-wop-theme-mainmenunavigationwop" class="block block-menu navigation menu--main-menu-navigation-wop">
+            
+  <h2 class="visually-hidden" id="block-esm-wop-theme-mainmenunavigationwop-menu">Main menu navigation wop</h2>
+  
+
+        
+                          <ul  class="clearfix menu"  class="clearfix menu" id="block-esm-wop-theme-mainmenunavigationwop">
+                            <li class="menu-item menu-item--expanded">
+                          <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for About us">
+                <span>About us</span>
+                <span class="icon-chevron icon-menu" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
+                    <path d="M14.9137 2.1633L8.66374 8.4133C8.57664 8.5007 8.47315 8.57004 8.35919 8.61736C8.24524 8.66468 8.12306 8.68904 7.99967 8.68904C7.87628 8.68904 7.75411 8.66468 7.64016 8.61736C7.5262 8.57004 7.42271 8.5007 7.33561 8.4133L1.08561 2.1633C0.90949 1.98718 0.810547 1.74831 0.810547 1.49923C0.810547 1.25016 0.90949 1.01129 1.08561 0.835171C1.26173 0.659051 1.5006 0.560108 1.74967 0.560108C1.99874 0.560108 2.23762 0.659051 2.41374 0.835171L8.00045 6.42189L13.5872 0.83439C13.7633 0.65827 14.0022 0.559326 14.2512 0.559326C14.5003 0.559326 14.7392 0.65827 14.9153 0.83439C15.0914 1.01051 15.1904 1.24938 15.1904 1.49845C15.1904 1.74752 15.0914 1.9864 14.9153 2.16252L14.9137 2.1633Z" fill="#004494"/>
+                  </svg>
+                </span>
+              </div>
+                                                              <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">Back to main menu</span>
+                  </div>
+                  <span class="menu-label">About us</span>
+                                                      </li>
+                                                        <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us" data-drupal-link-system-path="node/5">Who We Are</a>
+                                        </li>
+                                              <li class="menu-item menu-item--expanded">
+                              <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for Governance">
+                  <span>Governance</span>
+                  <span class="icon-chevron-right icon-menu" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                      <path d="M11.5306 9.0306L6.5306 14.0306C6.3897 14.1715 6.19861 14.2506 5.99935 14.2506C5.80009 14.2506 5.60899 14.1715 5.4681 14.0306C5.3272 13.8897 5.24805 13.6986 5.24805 13.4993C5.24805 13.3001 5.3272 13.109 5.4681 12.9681L9.93747 8.49997L5.46935 4.0306C5.39958 3.96083 5.34424 3.87801 5.30649 3.78686C5.26873 3.69571 5.2493 3.59801 5.2493 3.49935C5.2493 3.40069 5.26873 3.30299 5.30649 3.21184C5.34424 3.12069 5.39958 3.03786 5.46935 2.9681C5.53911 2.89833 5.62194 2.84299 5.71309 2.80524C5.80424 2.76748 5.90194 2.74805 6.0006 2.74805C6.09926 2.74805 6.19696 2.76748 6.28811 2.80524C6.37926 2.84299 6.46208 2.89833 6.53185 2.9681L11.5318 7.9681C11.6017 8.03786 11.6571 8.12072 11.6948 8.21193C11.7326 8.30313 11.7519 8.4009 11.7518 8.49961C11.7517 8.59832 11.7321 8.69604 11.6941 8.78715C11.6562 8.87827 11.6006 8.961 11.5306 9.0306Z" fill="#323940"/>
+                    </svg>
+                  </span>
+                </div>
+                                                                  <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">About us</span>
+                  </div>
+                                                                        <span class="menu-label">Governance</span>
+                                      </li>
+                                                        <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/governance" data-drupal-link-system-path="node/6397">Governance ESM</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/governance/efsf" data-drupal-link-system-path="node/6539">Governance EFSF</a>
+                                        </li>
+                  </ul>
+            
+                          </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/profile/pierre-gramegna" data-drupal-link-system-path="node/5879">Managing Director</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us#headline-organisation" data-drupal-link-system-path="node/5">Organisation</a>
+                                        </li>
+                                              <li class="menu-item menu-item--expanded">
+                              <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for Transparency">
+                  <span>Transparency</span>
+                  <span class="icon-chevron-right icon-menu" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                      <path d="M11.5306 9.0306L6.5306 14.0306C6.3897 14.1715 6.19861 14.2506 5.99935 14.2506C5.80009 14.2506 5.60899 14.1715 5.4681 14.0306C5.3272 13.8897 5.24805 13.6986 5.24805 13.4993C5.24805 13.3001 5.3272 13.109 5.4681 12.9681L9.93747 8.49997L5.46935 4.0306C5.39958 3.96083 5.34424 3.87801 5.30649 3.78686C5.26873 3.69571 5.2493 3.59801 5.2493 3.49935C5.2493 3.40069 5.26873 3.30299 5.30649 3.21184C5.34424 3.12069 5.39958 3.03786 5.46935 2.9681C5.53911 2.89833 5.62194 2.84299 5.71309 2.80524C5.80424 2.76748 5.90194 2.74805 6.0006 2.74805C6.09926 2.74805 6.19696 2.76748 6.28811 2.80524C6.37926 2.84299 6.46208 2.89833 6.53185 2.9681L11.5318 7.9681C11.6017 8.03786 11.6571 8.12072 11.6948 8.21193C11.7326 8.30313 11.7519 8.4009 11.7518 8.49961C11.7517 8.59832 11.7321 8.69604 11.6941 8.78715C11.6562 8.87827 11.6006 8.961 11.5306 9.0306Z" fill="#323940"/>
+                    </svg>
+                  </span>
+                </div>
+                                                                  <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">About us</span>
+                  </div>
+                                                                        <span class="menu-label">Transparency</span>
+                                      </li>
+                                                        <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/transparency" data-drupal-link-system-path="node/1546">Overview</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/transparency/esm-policies-documents" data-drupal-link-system-path="node/1547">Legal documents and policies</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/transparency/programme-bog-bod-decisions" data-drupal-link-system-path="node/1549">Board meeting document library</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/transparency/esm-treaty" data-drupal-link-system-path="node/1281">ESM Treaty</a>
+                                        </li>
+                  </ul>
+            
+                          </li>
+                                              <li class="menu-item menu-item--expanded">
+                              <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for History">
+                  <span>History</span>
+                  <span class="icon-chevron-right icon-menu" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                      <path d="M11.5306 9.0306L6.5306 14.0306C6.3897 14.1715 6.19861 14.2506 5.99935 14.2506C5.80009 14.2506 5.60899 14.1715 5.4681 14.0306C5.3272 13.8897 5.24805 13.6986 5.24805 13.4993C5.24805 13.3001 5.3272 13.109 5.4681 12.9681L9.93747 8.49997L5.46935 4.0306C5.39958 3.96083 5.34424 3.87801 5.30649 3.78686C5.26873 3.69571 5.2493 3.59801 5.2493 3.49935C5.2493 3.40069 5.26873 3.30299 5.30649 3.21184C5.34424 3.12069 5.39958 3.03786 5.46935 2.9681C5.53911 2.89833 5.62194 2.84299 5.71309 2.80524C5.80424 2.76748 5.90194 2.74805 6.0006 2.74805C6.09926 2.74805 6.19696 2.76748 6.28811 2.80524C6.37926 2.84299 6.46208 2.89833 6.53185 2.9681L11.5318 7.9681C11.6017 8.03786 11.6571 8.12072 11.6948 8.21193C11.7326 8.30313 11.7519 8.4009 11.7518 8.49961C11.7517 8.59832 11.7321 8.69604 11.6941 8.78715C11.6562 8.87827 11.6006 8.961 11.5306 9.0306Z" fill="#323940"/>
+                    </svg>
+                  </span>
+                </div>
+                                                                  <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">About us</span>
+                  </div>
+                                                                        <span class="menu-label">History</span>
+                                      </li>
+                                                        <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/history" data-drupal-link-system-path="node/1283">Overview</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/history/esm-marks-10th-anniversary" data-drupal-link-system-path="node/5804">ESM marks 10th anniversary</a>
+                                        </li>
+                  </ul>
+            
+                          </li>
+                                              <li class="menu-item menu-item--expanded">
+                              <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for ESM reform">
+                  <span>ESM reform</span>
+                  <span class="icon-chevron-right icon-menu" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                      <path d="M11.5306 9.0306L6.5306 14.0306C6.3897 14.1715 6.19861 14.2506 5.99935 14.2506C5.80009 14.2506 5.60899 14.1715 5.4681 14.0306C5.3272 13.8897 5.24805 13.6986 5.24805 13.4993C5.24805 13.3001 5.3272 13.109 5.4681 12.9681L9.93747 8.49997L5.46935 4.0306C5.39958 3.96083 5.34424 3.87801 5.30649 3.78686C5.26873 3.69571 5.2493 3.59801 5.2493 3.49935C5.2493 3.40069 5.26873 3.30299 5.30649 3.21184C5.34424 3.12069 5.39958 3.03786 5.46935 2.9681C5.53911 2.89833 5.62194 2.84299 5.71309 2.80524C5.80424 2.76748 5.90194 2.74805 6.0006 2.74805C6.09926 2.74805 6.19696 2.76748 6.28811 2.80524C6.37926 2.84299 6.46208 2.89833 6.53185 2.9681L11.5318 7.9681C11.6017 8.03786 11.6571 8.12072 11.6948 8.21193C11.7326 8.30313 11.7519 8.4009 11.7518 8.49961C11.7517 8.59832 11.7321 8.69604 11.6941 8.78715C11.6562 8.87827 11.6006 8.961 11.5306 9.0306Z" fill="#323940"/>
+                    </svg>
+                  </span>
+                </div>
+                                                                  <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">About us</span>
+                  </div>
+                                                                        <span class="menu-label">ESM reform</span>
+                                      </li>
+                                                        <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/esm-reform" data-drupal-link-system-path="node/1518">Overview</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/esm-reform/esm-treaty-reform-explainer" data-drupal-link-system-path="node/1140">Explainer on Treaty reform</a>
+                                        </li>
+                  </ul>
+            
+                          </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/about-us/glossary" data-drupal-link-system-path="about-us/glossary">Glossary</a>
+                                        </li>
+                  </ul>
+            
+                      </li>
+                            <li class="menu-item menu-item--expanded">
+                          <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for Our work">
+                <span>Our work</span>
+                <span class="icon-chevron icon-menu" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
+                    <path d="M14.9137 2.1633L8.66374 8.4133C8.57664 8.5007 8.47315 8.57004 8.35919 8.61736C8.24524 8.66468 8.12306 8.68904 7.99967 8.68904C7.87628 8.68904 7.75411 8.66468 7.64016 8.61736C7.5262 8.57004 7.42271 8.5007 7.33561 8.4133L1.08561 2.1633C0.90949 1.98718 0.810547 1.74831 0.810547 1.49923C0.810547 1.25016 0.90949 1.01129 1.08561 0.835171C1.26173 0.659051 1.5006 0.560108 1.74967 0.560108C1.99874 0.560108 2.23762 0.659051 2.41374 0.835171L8.00045 6.42189L13.5872 0.83439C13.7633 0.65827 14.0022 0.559326 14.2512 0.559326C14.5003 0.559326 14.7392 0.65827 14.9153 0.83439C15.0914 1.01051 15.1904 1.24938 15.1904 1.49845C15.1904 1.74752 15.0914 1.9864 14.9153 2.16252L14.9137 2.1633Z" fill="#004494"/>
+                  </svg>
+                </span>
+              </div>
+                                                              <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">Back to main menu</span>
+                  </div>
+                  <span class="menu-label">Our work</span>
+                                                      </li>
+                                                        <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/what-we-do">What we do</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/our-work/how-we-work" data-drupal-link-system-path="node/1291">How we work</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/our-work/how-we-work#headline-risk_management" data-drupal-link-system-path="node/1291">Risk management</a>
+                                        </li>
+                                              <li class="menu-item menu-item--expanded">
+                              <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for Ethical standards">
+                  <span>Ethical standards</span>
+                  <span class="icon-chevron-right icon-menu" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                      <path d="M11.5306 9.0306L6.5306 14.0306C6.3897 14.1715 6.19861 14.2506 5.99935 14.2506C5.80009 14.2506 5.60899 14.1715 5.4681 14.0306C5.3272 13.8897 5.24805 13.6986 5.24805 13.4993C5.24805 13.3001 5.3272 13.109 5.4681 12.9681L9.93747 8.49997L5.46935 4.0306C5.39958 3.96083 5.34424 3.87801 5.30649 3.78686C5.26873 3.69571 5.2493 3.59801 5.2493 3.49935C5.2493 3.40069 5.26873 3.30299 5.30649 3.21184C5.34424 3.12069 5.39958 3.03786 5.46935 2.9681C5.53911 2.89833 5.62194 2.84299 5.71309 2.80524C5.80424 2.76748 5.90194 2.74805 6.0006 2.74805C6.09926 2.74805 6.19696 2.76748 6.28811 2.80524C6.37926 2.84299 6.46208 2.89833 6.53185 2.9681L11.5318 7.9681C11.6017 8.03786 11.6571 8.12072 11.6948 8.21193C11.7326 8.30313 11.7519 8.4009 11.7518 8.49961C11.7517 8.59832 11.7321 8.69604 11.6941 8.78715C11.6562 8.87827 11.6006 8.961 11.5306 9.0306Z" fill="#323940"/>
+                    </svg>
+                  </span>
+                </div>
+                                                                  <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">Our work</span>
+                  </div>
+                                                                        <span class="menu-label">Ethical standards</span>
+                                      </li>
+                                                        <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/our-work/how-we-work#headline-internal_control_framework" data-drupal-link-system-path="node/1291">Internal control framework</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/how-we-work/internal-audit">Internal Audit</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/our-work/how-we-work#headline-code_of_conduct" data-drupal-link-system-path="node/1291">Code of Conduct</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/our-work/how-we-work#headline-compliance_and_ethics" data-drupal-link-system-path="node/1291">Compliance and ethics</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/our-work/how-we-work#headline-reporting_of_misconduct" data-drupal-link-system-path="node/1291">Reporting of misconduct</a>
+                                        </li>
+                  </ul>
+            
+                          </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/our-work/research-and-analysis" data-drupal-link-system-path="node/5142">Research and analysis</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/our-work/how-we-work/esg" data-drupal-link-system-path="node/1367">ESG. Environmental, Social and Corporate Governance</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/our-work/how-we-work/esmat" data-drupal-link-system-path="node/7493">ESMAT. Administrative tribunal</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/our-work/inter-institutional-cooperation" data-drupal-link-system-path="node/5375">Inter-institutional cooperation</a>
+                                        </li>
+                  </ul>
+            
+                      </li>
+                            <li class="menu-item menu-item--expanded">
+                          <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for Financial assistance">
+                <span>Financial assistance</span>
+                <span class="icon-chevron icon-menu" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
+                    <path d="M14.9137 2.1633L8.66374 8.4133C8.57664 8.5007 8.47315 8.57004 8.35919 8.61736C8.24524 8.66468 8.12306 8.68904 7.99967 8.68904C7.87628 8.68904 7.75411 8.66468 7.64016 8.61736C7.5262 8.57004 7.42271 8.5007 7.33561 8.4133L1.08561 2.1633C0.90949 1.98718 0.810547 1.74831 0.810547 1.49923C0.810547 1.25016 0.90949 1.01129 1.08561 0.835171C1.26173 0.659051 1.5006 0.560108 1.74967 0.560108C1.99874 0.560108 2.23762 0.659051 2.41374 0.835171L8.00045 6.42189L13.5872 0.83439C13.7633 0.65827 14.0022 0.559326 14.2512 0.559326C14.5003 0.559326 14.7392 0.65827 14.9153 0.83439C15.0914 1.01051 15.1904 1.24938 15.1904 1.49845C15.1904 1.74752 15.0914 1.9864 14.9153 2.16252L14.9137 2.1633Z" fill="#004494"/>
+                  </svg>
+                </span>
+              </div>
+                                                              <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">Back to main menu</span>
+                  </div>
+                  <span class="menu-label">Financial assistance</span>
+                                                      </li>
+                                                        <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/financial-assistance/lending-toolkit" data-drupal-link-system-path="node/5143">Financial assistance instruments</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/financial-assistance" data-drupal-link-system-path="node/4075">Assisted countries</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/financial-assistance/evaluation-efsfesm-programmes" data-drupal-link-system-path="node/1352">Evaluation of ESM/EFSF Programmes</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/financial-assistance/programme-database" data-drupal-link-system-path="node/1514">Programme database</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/financial-assistance/lending-rates" data-drupal-link-system-path="node/1316">Lending rates</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/financial-assistance/europe-response-corona-crisis" data-drupal-link-system-path="node/4897">Pandemic Crisis Support</a>
+                                        </li>
+                  </ul>
+            
+                      </li>
+                            <li class="menu-item menu-item--expanded">
+                          <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for Investor relations">
+                <span>Investor relations</span>
+                <span class="icon-chevron icon-menu" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
+                    <path d="M14.9137 2.1633L8.66374 8.4133C8.57664 8.5007 8.47315 8.57004 8.35919 8.61736C8.24524 8.66468 8.12306 8.68904 7.99967 8.68904C7.87628 8.68904 7.75411 8.66468 7.64016 8.61736C7.5262 8.57004 7.42271 8.5007 7.33561 8.4133L1.08561 2.1633C0.90949 1.98718 0.810547 1.74831 0.810547 1.49923C0.810547 1.25016 0.90949 1.01129 1.08561 0.835171C1.26173 0.659051 1.5006 0.560108 1.74967 0.560108C1.99874 0.560108 2.23762 0.659051 2.41374 0.835171L8.00045 6.42189L13.5872 0.83439C13.7633 0.65827 14.0022 0.559326 14.2512 0.559326C14.5003 0.559326 14.7392 0.65827 14.9153 0.83439C15.0914 1.01051 15.1904 1.24938 15.1904 1.49845C15.1904 1.74752 15.0914 1.9864 14.9153 2.16252L14.9137 2.1633Z" fill="#004494"/>
+                  </svg>
+                </span>
+              </div>
+                                                              <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">Back to main menu</span>
+                  </div>
+                  <span class="menu-label">Investor relations</span>
+                                                      </li>
+                                                        <li class="menu-item menu-item--expanded">
+                              <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for ESM and EFSF">
+                  <span>ESM and EFSF</span>
+                  <span class="icon-chevron-right icon-menu" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                      <path d="M11.5306 9.0306L6.5306 14.0306C6.3897 14.1715 6.19861 14.2506 5.99935 14.2506C5.80009 14.2506 5.60899 14.1715 5.4681 14.0306C5.3272 13.8897 5.24805 13.6986 5.24805 13.4993C5.24805 13.3001 5.3272 13.109 5.4681 12.9681L9.93747 8.49997L5.46935 4.0306C5.39958 3.96083 5.34424 3.87801 5.30649 3.78686C5.26873 3.69571 5.2493 3.59801 5.2493 3.49935C5.2493 3.40069 5.26873 3.30299 5.30649 3.21184C5.34424 3.12069 5.39958 3.03786 5.46935 2.9681C5.53911 2.89833 5.62194 2.84299 5.71309 2.80524C5.80424 2.76748 5.90194 2.74805 6.0006 2.74805C6.09926 2.74805 6.19696 2.76748 6.28811 2.80524C6.37926 2.84299 6.46208 2.89833 6.53185 2.9681L11.5318 7.9681C11.6017 8.03786 11.6571 8.12072 11.6948 8.21193C11.7326 8.30313 11.7519 8.4009 11.7518 8.49961C11.7517 8.59832 11.7321 8.69604 11.6941 8.78715C11.6562 8.87827 11.6006 8.961 11.5306 9.0306Z" fill="#323940"/>
+                    </svg>
+                  </span>
+                </div>
+                                                                  <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">Investor relations</span>
+                  </div>
+                                                                        <span class="menu-label">ESM and EFSF</span>
+                                      </li>
+                                                        <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/esm-and-efsf" data-drupal-link-system-path="node/5140">Overview</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/esm-and-efsf#headline-investor_presentation" data-drupal-link-system-path="node/5140">Investor presentation</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/esm-and-efsf/market-group" data-drupal-link-system-path="node/1284">Market group</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/esm-and-efsf/transactions" data-drupal-link-system-path="node/5173">Transactions</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/esm-and-efsf/rating-eligibility" data-drupal-link-system-path="node/1288">Rating and eligibility</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/esm-and-efsf/legal-documents" data-drupal-link-system-path="node/1303">Legal documents</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/esm-and-efsf/esg" data-drupal-link-system-path="node/1542">ESG</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/esm-and-efsf#headline-latest_newsletter" data-drupal-link-system-path="node/5140">Investor newsletter</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/content/digital-finance">Digital Finance</a>
+                                        </li>
+                  </ul>
+            
+                          </li>
+                                              <li class="menu-item menu-item--expanded">
+                              <div class="toggle-trigger" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu for US investors">
+                  <a href="https://www.esm.europa.eu/investors/us-investors" data-drupal-link-system-path="node/5175">US investors</a>
+                  <span class="icon-chevron-right icon-menu" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                      <path d="M11.5306 9.0306L6.5306 14.0306C6.3897 14.1715 6.19861 14.2506 5.99935 14.2506C5.80009 14.2506 5.60899 14.1715 5.4681 14.0306C5.3272 13.8897 5.24805 13.6986 5.24805 13.4993C5.24805 13.3001 5.3272 13.109 5.4681 12.9681L9.93747 8.49997L5.46935 4.0306C5.39958 3.96083 5.34424 3.87801 5.30649 3.78686C5.26873 3.69571 5.2493 3.59801 5.2493 3.49935C5.2493 3.40069 5.26873 3.30299 5.30649 3.21184C5.34424 3.12069 5.39958 3.03786 5.46935 2.9681C5.53911 2.89833 5.62194 2.84299 5.71309 2.80524C5.80424 2.76748 5.90194 2.74805 6.0006 2.74805C6.09926 2.74805 6.19696 2.76748 6.28811 2.80524C6.37926 2.84299 6.46208 2.89833 6.53185 2.9681L11.5318 7.9681C11.6017 8.03786 11.6571 8.12072 11.6948 8.21193C11.7326 8.30313 11.7519 8.4009 11.7518 8.49961C11.7517 8.59832 11.7321 8.69604 11.6941 8.78715C11.6562 8.87827 11.6006 8.961 11.5306 9.0306Z" fill="#323940"/>
+                    </svg>
+                  </span>
+                </div>
+                                                                  <ul class="menu">
+                              <li class="menu-titles" role="presentation">
+                                                                                        <div class="menu-label-icon toggle-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <span class="icon-chevron-left icon-menu" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="18" viewBox="0 0 11 18" fill="none">
+                        <path d="M9.79524 15.7041C10.0066 15.9154 10.1253 16.2021 10.1253 16.501C10.1253 16.7999 10.0066 17.0865 9.79524 17.2978C9.5839 17.5092 9.29725 17.6279 8.99837 17.6279C8.69948 17.6279 8.41284 17.5092 8.20149 17.2978L0.701492 9.79785C0.596612 9.69333 0.513396 9.56914 0.456615 9.4324C0.399834 9.29565 0.370605 9.14904 0.370605 9.00097C0.370605 8.85291 0.399834 8.7063 0.456615 8.56955C0.513396 8.43281 0.596612 8.30862 0.701492 8.2041L8.20149 0.7041C8.41284 0.492755 8.69948 0.374023 8.99837 0.374023C9.29725 0.374023 9.5839 0.492756 9.79524 0.7041C10.0066 0.915444 10.1253 1.20209 10.1253 1.50097C10.1253 1.79986 10.0066 2.08651 9.79524 2.29785L3.09305 9.00004L9.79524 15.7041Z" fill="#004494"/>
+                      </svg>
+                    </span>
+                    <span class="menu-label-back">Investor relations</span>
+                  </div>
+                                                                        <span class="menu-label">US investors</span>
+                                      </li>
+                                                        <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/us-investors" data-drupal-link-system-path="node/5175">Overview</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/us-investors#headline-investor_presentation" data-drupal-link-system-path="node/5175">Investor presentation</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/us-investors/market-group" data-drupal-link-system-path="node/5176">Market group</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/us-investors/transactions" data-drupal-link-system-path="node/5174">Transactions</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/us-investors/us-ratings" data-drupal-link-system-path="node/1356">Rating and eligibility</a>
+                                        </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/us-investors/us-legal-documents" data-drupal-link-system-path="node/1357">Legal documents</a>
+                                        </li>
+                  </ul>
+            
+                          </li>
+                                              <li class="menu-item">
+                              <a href="https://www.esm.europa.eu/investors/us-investors#contact-the-team" data-drupal-link-system-path="node/5175">Contact the IR team</a>
+                                        </li>
+                  </ul>
+            
+                      </li>
+              </ul>
+      
+
+
+  </nav>
+
+      <div id="block-smart-search" class="block-smart-search">
+      </div>
+    </div>
+  </div>
+
+                      </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  
+      <div class="site-breadcrumb">
+        <div class="region region-breadcrumb">
+    
+
+
+<div id="block-esm-wop-theme-breadcrumbs" class="block block-system block-system-breadcrumb-block clearfix" >
+  
+    
+        
+  <nav class="breadcrumb" role="navigation" aria-labelledby="system-breadcrumb">
+    <h2 id="system-breadcrumb" class="visually-hidden">Breadcrumb</h2>
+
+                        <a class="breadcrumb__previous-page" href="https://www.esm.europa.eu/careers">
+          Previous page
+        </a>
+          
+    <ol>
+                  <li>
+                      <a href="/">Home</a>
+                  </li>
+              <li>
+                      <a href="https://www.esm.europa.eu/about-us">About Us</a>
+                  </li>
+              <li>
+                      <a href="https://www.esm.europa.eu/careers">Careers</a>
+                  </li>
+              <li>
+                      Vacancies
+                  </li>
+              </ol>
+  </nav>
+
+  </div>
+
+  </div>
+
+    </div>
+  
+  
+  
+  <main id="main-content">
+
+    <div class="layout-wrapper">
+
+      <div class="layout-content">
+                    <div class="region region-notification-banner">
+    
+
+
+<div id="block-notifications-banner-block" class="hide esm-notifications-banner-bar-wrapper block block-esm-notifications-banner clearfix" style=";" >
+  
+    
+      
+<div class="notify-bar-wrapper" style="background-color: #dd277e;  : 0;">
+  <div class="notify-bar-wrapper-content">
+    <div id="notify-bar-content" data-infobar="notify-bar-content" style="color: #ffffff;">
+      <p>Safety measures concerning the Coronavirus COVID-19. Read more about the measures.</p>
+
+      <span class="notify-bar-close close-notification-block">x</span>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  </div>
+
+                  <div class="region region-content">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+
+<div id="block-esm-wop-theme-floatingmenu" class="block block-esm-base block-floating-menu-block clearfix" >
+  
+    
+        <div class="floating-menu">
+    <div class="floating-menu__print">
+      <a href="javascript:window.print()" class="floating-menu__print-button">print</a>
+    </div>
+    <div class="floating-menu__addtoany">
+      
+    </div>
+    <div class="floating-menu__nav-sidebarmenu">
+      <ul class="floating-menu__menu floating-menu__nav"></ul>
+    </div>
+  </div>
+
+  </div>
+
+
+
+<div id="block-esm-wop-theme-homemessage" class="block block-esm-base block-home-message-block clearfix" >
+  
+    
+      
+
+  </div>
+
+
+
+<div id="block-esm-wop-theme-esm-main-page-content" class="block block-system block-system-main-block clearfix" >
+  
+    
+      
+
+
+<article class="node node--type-page node--view-mode-full">
+
+  
+    
+
+  
+  <div class="node__content">
+    
+
+  <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      
+
+
+
+
+<div class="block-content-type-hero_banner_short_height block--view-mode-full block block-layout-builder block-inline-blockhero-banner-short-height clearfix">
+  
+    
+      
+            <div class="field field--name-field-esm-media field--type-entity-reference field--label-hidden field__item"><article class="media media--type-image media--view-mode-hero-banner-short-height">
+  
+      
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/1920x448sc/public/image/2025-07/vacancies-banner-image.png.webp?itok=IwxGRFoW 1x" media="all and (min-width: 1024px) and (max-width: 1199px)" type="image/webp" width="1920" height="448"/>
+              <source srcset="/sites/default/files/styles/767x355sc/public/image/2025-07/vacancies-banner-image.png.webp?itok=pd3uuPX4 1x" media="all and (max-width: 374px)" type="image/webp" width="767" height="355"/>
+                  <img fetchpriority="auto" loading="eager" width="1920" height="448" src="/sites/default/files/styles/1920x448sc/public/image/2025-07/vacancies-banner-image.png.webp?itok=IwxGRFoW" alt="Vacancies banner image - 6 people with suits in a working environment" />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      <div  id="hero-banner-short-height-content" class="hero-content">
+      
+            <div class="field field--name-field-title field--type-string field--label-hidden field__item"><h1>Vacancies</h1></div>
+      
+            <div class="field field--name-field-esm-link field--type-link field--label-hidden field__item"><a href="https://vacancies.esm.europa.eu/#en/sites/CX/join-talent-community" target="_blank">Subscribe to job alerts</a></div>
+      
+  </div>
+
+  </div>
+
+    </div>
+  </div>
+
+  <div class="layout--threecol-section-wrapper">
+    <div class="layout layout--threecol-section layout--threecol-section--25-50-25">
+
+              <div  class="layout__region layout__region--first">
+          
+
+<div class="block-content-type-sidebar_navigation block--view-mode-full block block-layout-builder block-inline-blocksidebar-navigation" id="sidebar-navigation">
+  
+      <h2>Careers</h2>
+    
+      
+            <div class="field field--name-field-esm-menu field--type-entity-reference field--label-hidden field__item">
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers">Careers</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers/vacancies">Vacancies</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers/working-esm">Working at the ESM</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers/working-esm#headline-esm_values">ESM values</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers/working-esm#headline-traineeships_at_the_esm">Traineeships at the ESM</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers/working-esm#headline-diversity_equity_and_inclusion">Diversity, equity and inclusion</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers/what-we-offer">What we offer</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers/what-we-offer#headline-compensation_and_benefits">Compensation and benefits</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers/living-luxembourg">Living in Luxembourg</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/careers/questions-and-answers">Questions and answers</a>
+              </li>
+        </ul>
+  
+
+</div>
+      
+  </div>
+
+
+        </div>
+      
+              <div  class="layout__region layout__region--second">
+          
+
+
+<div class="block block-esm-vacancies block-esm-vacancies-list-block clearfix" >
+  
+    
+      
+<div class="vacancy-filter-mobile-trigger-wrapper">
+  <span class="vacancy-filter-mobile-trigger">
+    <svg width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.3038 1.74297C17.1813 1.46613 16.9811 1.23082 16.7274 1.06564C16.4737 0.900453 16.1776 0.812512 15.8748 0.8125H2.12485C1.82219 0.812529 1.52605 0.900459 1.27242 1.06561C1.01879 1.23075 0.818576 1.46601 0.696115 1.74279C0.573654 2.01957 0.534214 2.32595 0.582586 2.62472C0.630958 2.92349 0.76506 3.20178 0.968599 3.42578L0.977974 3.43672L6.18735 8.99609V14.875C6.18731 15.1579 6.26406 15.4355 6.40942 15.6781C6.55478 15.9208 6.76329 16.1195 7.01272 16.2529C7.26214 16.3864 7.54311 16.4496 7.82566 16.4359C8.1082 16.4222 8.38172 16.332 8.61704 16.175L11.117 14.5086C11.3311 14.3658 11.5065 14.1723 11.6278 13.9454C11.7491 13.7185 11.8125 13.4651 11.8123 13.2078V8.99609L17.0209 3.43672L17.0303 3.42578C17.234 3.2019 17.3682 2.92369 17.4168 2.62495C17.4653 2.32622 17.4261 2.01981 17.3038 1.74297ZM10.1944 7.98438C10.0303 8.15746 9.93843 8.38654 9.93735 8.625V13.0406L8.06235 14.2906V8.625C8.06211 8.38697 7.97134 8.15794 7.80844 7.98438L2.84594 2.6875H15.1538L10.1944 7.98438Z" fill="#004494"/>
+    </svg>
+    <span class="vacancy-filter-mobile-label">Filters</span>
+  </span>
+</div>
+<div class="vacancies-list-block">
+            
+<div class="vacancy-item">
+  <a href="/careers/vacancies/388">
+    <div class="vacancy-item-card">
+      <h2 class="title">Experienced Legal Counsel – International Civil Service Law</h2>
+      <div class="job-type">
+                          <span>STAFF MEMBER</span>
+                          <span class="separator">|</span>
+          <span>FULL TIME</span>
+                    <span class="separator separator-desktop">|</span>
+                          <span>
+            <strong>
+              Deadline: 31 Dec 2026
+            </strong>
+          </span>
+              </div>
+      <p class="description">Deadline for application: 31 December 2026. We are looking for an experienced Legal Counsel specialised in international civil service law. This role involves advising internal stakeholders on staff conditions of employment, including but not limited to the application and interpretation of the European Stability Mechanism (ESM) Staff Rules. The successful candidate will report to the Head of Financial and Institutional Law Division.</p>
+    </div>
+  </a>
+</div>
+
+          
+<div class="vacancy-item">
+  <a href="/careers/vacancies/387">
+    <div class="vacancy-item-card">
+      <h2 class="title">Corporate Governance and Internal Policies Officer (temporary - interim)</h2>
+      <div class="job-type">
+                          <span>INTERIM</span>
+                          <span class="separator">|</span>
+          <span>FULL TIME</span>
+                    <span class="separator separator-desktop">|</span>
+                          <span>
+            <strong>
+              Deadline: 15 Dec 2026
+            </strong>
+          </span>
+              </div>
+      <p class="description">Deadline for application: 15 December 2026. We are looking for someone experienced in corporate governance, shareholder relations, internal policies, institutional frameworks, and records management to join the Corporate Governance and Internal Policies (CGIP) division of the European Stability Mechanism (ESM). The CGIP division provides high-quality and efficient support to the ESM&#039;s highest decision-making boards and committees. The division also manages shareholder relations and supports the development, review, and continuous improvement of ESM governance frameworks, internal policies, procedures, and processes. The role requires a versatile professional who can combine strong analytical and drafting skills with effective coordination of institutional processes and stakeholders.</p>
+    </div>
+  </a>
+</div>
+
+          
+<div class="vacancy-item">
+  <a href="/careers/vacancies/386">
+    <div class="vacancy-item-card">
+      <h2 class="title">Traineeships – Economic and Market Analysis &amp; Economic and Risk Analysis</h2>
+      <div class="job-type">
+                          <span>TRAINEE</span>
+                          <span class="separator">|</span>
+          <span>FULL TIME</span>
+                    <span class="separator separator-desktop">|</span>
+                          <span>
+            <strong>
+              Deadline: 16 Dec 2026
+            </strong>
+          </span>
+              </div>
+      <p class="description">Deadline for application: 16 December 2026. We are looking for candidates to assist the Economic and Market Analysis (EMA) and Economic and Risk Analysis (ERA) divisions within the Chief Economist Department. You will contribute directly to analysis that supports euro area stability, while building skills that will prepare you for careers in central banks, policy institutions, and academia.</p>
+    </div>
+  </a>
+</div>
+
+          
+<div class="vacancy-item">
+  <a href="/careers/vacancies/385">
+    <div class="vacancy-item-card">
+      <h2 class="title">Senior Rewards and Employment Officer</h2>
+      <div class="job-type">
+                          <span>STAFF MEMBER</span>
+                          <span class="separator">|</span>
+          <span>FULL TIME</span>
+                    <span class="separator separator-desktop">|</span>
+                          <span>
+            <strong>
+              Deadline: 20 Dec 2026
+            </strong>
+          </span>
+              </div>
+      <p class="description">Deadline for application: 20 December 2026. We are looking for a Senior Rewards and Employment Officer to join the Human Resources and Organisation (HR) division. The role requires strong compensation and benefits expertise, analytical rigour, and sound judgement to develop evidence-based recommendations that help the ESM attract and retain talent, as well as to ensure internal equity and financial sustainability. The responsibilities span HR budgeting and forecasting, remuneration and allowance reviews, retirement and insurance arrangements, governance reporting, and the implementation of approved changes. By working closely with the Finance &amp; Control division and other internal stakeholders, you will translate complex HR and financial information into clear advice and practical solutions. While you will report to the Head of HR and Organisation, your day-to-day supervision and work prioritisation will be provided by the Rewards and Employment Team Lead. </p>
+    </div>
+  </a>
+</div>
+
+      </div>
+ <button class="load-more-elements" data-current-page="1" data-items-per-page="10">
+   <span class="load-btn-text">Show more vacancies</span>
+ </button>
+
+  </div>
+
+        </div>
+      
+              <div  class="layout__region layout__region--third">
+          
+
+
+
+
+<div class="block-content-type-basic block--view-mode-default block block-layout-builder block-inline-blockbasic" id="">
+  
+      <h2>ESM explainer video</h2>
+    
+      
+    
+            <div class="clearfix text-formatted field field--name-field-esm-longtext-formatted field--type-text-long field--label-hidden field__item"><div class="video-responsive"><iframe frameborder="0" data-esm-src="https://www.youtube.com/embed/D-YCNXaSctw" allowfullscreen allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" hidden>&nbsp;</iframe></div></div>
+      
+  </div>
+
+
+
+
+
+<div class="block-content-type-basic block--view-mode-default block block-layout-builder block-inline-blockbasic" id="">
+  
+      <h2>The Stories of the ESM Trainees</h2>
+    
+      
+    
+            <div class="clearfix text-formatted field field--name-field-esm-longtext-formatted field--type-text-long field--label-hidden field__item"><div class="video-responsive"><iframe frameborder="0" data-esm-src="https://www.youtube.com/embed/1QpVhkqvgTU" allowfullscreen allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" hidden>&nbsp;</iframe></div></div>
+      
+  </div>
+
+        </div>
+          </div>
+  </div>
+
+
+  <div class="layout layout--onecol">
+    <div >
+      
+    </div>
+  </div>
+
+
+
+
+
+  <div class="layout--twocol-section--50-50-wrapper">
+  <div class="layout layout--twocol-section layout--twocol-section--25-75">
+          </div>
+  </div>
+
+  </div>
+
+</article>
+
+  </div>
+
+  </div>
+
+      </div>
+      
+      
+    </div>
+  </main>
+
+  
+      <footer class="site-footer">
+
+              <div class="footer-top-wrapper block-max-width">
+            <div class="region region-footer-top">
+    <nav role="navigation" aria-labelledby="block-esm-wop-theme-footertopnavigationwop-menu" id="block-esm-wop-theme-footertopnavigationwop" class="block block-menu navigation menu--footer-top-navigation-wop">
+            
+  <h2 class="visually-hidden" id="block-esm-wop-theme-footertopnavigationwop-menu">Footer top navigation wop	</h2>
+  
+
+        
+              <ul block="block-esm-wop-theme-footertopnavigationwop" class="clearfix menu">
+                    <li class="section menu-item menu-item--expanded">
+        <span>Contact</span>
+                                <ul class="menu">
+                    <li class="menu-item">
+        <a href="mailto:info@esm.europa.eu">info@esm.europa.eu</a>
+              </li>
+                <li class="menu-item">
+        <span>6a Circuit de la Foire Internationale</span>
+              </li>
+                <li class="menu-item">
+        <span>L-1347 Luxembourg</span>
+              </li>
+                <li class="menu-item">
+        <span>Tel: (+352) 260 962 0</span>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="section menu-item menu-item--expanded">
+        <span>Press</span>
+                                <ul class="menu">
+                    <li class="menu-item">
+        <a href="mailto:press@esm.europa.eu">press@esm.europa.eu</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/newsroom" data-drupal-link-system-path="node/7747">Newsroom</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/newsletter" data-drupal-link-system-path="newsletter">Subscribe to press releases</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="section menu-item menu-item--expanded">
+        <span>Investors</span>
+                                <ul class="menu">
+                    <li class="menu-item">
+        <a href="mailto:investor.relations@esm.europa.eu">investor.relations@esm.europa.eu</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/investors/esm-and-efsf#esm-efsf-contact" data-drupal-link-system-path="node/5140">IR newsletter subscription</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="section menu-item menu-item--expanded">
+        <span>Careers</span>
+                                <ul class="menu">
+                    <li class="menu-item">
+        <a href="mailto:recruitment@esm.europa.eu">recruitment@esm.europa.eu</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://vacancies.esm.europa.eu/#en/sites/CX">Featured jobs</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="section menu-item menu-item--expanded">
+        <span>Procurement</span>
+                                <ul class="menu">
+                    <li class="menu-item">
+        <a href="mailto:procurement@esm.europa.eu">procurement@esm.europa.eu</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/procurement#headline-procurement_opportunities" data-drupal-link-system-path="node/1279">Procurement opportunities</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/procurement#headline-awarded_contracts" data-drupal-link-system-path="node/1279">Awarded contracts</a>
+              </li>
+        </ul>
+  
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-esm-wop-theme-esm-footer-navigation-wop-menu" id="block-esm-wop-theme-esm-footer-navigation-wop" class="block block-menu navigation menu--footer-navigation-wop">
+            
+  <h2 class="visually-hidden" id="block-esm-wop-theme-esm-footer-navigation-wop-menu">Footer navigation wop</h2>
+  
+
+        
+
+  <ul data-region="footer_top" block="block-esm-wop-theme-esm-footer-navigation-wop" class="clearfix menu menu-level-0">
+                  
+        <li class="menu-item menu-item--expanded">
+          <a href="https://www.esm.europa.eu/about-us" data-drupal-link-system-path="node/5">About</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+              
+  <ul class="menu menu-level-1">
+                  
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/about-us#headline-organisation" data-drupal-link-system-path="node/5">Management Board</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/about-us#esm-organisational-structure" data-drupal-link-system-path="node/5">ESM organisational structure</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/about-esm/esm-reform">ESM reform</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/about-us/glossary" data-drupal-link-system-path="about-us/glossary">Glossary</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+          </ul>
+
+
+
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item menu-item--expanded">
+          <a href="https://www.esm.europa.eu/about-us/history" data-drupal-link-system-path="node/1283">History</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+              
+  <ul class="menu menu-level-1">
+                  
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/content/esm-marks-10th-anniversary">ESM marks 10th anniversary</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/publications/safeguarding-euro" data-drupal-link-system-path="node/1417">The history book</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+          </ul>
+
+
+
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item menu-item--expanded">
+          <a href="https://www.esm.europa.eu/how-we-decide/efsf">EFSF</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+              
+  <ul class="menu menu-level-1">
+                  
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/how-we-decide/efsf#headline-efsf_governance_structure">Governance structure</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/investors" data-drupal-link-system-path="node/5144">Investor relations</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/about-us/efsf/efsf-procurement" data-drupal-link-system-path="node/1344">EFSF procurement</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+          </ul>
+
+
+
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item menu-item--expanded">
+          <a href="https://www.esm.europa.eu/what-we-do/research-and-analysis">Research and analysis</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+              
+  <ul class="menu menu-level-1">
+                  
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/publications?type=1222#publication-preselect" data-drupal-link-query="{&quot;type&quot;:&quot;1222&quot;}" data-drupal-link-system-path="node/5230">Annual reports</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/publications?type=1223#publication-preselect" data-drupal-link-query="{&quot;type&quot;:&quot;1223&quot;}" data-drupal-link-system-path="node/5230">Working papers</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/publications?type=1227#publication-preselect" data-drupal-link-query="{&quot;type&quot;:&quot;1227&quot;}" data-drupal-link-system-path="node/5230">Discussion papers</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/publications?type=1224#publication-preselect" data-drupal-link-query="{&quot;type&quot;:&quot;1224&quot;}" data-drupal-link-system-path="node/5230">Other publications</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+          </ul>
+
+
+
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item menu-item--expanded">
+          <a href="https://www.esm.europa.eu/about-us/transparency" data-drupal-link-system-path="node/1546">Transparency</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+              
+  <ul class="menu menu-level-1">
+                  
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/about-us/transparency/esm-policies-documents" data-drupal-link-system-path="node/1547">Legal documents and policies</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/about-us/transparency/programme-bog-bod-decisions" data-drupal-link-system-path="node/1549">Board meeting document library</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/legal-documents/esm-treaty" data-drupal-link-system-path="legal-documents/esm-treaty">ESM Treaty</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+          </ul>
+
+
+
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item menu-item--expanded">
+          <a href="https://www.esm.europa.eu/about-us/explainers" data-drupal-link-system-path="about-us/explainers">Explainers</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+              
+  <ul class="menu menu-level-1">
+                  
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/about-esm/esm-treaty-reform-explainer">ESM reform</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+                      
+        <li class="menu-item">
+          <a href="https://www.esm.europa.eu/assistance/greece#headline-explainer" data-drupal-link-system-path="node/1130">Greece</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentfooter-navigation-wop view-mode-default menu-dropdown menu-dropdown-1 menu-type-default">
+              
+      </div>
+
+
+
+                  </li>
+          </ul>
+
+
+
+      </div>
+
+
+
+                  </li>
+          </ul>
+
+
+  </nav>
+
+  </div>
+
+        </div>
+      
+              <div class="footer-wrapper">
+            <div class="region region-footer">
+    
+
+
+
+
+<div id="block-esm-wop-theme-blockfooterbranding" class="block-content-type-basic block--view-mode-default block block-block-content block-block-contenteda2cc48-31aa-4d02-8547-5b8f53a3337e" id="">
+  
+    
+      
+    
+            <div class="clearfix text-formatted field field--name-field-esm-longtext-formatted field--type-text-long field--label-hidden field__item"><svg width="177" height="56" viewBox="0 0 177 56" fill="none"><mask style="mask-type:alpha;" id="mask0_12925_1229" maskUnits="userSpaceOnUse" x="12" y="19" width="164" height="37"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.4336 19.0264H175.69V55.1155H12.4336V19.0264Z" fill="white" /></mask><g mask="url(#mask0_12925_1229)"><path fill-rule="evenodd" clip-rule="evenodd" d="M61.7076 23.4334V35.996C61.7076 38.4196 59.7626 40.402 57.3857 40.402H54.7926V26.0772H19.3486V33.3521H12.4336V23.4334C12.4336 21.0097 14.3787 19.0264 16.7555 19.0264H57.3857C59.7626 19.0264 61.7076 21.0097 61.7076 23.4334ZM58.2511 47.677H19.3486V40.402H12.4336V50.3208C12.4336 52.7445 14.3787 54.7269 16.7555 54.7269H58.2511C60.1521 54.7269 61.7076 53.1408 61.7076 51.2024C61.7076 49.2631 60.1521 47.677 58.2511 47.677ZM147.596 19.0264H130.738C128.361 19.0264 126.417 21.0097 126.417 23.4334V51.591C126.417 53.5284 127.972 55.1156 129.873 55.1156C131.775 55.1156 133.331 53.5284 133.331 51.591V26.0772H147.596V19.0264ZM154.511 26.0772V51.591C154.511 53.5284 152.955 55.1156 151.053 55.1156C149.152 55.1156 147.596 53.5284 147.596 51.591V26.0772H154.511ZM175.69 23.4334V51.591C175.69 53.5284 174.134 55.1156 172.233 55.1156C170.331 55.1156 168.775 53.5284 168.775 51.591V26.0772H154.511V19.0264H171.369C173.745 19.0264 175.69 21.0097 175.69 23.4334ZM114.377 33.3521H76.3398V26.0772H115.241C117.143 26.0772 118.699 24.4902 118.699 22.5518C118.699 20.6134 117.143 19.0264 115.241 19.0264H73.7466C71.3699 19.0264 69.4257 21.0097 69.4257 23.4334V35.996C69.4257 38.4196 71.3699 40.402 73.7466 40.402H111.783V47.677H72.8822C70.9812 47.677 69.4257 49.2631 69.4257 51.2024C69.4257 53.1408 70.9812 54.7269 72.8822 54.7269H114.377C116.753 54.7269 118.699 52.7445 118.699 50.3208V37.7582C118.699 35.3345 116.753 33.3521 114.377 33.3521Z" fill="white" /></g><mask style="mask-type:alpha;" id="mask1_12925_1229" maskUnits="userSpaceOnUse" x="0" y="19" width="155" height="22"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 19.0273H154.512V40.4022H0V19.0273Z" fill="white" /></mask><g mask="url(#mask1_12925_1229)"><path fill-rule="evenodd" clip-rule="evenodd" d="M54.7952 33.3522V40.4022H0C1.10751 39.6325 1.83787 38.3375 1.83787 36.8767C1.83787 35.417 1.10751 34.1218 0 33.3522H54.7952ZM147.597 26.0763H154.513V19.0273H147.597V26.0763Z" fill="#FFD500" /></g><path fill-rule="evenodd" clip-rule="evenodd" d="M13.4503 0.921806V3.89781H17.8008V4.72964H13.4503V7.99377H17.9894V8.8256H12.4844V0.0899789H17.9894V0.921806H13.4503ZM24.2266 2.70703V8.8256H23.3479L23.4102 8.02631L23.392 8.00622C23.0856 8.61214 22.4328 8.91557 21.4325 8.91557C20.0311 8.91557 19.3305 8.2034 19.3305 6.7781V2.70703H20.2092V6.7781C20.2092 7.33233 20.2982 7.70373 20.4782 7.89134C20.6591 8.07992 21.0123 8.17277 21.5398 8.17277C22.2299 8.17277 22.7037 8.03397 22.9612 7.75351C23.2187 7.47399 23.3479 6.96092 23.3479 6.21429V2.70703H24.2266ZM26.0817 2.70703H26.9605L26.8734 3.41154L26.8916 3.43069C27.2391 2.85444 27.8124 2.56631 28.6117 2.56631C29.7163 2.56631 30.2696 3.14639 30.2696 4.3075L30.2629 4.72964H29.3967L29.4158 4.57553C29.4282 4.41375 29.4349 4.30464 29.4349 4.25007C29.4349 3.62309 29.0989 3.30912 28.4298 3.30912C27.4506 3.30912 26.9605 3.92557 26.9605 5.15848V8.8256H26.0817V2.70703ZM33.7376 2.61705C34.847 2.61705 35.5659 2.81423 35.8971 3.2067C36.2283 3.59916 36.3929 4.45205 36.3929 5.76631C36.3929 7.08154 36.2283 7.93443 35.8971 8.32688C35.5659 8.71934 34.847 8.91557 33.7376 8.91557C32.633 8.91557 31.9151 8.71934 31.5849 8.32688C31.2536 7.93443 31.088 7.08154 31.088 5.76631C31.088 4.45205 31.2536 3.59916 31.5849 3.2067C31.9151 2.81423 32.633 2.61705 33.7376 2.61705ZM33.7376 3.35985C32.9594 3.35985 32.4769 3.48908 32.2903 3.74657C32.1046 4.00502 32.0118 4.67795 32.0118 5.76631C32.0118 6.85467 32.1046 7.5276 32.2903 7.78605C32.4769 8.0445 32.9594 8.17277 33.7376 8.17277C34.5207 8.17277 35.005 8.0445 35.1907 7.78605C35.3774 7.5276 35.4702 6.85467 35.4702 5.76631C35.4702 4.67795 35.3774 4.00502 35.1907 3.74657C35.005 3.48908 34.5207 3.35985 33.7376 3.35985ZM37.9034 2.70703H38.7832L38.7382 3.48142L38.764 3.50056C39.0693 2.91187 39.726 2.61705 40.7349 2.61705C41.6261 2.61705 42.2397 2.84774 42.5747 3.30912C42.9097 3.76955 43.0773 4.6186 43.0773 5.85629C43.0773 7.004 42.9068 7.80137 42.568 8.24648C42.2282 8.69254 41.6261 8.91557 40.7598 8.91557C39.7729 8.91557 39.1191 8.64468 38.8013 8.10289H38.7832V11.4503H37.9034V2.70703ZM40.4908 3.35985C39.7873 3.35985 39.3287 3.51492 39.1153 3.82411C38.9018 4.13329 38.7947 4.7976 38.7947 5.818C38.7947 6.76086 38.9095 7.38881 39.1402 7.70182C39.3709 8.01578 39.8332 8.17277 40.5272 8.17277C41.1887 8.17277 41.6252 8.02153 41.8367 7.71905C42.0483 7.4156 42.1535 6.79054 42.1535 5.84289C42.1535 4.80239 42.0511 4.12755 41.8463 3.82027C41.6414 3.51396 41.1887 3.35985 40.4908 3.35985ZM48.7795 6.97624H49.6773L49.683 7.20023C49.683 7.83583 49.4945 8.28093 49.1154 8.5346C48.7363 8.78922 48.072 8.91557 47.1225 8.91557C46.016 8.91557 45.2923 8.70977 44.9467 8.29816C44.6011 7.8856 44.4288 7.02123 44.4288 5.70218C44.4288 4.48268 44.6031 3.6633 44.9495 3.24499C45.297 2.82668 45.9767 2.61705 46.9904 2.61705C48.096 2.61705 48.8196 2.79892 49.1623 3.1617C49.506 3.52449 49.6773 4.28836 49.6773 5.4533V5.93286H45.3583C45.3583 6.89775 45.4589 7.51133 45.6627 7.77648C45.8656 8.04068 46.3395 8.17277 47.0842 8.17277C47.7915 8.17277 48.2501 8.11055 48.4626 7.9842C48.6741 7.85784 48.7795 7.58599 48.7795 7.16864V6.97624ZM48.7795 5.23601L48.7737 4.94693C48.7737 4.28645 48.6664 3.85569 48.453 3.65755C48.2395 3.4594 47.7791 3.35985 47.0717 3.35985C46.3605 3.35985 45.8991 3.47664 45.6876 3.70828C45.477 3.94089 45.3698 4.45013 45.3698 5.23601H48.7795ZM52.122 4.42237H51.25C51.25 3.7102 51.4079 3.23158 51.7239 2.98557C52.0397 2.74053 52.6581 2.61705 53.5789 2.61705C54.5792 2.61705 55.255 2.76829 55.6073 3.06886C55.9586 3.36943 56.1338 3.9428 56.1338 4.78708V8.8256H55.255L55.3249 8.16703L55.3058 8.16033C54.9707 8.66383 54.2911 8.91557 53.2659 8.91557C51.7497 8.91557 50.9925 8.2953 50.9925 7.05282C50.9925 6.3148 51.161 5.8046 51.5008 5.52318C51.8397 5.24175 52.4533 5.10104 53.3406 5.10104C54.3954 5.10104 55.0272 5.31259 55.2359 5.73473L55.255 5.72803V4.98521C55.255 4.28645 55.1612 3.83272 54.9736 3.62596C54.7841 3.41824 54.3715 3.31582 53.7359 3.31582C52.6562 3.31582 52.1163 3.625 52.1163 4.24337C52.1163 4.27304 52.1182 4.33239 52.122 4.42237ZM53.5349 5.79886C52.862 5.79886 52.4226 5.87065 52.2197 6.01615C52.0167 6.16069 51.9153 6.47274 51.9153 6.95039C51.9153 7.44528 52.0158 7.77265 52.2168 7.9325C52.4178 8.09332 52.8257 8.17277 53.4411 8.17277C54.6797 8.17277 55.3 7.78892 55.3 7.02123C55.3 6.53879 55.1794 6.21429 54.9382 6.04774C54.6979 5.88118 54.2299 5.79886 53.5349 5.79886ZM57.9018 2.70703H58.7489L58.724 3.53885L58.7489 3.55896C59.0169 2.93102 59.6822 2.61705 60.7456 2.61705C61.6034 2.61705 62.1844 2.77116 62.4878 3.07843C62.7912 3.38569 62.9425 3.97439 62.9425 4.8445V8.8256H62.0638V4.92108V4.69135C62.0638 4.16679 61.9651 3.81357 61.7689 3.6317C61.5708 3.45079 61.1927 3.35985 60.6318 3.35985C59.397 3.35985 58.7796 3.95524 58.7796 5.14603V8.8256H57.9018V2.70703ZM73.9477 2.45815H72.9876C72.9876 1.75363 72.8727 1.30661 72.642 1.11708C72.4123 0.926592 71.8705 0.831827 71.0167 0.831827C70.003 0.831827 69.3501 0.922763 69.0582 1.10368C68.7643 1.28555 68.6178 1.6895 68.6178 2.31744C68.6178 3.02099 68.7327 3.44983 68.9635 3.60298C69.1941 3.7571 69.8776 3.86143 71.0167 3.91696C72.3511 3.97631 73.2001 4.14956 73.5619 4.43482C73.9237 4.72102 74.1057 5.3614 74.1057 6.355C74.1057 7.42997 73.897 8.12587 73.4806 8.44175C73.0641 8.75764 72.1443 8.91557 70.7209 8.91557C69.486 8.91557 68.6648 8.75667 68.257 8.43887C67.8492 8.12108 67.6453 7.47974 67.6453 6.51581L67.6386 6.12527H68.5996V6.34256C68.5996 7.12366 68.7165 7.60896 68.95 7.79849C69.1846 7.98803 69.7867 8.08375 70.7525 8.08375C71.861 8.08375 72.5444 7.98803 72.8 7.79849C73.0546 7.60896 73.1819 7.10259 73.1819 6.27842C73.1819 5.74525 73.0948 5.39012 72.9215 5.21304C72.7483 5.03595 72.3846 4.93066 71.8322 4.89619L70.8271 4.8445L69.8737 4.79378C68.4217 4.69135 67.6951 3.9227 67.6951 2.48974C67.6951 1.49518 67.9066 0.831827 68.3297 0.49967C68.7519 0.166557 69.5952 0 70.8597 0C72.1404 0 72.9751 0.154113 73.3637 0.464253C73.7534 0.773437 73.9477 1.43775 73.9477 2.45815ZM78.5471 2.70703V3.44983H76.2374V7.19449C76.2374 7.84636 76.5217 8.17277 77.0903 8.17277C77.656 8.17277 77.9384 7.88082 77.9384 7.29595L77.9441 6.99539L77.9575 6.65653H78.7731L78.7798 7.11025C78.7798 8.31348 78.2188 8.91557 77.097 8.91557C75.9378 8.91557 75.3577 8.41399 75.3577 7.41178V7.19449V3.44983H74.5297V2.70703H75.3577V1.23482H76.2374V2.70703H78.5471ZM80.609 4.42237H79.736C79.736 3.7102 79.894 3.23158 80.2108 2.98557C80.5267 2.74053 81.145 2.61705 82.0649 2.61705C83.0662 2.61705 83.742 2.76829 84.0933 3.06886C84.4446 3.36943 84.6207 3.9428 84.6207 4.78708V8.8256H83.742L83.8109 8.16703L83.7918 8.16033C83.4577 8.66383 82.7772 8.91557 81.7519 8.91557C80.2366 8.91557 79.4785 8.2953 79.4785 7.05282C79.4785 6.3148 79.648 5.8046 79.9878 5.52318C80.3266 5.24175 80.9392 5.10104 81.8276 5.10104C82.8814 5.10104 83.5132 5.31259 83.7228 5.73473L83.742 5.72803V4.98521C83.742 4.28645 83.6472 3.83272 83.4596 3.62596C83.2701 3.41824 82.8585 3.31582 82.2229 3.31582C81.1422 3.31582 80.6023 3.625 80.6023 4.24337C80.6023 4.27304 80.6052 4.33239 80.609 4.42237ZM82.0219 5.79886C81.3479 5.79886 80.9096 5.87065 80.7057 6.01615C80.5027 6.16069 80.4013 6.47274 80.4013 6.95039C80.4013 7.44528 80.5018 7.77265 80.7028 7.9325C80.9039 8.09332 81.3116 8.17277 81.928 8.17277C83.1667 8.17277 83.786 7.78892 83.786 7.02123C83.786 6.53879 83.6654 6.21429 83.4252 6.04774C83.1839 5.88118 82.7168 5.79886 82.0219 5.79886ZM86.3887 8.8256V0.0899789H87.2674V3.48812L87.2856 3.50726C87.4867 2.91378 88.1443 2.61705 89.2575 2.61705C90.1362 2.61705 90.7432 2.85061 91.0781 3.31582C91.4123 3.78007 91.5797 4.62339 91.5797 5.84289C91.5797 7.00017 91.4036 7.80137 91.0495 8.24648C90.6962 8.69254 90.0568 8.91557 89.1321 8.91557C88.1902 8.91557 87.5623 8.63128 87.2483 8.06461L87.2234 8.07035L87.2674 8.8256H86.3887ZM89.0316 3.35985C88.3405 3.35985 87.8782 3.51014 87.6446 3.81071C87.4091 4.11223 87.2923 4.7105 87.2923 5.60646C87.2923 6.71109 87.3986 7.4156 87.6092 7.71905C87.8207 8.02153 88.3079 8.17277 89.0689 8.17277C89.7141 8.17277 90.1391 8.01866 90.3469 7.70947C90.5536 7.39934 90.6579 6.7647 90.6579 5.8046C90.6579 4.79378 90.5555 4.13329 90.3497 3.82411C90.1449 3.51492 89.7045 3.35985 89.0316 3.35985ZM93.1037 1.09411H93.9822V0.0899789H93.1037V1.09411ZM93.1037 8.8256H93.9822V2.70703H93.1037V8.8256ZM95.6613 8.8256H96.5405V0.0899789H95.6613V8.8256ZM98.2261 1.09411H99.1043V0.0899789H98.2261V1.09411ZM98.2261 8.8256H99.1043V2.70703H98.2261V8.8256ZM103.968 2.70703V3.44983H101.657V7.19449C101.657 7.84636 101.942 8.17277 102.511 8.17277C103.076 8.17277 103.358 7.88082 103.358 7.29595L103.365 6.99539L103.377 6.65653H104.194L104.2 7.11025C104.2 8.31348 103.638 8.91557 102.518 8.91557C101.357 8.91557 100.778 8.41399 100.778 7.41178V7.19449V3.44983H99.9499V2.70703H100.778V1.23482H101.657V2.70703H103.968ZM109.377 2.70703L107.675 9.17786C107.436 10.091 107.172 10.718 106.88 11.0597C106.59 11.4005 106.174 11.5718 105.635 11.5718C105.527 11.5718 105.386 11.5565 105.215 11.5269V10.7841C105.336 10.81 105.439 10.8253 105.522 10.8291C105.994 10.8549 106.346 10.4643 106.577 9.65739L106.746 9.05628C106.75 9.03523 106.769 8.95865 106.802 8.8256H106.47L104.297 2.70703H105.233L106.156 5.43319L106.62 6.79054L106.846 7.47591L107.078 8.15363H107.104L107.266 7.47591L107.425 6.79054L107.763 5.43319L108.44 2.70703H109.377ZM123.056 0.0899789V8.8256H122.09V1.83691V1.3114L122.096 1.05007L122.102 0.786837H122.076L122.001 0.991685C121.964 1.09411 121.939 1.16015 121.926 1.19078L121.763 1.60048L118.843 8.8256H117.877L114.951 1.6828L114.782 1.27981L114.706 1.07496C114.686 1.02806 114.661 0.962005 114.631 0.876816H114.606L114.613 1.1142L114.618 1.35735V1.83691V8.8256H113.652V0.0899789H115.328L117.613 5.74047L117.978 6.65653L118.16 7.11025L118.335 7.56494H118.36L118.536 7.11025C118.624 6.89297 118.683 6.74172 118.712 6.65653L119.082 5.74717L121.354 0.0899789H123.056ZM128.954 6.97624H129.852L129.858 7.20023C129.858 7.83583 129.669 8.28093 129.29 8.5346C128.911 8.78922 128.247 8.91557 127.298 8.91557C126.192 8.91557 125.467 8.70977 125.122 8.29816C124.777 7.8856 124.604 7.02123 124.604 5.70218C124.604 4.48268 124.778 3.6633 125.125 3.24499C125.472 2.82668 126.152 2.61705 127.165 2.61705C128.271 2.61705 128.994 2.79892 129.338 3.1617C129.681 3.52449 129.852 4.28836 129.852 5.4533V5.93286H125.534C125.534 6.89775 125.635 7.51133 125.838 7.77648C126.04 8.04068 126.514 8.17277 127.259 8.17277C127.967 8.17277 128.426 8.11055 128.638 7.9842C128.85 7.85784 128.954 7.58599 128.954 7.16864V6.97624ZM128.954 5.23601L128.949 4.94693C128.949 4.28645 128.841 3.85569 128.628 3.65755C128.415 3.4594 127.955 3.35985 127.247 3.35985C126.536 3.35985 126.074 3.47664 125.863 3.70828C125.652 3.94089 125.545 4.45013 125.545 5.23601H128.954ZM135.504 6.61824H136.384L136.39 6.95039C136.39 8.25988 135.55 8.91557 133.867 8.91557C132.787 8.91557 132.073 8.70786 131.725 8.2953C131.378 7.88081 131.205 7.02794 131.205 5.73473C131.205 4.52288 131.382 3.70062 131.736 3.267C132.089 2.83434 132.762 2.61705 133.753 2.61705C134.729 2.61705 135.394 2.76351 135.751 3.05545C136.106 3.34837 136.284 3.89781 136.284 4.70379H135.404V4.54393C135.404 4.07107 135.29 3.75423 135.059 3.59724C134.829 3.43931 134.37 3.35985 133.684 3.35985C133.024 3.35985 132.598 3.51014 132.41 3.80783C132.222 4.10649 132.127 4.77654 132.127 5.818C132.127 6.83361 132.235 7.47974 132.451 7.75733C132.667 8.03397 133.169 8.17277 133.961 8.17277C134.631 8.17277 135.054 8.08279 135.235 7.90092C135.415 7.72 135.504 7.29212 135.504 6.61824ZM138.635 0.0899789V3.46227L138.654 3.47472C138.876 2.90325 139.494 2.61705 140.512 2.61705C142.019 2.61705 142.772 3.30051 142.772 4.6655V4.91534V8.8256H141.893V4.91534V4.74208C141.893 3.82027 141.431 3.35985 140.505 3.35985C139.76 3.35985 139.263 3.49578 139.012 3.76667C138.761 4.03756 138.635 4.57553 138.635 5.38247V8.8256H137.756V0.0899789H138.635ZM145.424 4.42237H144.551C144.551 3.7102 144.71 3.23158 145.025 2.98557C145.342 2.74053 145.96 2.61705 146.88 2.61705C147.879 2.61705 148.556 2.76829 148.908 3.06886C149.26 3.36943 149.435 3.9428 149.435 4.78708V8.8256H148.556L148.626 8.16703L148.606 8.16033C148.272 8.66383 147.592 8.91557 146.565 8.91557C145.051 8.91557 144.292 8.2953 144.292 7.05282C144.292 6.3148 144.463 5.8046 144.802 5.52318C145.141 5.24175 145.755 5.10104 146.642 5.10104C147.697 5.10104 148.328 5.31259 148.537 5.73473L148.556 5.72803V4.98521C148.556 4.28645 148.462 3.83272 148.274 3.62596C148.086 3.41824 147.673 3.31582 147.038 3.31582C145.958 3.31582 145.418 3.625 145.418 4.24337C145.418 4.27304 145.42 4.33239 145.424 4.42237ZM146.836 5.79886C146.162 5.79886 145.724 5.87065 145.521 6.01615C145.317 6.16069 145.217 6.47274 145.217 6.95039C145.217 7.44528 145.317 7.77265 145.518 7.9325C145.72 8.09332 146.125 8.17277 146.743 8.17277C147.981 8.17277 148.6 7.78892 148.6 7.02123C148.6 6.53879 148.48 6.21429 148.239 6.04774C147.999 5.88118 147.531 5.79886 146.836 5.79886ZM151.203 2.70703H152.05L152.025 3.53885L152.05 3.55896C152.318 2.93102 152.985 2.61705 154.047 2.61705C154.905 2.61705 155.486 2.77116 155.789 3.07843C156.093 3.38569 156.244 3.97439 156.244 4.8445V8.8256H155.366V4.92108V4.69135C155.366 4.16679 155.268 3.81357 155.071 3.6317C154.873 3.45079 154.495 3.35985 153.934 3.35985C152.699 3.35985 152.083 3.95524 152.083 5.14603V8.8256H151.203V2.70703ZM157.974 1.09411H158.854V0.0899789H157.974V1.09411ZM157.974 8.8256H158.854V2.70703H157.974V8.8256ZM165.184 4.3075H164.305C164.305 3.88059 164.22 3.61639 164.051 3.51396C163.881 3.41154 163.446 3.35985 162.743 3.35985C162.089 3.35985 161.674 3.41441 161.499 3.52354C161.322 3.6317 161.236 3.89398 161.236 4.3075C161.236 4.93449 161.53 5.26377 162.12 5.29249L162.83 5.33077L163.727 5.37672C164.816 5.43128 165.36 6.01232 165.36 7.11696C165.36 7.80423 165.18 8.27519 164.819 8.53173C164.461 8.7873 163.8 8.91557 162.844 8.91557C161.859 8.91557 161.181 8.79401 160.812 8.55087C160.441 8.30774 160.256 7.86167 160.256 7.21268L160.263 6.87956H161.172L161.178 7.16864C161.178 7.56876 161.279 7.83678 161.48 7.9708C161.68 8.10577 162.076 8.17277 162.667 8.17277C163.39 8.17277 163.866 8.10289 164.095 7.96218C164.323 7.82147 164.437 7.52664 164.437 7.07866C164.437 6.43446 164.149 6.11187 163.577 6.11187C162.242 6.11187 161.363 5.997 160.943 5.76631C160.522 5.53562 160.312 5.05893 160.312 4.33239C160.312 3.64607 160.478 3.18851 160.812 2.95973C161.144 2.73191 161.807 2.61705 162.797 2.61705C164.389 2.61705 165.184 3.10619 165.184 4.08351V4.3075ZM166.763 2.70703H167.643L167.622 3.62883L167.643 3.64798C167.981 2.96069 168.633 2.61705 169.601 2.61705C170.615 2.61705 171.235 2.96069 171.452 3.64798H171.477C171.854 2.96069 172.543 2.61705 173.544 2.61705C174.957 2.61705 175.665 3.35411 175.665 4.82632V8.8256H174.786V4.74208C174.786 4.20508 174.691 3.84038 174.504 3.64798C174.315 3.45653 173.96 3.35985 173.437 3.35985C172.742 3.35985 172.271 3.49291 172.024 3.75997C171.776 4.02703 171.653 4.53532 171.653 5.28675V8.8256H170.774V4.82632L170.762 4.54393C170.762 3.75423 170.32 3.35985 169.438 3.35985C168.241 3.35985 167.643 4.02321 167.643 5.35087V8.8256H166.763V2.70703Z" fill="white" /></svg></div>
+      
+  </div>
+<nav role="navigation" aria-labelledby="block-esm-wop-theme-sociallinks-menu" id="block-esm-wop-theme-sociallinks" class="block block-menu navigation menu--social-links">
+            
+  <h2 class="visually-hidden" id="block-esm-wop-theme-sociallinks-menu">Social links</h2>
+  
+
+        
+
+
+
+                          <ul  class="clearfix menu"  class="clearfix menu" id="block-esm-wop-theme-sociallinks">
+                    <li class="menu-item">
+        <a href="https://twitter.com/esm_press" class="twitter">Twitter</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.youtube.com/user/esmvideochannel" class="youtube">Youtube</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.linkedin.com/company/european-stability-mechanism" class="linkedin">Linkedin</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://open.spotify.com/show/6thutvU7WgxE7NyiL5bUtZ" class="spotify">Spotify</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+  </div>
+
+        </div>
+      
+              <div class="footer-info-wrapper">
+            <div class="region region-footer-info">
+    
+
+
+
+
+<div id="block-esm-wop-theme-esmcopyrightblock" class="block-esm-wop-copyright block block-esm-general block-esm-general-esm-copyright-block">
+  
+    
+      <h2>© 2026 European Stability Mechanism</h2>
+  </div>
+<nav role="navigation" aria-labelledby="block-esm-wop-theme-esm-copyright-footer-wop-menu" id="block-esm-wop-theme-esm-copyright-footer-wop" class="block block-menu navigation menu--copyright-footer-wop">
+            
+  <h2 class="visually-hidden" id="block-esm-wop-theme-esm-copyright-footer-wop-menu">Copyright footer wop</h2>
+  
+
+        
+              <ul block="block-esm-wop-theme-esm-copyright-footer-wop" class="clearfix menu">
+                    <li class="menu-item">
+        <a href="https://www.esm.europa.eu/sitemap" data-drupal-link-system-path="sitemap">Site map</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/useful-links" data-drupal-link-system-path="node/1280">Useful links</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.esm.europa.eu/terms-and-conditions-and-privacy-statement" data-drupal-link-system-path="node/6498">Terms and Conditions and Privacy Statements</a>
+              </li>
+                <li class="menu-item">
+        <a href="#cookie-settings">Cookie settings</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+  </div>
+
+        </div>
+      
+    </footer>
+  
+  <div class="back-to-top"></div>
+
+  
+</div>
+  </div>
+
+    
+<div class="cookie-banner" data-esm-cookies data-clarity-mask="True">
+  <dialog class="cookie-banner__dialog" data-esm-cookies-dialog aria-labelledby="cookie-consent-notice-title">
+    <div class="cookie-banner__inner">
+
+      <div class="cookie-banner__logo"></div>
+
+      
+            <div class="cookie-banner__pane" data-esm-cookies-pane="notice">
+        <div class="cookie-banner__scroll">
+                      <div class="cookie-banner__section">
+                              <h2
+                  class="cookie-banner__section-title"
+                  id="cookie-consent-notice-title"
+                  data-esm-cookies-title
+                >Welcome to ESM</h2>
+                                            <div class="cookie-banner__section-description">
+                  <p>The ESM website uses cookies to ensure the website functions correctly and to understand how visitors use it. You can find full details in our <a href="/terms-and-conditions-and-privacy-statement">Website Privacy Statement.</a></p>
+                </div>
+                          </div>
+          
+                          <div class="cookie-banner__section">
+                                  <h3 class="cookie-banner__section-title">Essential cookies  – Always active</h3>
+                                                  <div class="cookie-banner__section-description"><table class="table content-table" border="1" dir="ltr" data-tablestyle="MsoNormalTable" data-tablelook="1184" aria-rowcount="6"><tbody><tr role="row" aria-rowindex="1"><td role="rowheader" data-celllook="4369"><div><div><p paraid="326611356" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{208}">Cookie&nbsp;</p></div></div></td><td role="columnheader" data-celllook="4369"><div><div><p paraid="1910862222" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{215}">Provider&nbsp;</p></div></div></td><td role="columnheader" data-celllook="4369"><div><div><p paraid="172114984" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{222}">Purpose&nbsp;</p></div></div></td><td role="columnheader" data-celllook="4369"><div><div><p paraid="725448663" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{229}">Duration&nbsp;</p></div></div></td></tr><tr role="row" aria-rowindex="2"><td role="rowheader" data-celllook="4369"><div><div><p paraid="1213042796" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{237}">cookie-agreed&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="1655331321" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{244}">ESM&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="1011514886" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{251}">Records your cookie consent choice&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="282163836" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{3}">3 months&nbsp;</p></div></div></td></tr><tr role="row" aria-rowindex="3"><td role="rowheader" data-celllook="4369"><div><div><p paraid="2057815202" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{11}">cookie-agreed-version&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="288326266" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{18}">ESM&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="1722625306" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{25}">Records the version of the cookie policy you agreed to&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="480785353" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{32}">3 months&nbsp;</p></div></div></td></tr><tr role="row" aria-rowindex="4"><td role="rowheader" data-celllook="4369"><div><div><p paraid="304501009" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{40}">cookie-agreed-categories&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="1660991344" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{47}">ESM&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="764035512" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{54}">Records which cookie categories you accepted&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="738719553" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{61}">3 months&nbsp;</p></div></div></td></tr><tr role="row" aria-rowindex="5"><td role="rowheader" data-celllook="4369"><div><div><p paraid="70359341" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{69}">AWSALB&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="2110657058" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{76}">Amazon Web Services&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="1704635083" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{83}">Ensures stable routing of your session across our servers&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="2039948571" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{90}">7 days&nbsp;</p></div></div></td></tr><tr role="row" aria-rowindex="6"><td role="rowheader" data-celllook="4369"><div><div><p paraid="491534482" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{98}">AWSALBCORS&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="270729580" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{105}">Amazon Web Services&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="704270731" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{112}">Ensures stable routing for secure cross-origin requests&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="51846147" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{119}">7 days&nbsp;</p></div></div></td></tr></tbody></table></div>
+                              </div>
+                          <div class="cookie-banner__section">
+                                  <h3 class="cookie-banner__section-title">Statistical cookies - Require Your Consent</h3>
+                                                  <div class="cookie-banner__section-description"><p>The information obtained about you and the other users enables us to improve our services and to provide all users with better user experience when they visit the website. These cookies help us understand how visitors interact with the website so that we can improve its content and performance. They are only placed on your device if you choose to accept them below. Data collected is transmitted to and stored by <a href="https://policies.google.com/privacy?hl=en-US">Google</a>.&nbsp;</p><table class="table layout-table" style="margin-left:auto;margin-right:auto;" role="presentation" border="1" dir="ltr" aria-rowcount="14"><tbody><tr role="row" aria-rowindex="1"><td role="rowheader">Cookie</td><td role="columnheader">Provider</td><td role="columnheader">Purpose</td><td role="columnheader">Duration</td></tr><tr role="row" aria-rowindex="2"><td role="rowheader">_ga</td><td>Google Analytics</td><td>Distinguishes unique visitors and generates statistical data on website usage.</td><td>2 years</td></tr><tr role="row" aria-rowindex="3"><td role="rowheader">_ga_4D2Y9B123H</td><td>Google Analytics</td><td>Stores and counts page views and user interactions for analytics measurement</td><td>2 years</td></tr><tr role="row" aria-rowindex="4"><td role="rowheader">_ga_J0YDDLDEYK</td><td>Google Analytics</td><td>Stores and counts page views and user interactions for analytics measurement</td><td>2 years</td></tr><tr role="row" aria-rowindex="5"><td role="rowheader">_ga_HVYT0WNVXX</td><td>Google Analytics</td><td>Stores and counts page views and user interactions for analytics measurement</td><td>2 years</td></tr><tr role="row" aria-rowindex="6"><td role="rowheader">_ga_J1TMMZD7V3</td><td>Google Analytics</td><td>Stores and counts page views and user interactions for analytics measurement</td><td>2 years</td></tr><tr role="row" aria-rowindex="7"><td role="rowheader">_ga_KDHGVQDDS2</td><td>Google Analytics</td><td>Stores and counts page views and user interactions for analytics measurement</td><td>2 years</td></tr><tr role="row" aria-rowindex="8"><td role="rowheader">_clck</td><td>Microsoft Clarity</td><td>Persists the Clarity User ID and preferences, enabling website usage analysis and recognition of returning users</td><td>280 days</td></tr><tr role="row" aria-rowindex="9"><td role="rowheader">_clsk</td><td>Microsoft Clarity</td><td>Connects multiple page views by a user into a single Clarity session recording</td><td>1 day</td></tr><tr role="row" aria-rowindex="10"><td role="rowheader">CLID</td><td>Microsoft Clarity</td><td>Identifies the first time Microsoft Clarity observed a user on a website</td><td>280 days</td></tr><tr role="row" aria-rowindex="11"><td role="rowheader">ANONCHK</td><td>Microsoft Clarity / Microsoft</td><td>Indicates whether the MUID cookie is transferred to ANID and is used for advertising and analytics purposes</td><td>7 days</td></tr><tr role="row" aria-rowindex="12"><td role="rowheader">MR</td><td>Microsoft Clarity / Microsoft</td><td>Indicates whether the MUID cookie should be refreshed</td><td>Session</td></tr><tr role="row" aria-rowindex="13"><td role="rowheader">MUID</td><td>Microsoft</td><td>Identifies unique web browsers visiting Microsoft services. Used for analytics and operational purposes.</td><td>300 days</td></tr><tr role="row" aria-rowindex="14"><td role="rowheader">SM</td><td>Microsoft</td><td>Used to synchronize the MUID identifier across Microsoft domains</td><td>Session</td></tr></tbody></table></div>
+                              </div>
+            
+                      <div class="cookie-banner__section">
+              <div class="cookie-banner__section-description cookie-banner__outro"><p>You can update your preferences at any time via the <a data-esm-cookies-action="open-preferences">Cookie Settings</a> link in the footer of every page. You can read in detail the usage of cookies in our <a href="/terms-and-conditions-and-privacy-statement">Website Privacy Statement</a>.</p></div>
+            </div>
+          
+                  </div>
+
+                <div class="cookie-banner__actions">
+                                
+
+  <div class="wrapper-btn"  data-component-id="esm_wop_theme:button">
+          <button  class="btn btn--tertiary btn-label"  data-esm-cookies-action="open-preferences">
+        <span>Manage preferences</span>
+      </button>
+      </div>
+                                
+
+  <div class="wrapper-btn"  data-component-id="esm_wop_theme:button">
+          <button  class="btn btn--primary btn-label"  data-esm-cookies-action="accept-all">
+        <span>Accept all cookies</span>
+      </button>
+      </div>
+                  </div>
+      </div>
+
+            <div class="cookie-banner__pane" data-esm-cookies-pane="preferences" hidden>
+        <div class="cookie-banner__scroll">
+
+            <div class="cookie-banner__section">
+                              <h2 class="cookie-banner__section-title" id="cookie-consent-preferences-title" data-esm-cookies-title>Cookie settings</h2>
+                            <ul class="cookie-banner__categories">
+                                                    <li class="cookie-banner__category">
+                    <div class="cookie-banner__category-head">
+                      <input
+                        class="cookie-banner__checkbox"
+                        type="checkbox"
+                        id="cookie-consent-essential"
+                        data-esm-cookies-category="essential"
+                        checked disabled                        aria-describedby="cookie-consent-essential-description"                      >
+                      <label class="cookie-banner__category-label" for="cookie-consent-essential">Essential cookies  – Always active</label>
+                                              <div class="cookie-banner__badge">
+                          <span>Always active</span>
+                        </div>
+                                          </div>
+                                          <div class="cookie-banner__section-description" id="cookie-consent-essential-description">
+                        <table class="table content-table" border="1" dir="ltr" data-tablestyle="MsoNormalTable" data-tablelook="1184" aria-rowcount="6"><tbody><tr role="row" aria-rowindex="1"><td role="rowheader" data-celllook="4369"><div><div><p paraid="326611356" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{208}">Cookie&nbsp;</p></div></div></td><td role="columnheader" data-celllook="4369"><div><div><p paraid="1910862222" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{215}">Provider&nbsp;</p></div></div></td><td role="columnheader" data-celllook="4369"><div><div><p paraid="172114984" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{222}">Purpose&nbsp;</p></div></div></td><td role="columnheader" data-celllook="4369"><div><div><p paraid="725448663" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{229}">Duration&nbsp;</p></div></div></td></tr><tr role="row" aria-rowindex="2"><td role="rowheader" data-celllook="4369"><div><div><p paraid="1213042796" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{237}">cookie-agreed&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="1655331321" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{244}">ESM&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="1011514886" paraeid="{9bbe54a9-8665-46b9-80a2-70b7e77a21cc}{251}">Records your cookie consent choice&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="282163836" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{3}">3 months&nbsp;</p></div></div></td></tr><tr role="row" aria-rowindex="3"><td role="rowheader" data-celllook="4369"><div><div><p paraid="2057815202" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{11}">cookie-agreed-version&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="288326266" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{18}">ESM&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="1722625306" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{25}">Records the version of the cookie policy you agreed to&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="480785353" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{32}">3 months&nbsp;</p></div></div></td></tr><tr role="row" aria-rowindex="4"><td role="rowheader" data-celllook="4369"><div><div><p paraid="304501009" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{40}">cookie-agreed-categories&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="1660991344" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{47}">ESM&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="764035512" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{54}">Records which cookie categories you accepted&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="738719553" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{61}">3 months&nbsp;</p></div></div></td></tr><tr role="row" aria-rowindex="5"><td role="rowheader" data-celllook="4369"><div><div><p paraid="70359341" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{69}">AWSALB&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="2110657058" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{76}">Amazon Web Services&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="1704635083" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{83}">Ensures stable routing of your session across our servers&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="2039948571" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{90}">7 days&nbsp;</p></div></div></td></tr><tr role="row" aria-rowindex="6"><td role="rowheader" data-celllook="4369"><div><div><p paraid="491534482" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{98}">AWSALBCORS&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="270729580" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{105}">Amazon Web Services&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="704270731" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{112}">Ensures stable routing for secure cross-origin requests&nbsp;</p></div></div></td><td data-celllook="4369"><div><div><p paraid="51846147" paraeid="{8bbdc2ae-abbd-4674-90db-b7c1e1ca4c41}{119}">7 days&nbsp;</p></div></div></td></tr></tbody></table>
+                      </div>
+                                      </li>
+                                                    <li class="cookie-banner__category">
+                    <div class="cookie-banner__category-head">
+                      <input
+                        class="cookie-banner__checkbox"
+                        type="checkbox"
+                        id="cookie-consent-statistics"
+                        data-esm-cookies-category="statistics"
+                                                aria-describedby="cookie-consent-statistics-description"                      >
+                      <label class="cookie-banner__category-label" for="cookie-consent-statistics">Statistical cookies - Require Your Consent</label>
+                                          </div>
+                                          <div class="cookie-banner__section-description" id="cookie-consent-statistics-description">
+                        <p>The information obtained about you and the other users enables us to improve our services and to provide all users with better user experience when they visit the website. These cookies help us understand how visitors interact with the website so that we can improve its content and performance. They are only placed on your device if you choose to accept them below. Data collected is transmitted to and stored by <a href="https://policies.google.com/privacy?hl=en-US">Google</a>.&nbsp;</p><table class="table layout-table" style="margin-left:auto;margin-right:auto;" role="presentation" border="1" dir="ltr" aria-rowcount="14"><tbody><tr role="row" aria-rowindex="1"><td role="rowheader">Cookie</td><td role="columnheader">Provider</td><td role="columnheader">Purpose</td><td role="columnheader">Duration</td></tr><tr role="row" aria-rowindex="2"><td role="rowheader">_ga</td><td>Google Analytics</td><td>Distinguishes unique visitors and generates statistical data on website usage.</td><td>2 years</td></tr><tr role="row" aria-rowindex="3"><td role="rowheader">_ga_4D2Y9B123H</td><td>Google Analytics</td><td>Stores and counts page views and user interactions for analytics measurement</td><td>2 years</td></tr><tr role="row" aria-rowindex="4"><td role="rowheader">_ga_J0YDDLDEYK</td><td>Google Analytics</td><td>Stores and counts page views and user interactions for analytics measurement</td><td>2 years</td></tr><tr role="row" aria-rowindex="5"><td role="rowheader">_ga_HVYT0WNVXX</td><td>Google Analytics</td><td>Stores and counts page views and user interactions for analytics measurement</td><td>2 years</td></tr><tr role="row" aria-rowindex="6"><td role="rowheader">_ga_J1TMMZD7V3</td><td>Google Analytics</td><td>Stores and counts page views and user interactions for analytics measurement</td><td>2 years</td></tr><tr role="row" aria-rowindex="7"><td role="rowheader">_ga_KDHGVQDDS2</td><td>Google Analytics</td><td>Stores and counts page views and user interactions for analytics measurement</td><td>2 years</td></tr><tr role="row" aria-rowindex="8"><td role="rowheader">_clck</td><td>Microsoft Clarity</td><td>Persists the Clarity User ID and preferences, enabling website usage analysis and recognition of returning users</td><td>280 days</td></tr><tr role="row" aria-rowindex="9"><td role="rowheader">_clsk</td><td>Microsoft Clarity</td><td>Connects multiple page views by a user into a single Clarity session recording</td><td>1 day</td></tr><tr role="row" aria-rowindex="10"><td role="rowheader">CLID</td><td>Microsoft Clarity</td><td>Identifies the first time Microsoft Clarity observed a user on a website</td><td>280 days</td></tr><tr role="row" aria-rowindex="11"><td role="rowheader">ANONCHK</td><td>Microsoft Clarity / Microsoft</td><td>Indicates whether the MUID cookie is transferred to ANID and is used for advertising and analytics purposes</td><td>7 days</td></tr><tr role="row" aria-rowindex="12"><td role="rowheader">MR</td><td>Microsoft Clarity / Microsoft</td><td>Indicates whether the MUID cookie should be refreshed</td><td>Session</td></tr><tr role="row" aria-rowindex="13"><td role="rowheader">MUID</td><td>Microsoft</td><td>Identifies unique web browsers visiting Microsoft services. Used for analytics and operational purposes.</td><td>300 days</td></tr><tr role="row" aria-rowindex="14"><td role="rowheader">SM</td><td>Microsoft</td><td>Used to synchronize the MUID identifier across Microsoft domains</td><td>Session</td></tr></tbody></table>
+                      </div>
+                                      </li>
+                              </ul>
+            </div>
+
+                      <div class="cookie-banner__section">
+              <div class="cookie-banner__section-description cookie-banner__outro"><p>You can update your preferences at any time via the <a data-esm-cookies-action="open-preferences">Cookie Settings</a> link in the footer of every page. You can read in detail the usage of cookies in our <a href="/terms-and-conditions-and-privacy-statement">Website Privacy Statement</a>.</p></div>
+            </div>
+          
+                  </div>
+
+        <div class="cookie-banner__actions">
+                      
+
+  <div class="wrapper-btn"  data-component-id="esm_wop_theme:button">
+          <button  class="btn btn--secondary btn-label"  data-esm-cookies-action="save">
+        <span>Save preferences</span>
+      </button>
+      </div>
+                                
+
+  <div class="wrapper-btn"  data-component-id="esm_wop_theme:button">
+          <button  class="btn btn--primary btn-label"  data-esm-cookies-action="accept-all">
+        <span>Accept all cookies</span>
+      </button>
+      </div>
+                  </div>
+      </div>
+
+    </div>
+  </dialog>
+</div>
+
+    <script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_I4mALAkFNOQp3dDCgGrs_HS8R28WiFpNWmg-JP1s0Kc.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=esm_wop_theme&amp;include=eJx1UdFuwyAM_KE0PO17kCEOZQGMwLTNvn4uTZel6yQEvjvbmMOAXTSTrKzMHuvPOtgFJ89UPvRKjZtBFTzjaQODpUDF0E1NOEML_EPoQDCpAxqwRm2gono23Zln8JcZZ6lln5yOmNquR2kBOnhToKw7Xf2EBopOcPFO6ih1zZ6BDbH6FesAX2sfDB-DWKLFY5WhU8XEnVuA8ab63nEi9rO3vXGVG1PCov4TesUFLCR773tAMnllbQLZpaddxW4-Y0RlCsJkS4vmRXCBDISTfMqRv_sy8prFKiLern0nR_Bpd_FdxtO92ZfKL1kFnbxtPOPDsBsHnxY1lZYhjBscHJELqBmccrIdcRyqj1lgptzy4_FVveGGK5qZSlTbOcpXB3LfKz0LgA"></script>
+<script src="/modules/contrib/ckeditor5_youtube/js/vendor/lite-youtube.js?tq1853" type="module"></script>
+<script src="/sites/default/files/js/js_sMDyqIeLpbdhDJ7SR4iJPAfSpKdV3iuzxDfu2rcfiS8.js?scope=footer&amp;delta=3&amp;language=en&amp;theme=esm_wop_theme&amp;include=eJx1UdFuwyAM_KE0PO17kCEOZQGMwLTNvn4uTZel6yQEvjvbmMOAXTSTrKzMHuvPOtgFJ89UPvRKjZtBFTzjaQODpUDF0E1NOEML_EPoQDCpAxqwRm2gono23Zln8JcZZ6lln5yOmNquR2kBOnhToKw7Xf2EBopOcPFO6ih1zZ6BDbH6FesAX2sfDB-DWKLFY5WhU8XEnVuA8ab63nEi9rO3vXGVG1PCov4TesUFLCR773tAMnllbQLZpaddxW4-Y0RlCsJkS4vmRXCBDISTfMqRv_sy8prFKiLern0nR_Bpd_FdxtO92ZfKL1kFnbxtPOPDsBsHnxY1lZYhjBscHJELqBmccrIdcRyqj1lgptzy4_FVveGGK5qZSlTbOcpXB3LfKz0LgA"></script>
+<script src="/themes/custom/esm_wop_theme/dist/js/global.js?tq1853" type="module"></script>
+<script src="/sites/default/files/js/js_HSHCzuyiScJykdHoFy3zvGddeYJS9wPMkVU6TmlFJZ4.js?scope=footer&amp;delta=5&amp;language=en&amp;theme=esm_wop_theme&amp;include=eJx1UdFuwyAM_KE0PO17kCEOZQGMwLTNvn4uTZel6yQEvjvbmMOAXTSTrKzMHuvPOtgFJ89UPvRKjZtBFTzjaQODpUDF0E1NOEML_EPoQDCpAxqwRm2gono23Zln8JcZZ6lln5yOmNquR2kBOnhToKw7Xf2EBopOcPFO6ih1zZ6BDbH6FesAX2sfDB-DWKLFY5WhU8XEnVuA8ab63nEi9rO3vXGVG1PCov4TesUFLCR773tAMnllbQLZpaddxW4-Y0RlCsJkS4vmRXCBDISTfMqRv_sy8prFKiLern0nR_Bpd_FdxtO92ZfKL1kFnbxtPOPDsBsHnxY1lZYhjBscHJELqBmccrIdcRyqj1lgptzy4_FVveGGK5qZSlTbOcpXB3LfKz0LgA"></script>
+<script src="/themes/custom/esm_wop_theme/dist/js/menu--main.js?tq1853" defer></script>
+<script src="/sites/default/files/js/js_gOcAs_77bvNiJB-qCA11F8wMlN04BEWRXJYMgFFcO8I.js?scope=footer&amp;delta=7&amp;language=en&amp;theme=esm_wop_theme&amp;include=eJx1UdFuwyAM_KE0PO17kCEOZQGMwLTNvn4uTZel6yQEvjvbmMOAXTSTrKzMHuvPOtgFJ89UPvRKjZtBFTzjaQODpUDF0E1NOEML_EPoQDCpAxqwRm2gono23Zln8JcZZ6lln5yOmNquR2kBOnhToKw7Xf2EBopOcPFO6ih1zZ6BDbH6FesAX2sfDB-DWKLFY5WhU8XEnVuA8ab63nEi9rO3vXGVG1PCov4TesUFLCR773tAMnllbQLZpaddxW4-Y0RlCsJkS4vmRXCBDISTfMqRv_sy8prFKiLern0nR_Bpd_FdxtO92ZfKL1kFnbxtPOPDsBsHnxY1lZYhjBscHJELqBmccrIdcRyqj1lgptzy4_FVveGGK5qZSlTbOcpXB3LfKz0LgA"></script>
+<script src="/modules/contrib/google_tag/js/gtag.js?tq1853"></script>
+<script src="/modules/contrib/google_tag/js/gtm.js?tq1853"></script>
+<script src="/sites/default/files/js/js_w2PwAoU40ZEUSTiU0sZ_fe8iv_QJYOL5Bc-UR9wUP9o.js?scope=footer&amp;delta=10&amp;language=en&amp;theme=esm_wop_theme&amp;include=eJx1UdFuwyAM_KE0PO17kCEOZQGMwLTNvn4uTZel6yQEvjvbmMOAXTSTrKzMHuvPOtgFJ89UPvRKjZtBFTzjaQODpUDF0E1NOEML_EPoQDCpAxqwRm2gono23Zln8JcZZ6lln5yOmNquR2kBOnhToKw7Xf2EBopOcPFO6ih1zZ6BDbH6FesAX2sfDB-DWKLFY5WhU8XEnVuA8ab63nEi9rO3vXGVG1PCov4TesUFLCR773tAMnllbQLZpaddxW4-Y0RlCsJkS4vmRXCBDISTfMqRv_sy8prFKiLern0nR_Bpd_FdxtO92ZfKL1kFnbxtPOPDsBsHnxY1lZYhjBscHJELqBmccrIdcRyqj1lgptzy4_FVveGGK5qZSlTbOcpXB3LfKz0LgA"></script>
+
+  </body>
+</html>

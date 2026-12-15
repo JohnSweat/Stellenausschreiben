@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+    <script src="/bundles/js?v=3qYwzpdVkJGy3zMf2nhbbgWYp46KAzxUjIGTtvVWEKA1"></script>
+
+
+            
+    <!-- insert Consentmanager -->
+<script>
+    window.cmp_setlang = 'DE';
+</script>
+<script type="text/javascript" data-cmp-ab="1" src=https://cdn.consentmanager.net/delivery/autoblocking/362bc64b8804.js data-cmp-host="c.delivery.consentmanager.net" data-cmp-cdn="cdn.consentmanager.net" data-cmp-codesrc="1"></script>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-31177717-5');
+</script>
+
+    
+
+        <title>
+            Job&#252;bersicht
+        </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+        <link rel="canonical" href="https://karriere.oenb.at/Jobs" />
+
+
+    
+
+    <link href="/content/css?v=VduoUogqAsPJQpjqIBfztmLwRSmkI-ldLakySGGRHNI1" rel="stylesheet"/>
+
+    <link href="/Content/duet-datepicker.css" rel="stylesheet"/>
+
+    <link href="/Content/Custom.min.css" rel="stylesheet" />
+    <script src="/bundles/respond?v=oimVzZp9wRfJKl9nmKxPwMmTDvM4kE7EFXwvbYJTksU1"></script>
+
+    
+
+
+    <script src="/bundles/accessibility?v=xYAG5JSwnrauEx0G6jOMgdzrXoSf-0vpaUMohzQyqqY1"></script>
+
+</head>
+<body>
+    
+    <div class="container" id="skiplinks-container">
+        <ul id="skiplinks">
+            <li>
+                <a href="#content" class="sr-only sr-only-focusable" accesskey="1">
+                    <span class="skiplink-text">
+                        Zum Inhalt springen <span class="sr-only" lang="en">Accesskey</span> [1]
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a href="#topnavigation" class="sr-only sr-only-focusable" accesskey="2">
+                    <span class="skiplink-text">
+                        Zum Hauptmenü springen <span class="sr-only" lang="en">Accesskey</span> [2]
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a href="/Jobs#search" class="sr-only sr-only-focusable" accesskey="3">
+                    <span class="skiplink-text">
+                        Zur Suche springen <span class="sr-only" lang="en">Accesskey</span> [3]
+                    </span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+
+    
+
+    
+
+
+    <style>
+        nav.navbar.navbar-inverse .navbar-nav.navbar-left .mb-2.mb-md-0.d-md-inline-block {
+            display: none !important;
+        }
+    </style>
+
+
+<header>
+    <nav class="navbar fixed-top">
+        <div class="container-fluid justify-content-start">
+            <a class="navbar-brand p-0 m-0 ms-auto" href="https://www.oenb.at/">
+                <span class="visually-hidden">Oesterreichische Nationalbank</span>
+                <img src="/Content/img/onb-logo.svg" alt="" class="svg-icon">
+            </a>
+        </div>
+    </nav>
+</header>
+
+<main class="detailï¿½page">
+    <section class="hero-section news-color-05">
+        <div class="container-fluid">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="https://www.oenb.at/karriere.html">Karriere in der OeNB</a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="container-fluid">
+            <div class="hero-section--content">
+                <h1>Offene Stellen</h1>
+            </div>
+        </div>
+        <svg class="ellipsis-bottom" width="100" height="100" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 2000 2000">
+            <circle style="fill: var(--ellipsis-bottom-fill)" cx="1000" cy="1000" r="997.5"></circle>
+        </svg>
+        <svg class="ellipsis-top" height="100" viewBox="0 0 359 224" xmlns="http://www.w3.org/2000/svg">
+            <path style="fill: var(--ellipsis-top-fill)" d="m359 206.8c-139.8-31.7-263.7-105.2-357.8-206.8h357.8s0 206.8 0 206.8z"></path>
+        </svg>
+    </section>
+</main>
+
+        <nav class="navbar navbar-inverse navbar-fixed-top" id="topnavigation">
+        <div class="container">
+            <div class="navbar-header ml-auto">
+                
+
+                <button type="button" class="navbar-toggle btn-sm mt-2 mb-2" data-toggle="collapse" data-target="#navbarcollapse" aria-expanded="false" aria-controls="navbarcollapse">
+                    <span class="icon-bar" aria-hidden="true"></span>
+                    <span class="icon-bar" aria-hidden="true"></span>
+                    <span class="icon-bar" aria-hidden="true"></span>
+                    <span class="sr-only">Navigation einblenden</span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse clearfix" id="navbarcollapse">
+                    <ul class="nav navbar-nav navbar-left">
+                        
+                            <li class="mb-2 mb-md-0 d-md-inline-block"><a href="/Jobs">Jobportal</a></li>
+                        
+
+                    </ul>
+
+    <ul class="nav navbar-nav navbar-right">
+        <li class="d-md-inline-block">
+            <a href="/Jobs#search">
+                <span class="sr-only">Suche</span>
+                <span class="fas fa-search" aria-hidden="true"></span>
+            </a>
+        </li>
+            <li class="d-md-inline-block"><a href="/Login" rel="nofollow">Anmelden</a></li>
+    </ul>
+
+
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container" id="content">
+        <noscript>
+        <div class="alert alert-danger" role="alert">
+            Unser Bewerberportal benötigt JavaScript und Cookies, um gut zu funktionieren. Bitte stellen Sie sicher, dass Ihr Browser die Verwendung von JavaScript und Cookies erlaubt.
+        </div>
+</noscript>
+        
+        <script src="/bundles/jobs/index?v=m4jZYeq0o-wwnun5XKakF5HuVJfqKerY3hTfNwTRPYw1"></script>
+
+
+
+
+<div class="page-jobs">
+    <h1 class="title" id="vacancies">Offene Stellen</h1>
+
+    <p class="description" role="alert">Derzeit gibt es 6 offene Stellen. Keine passende Stelle für Sie dabei? Dann registrieren Sie sich initiativ.
+<div class="filterBox">
+  <a href="/Jobs?filter=JobKategorie%3aProfessional" class="btn">Mitarbeiter:innen</a>  <a href="/Jobs?filter=JobKategorie%3aPraktikant" class="btn">Praktikant:innen</a> 
+<a href="/Login?job=116" class="btn">Registrieren</a></div></p>
+
+    <form action="/Jobs" class="jobs-filter" method="post"><input name="__RequestVerificationToken" type="hidden" value="YzmrGfm47iN0qrT4xxuo83Zw7iCVMo1hn0ee4PzxkY6zr74MUaRP_4rmatUQCuSE6btQCtk19AuRGs4ybAs-mz8irKmhQUVVRXebN9sEGbs1" />            <div class="row">
+                <div class="col">
+                    <div class="col">
+                        <div class="input-group row justify-content-center">
+                            <label for ="filter" class="sr-only">Suchbegriff oder Jobnummer</label>
+                            <input type="text" id="filter" name="filter" placeholder="Suchbegriff oder Jobnummer" class="form-control col-7" />
+                            <span class="input-group-btn">
+                                <button type="submit" id="submitFilter" class="btn btn-primary c-btn__search"><span class="fas fa-search" aria-hidden="true"></span><span class="accessibly-hidden-xs"> Stellen finden</span></button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center filter-reset">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <div class="btn-group btn-group-justified" role="group">
+                                <div class="btn-group" role="group">
+        <a class="btn btn-outline-secondary" href="/Jobs">Filter zur&#252;cksetzen</a>
+    </div>
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+</form>
+    
+
+    <p class="description"></p>
+
+        <div id="jobListPlaceholder"></div>
+    <script id="jobListTemplate" type="text/x-tmpl-mustache">
+    <text>
+      
+      {{ #DisplayRegionFilterOrJobProfileFilter}}
+      <div class="row justify-content-center d-md-none pb-3 filter-container">
+        {{#DisplayJobProfileFilter}}
+        <div class="col-6">
+          <button type="button" id="jobProfilesButton-xs" data-toggle="modal" data-target="#jobProfilesModal" class="btn btn-secondary btn-block">
+            <span>Stelle</span>
+            <span class="fas fa-filter" aria-hidden="true"></span>
+          </button>
+        </div>
+        {{/DisplayJobProfileFilter}}
+        {{#DisplayRegionFilter}}
+        <div class="col-6">
+          <button type="button" id="regionsButton-xs" data-toggle="modal" data-target="#regionsModal" class="btn btn-secondary btn-block">
+            <span>Ort</span>
+            <span class="fas fa-filter" aria-hidden="true"></span>
+          </button>
+        </div>
+        {{/DisplayRegionFilter}}
+      </div>
+      {{/DisplayRegionFilterOrJobProfileFilter}}
+      {{#TotalJobsCount}}
+      <table class="jobs-list table table-striped" id="jobs-list">
+        <thead>
+          <tr class="accessibly-hidden-xs">
+            <th>
+              {{#DisplayJobProfileFilter}}
+              <span class="accessibly-hidden-xs">Stelle</span>
+              <button type="button" id="jobProfilesButton" data-toggle="modal" data-target="#jobProfilesModal" class="btn btn-link">
+                <span class="fas fa-filter" aria-hidden="true"></span>
+                <span class="sr-only">Filtern</span>
+              </button>
+              {{/DisplayJobProfileFilter}}
+              {{^DisplayJobProfileFilter}}
+              <span class="">Stelle</span>
+              {{/DisplayJobProfileFilter}}
+              {{ #NotDisplayJobLocationAndDisplayRegionFilter}}
+              <div class="filter-region">
+                Ort
+                
+
+<button type="button" id="regionsButton" data-toggle="modal" data-target="#regionsModal" class="btn btn-link">
+    <span class="fas fa-filter" aria-hidden="true"></span>
+    <span class="sr-only">Filtern</span>
+</button>
+
+              </div>
+              {{/NotDisplayJobLocationAndDisplayRegionFilter}}
+            </th>
+            {{#DisplayJobLocation}}
+            <th class="location">
+              Ort
+              {{#DisplayRegionFilter}}
+              
+
+<button type="button" id="regionsButton" data-toggle="modal" data-target="#regionsModal" class="btn btn-link">
+    <span class="fas fa-filter" aria-hidden="true"></span>
+    <span class="sr-only">Filtern</span>
+</button>
+
+              {{/DisplayRegionFilter}}
+            </th>
+            {{/DisplayJobLocation}}
+            {{#DisplayJobDate}}
+            <th class="date">Datum</th>
+            {{/DisplayJobDate}}
+          </tr>
+        </thead>
+        <tbody>
+          {{#Jobs}}
+          <tr>
+            <td>
+              {{#DisplayCompanyPictures}}
+              {{#CompanyPicture}}
+              <img src="data:image/png;base64,{{CompanyPicture}}" class="company-picture" />
+              {{/CompanyPicture}}
+              {{/DisplayCompanyPictures}}
+              <div class="job-title">
+                  {{#PortalUrl}}
+                  <a href="//{{PortalUrl}}/Job/{{Id}}">
+                      {{#Title}}{{Title}}{{/Title}}
+                      {{^Title}}{{Id}}{{/Title}}
+                  </a>
+                  {{/PortalUrl}}
+                  {{^PortalUrl}}
+                  <a href="/Job/{{Id}}">
+                      {{#Title}}{{Title}}{{/Title}}
+                      {{^Title}}{{Id}}{{/Title}}
+                  </a>
+                  {{/PortalUrl}}
+              </div>
+              <span class="job-subtitle">{{SubTitle}}</span>
+            </td>
+            {{#DisplayJobLocation}}
+            <td class="location">{{Location}}</td>
+            {{/DisplayJobLocation}}
+            {{#DisplayJobDate}}
+            <td class="date">{{Date}}</td>
+            {{/DisplayJobDate}}
+          </tr>
+          {{/Jobs}}
+        </tbody>
+      </table>
+      {{^Jobs}}
+      <p role="alert"><strong style="color:#b7422f; margin-bottom: 50px; display: block;">Es gibt derzeit keine offenen Stellen, die Ihren Suchkriterien entsprechen.</strong></p>
+      {{/Jobs}}
+      {{/TotalJobsCount}}
+      {{^TotalJobsCount}}
+      <p role="alert"><strong style="color:#b7422f; margin-bottom: 50px; display: block;">Im Moment gibt es keine offenen Stellen.</strong></p>
+      {{/TotalJobsCount}}
+    </text>
+  </script>
+
+<script type="text/javascript" nonce="ab5d2020-88c3-4107-aa9a-7042c8a8f289">
+    //Initialize the joblist, its the first call
+    jQuery(function ($) {
+        window.jobList = new JobList(
+            $("#jobListPlaceholder"),
+            $("#jobListTemplate"),
+            {"RegionsViewModel":{"Regions":[{"Text":"Wien","Name":"Wien","IsSelected":false,"SubRegions":[]}],"FlattenedSelectedRegions":[]},"JobProfiles":[{"Text":"","Name":"","IsSelected":false,"SubJobProfiles":null},{"Text":"Administration/Sekretariat","Name":"Administration/Sekretariat","IsSelected":false,"SubJobProfiles":null},{"Text":"Bankenaufsicht","Name":"Bankenaufsicht","IsSelected":false,"SubJobProfiles":null},{"Text":"Banknoten- und Münzkasse","Name":"Banknoten- und Münzkasse","IsSelected":false,"SubJobProfiles":null},{"Text":"Betriebswirtschaft","Name":"Betriebswirtschaft","IsSelected":false,"SubJobProfiles":null},{"Text":"Buchhaltung/Bilanzierung","Name":"Buchhaltung/Bilanzierung","IsSelected":false,"SubJobProfiles":null},{"Text":"Controlling","Name":"Controlling","IsSelected":false,"SubJobProfiles":null},{"Text":"Diversität","Name":"Diversität","IsSelected":false,"SubJobProfiles":null},{"Text":"Dokumentationsmanagement/Poststelle","Name":"Dokumentationsmanagement/Poststelle","IsSelected":false,"SubJobProfiles":null},{"Text":"Einkauf","Name":"Einkauf","IsSelected":false,"SubJobProfiles":null},{"Text":"Facility Management","Name":"Facility Management","IsSelected":false,"SubJobProfiles":null},{"Text":"Finanzmarktanalyse","Name":"Finanzmarktanalyse","IsSelected":false,"SubJobProfiles":null},{"Text":"Interne Revision","Name":"Interne Revision","IsSelected":false,"SubJobProfiles":null},{"Text":"IT","Name":"IT","IsSelected":false,"SubJobProfiles":null},{"Text":"IT-Entwicklung","Name":"IT-Entwicklung","IsSelected":false,"SubJobProfiles":null},{"Text":"IT-Operations","Name":"IT-Operations","IsSelected":false,"SubJobProfiles":null},{"Text":"Öffentlichkeitsarbeit","Name":"Öffentlichkeitsarbeit","IsSelected":false,"SubJobProfiles":null},{"Text":"Personal/Organisation","Name":"Personal/Organisation","IsSelected":false,"SubJobProfiles":null},{"Text":"Recht/Beteiligungsmanagement","Name":"Recht/Beteiligungsmanagement","IsSelected":false,"SubJobProfiles":null},{"Text":"Risikomanagement","Name":"Risikomanagement","IsSelected":false,"SubJobProfiles":null},{"Text":"Sicherheitsdienst","Name":"Sicherheitsdienst","IsSelected":false,"SubJobProfiles":null},{"Text":"Statistik","Name":"Statistik","IsSelected":false,"SubJobProfiles":null},{"Text":"Treasury/Back-Office","Name":"Treasury/Back-Office","IsSelected":false,"SubJobProfiles":null},{"Text":"Treasury/Front-Office","Name":"Treasury/Front-Office","IsSelected":false,"SubJobProfiles":null},{"Text":"Treasury/Strategie","Name":"Treasury/Strategie","IsSelected":false,"SubJobProfiles":null},{"Text":"Volkswirtschaft","Name":"Volkswirtschaft","IsSelected":false,"SubJobProfiles":null},{"Text":"Web- und Druckservice/Grafik","Name":"Web- und Druckservice/Grafik","IsSelected":false,"SubJobProfiles":null},{"Text":"Zahlungsverkehr","Name":"Zahlungsverkehr","IsSelected":false,"SubJobProfiles":null}],"FilteredJobProfiles":[],"FilteredText":null,"Jobs":[{"Id":5170,"Title":"Praktikum im Bereich Finanzbildung und Unternehmensanalyse (w/m/d)","SubTitle":"Vollzeit (Befristung auf 6 Monate)","Location":"Innsbruck","Date":"14.12.2026","UrlEncodedTitle":"Praktikum-im-Bereich-Finanzbildung-und-Unternehmensanalyse-(w-m-d)","CompanyPicture":null,"PortalUrl":null,"OnlineDateCorrected":"\/Date(1797202800000)\/","GeoLocation":null,"SocialMedia":{"Title":"Praktikum im Bereich Finanzbildung und Unternehmensanalyse (w/m/d)","Description":"","Image":""}},{"Id":5168,"Title":"Praktikum im Bereich Event-Management (w/m/d)","SubTitle":"Vollzeit (Befristung auf 6 Monate)","Location":"Wien","Date":"14.12.2026","UrlEncodedTitle":"Praktikum-im-Bereich-Event-Management-(w-m-d)","CompanyPicture":null,"PortalUrl":null,"OnlineDateCorrected":"\/Date(1797202800000)\/","GeoLocation":null,"SocialMedia":{"Title":"Praktikum im Bereich Event-Management (w/m/d)","Description":"","Image":""}},{"Id":5167,"Title":"Praktikum im Bereich Zahlungsverkehr (w/m/d)","SubTitle":"Vollzeit oder Teilzeit (Befristung auf 4-6 Monate)","Location":"Wien","Date":"11.12.2026","UrlEncodedTitle":"Praktikum-im-Bereich-Zahlungsverkehr-(w-m-d)","CompanyPicture":null,"PortalUrl":null,"OnlineDateCorrected":"\/Date(1796943600000)\/","GeoLocation":null,"SocialMedia":{"Title":"Praktikum im Bereich Zahlungsverkehr (w/m/d)","Description":"","Image":""}},{"Id":5165,"Title":"Praktikum im Bereich Cyber Security und AI (w/m/d)","SubTitle":"Vollzeit oder Teilzeit (Befristung auf 6 Monate)","Location":"Wien","Date":"30.11.2026","UrlEncodedTitle":"Praktikum-im-Bereich-Cyber-Security-und-AI-(w-m-d)","CompanyPicture":null,"PortalUrl":null,"OnlineDateCorrected":"\/Date(1795993200000)\/","GeoLocation":null,"SocialMedia":{"Title":"Praktikum im Bereich Cyber Security und AI (w/m/d)","Description":"","Image":""}},{"Id":5151,"Title":"Praktikum für den Bereich digitaler Euro (w/m/d)","SubTitle":"Vollzeit (Befristung auf 6 Monate)","Location":"Wien","Date":"24.11.2026","UrlEncodedTitle":"Praktikum-fuer-den-Bereich-digitaler-Euro-(w-m-d)","CompanyPicture":null,"PortalUrl":null,"OnlineDateCorrected":"\/Date(1795474800000)\/","GeoLocation":null,"SocialMedia":{"Title":"Praktikum für den Bereich digitaler Euro (w/m/d)","Description":"","Image":""}},{"Id":5149,"Title":"Praktikum in der Zahlungssystem- und IT-Aufsicht (w/m/d)","SubTitle":"Vollzeit oder Teilzeit (Befristung auf 6 Monate)","Location":"Wien","Date":"22.10.2026","UrlEncodedTitle":"Praktikum-in-der-Zahlungssystem--und-IT-Aufsicht-(w-m-d)","CompanyPicture":null,"PortalUrl":null,"OnlineDateCorrected":"\/Date(1792620000000)\/","GeoLocation":null,"SocialMedia":{"Title":"Praktikum in der Zahlungssystem- und IT-Aufsicht (w/m/d)","Description":"","Image":""}}],"TotalJobsCount":6,"DisplayJobProfileFilter":false,"DisplayRegionFilter":false,"DisplayFilter":true,"DisplayJobDate":true,"DisplayJobLocation":true,"DisplayCompanyPictures":false,"Pagination":{"DisplayPagination":false,"PageSize":1,"CurrentPage":1,"PreviousPage":0,"NextPage":2,"TotalPages":0,"IsPagination":false,"Lastfilter":null,"LastjobProfiles":null,"LastRegions":null},"CurrentLanguage":"de","EnableSEOFriendlyUrls":false,"DisplayJobMap":false,"JobMapCollapsed":false,"JobMapKey":"AIzaSyCBsWsytaaGcbQ8llaXxZUdHIGIUqLmvWU"}
+        );
+    });
+</script>
+
+    <p class="description"></p>
+
+    <p class="description"></p>
+</div>
+
+
+        
+    </div>
+
+    
+    
+    <footer>
+    <div class="container-fluid">
+        <hr class="footer--divider">
+        <div class="footer--links">
+            <p class="copyright">© 2026 Oesterreichische Nationalbank</p>
+        </div>
+    </div>
+</footer>
+
+    
+            <div class="cookie-notification">
+                <span class="fas fa-info-circle" aria-hidden="true"></span>
+                Diese Website verwendet Cookies zur Webanalyse und Verbesserung der Benutzerfreundlichkeit. Durch die Nutzung dieser Website erklären Sie sich mit der Verwendung von Cookies einverstanden. <a href="https://oenb.at/Service/datenschutz.html" target="_blank" style="text-decoration: none; color: rgb(25, 68, 129);">Weitere Informationen</a>
+                <button type="button" class="btn btn-secondary mr-2" 
+                        data-dismiss="alert"
+                        data-cookie="eRecruiterCookieConsent" 
+                        data-refresh="false"
+                        data-consent="true"
+                        data-domain="karriere.oenb.at">
+                    Akzeptieren
+                </button>
+                <button type="button" class="btn btn-secondary"
+                        data-dismiss="alert"
+                        data-cookie="eRecruiterCookieConsent" 
+                        data-refresh="false"
+                        data-consent="false"
+                        data-domain="karriere.oenb.at">
+                    Ablehnen
+                </button>
+            </div>
+
+<div id="cookie-info-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" data-policy="9">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Cookies</h4>
+            </div>
+            <div class="modal-body" tabindex="-1">
+                <div class="page-logon-invalid">
+                    <h2 class="title"> Notwendige Cookies</h2>
+
+                    <h3>CSRF (Cross Site Request Forgery) Protection Cookie</h3>
+                    <p>Diese Cookie wird aus Sicherheitsgründen gesetzt und dient zur Abwehr von CSRF.</p>
+
+                    <h3>Authentication-Session Cookie</h3>
+                    <p>Wird ein Bewerber:innenprofil erstellt im Zuge einer Erstbewerbung bzw. loggt sich der Besucher in seinem Profil ein im Zuge des Portalbesuches so wird ein Authentication-Session Cookie gesetzt, damit die Navigation funktioniert und Eingaben gespeichert werden können. Dieses Cookie bleibt solange erhalten, bis der Bewerber sich ausloggt oder den Webbrowser schließt.</p>
+
+                    <h3>Culture</h3>
+                    <p>Dient der Erfassung der Sprache, in der das Portal aufgerufen wird. Das Cookie wird für einen Monat gespeichert.</p>
+                    <br>
+
+
+                    <h2 class="title">Statistische Cookies</h2>
+                    <h3>Referrer</h3>
+                    <p>Wenn der Websitebesucher von einer anderen Seite auf das Bewerber:innenportal kommt (zB der/die Bewerber:in wird über den “ApplyLink” / „Jetzt bewerben“-Button für einen spezifischen Job von einem Jobportal weitergeleitet), wird die Information, wo der/die Bewerber:in das Inserat gefunden hat, mitgegeben. Der Websitebesucher kann im Falle einer Bewerbung diesen aber auch nochmal abändern. Die Information wird einmalig im Bewerber:innenprofil des Bewerbers/der Bewerberin gespeichert, sollte eine Bewerbung über das Bewerber:innenportal abgeschlossen werden. Der Cookie wird für 2 Wochen gespeichert.</p>
+                </div>
+            </div>
+            <div class="modal-footer row m-0">
+                <button class="btn btn-outline-secondary col-md-auto mb-2 mb-md-0 m-0 ml-md-2 js-acceptAllCookies"
+                        data-cookie="eRecruiterCookieConsent"
+                        data-domain="karriere.oenb.at">
+                    Alle Cookies akzeptieren
+                </button>
+                <button class="btn btn-primary col-md-auto m-0 ml-md-2 js-acceptFunctionalCookies"
+                        data-cookie="eRecruiterCookieConsent"
+                        data-domain="karriere.oenb.at">
+                    Nur notwendige Cookies akzeptieren
+                </button>
+            </div>
+        </div>
+    </div>
+</div><script id="tpl-cookie-button" type="text/x-tmpl-mustache">
+    <div class="c-cookie-icon-wrap">
+        <button class="c-cookie-icon-wrap__icon js-openCookieModal" aria-label="Cookies">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xml:space="preserve"><path d="M452.441 305.301c-19.468-7.343-34.298-23.687-39.667-43.721-4.334-16.172-2.262-33.166 5.832-47.857a21.529 21.529 0 0 0-21.531-31.748 65.757 65.757 0 0 1-8.107.507c-17.248 0-33.454-6.709-45.638-18.891-14.186-14.187-20.887-33.776-18.386-53.747a21.526 21.526 0 0 0-31.747-21.528c-14.52 7.998-31.792 10.137-47.856 5.832-20.035-5.369-36.38-20.197-43.722-39.668-3.898-10.332-14.985-16.044-25.652-13.213-40.203 10.645-77.071 31.89-106.619 61.438C24.63 147.428 0 206.891 0 270.139c0 63.246 24.63 122.709 69.352 167.432 44.715 44.717 104.177 69.346 167.43 69.352h.022c63.236 0 122.692-24.63 167.414-69.352 29.546-29.545 50.791-66.413 61.438-106.618 2.826-10.676-2.882-21.756-13.215-25.652zm-318.837-45.042c-4.004 4.004-9.557 6.301-15.226 6.301-5.667 0-11.208-2.298-15.225-6.301-4.004-4.018-6.301-9.557-6.301-15.225 0-5.654 2.297-11.209 6.301-15.213 4.018-4.018 9.557-6.313 15.225-6.313 5.668 0 11.222 2.296 15.226 6.313a21.652 21.652 0 0 1 6.3 15.213c-.001 5.667-2.296 11.221-6.3 15.225zm57.403 100.454c-4.018 4.004-9.558 6.301-15.226 6.301-5.653 0-11.208-2.297-15.212-6.301-4.018-4.004-6.314-9.557-6.314-15.225 0-5.67 2.298-11.209 6.314-15.227 4.004-4.002 9.557-6.299 15.212-6.299 5.668 0 11.209 2.296 15.226 6.299 4.004 4.02 6.3 9.557 6.3 15.227-.002 5.667-2.296 11.221-6.3 15.225zm43.052-143.506c-4.004 4.004-9.558 6.301-15.226 6.301-5.667 0-11.221-2.298-15.212-6.301-4.018-4.004-6.314-9.557-6.314-15.225a21.617 21.617 0 0 1 6.314-15.213 21.605 21.605 0 0 1 15.212-6.313c5.668 0 11.222 2.296 15.226 6.313a21.652 21.652 0 0 1 6.3 15.213c-.002 5.667-2.297 11.221-6.3 15.225zm57.402 186.558c-4.018 4.004-9.558 6.301-15.226 6.301-5.653 0-11.208-2.298-15.225-6.301-4.004-4.004-6.301-9.558-6.301-15.225a21.66 21.66 0 0 1 6.301-15.213c4.018-4.018 9.557-6.313 15.225-6.313 5.668 0 11.222 2.296 15.226 6.313a21.65 21.65 0 0 1 6.3 15.213c-.001 5.667-2.296 11.221-6.3 15.225zm0-100.455c-4.018 4.004-9.558 6.301-15.226 6.301-5.653 0-11.208-2.298-15.225-6.301-4.004-4.004-6.301-9.558-6.301-15.225 0-5.67 2.298-11.209 6.301-15.213 4.018-4.018 9.572-6.313 15.225-6.313 5.668 0 11.209 2.296 15.226 6.313a21.65 21.65 0 0 1 6.3 15.213c-.001 5.668-2.296 11.222-6.3 15.225zM505.687 224.47c-4.004-4.004-9.545-6.301-15.213-6.301s-11.221 2.298-15.225 6.301c-4.004 4.018-6.301 9.556-6.301 15.225 0 5.669 2.298 11.222 6.301 15.226 4.004 4.004 9.556 6.3 15.225 6.3s11.209-2.296 15.213-6.3S512 245.364 512 239.695c0-5.669-2.309-11.209-6.313-15.225zM272.303 11.377c-4.004-4.004-9.558-6.3-15.226-6.3-5.669 0-11.224 2.296-15.212 6.3-4.02 4.004-6.314 9.557-6.314 15.226 0 5.654 2.296 11.208 6.314 15.225 4.002 4.004 9.542 6.301 15.212 6.301s11.222-2.296 15.226-6.301c4.004-4.018 6.3-9.572 6.3-15.225 0-5.668-2.296-11.209-6.3-15.226zM404.214 102.705c-3.989-4.004-9.543-6.3-15.213-6.3-5.683 0-11.221 2.296-15.225 6.3s-6.301 9.557-6.301 15.226c0 5.668 2.298 11.208 6.301 15.226 4.004 4.002 9.556 6.3 15.225 6.3s11.208-2.298 15.213-6.3c4.018-4.02 6.313-9.573 6.313-15.226 0-5.669-2.296-11.223-6.313-15.226z"/></svg>
+        </button>
+    </div>
+</script>
+
+    <script src="/bundles/cookieconsent?v=KoTMk_yVe7K7Pv_DTdOp2Zgq_TLpYCUb2oG0JdjN7vw1"></script>
+
+    
+    
+    
+<script type="text/javascript" nonce="ab5d2020-88c3-4107-aa9a-7042c8a8f289">
+    window.cultureDateFormat = ['de', `dd.MM.yyyy`];
+    $(document).ready(function () {
+        initializeGlobalization();
+
+        var $inputFields = document.querySelectorAll(".c-input__field-num--no-arrows");
+
+        if ($inputFields) {
+            $inputFields.forEach(function (elem) {
+                var maxSize = elem.attributes["max"].value.length;
+                elem.addEventListener("input", (e) => {
+                    if (e.target.value.length > maxSize || isNaN(e.target.valueAsNumber)) {
+                        e.target.value = e.target.value.substring(0, maxSize);
+                        e.stopPropagation();
+                        e.preventDefault();
+                        return false;
+                    }
+                });
+            });
+        }
+    });
+</script>
+
+
+    
+    <script src="/bundles/polyfill?v=ASHIa9cXFIrDlD6XKxd5tiJxxNl3X1meMdigoKTbJC41"></script>
+
+    <script src="/Scripts/libs/duet/duet.js"></script>
+
+    
+<script type="text/javascript" nonce="ab5d2020-88c3-4107-aa9a-7042c8a8f289">
+    
+    var htmlLang = document.querySelector("html");
+    var registerForm = document.getElementById("registerForm");
+
+    $(document).ready(function () {
+        customElements.whenDefined("duet-date-picker").then(function() {
+            
+            var pickers = document.querySelectorAll("duet-date-picker");
+            var hiddenBirthDayInputValue = document.querySelector(".jsBirthDayValue");
+
+            var DATE_FORMAT_DE = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
+            var DATE_FORMAT_US = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/;
+
+            if (pickers) {
+
+                pickers.forEach(function (element) {
+
+                    if (htmlLang.getAttribute("lang") === "de" || htmlLang.getAttribute("lang") === "de-DE" || htmlLang.getAttribute("lang") === "de-AT") {
+
+                        element.dateAdapter = {
+                            parse(value = "", createDate) {
+                            var matches = value.match(DATE_FORMAT_DE);
+
+                            if (matches) {
+                                return createDate(matches[3], matches[2], matches[1])
+                            }
+                            },
+                            format(date) {
+                            return date.getDate() + "." + (date.getMonth() + 1) + "." + date.getFullYear();
+                            },
+                        }
+
+                        element.localization = {
+                            buttonLabel: "Datum wählen",
+                            placeholder: "dd.mm.yyyy",
+                            selectedDateMessage: "Gewähltes Datum ist",
+                            prevMonthLabel: "Vorheriger Monat",
+                            nextMonthLabel: "Nächster Monat",
+                            monthSelectLabel: "Monate",
+                            yearSelectLabel: "Jahr",
+                            closeLabel: "Fenster schließen",
+                            calendarHeading: "Wählen Sie ein Datum",
+                            dayNames: ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],
+                            monthNames: ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
+                            monthNamesShort: ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],
+                            locale: "de-DE",
+                        }
+
+                        element.componentOnReady().then(function() {
+                            var birthDateInput = document.getElementById("BirthDate");
+                            if (birthDateInput) {
+                                birthDateInput.setAttribute("data-msg-required", typeof birthDateRequired === 'undefined' ? "Bitte geben Sie Ihr Geburtsdatum an." : birthDateRequired);
+                            }
+                        });
+
+                    } else {
+                        element.dateAdapter = {
+                            parse(value = "", createDate) {
+                            var matches = value.match(DATE_FORMAT_US);
+
+                            if (matches) {
+                                return createDate(matches[3], matches[1], matches[2])
+                            }
+                            },
+                            format(date) {
+                            return (date.getMonth() + 1) + "/" + date.getDate() + "/" + date.getFullYear();
+                            },
+                        }
+
+                        element.localization = {
+                            placeholder: "M/d/yyyy",
+                            dayNames: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                            monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+                            monthNamesShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+                            locale: "en-US",
+                        }
+
+                        element.componentOnReady().then(function() {
+                            var birthDateInput = document.getElementById("BirthDate");
+                            if (birthDateInput) {
+                                birthDateInput.setAttribute("data-msg-required", typeof birthDateRequired === 'undefined' ? "Please enter your date of birth." : birthDateRequired);
+                            }
+                        });
+                    }
+                });
+            } // picker check
+            
+            if (registerForm) {
+                registerForm.addEventListener("reset", function(e) {
+                    pickers.forEach(function(element){
+                        element.value = "";
+                    })
+                })
+            }
+            
+        });
+
+        var fromDateElements = new Set(["AbsoluteDate", "BeginTypeFromDate", "fromdate"]);
+
+        document.querySelectorAll("input[type='radio']").forEach(function(element) {
+            
+            element.addEventListener("click", function(e) {
+                if(fromDateElements.has(e.target.id)) {
+                    document.querySelector("duet-date-picker[identifier='"+ e.target.id +"']").disabled = false;
+                } else {
+                    fromDateElements.forEach(function(item) {
+                        var target = document.querySelector("duet-date-picker[identifier='"+ item +"']");
+                        if(target) {
+                            target.disabled = true;
+                        }
+                    });
+                }
+            });
+        });
+        
+    });
+</script>
+
+    
+
+
+    
+
+<script type="text/javascript" nonce="ab5d2020-88c3-4107-aa9a-7042c8a8f289">
+    jQuery(function($) {
+        outdatedBrowser({
+            bgColor: "#f25648",
+            color: "#ffffff",
+            lowerThan: "IE11",
+            languagePath: ""
+        });
+    });
+</script>
+
+<div id="outdated">
+        <h6>
+            Ihr Browser ist veraltet!
+        </h6>
+        <p>
+            Bitte aktualisieren Sie Ihren Browser, um diese Webseite korrekt darzustellen. 
+            <a id="btnUpdateBrowser" href="http://outdatedbrowser.com/de" target="_blank">Jetzt aktualisieren</a>
+        </p>
+        <p class="last">
+            <a href="#" id="btnCloseUpdateBrowser" title="Schließen">&times;</a>
+        </p>
+</div>
+
+    
+    <!-- accept eR cookies-->
+<script>
+    $(document).ready(function () {
+        $(".btn[data-consent=true]").click();
+    });</script>
+
+<!-- add Matomo -->
+<script type="text/plain" class="cmplazyload" data-cmp-vendor="s974">
+
+    var _paq = window._paq = window._paq || [];
+
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+
+    _paq.push(['trackPageView']);
+
+    _paq.push(['enableLinkTracking']);
+
+    (function() {
+
+    var u="//www.oenb.at/analytics/&quot;;
+
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+
+    _paq.push(['setSiteId', '1']);
+
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+
+    g.type='text/javascript';
+
+    g.setAttribute('data-cmp-ab', '1');
+
+    g.async=true;
+
+    g.defer=true;
+
+    g.src=u+'matomo.js';
+
+    s.parentNode.insertBefore(g,s);
+
+    })();
+
+</script>
+
+<!-- End Matomo Code -->
+
+
+<script>
+    $(document).ready(function() {
+    var allowedCountries = [
+        "Österreich", "Belgien", "Bulgarien", "Kroatien", "Zypern",
+        "Tschechische Republik", "Dänemark", "Estland", "Finnland",
+        "Frankreich", "Deutschland", "Griechenland", "Ungarn", "Island",
+        "Irland", "Italien", "Lettland", "Liechtenstein", "Litauen",
+        "Luxemburg", "Malta", "Niederlande", "Norwegen", "Polen",
+        "Portugal", "Rumänien", "Slowakei", "Slowenien", "Spanien",
+        "Schweden", "Schweiz", "Andere Staatsbürgerschaft"
+    ];
+
+    $('#Citizenship option').each(function() {
+        var val = $(this).val();
+
+        if (val !== "" && $.inArray(val, allowedCountries) === -1) {
+            $(this).hide();
+            $(this).remove();
+        }
+    });
+
+    var otherOption = $('#Citizenship option[value="Andere Staatsbürgerschaft"]');
+    if (otherOption.length) {
+        otherOption.appendTo('#Citizenship');
+    }
+});
+</script>
+
+    <!-- eRecruiter.ApplicantPortal: Version 2.82.0.3 -->
+</body>
+</html>

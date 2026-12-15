@@ -1,0 +1,318 @@
+   <!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- index-corporate-15.html -->
+<!-- Basic -->
+<meta charset="utf-8"/><meta http-equiv="X-UA-Compatible" content="IE=edge">	
+<meta http-equiv="language" content="DE">
+<title>wohnfonds_wien - karriere</title>
+<meta name="description" content="Arbeiten Sie in engagierten und inspirierten Teams gemeinsam an der Zukunft der Stadt für kommende Generationen."/>
+
+<!--<meta name="keywords" content="wohnfonds, wettbewerbe, sanierung, neubau" />-->
+<!-- social media tags -->
+<meta property="og:title" content="Karriere">
+<meta property="og:description" content="Arbeiten Sie in engagierten und inspirierten Teams gemeinsam an der Zukunft der Stadt für kommende Generationen."> 
+<meta property="og:image" content="https://www.wohnfonds.wien.at/media/Website_FOTOS/1440*960/Weihnachten 2019_Fassade Mitarbeiter_Jenny Fetz_2.jpg"><meta property="og:type" content="website" />
+<meta name="author" content="wohnfonds_wien">
+
+<!-- Favicon -->
+<link href="/app/favicon.ico" type="image/x-icon" rel="icon"/><link href="/app/favicon.ico" type="image/x-icon" rel="shortcut icon"/><link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<!-- Mobile Metas -->
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no">
+
+
+
+<!-- Vendor CSS -->
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
+<!-- Theme Custom CSS -->
+<link rel="stylesheet" href="/css/common.css?v=4.0.16">
+<link rel="stylesheet" href="/css/boxen.css?v=4.0.16">
+<link rel="stylesheet" href="/css/cards.css?v=4.0.16">
+<link rel="stylesheet" href="/css/wohnfonds-color.css?v=4.0.16">
+<link rel="stylesheet" href="/css/responsive.css?v=4.0.16">
+<link rel="stylesheet" href="/css/print.css?v=4.0.16">
+
+<!-- Kontrast none nicht gefunden-->
+<!-- Head Scripts 
+<script src="js/modernizr-custom.js"></script>
+-->
+
+<script src="/js/jquery.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+
+</head>
+<body class="">
+<!-- hamburger menu content -->
+<div id="HamModal" class=" hamburgercontent modal fade " tabindex="-1" role="dialog"
+     aria-labelledby="Hamburger Menu" aria-hidden="true">
+     <div class="modal-dialog modal-xl bg-white" >
+    	<div class="modal-content">
+    		<div class="modal-header bg-white">
+    		
+<a href="/articles/wftheme/color/3077/" class="kontrast" data-color="standard" aria-label="Standard-Kontrast aktivieren"><img src="/img/element/aaa_grau-grau.svg" alt="Standard"></a> &nbsp; 
+<a href="/articles/wftheme/black/3077/" class="kontrast" data-color="blackwhite" aria-label="Kontrast Schwarz auf Weiß aktivieren"><img src="/img/element/aaa_schwarz-weiss.svg" alt="Schwarz/Weiss"></a> &nbsp; 
+<a href="/articles/wftheme/white/3077/" class="kontrast" data-color="whiteblack" aria-label="Kontrast Weiß auf Schwarz aktivieren"><img src="/img/element/aaa_weiss-schwarz.svg" alt="Weiss/Schwarz"></a> &nbsp; 
+<a href="/articles/wftheme/yellow/3077/" class="kontrast" data-color="blackyellow" aria-label="Kontrast Gelb auf Schwarz aktivieren"><img src="/img/element/aaa_gelb-schwarz.svg" alt="Gelb/Schwarz"></a>
+        		<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        			<span aria-hidden="true">&times;</span>
+        		</button>
+      		</div>
+    		<div class="modal-body bg-white">
+				<div class="row">
+					
+<div class="col-md-12 col-lg-6 col-xl-3 pt-3 hammenuitem">
+<div class="mithead"><b>neubau</b></div>
+<p class="pl-2">
+
+<div class=mit><a href="/neubau_uebersicht" >übersicht</a></div><div class=mit><a href="/liegenschaftsmanagement" >liegenschaftsmanagement</a></div><div class=mit><a href="/qualitaetssicherung" >qualitätssicherung</a></div><div class=mit><a href="/stadtentwicklungsgebiete" >neue stadtteile</a></div><div class=mit><a href="/mapneu" target="_blank">map-neubau</a></div><div class=mit><a href="/3237" >faq-neubau</a></div>
+</p>
+</div>
+
+<div class="col-md-12 col-lg-6 col-xl-3 pt-3 hammenuitem">
+<div class="mithead"><b>sanierung</b> </div>
+<p class="pl-2">
+<div class=mit><a href="/sanierung_uebersicht" >übersicht</a></div><div class=mit><a href="/110" >wohnhaussanierung</a></div><div class=mit><a href="/hauskunft" target="_blank">hauskunft</a></div><div class=mit><a href="/wieneu_blocksanierung" >wieneu - blocksanierung</a></div><div class=mit><a href="/faq-sanierung" >faq-sanierung</a></div><div class=mit><a href="/mapsan" target="_blank">map-sanierung</a></div>
+</p>
+</div>
+
+<div class="col-md-12 col-lg-6 col-xl-3 pt-3 hammenuitem">
+<div class="mithead"><b>unternehmen</b></div> 
+<p class="pl-2">
+
+<div class=mit><a href="/ueber_uns" >über uns</a></div><div class=mit><a href="/beteiligungen" >beteiligungen</a></div><div class=mit><a href="/karriere" >karriere</a></div><div class=mit><a href="/nachhaltigkeit" >nachhaltigkeit</a></div><div class=mit><a href="/compliance_hinweisgebersystem" >compliance</a></div><div class=mit><a href="/datenschutz" >datenschutz</a></div><div class=mit><a href="/barrierefreiheit" >barrierefreiheit</a></div><div class=mit><a href="/kontakt_impressum" >kontakt & impressum</a></div><div class=mit><a href="/elektronisches_siegel" >elektronisches siegel</a></div>
+</p>
+</div>
+
+<div class="col-md-12 col-lg-6 col-xl-3 pt-3 hammenuitem" >
+<div class="mithead"><b>service</b> </div>
+<p class="pl-2">
+
+<div class=mit><a href="/service" >übersicht</a></div><div class=mit><a href="/ausschreibungen_downloads" >ausschreibungen/downloads</a></div><div class=mit><a href="/news" >news/veranstaltungen</a></div><div class=mit><a href="/gesetze_links" >gesetze & links</a></div><div class=mit><a href="/newsletter" >newsletter</a></div><div class=mit><a href="/publikationen_filme" >publikationen/medien</a></div><div class=mit><a href="/english_information" >english information</a></div>
+</p>
+</div>
+				</div> <!-- end row -->
+     		</div> <!-- end modal body -->
+		</div> <!-- end modal content -->
+	</div> <!-- end modal dialog -->	
+</div> <!-- end HamModal -->
+
+<div class="stickybumper" style="width: 100%; height: 10px;">&nbsp;</div>
+<header class="stickyheader">
+
+<div class="container ">
+<div class="header ">
+<div class="logo" alt="wohnfonds.wien logo">&nbsp; </div>
+
+
+
+<!-- main menu -->
+<nav class="navbar navbar-expand-lg ">
+<div id="main-nav" class="collapse navbar-collapse d-none d-lg-block">
+<ul class="navbar-nav ml-auto">
+<!-- beginn Menu -->
+	
+<li class="nav-item dropdown"><a class="nav-link " data-toggle="dropdown" href="/detail.php?t=einstellungen"><img src="/img/element/einstellungen.svg" alt="" aria-hidden="true"> Kontrast</a>
+<ul class="dropdown-menu  dropdown-menu-right">
+<li class="nav-item einstellungen"> 
+
+<b>Kontrast Einstellung</b><br><br>
+
+<a href="/articles/wftheme/color/3077/" class="kontrast" data-color="standard" aria-label="Standard-Kontrast aktivieren"><img src="/img/element/aaa_grau-grau.svg" alt="Standard"></a> &nbsp; 
+<a href="/articles/wftheme/black/3077/" class="kontrast" data-color="blackwhite" aria-label="Kontrast Schwarz auf Weiß aktivieren"><img src="/img/element/aaa_schwarz-weiss.svg" alt="Schwarz/Weiss"></a> &nbsp; 
+<a href="/articles/wftheme/white/3077/" class="kontrast" data-color="whiteblack" aria-label="Kontrast Weiß auf Schwarz aktivieren"><img src="/img/element/aaa_weiss-schwarz.svg" alt="Weiss/Schwarz"></a> &nbsp; 
+<a href="/articles/wftheme/yellow/3077/" class="kontrast" data-color="blackyellow" aria-label="Kontrast Gelb auf Schwarz aktivieren"><img src="/img/element/aaa_gelb-schwarz.svg" alt="Gelb/Schwarz"></a>
+
+</li>
+</ul>
+</li>
+<li class="nav-item dropdown"><a class="nav-link" href="/#" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">neubau</a> 
+<ul class="dropdown-menu  dropdown-menu-right" aria-labelledby="neubauDropdown"><li class="nav-item"><a class="dropdown-item" href="/neubau_uebersicht" >übersicht</a></li><li class="nav-item"><a class="dropdown-item" href="/liegenschaftsmanagement" >liegenschaftsmanagement</a></li><li class="nav-item"><a class="dropdown-item" href="/qualitaetssicherung" >qualitätssicherung</a></li><li class="nav-item"><a class="dropdown-item" href="/stadtentwicklungsgebiete" >neue stadtteile</a></li><li class="nav-item"><a class="dropdown-item" href="/mapneu" target="_blank">map-neubau</a></li><li class="nav-item"><a class="dropdown-item" href="/3237" >faq-neubau</a></li></ul>
+</li>
+<li class="nav-item dropdown"><a class="nav-link" href="/#" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">sanierung</a>
+<ul class="dropdown-menu dropdown-menu-right" aria-labelledby="sanierungDropdown"><li class="nav-item"><a class="dropdown-item" href="/sanierung_uebersicht" >übersicht</a></li><li class="nav-item"><a class="dropdown-item" href="/110" >wohnhaussanierung</a></li><li class="nav-item"><a class="dropdown-item" href="/hauskunft" target="_blank">hauskunft</a></li><li class="nav-item"><a class="dropdown-item" href="/wieneu_blocksanierung" >wieneu - blocksanierung</a></li><li class="nav-item"><a class="dropdown-item" href="/faq-sanierung" >faq-sanierung</a></li><li class="nav-item"><a class="dropdown-item" href="/mapsan" target="_blank">map-sanierung</a></li>
+</ul>
+</li>
+<li class="nav-item dropdown"><a class="nav-link" href="#" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">unternehmen</a>
+<ul class="dropdown-menu dropdown-menu-right" aria-labelledby="unternehmenDropdown"><li class="nav-item"><a class="dropdown-item" href="/ueber_uns" >über uns</a></li><li class="nav-item"><a class="dropdown-item" href="/beteiligungen" >beteiligungen</a></li><li class="nav-item"><a class="dropdown-item" href="/karriere" >karriere</a></li><li class="nav-item"><a class="dropdown-item" href="/nachhaltigkeit" >nachhaltigkeit</a></li><li class="nav-item"><a class="dropdown-item" href="/compliance_hinweisgebersystem" >compliance</a></li><li class="nav-item"><a class="dropdown-item" href="/datenschutz" >datenschutz</a></li><li class="nav-item"><a class="dropdown-item" href="/barrierefreiheit" >barrierefreiheit</a></li><li class="nav-item"><a class="dropdown-item" href="/kontakt_impressum" >kontakt & impressum</a></li><li class="nav-item"><a class="dropdown-item" href="/elektronisches_siegel" >elektronisches siegel</a></li>
+	</ul>
+</li>
+<li class="nav-item dropdown"><a class="nav-link" href="#" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">service</a>
+	<ul class="dropdown-menu dropdown-menu-right" aria-labelledby="serviceDropdown"><li class="nav-item"><a class="dropdown-item" href="/service" >übersicht</a></li><li class="nav-item"><a class="dropdown-item" href="/ausschreibungen_downloads" >ausschreibungen/downloads</a></li><li class="nav-item"><a class="dropdown-item" href="/news" >news/veranstaltungen</a></li><li class="nav-item"><a class="dropdown-item" href="/gesetze_links" >gesetze & links</a></li><li class="nav-item"><a class="dropdown-item" href="/newsletter" >newsletter</a></li><li class="nav-item"><a class="dropdown-item" href="/publikationen_filme" >publikationen/medien</a></li><li class="nav-item"><a class="dropdown-item" href="/english_information" >english information</a></li>
+</ul>
+</li>
+<!-- end menu -->
+
+</ul>
+</div>
+</nav><!-- end main nav -->
+<!-- end main menu -->
+
+</div> <!-- end header -->
+
+
+</div> <!-- end container -->
+
+
+<div class="mainmenubox d-sm-block d-lg-none"  data-toggle="modal" data-target="#HamModal">
+<button class="hamburger hamburger--spin-r" type="button">
+<span class="hamburger-box">
+<span class="hamburger-inner"></span>
+</span>
+</button>
+</div>
+</header>
+<!-- Ende Header -->
+	
+	
+<!-- content -->
+<div class="container ">
+<div class="row ">
+<div class="col-lg-12 ">
+        
+<div class="breadcrumb">
+	<a href="/99" class="">home</a> <!-- 99/99--> &nbsp; > &nbsp; <a href="/unternehmen" class="">unternehmen</a> <!-- unternehmen/1876--> &nbsp; > &nbsp; <a href="/karriere" class="active">karriere</a> <!-- karriere/3076-->	
+</div> <!-- end breadcrumb -->
+</div> <!-- end col-lg-12 -->
+</div> <!-- ende row --> 
+</div><!-- end container -->
+    
+
+
+<div class="container searchtarget">
+<div class="row">
+
+
+<div class="wfcard  bgweiss  ganzebox col-md-12 ">
+<div class="boxtitel">karriere</div><div class="row">
+
+
+<div class="col-md-12 col-lg-6 col-xl-6"><div class="aspectbox"><div class="aspectinner"><img src="/media/Website_FOTOS/1440*960/Weihnachten 2019_Fassade Mitarbeiter_Jenny Fetz_2.jpg" title="fotografiefetz" alt="Straßenfassade Lenaugasse 10"></div></div><div class="bu">Das Team im wohnfonds_wien</div></div><!-- end col-md-12 col-lg-6 --><div class="col-md-12 col-lg-6 col-xl-6">
+<div class="boxtext ">
+<p><strong>was uns ausmacht</strong></p><p><br></p><p>Was heißt es, beim <strong>wohn</strong>fonds<span style="color: rgb(230, 0, 0);">_</span>wien zu arbeiten? Es heißt Arbeiten in einem mittelgroßen, kommunalen Unternehmen, in engagierten, inspirierten Teams – für die Zukunft der Stadt und für kommende Generationen. Wir ermöglichen durch unsere Leistungen gefördertes, klimafittes und qualitätsvolles Wohnen in lebenswerten Stadtquartieren, indem wir zum Beispiel Bauträger, Hausverwaltungen, Eigentümer*innen zu thermisch-energetische Sanierungen und alternativer Energieversorgung beraten oder indem wir die Qualitäten von geförderten Sanierungen, geförderten Neubauprojekten und gesamten Stadtquartieren sichern.</p><p><br></p><p>Wir bieten Jobs mit Sinn, denn unsere Dienstleistungen dienen den Bewohner*innen Wiens, dem Stadtbild, dem Klimaschutz, der sozialen Nachhaltigkeit und dem Ansehen der Stadt Wien als internationales Vorbild im Wohnbau. Die <a href="https://unric.org/de/17ziele/" target="_blank">Nachhaltigkeitsziele der Vereinten Nationen</a> und die <a href="https://www.wien.gv.at/spezial/smartklimacitystrategie/" target="_blank">Smart Klima City Strategie Wien</a> geben uns den Weg vor. Für die entscheidenden Jahre, die vor uns liegen, brauchen wir die besten Köpfe. Wir wollen Klimaschutz und <a href="https://viecycle.wien.gv.at/" target="_blank">Kreislaufwirtschaft</a> im <a href="https://socialhousing.wien/de/politik" target="_blank">Wiener Wohnbau</a> vorantreiben und dabei die hohe Qualität und die Leistbarkeit weiterhin sicherstellen. Gemeinsam können wir noch mehr Wirkung entfalten! Und dabei auch Spaß haben.</p></div>
+</div><!-- end col-md-12 col-xl-6 -->
+
+
+</div><!-- end row -->
+</div>
+<div class="wfcard  bgweiss  ganzebox col-md-12 ">
+<div class="boxtitel">wen wir suchen</div><div class="row">
+
+
+<div class="col-12 pad-0">
+<div class="boxtext ">
+<p>Momentan haben wir keine Stellen ausgeschrieben.</p><p><br></p><p>Sie können uns gerne eine Initiativbewerbung an <a href="mailto:bewerbung@wohnfonds.wien.at">bewerbung@wohnfonds.wien.at</a> schicken.</p></div>
+</div><!-- end col-md-12 col-xl-6 -->
+
+
+</div><!-- end row -->
+</div><div class="wfcard viertelbox    col-md-4 col-lg-4 col-xl-3">
+<div class="boxtitel">homeoffice</div>
+
+<div class="aspectbox"><div class="aspectinner"><img src="/media/Website_FOTOS/unternehmen/karriere/Homeoffice.jpg" title="" alt="Icon Haus"></div></div><div class="boxtext  "><p>Das Arbeiten in den eigenen vier Wänden ist bei uns nicht nur möglich, es wird auch im Arbeitsalltag gelebt.</p></div><!-- end boxtext -->
+</div><div class="wfcard viertelbox    col-md-4 col-lg-4 col-xl-3">
+<div class="boxtitel">mobilität</div>
+
+<div class="aspectbox"><div class="aspectinner"><img src="/media/Website_FOTOS/unternehmen/karriere/Mobilit%C3%A4t.jpg" title="" alt="icon Bahn"></div></div><div class="boxtext  "><p>Die Kosten für die Jahreskarte der Wiener Linien übernehmen wir für alle Mitarbeiter*innen gerne.</p></div><!-- end boxtext -->
+</div><div class="wfcard viertelbox    col-md-4 col-lg-4 col-xl-3">
+<div class="boxtitel">gemeinschaftsangebot</div>
+
+<div class="aspectbox"><div class="aspectinner"><img src="/media/Website_FOTOS/unternehmen/karriere/begruent.jpg" title="" alt="Icon Zweig"></div></div><div class="boxtext  "><p>Im Haupthaus stehen ein begrünter Innenhof, eine Gemeinschaftsküche und Fahrradabstellplätze zur Verfügung.</p></div><!-- end boxtext -->
+</div><div class="wfcard viertelbox  bgweiss  col-md-4 col-lg-4 col-xl-3">
+<div class="boxtitel">was wir (noch) bieten</div>
+
+<div class="boxtext bottombuttons "><p>Als moderner Arbeitgeber optimieren wir laufend unsere Benefits für die Mitarbeiter*innen. Eine gesammelte Auflistung ist über den unteren Link zu finden.</p><p><br></p><p>Interesse? Wir freuen uns über Ihre Bewerbung.</p></div><!-- end boxtext --><div class="boxbuttons"><div class="boxbutton"><a href="/media/Website%20PDF-INFO%20Downloads/unternehmen/wohnfonds_wien%20ein%20attraktiver%20Arbeitgeber.pdf"  target="_blank" >Unsere Benefits <img class="pfeil_links" src="/img/element/pdf.svg"></a> </div></div>
+</div>
+
+</div><!-- end row page -->
+<div class="toplink"><a href="#top">top</a></div>
+</div><!-- end container legacywrapper -->
+
+
+<!-- end content -->	
+
+<footer>
+<div class="container">
+<div class="row">
+
+<div class="col-md-4 mb-5">
+<form id="suche">
+<label><img src="/img/element/lupe.svg"> suche_</label>
+<input type="text" id="suchtext" name="suchtext"> &nbsp; 
+<button type="submit" id="suchego"><img src="/img/element/pfeil_links.svg"></button> 
+</form>
+</div><!-- end col-md-5 -->
+
+<div class="col-md-2 mb-3">
+
+<a href="https://www.youtube.com/channel/UCeR4iQJ8E8ayhrB2pAO8hpg" target="_blank"><img src="/img/yt_footerlogo.png" height="20"></a><br><br>
+<a href="https://www.linkedin.com/company/80675926/" target="_blank"><img src="/img/LinkedIn-CMYK-White-L.svg" height="20"></a><br>
+
+</div><!-- end col-md-3 -->
+
+
+<div class="col-md-3 mb-3">
+wohnfonds_wien<br>
+lenaugasse 10<br>
+1082 wien<br>
+<a href="tel:+4314035919">+43 (0)1 403 59 19-0</a><br>
+<a href="mailto:office@wohnfonds.wien.at">office@wohnfonds.wien.at</a><br>
+</div><!-- end col-md-3 -->
+
+<div class="col-md-3">
+<b><a href="/compliance">compliance / hinweisgebersystem</a></b><br>
+<a href="/datenschutz">datenschutz</a><br>
+<a href="/barrierefreiheit">barrierefreiheit</a><br>
+<a href="/elektronisches_siegel">elektronisches siegel</a><br>
+<a href="/kontakt_impressum">kontakt & impressum</a><br>
+</div><!-- end col-md-3 -->
+
+
+</div><!-- end row -->
+</div><!-- end container -->
+</footer>
+
+
+<div id="VideoModal" class=" modal fade " tabindex="-1" role="document"
+     aria-labelledby="Video" aria-hidden="true">
+<div class="modal-dialog  " >
+<div class="modal-content videocontent" style="width: 800px; max-width: 100%">
+
+</div>
+</div>
+</div><!-- end VideoModal -->
+
+<!-- wofo banner -->
+ <!-- end wofobanner -->
+ 
+<script>
+$( document ).ready(function() {
+$('.article a, .boxtext a').each(function( e ) {
+	var link = $(this).attr('href');
+	// console.log('link:'+link);
+	if(link.indexOf('.pdf') !== -1) $(this).addClass('pdflink');
+	if(link.indexOf('.xls') !== -1) $(this).addClass('xlslink');
+	if(link.indexOf('.zip') !== -1) $(this).addClass('ziplink');
+});
+
+$('.boxtext a').each(function( e ) {
+	//$("a[href^='http://']").attr('target', '_blank');
+	//$("a[href^='https://']").attr('target', '_blank');
+	$(this).attr('target', '_blank');
+});
+
+
+}); // end domready
+</script>
+<!-- footer Scripts -->
+<script src="/js/jquery-ui.min.js"></script>
+<script src="/js/waypoints.min.js"></script>
+<script src="/js/common.js?=4.0.16"></script>
+
+
+
+</body>
+</html>
+
