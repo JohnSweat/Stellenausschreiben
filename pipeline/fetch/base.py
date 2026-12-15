@@ -131,6 +131,9 @@ class RecordGroup:
             except Exception as e:
                 failed.append(f"{p.name}: Skriptfehler {e!r}")
                 final += [dict(j, _frozen=True) for j in mine]
+        dup = sorted({x["id"] for x in final if sum(1 for y in final if y["id"] == x["id"]) > 1})
+        if dup:  # würde finalize scheitern lassen -> lieber nur diese Gruppe überspringen
+            raise SourceError(f"doppelte ids nach dem Abgleich: {dup[:10]} – nichts geändert")
         if not final and not old:
             return "\n".join(msgs + ["keine offenen Stellen"])
         f = ctx.write(f"{_fname(self.src)}.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in final) + "\n")
@@ -155,33 +158,42 @@ def _of(src, j, tr):
 
 
 def merge(old, new, keep_fields, update_fields):
-    """Neue Datensätze mit bekannten abgleichen. Treffer über id, sonst Link, sonst normalisierten Titel, sonst Aktenzeichen (je eindeutig).
-    Bekannte Stellen behalten ihre (teils von Hand gepflegten) Felder und ihre id; übernommen werden nur update_fields
-    und Felder, die bisher leer waren (z. B. pd, sal). Rückgabe: (Datensätze, Kurztext der Änderungen)."""
+    """Neue Datensätze mit bekannten abgleichen. Zuerst Treffer über gleiche id; für den Rest gleicher Link, sonst gleicher
+    normalisierter Titel, sonst gleiches Aktenzeichen – jeweils nur eindeutig und nur mit bekannten Stellen, deren id nicht
+    selbst noch live ist. Bekannte Stellen behalten ihre (teils von Hand gepflegten) Felder und ihre id; übernommen werden nur
+    update_fields und Felder, die bisher leer waren (z. B. pd, sal). Rückgabe: (Datensätze, Kurztext der Änderungen)."""
     by_id = {j["id"]: j for j in old}
-    links = {}
-    for j in old:
-        links.setdefault(j.get("l"), []).append(j)
-    titles = {}
-    for j in old:
-        titles.setdefault(ntitle(j.get("t")), []).append(j)
-    refs = {}
-    for j in old:
-        for r in REF.findall((j.get("d") or "") + " " + (j.get("t") or "")):
-            refs.setdefault(r, []).append(j)
-    used, out, n_new, n_upd, n_skip = set(), [], 0, 0, 0
-    for x in new:
+    live_ids = {x["id"] for x in new}
+    pool = [j for j in old if j["id"] not in live_ids]  # Kandidaten für die Zuordnung ohne gleiche id
+
+    def index(key):
+        m = {}
+        for j in pool:
+            for k in key(j):
+                if k:
+                    m.setdefault(k, []).append(j)
+        return m
+    links = index(lambda j: [j.get("l")])
+    titles = index(lambda j: [ntitle(j.get("t"))])
+    refs = index(lambda j: REF.findall((j.get("d") or "") + " " + (j.get("t") or "")))
+    used, pairs = set(), []
+    for x in new:  # 1. gleiche id
         o = by_id.get(x["id"])
-        if o is None and x.get("l") and len(links.get(x["l"], [])) == 1:
-            o = links[x["l"]][0]
-        if o is None and len(titles.get(ntitle(x.get("t")), [])) == 1:
-            o = titles[ntitle(x["t"])][0]
-        if o is None:  # Aktenzeichen wie Europol/2026/TA/AD7/786
-            hits = {id(j): j for r in REF.findall((x.get("d") or "") + " " + (x.get("t") or "")) for j in refs.get(r, [])}
-            if len(hits) == 1:
-                o = next(iter(hits.values()))
-        if o is not None and o["id"] in used:
-            o = None
+        if o is not None:
+            used.add(o["id"])
+        pairs.append([x, o])
+    for pr in pairs:  # 2. Link, Titel, Aktenzeichen
+        x = pr[0]
+        if pr[1] is not None:
+            continue
+        for cands in (links.get(x.get("l")) or [], titles.get(ntitle(x.get("t"))) or [],
+                      list({id(j): j for r in REF.findall((x.get("d") or "") + " " + (x.get("t") or "")) for j in refs.get(r, [])}.values())):
+            free = [j for j in cands if j["id"] not in used]
+            if len(cands) == 1 and free:
+                pr[1] = free[0]; used.add(free[0]["id"])
+                break
+    out, n_new, n_upd, n_skip = [], 0, 0, 0
+    for x, o in pairs:
         if o is None:
             if x.pop("_neu_ausfiltern", False):  # passt nicht zum Filter der Quelle: neue Stelle nicht aufnehmen
                 n_skip += 1
@@ -189,12 +201,11 @@ def merge(old, new, keep_fields, update_fields):
             out.append(x); n_new += 1
             continue
         x.pop("_neu_ausfiltern", None)  # bekannte Stelle bleibt, auch wenn der Filter sie heute nicht wählen würde
-        used.add(o["id"])
         y = dict(o)
         changed = False
         for f in update_fields:
             if x.get(f) and x[f] != y.get(f, ""):  # leerer neuer Wert löscht nichts (Skript hat ihn evtl. nicht gelesen)
-                y[f] = x.get(f, ""); changed = True
+                y[f] = x[f]; changed = True
         for f, v in x.items():
             if v not in ("", None, False) and not y.get(f) and f not in keep_fields:
                 y[f] = v; changed = True
