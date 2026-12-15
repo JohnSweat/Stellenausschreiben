@@ -1,0 +1,40 @@
+# Probelauf bei jeder Änderung an der Pipeline: alle Quellen abrufen, Abgleich und finalize auf Kopien der Daten.
+# Schreibt nichts zurück. Der Bericht steht in der Zusammenfassung des Laufs.
+name: Probelauf (Pipeline-Änderung)
+
+on:
+  pull_request:
+    paths: ["pipeline/**", ".github/workflows/**"]
+  push:
+    branches: ["claude/**"]
+    paths: ["pipeline/**", ".github/workflows/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('pipeline/requirements.txt') }}
+      - run: |
+          pip install -r pipeline/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Probelauf
+        run: |
+          set +e
+          python pipeline/run.py --dry-run
+          code=$?
+          cat pipeline/last_run.md >> "$GITHUB_STEP_SUMMARY"
+          cat pipeline/last_run.md
+          [ $code -eq 1 ] && exit 1 || exit 0

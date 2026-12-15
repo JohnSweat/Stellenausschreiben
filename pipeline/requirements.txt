@@ -1,0 +1,5 @@
+# Tageslauf (pipeline/run.py). Feste Versionen, damit ein Lauf heute wie morgen gleich arbeitet.
+requests==2.32.3
+beautifulsoup4==4.12.3
+lxml==5.3.0
+playwright==1.49.1
