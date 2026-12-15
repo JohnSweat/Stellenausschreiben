@@ -1,5 +1,0 @@
-# status 200
-User Agent: *
-
-Sitemap: https://www.oebfa.at/sitemap.xml
-Sitemap: https://www.oebfa.at/en/sitemap.xml

@@ -1,4 +1,0 @@
-# status 200
-User-Agent: *
-Sitemap: https://jobs.verbund.com/sitemaps/sitemap_20df7d61aca94c7dbaf3509a1cbc0671_de-at.xml
-Sitemap: https://jobs.verbund.com/sitemaps/sitemap_20df7d61aca94c7dbaf3509a1cbc0671_en-us.xml

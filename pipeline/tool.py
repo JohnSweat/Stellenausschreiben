@@ -665,7 +665,7 @@ def main(a):
         fresh = []  # wirklich neue Stellen (für rp)
         back = set()  # wieder aufgetauchte Schlüssel
         if cmd == "replace":
-            if not new: raise SystemExit("keine Zeilen – Abbruch")
+            if not new and "--allow-empty" not in a: raise SystemExit("keine Zeilen – Abbruch")  # --allow-empty: run.py, Quelle meldet selbst 0 Stellen
             d = [j for j in d if not of(src, j)]
             newkeys = {key(src, x) for x in new}
             hist.extend(to_hist(o, k, today) for k, o in old.items() if k not in newkeys)
@@ -694,7 +694,10 @@ def main(a):
                 hist = [e for e in hist if e is not h]
         cur_all = d + new
         for x in new:
-            x["ls"] = today; apply_dauer(x, today)
+            # >>> run.py: eingefrorene Datensätze (Teil-Quelle gesperrt oder gescheitert) behalten ihr altes ls
+            if not x.pop("_frozen", False): x["ls"] = today
+            # <<< run.py
+            apply_dauer(x, today)
         nrp = 0
         for x in fresh:
             r = find_rp(x, key(src, x), cur_all, hist, today)

@@ -1,6 +1,0 @@
-# status 200
-user-agent:*
-disallow:/contao/
-disallow:/_contao/
-
-sitemap:https://www.schienencontrol.gv.at/sitemap.xml
