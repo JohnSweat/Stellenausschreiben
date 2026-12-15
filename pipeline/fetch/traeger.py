@@ -42,12 +42,10 @@ def _sf(ctx, base, query, pre, **fields):
     fixed = set(fields)
     out = []
     for x in successfactors(ctx.http, base, query):
-        if INITIATIV.search(x["t"]):
-            continue
         r = rec(id=f"{pre}-{x['id']}", t=x["t"], l=x["l"], **dict(fields, o=fields["o"] if "o" in fixed else _ort(x["o"])))
         if x.get("date") and parse_date(x["date"]):
             r["pd"] = parse_date(x["date"]).isoformat()
-        if keep and not keep(x):
+        if (keep and not keep(x)) or INITIATIV.search(x["t"]):
             r["_neu_ausfiltern"] = True
         out.append(r)
     return out
@@ -193,8 +191,6 @@ WIEN_ORT = re.compile(r"Wien|Vienna|\b1[0-2]\d0\b")
 def wwhb(ctx):
     out = []
     for x in successfactors(ctx.http, "https://jobs.hausbetreuung-wien.at", "/search/?q="):
-        if INITIATIV.search(x["t"]):
-            continue
         out.append(rec(id=f"wwhb-{x['id']}", t=x["t"], d="Wiener Wohnen Hausbetreuung", o=_ort(x["o"]) or "Wien", b="Wohnen & Immobilien",
                        g="Wiener Wohnen Hausbetreuung GmbH (Wien)", l=x["l"]))
     return out
@@ -397,7 +393,8 @@ def csb(ctx, url, pre, **fields):
             raise SourceError(f"{url}: Anzahl „N Ergebnisse“ nicht gefunden")
         total, links = int(m[1]), {}
         for _ in range(40):
-            for a in pg.query_selector_all('a[href*="/job/"]'):
+            cards = pg.query_selector_all('[class*="jobCard"] a[href*="/job/"], [class*="JobsList"] a[href*="/job/"]')
+            for a in cards or pg.query_selector_all('a[href*="/job/"]'):
                 h = a.get_attribute("href").split("?")[0]
                 t = clean(a.inner_text())
                 if t and h not in links:
@@ -414,11 +411,12 @@ def csb(ctx, url, pre, **fields):
         raise SourceError(f"{url}: {len(links)} Stellen gelesen, Seite meldet {total}")
     out = []
     for h, (t, card) in links.items():
-        if INITIATIV.search(t):
-            continue
         jid = re.search(r"/(\d+)-[a-z]{2}_[A-Z]{2}", h)
         lines = [clean(l) for l in card.split("\n") if clean(l) and clean(l) != t]
-        out.append(rec(id=f"{pre}-{jid[1] if jid else slug(h)}", t=t, o=lines[0] if lines else "", l=urllib.parse.urljoin(url, h), **fields))
+        r = rec(id=f"{pre}-{jid[1] if jid else slug(h)}", t=t, o=lines[0] if lines else "", l=urllib.parse.urljoin(url, h), **fields)
+        if INITIATIV.search(t):
+            r["_neu_ausfiltern"] = True
+        out.append(r)
     return out
 
 
@@ -430,7 +428,10 @@ def orf(ctx):
     return csb(ctx, "https://jobs.orf.at/search/?q=&searchResultView=LIST", "orf", d="ORF", g="ORF")
 
 
-POST_HILF = re.compile(r"Zusteller|Sortier|Lager|Filialmitarbeiter|Logistik|Fahrer|Kommissionier|Verlad|Paket", re.I)
+# Post: reine Zustell-, Sortier-, Lager- und Filial-Hilfsjobs nicht neu aufnehmen (RUNBOOK 11b.4)
+POST_HILF = re.compile(r"Zusteller|Zustellverst|Sortier|Lager|Logistik|Fahrer|Lenker|Kommissionier|Verlad|Paket|Filiale|Filialleit|Hilfsdienst|"
+                       r"Verkaufsberater|Verkaufsexpert|Springer|Housekeeping|Standortleiter|Briefzentrum|Verteilung|Samstag", re.I)
+POST_KEEP = re.compile(r"Architekt|Engineer|Entwickler|Developer|IT-|Controller|Finanz|Recht|Compliance|Risk|Revision|Lehrling|Lehre\b", re.I)
 
 
 def post(ctx):
@@ -438,7 +439,7 @@ def post(ctx):
     for r in _sf(ctx, "https://karriere.post.at", "/search/?q=", "post", d="Österreichische Post AG", g="Österreichische Post AG"):
         if "bank99" in r["t"]:
             r["d"] = r["g"] = "bank99"
-        if POST_HILF.search(r["t"]):
+        if POST_HILF.search(r["t"]) and not POST_KEEP.search(r["t"]):
             r["_neu_ausfiltern"] = True
         out.append(r)
     return out
@@ -452,8 +453,6 @@ def akwien(ctx):
 def pva(ctx):
     out = []
     for nr, t, txt, l in umantis(ctx, "https://karriere.pv.at/Jobs/All"):
-        if INITIATIV.search(t):
-            continue
         out.append(rec(id=f"pva-{nr}", t=t, d="PVA – Pensionsversicherung", o=txt.split("\n")[0], g="PVA – Pensionsversicherung",
                        l=f"https://karriere.pv.at/Vacancies/{nr}/Description/1",
                        u="befristet" if re.search(r"Befristung: Befristet", txt) else "", bef=bool(re.search(r"Befristung: Befristet", txt))))
@@ -463,8 +462,6 @@ def pva(ctx):
 def auva(ctx):
     out = []
     for nr, t, txt, l in umantis(ctx, "https://recruitingapp-5637.de.umantis.com/Jobs/All"):
-        if INITIATIV.search(t):
-            continue
         r = rec(id=f"auva-{nr}", t=t, d="AUVA", o="Österreich", g="AUVA", l=f"https://recruitingapp-5637.de.umantis.com/Vacancies/{nr}/Description/1",
                 bef=bool(re.search(r"Befristung: Befristet", txt)))
         m = re.search(r"Online seit:\s*([\d.]+)", txt)
@@ -544,8 +541,6 @@ def oegk(ctx):
     for j in root.findall("job"):
         g = lambda k: clean(j.findtext(k) or "")
         t = g("Jobtitel")
-        if INITIATIV.search(t):
-            continue
         ct = g("ContractType")
         r = rec(id=f"oegk-{g('StellenID')}", t=t, d="ÖGK", o=g("PlaceOfWork"), m=", ".join(v for v in [g("Employment"), ct] if v), b=g("AreaOfActivity"),
                 s=g("StartingDate"), bef=ct.lower() == "befristet", g="ÖGK", l=g("PublicationURL"))

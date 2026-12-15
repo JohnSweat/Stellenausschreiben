@@ -14,7 +14,8 @@ from typing import Callable
 
 from .common import SourceError
 
-MIN_RATIO = 0.85  # wie prune: weniger als 85 % der bekannten Stellen -> Liste vermutlich unvollständig
+MIN_RATIO = 0.85
+REF = re.compile(r"\b[A-Za-z]+/\d{4}/[A-Za-z0-9]+(?:/[A-Za-z0-9]+)*")  # wie prune: weniger als 85 % der bekannten Stellen -> Liste vermutlich unvollständig
 
 
 def ntitle(t):
@@ -154,7 +155,7 @@ def _of(src, j, tr):
 
 
 def merge(old, new, keep_fields, update_fields):
-    """Neue Datensätze mit bekannten abgleichen. Treffer über id, sonst Link, sonst normalisierten Titel (eindeutig).
+    """Neue Datensätze mit bekannten abgleichen. Treffer über id, sonst Link, sonst normalisierten Titel, sonst Aktenzeichen (je eindeutig).
     Bekannte Stellen behalten ihre (teils von Hand gepflegten) Felder und ihre id; übernommen werden nur update_fields
     und Felder, die bisher leer waren (z. B. pd, sal). Rückgabe: (Datensätze, Kurztext der Änderungen)."""
     by_id = {j["id"]: j for j in old}
@@ -164,6 +165,10 @@ def merge(old, new, keep_fields, update_fields):
     titles = {}
     for j in old:
         titles.setdefault(ntitle(j.get("t")), []).append(j)
+    refs = {}
+    for j in old:
+        for r in REF.findall((j.get("d") or "") + " " + (j.get("t") or "")):
+            refs.setdefault(r, []).append(j)
     used, out, n_new, n_upd, n_skip = set(), [], 0, 0, 0
     for x in new:
         o = by_id.get(x["id"])
@@ -171,6 +176,10 @@ def merge(old, new, keep_fields, update_fields):
             o = links[x["l"]][0]
         if o is None and len(titles.get(ntitle(x.get("t")), [])) == 1:
             o = titles[ntitle(x["t"])][0]
+        if o is None:  # Aktenzeichen wie Europol/2026/TA/AD7/786
+            hits = {id(j): j for r in REF.findall((x.get("d") or "") + " " + (x.get("t") or "")) for j in refs.get(r, [])}
+            if len(hits) == 1:
+                o = next(iter(hits.values()))
         if o is not None and o["id"] in used:
             o = None
         if o is None:

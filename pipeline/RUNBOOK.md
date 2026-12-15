@@ -4,6 +4,10 @@ Artifact-Slug: `5082cd07-ef79-4231-b807-ea112dafef20`
 Dateien im Artifact: `index.html` (Seite), `jobs.json` (alle Stellen), `pipeline/tool.py`, `pipeline/RUNBOOK.md`, `pipeline/history.json` (weggefallene Stellen der letzten 180 Tage).
 Sprache aller Meldungen an den Nutzer: Deutsch.
 
+> **Seit 15.12.2026 läuft der Tageslauf automatisch und ohne KI** im privaten Repository `JohnSweat/Stellenausschreiben` (GitHub Actions).
+> Die Abschnitte 0–11 beschreiben den bisherigen Ablauf von Hand im Browser. Sie gelten weiter als Referenz:
+> Die Skripte in `pipeline/fetch/` setzen genau diese Schritte um. Abschnitt 12 beschreibt die Automatik.
+
 ## Grundsätze
 - `jobs.json` ist die einzige Datenquelle. Jede Quelle wird per **Diff** aktualisiert: aktuelle Liste (Schlüssel + Frist) holen → `tool.py diff` → Details nur für neue Stellen holen → `tool.py prune` + `tool.py add` → `tool.py update` (übernimmt geänderte Fristen, z. B. Fristverlängerungen, in bestehende Datensätze).
 - Listen-Dateien (`cur_*.tsv`): je Zeile `Schlüssel<TAB>Frist[<TAB>Titel[<TAB>Ort]]`; die erste Zeile `#total<TAB>N` ist die von der Quelle gemeldete Gesamtzahl (Bund, Wien, EU). `diff`, `prune` und `update` lesen dieselbe Datei (das alte Format „Schlüssel mit Komma getrennt“ geht für diff weiterhin).
@@ -202,4 +206,59 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 - `sal` (optional, z. B. `€ 6.004,70 · RIVIT 3`, `€ 4.672,30` oder `€ 56.854,00 /Jahr`): kann beim Bund direkt als 13./14. Feld (`x.Payment`, `x.Rating`) im Detail-Snippet übergeben oder per `python3 tool.py setsal SRC datei.tsv [--force]` nachgetragen werden. In `index.html` normalisiert `parseSalNum` Jahresgehälter (`/Jahr`) durch Division durch 14 für den direkten Sortiervergleich mit Monatsgehältern.
 - `tool.py finalize` schreibt neben `jobs.json` automatisch `jobs-data.js` (`window.__JOBS__` + `window.__HIST__`) für lokalen `file://`-Doppelklick ohne CORS-Fehler.
 <!-- <<< AGY -->
+
+## 12 Automatischer Tageslauf (GitHub Actions, ohne KI)
+
+### Ablauf
+- Workflow `.github/workflows/tageslauf.yml`: Mo–Fr 12:43 und 19:43 Wiener Zeit (zwei Cron-Zeilen für Winter-/Sommerzeit; GitHub startet geplante Läufe nur auf dem Standard-Branch `main` und oft einige Minuten später).
+  Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf).
+- `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
+  (diff → Details nur für neue Stellen → prune → add → update, bzw. replace), danach `finalize`.
+- Der Workflow schreibt `jobs.json`, `jobs-data.js`, `index.html`, `pipeline/history.json`, `pipeline/excluded.json` und den Bericht `pipeline/last_run.md` als Commit zurück.
+- Ansehen: Repository holen (`git pull` oder ZIP herunterladen) und `index.html` per Doppelklick öffnen. `jobs-data.js` liefert die Daten für `file://`. Nichts davon ist öffentlich.
+- `.github/workflows/test.yml`: Probelauf bei jeder Änderung an `pipeline/` (Abgleich und finalize auf Kopien, kein Commit).
+
+### Sicherungen
+- Wie bisher: `prune` bricht bei < 85 % oder bei falscher Gesamtzahl (Bund, Wien, EU) ab; der EU-Abruf bricht ohne gelesene Frist ab.
+- Quellen mit fertigen Datensätzen (`RecordGroup` in `pipeline/fetch/base.py`): weniger als 85 % der bekannten Stellen → Teil-Quelle wird übersprungen.
+  Eine leere Liste gilt nur, wenn die Seite selbst „keine Stellen“ belegt. Portale mit Gesamtzahl (SuccessFactors, eRecruiter, VERBUND, UN, Wien) werden gegen diese Zahl geprüft.
+- Scheitert eine Quelle oder Teil-Quelle, bleiben ihre Datensätze **unverändert** (auch `ls`), die anderen Quellen laufen weiter.
+  Der Lauf speichert den Rest, endet aber mit Fehler (Exit-Code 2) und schreibt in das Issue „Tageslauf: Quellen übersprungen oder Fehler“.
+  GitHub schickt dazu eine E-Mail.
+- Schlägt `finalize` fehl (Exit-Code 1), wird **nichts** gespeichert.
+
+### Abgleich bei Quellen mit fertigen Datensätzen
+- Bekannte Stellen behalten ihre gepflegten Felder (`t`, `g`, `d`, `b`, `c`, `a`, `m`, `s`, `u`, `o`, `bef`, `p`, `l`, `l2`) und ihre `id`.
+  Übernommen werden die Frist `f` (wenn die Quelle eine nennt) und Felder, die bisher leer waren (z. B. `pd`, `sal`).
+- Zuordnung neu ↔ bekannt: gleiche `id`, sonst gleicher Link, sonst gleicher normalisierter Titel, sonst gleiches Aktenzeichen (z. B. `Europol/2026/TA/AD7/786`), jeweils nur bei eindeutigem Treffer.
+- Filter (Post-Hilfsjobs, AT-Banken-Fachbereiche, BIG/WrWKS-Bereiche, Initiativbewerbungen) gelten nur für **neue** Stellen. Bekannte Stellen bleiben, solange sie online sind.
+- Neue Stellen: Gruppe `g` = Bereich laut Quelle, sonst Name des Trägers. Kategorie `c` aus dem Titel (`pipeline/fetch/cat.py`). `pd` nur, wenn die Quelle ein Datum zeigt.
+
+### robots.txt
+Geprüft am 15.12.2026 aus GitHub Actions. Alle Abrufe beachten robots.txt (`Http.allowed`), mit diesen Ausnahmen:
+| Quelle | Host | robots.txt |
+|---|---|---|
+| ESMA | esmacareers.adequasys.com | `Disallow: /` |
+| GESIBA | gesiba.pi-asp.de | `Disallow: /` |
+| ÖGK (XML-Export) | recruitingapp-5692.de.umantis.com | `Disallow: /` |
+| Wise, Scalable Capital | api.smartrecruiters.com | `Disallow: /` (nur LinkedInBot erlaubt) |
+
+**Entscheidung des Nutzers am 15.12.2026: diese Quellen trotzdem abrufen (private Nutzung).** Im Code: `check_robots=False` nur an diesen Stellen.
+Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitenabruf selbst funktioniert.
+
+### Wenn ein Lauf fehlschlägt (hier kommt KI ins Spiel, nur dann)
+1. Issue „Tageslauf: Quellen übersprungen oder Fehler“ bzw. `pipeline/last_run.md` lesen: welche Quelle, welche Meldung.
+2. Lokal testen: `pip install -r pipeline/requirements.txt && python -m playwright install chromium`, dann `python pipeline/run.py --dry-run <quelle>`.
+3. Skript in `pipeline/fetch/` anpassen, als Pull-Request einreichen. Der Workflow „Probelauf“ prüft die Änderung gegen die echten Seiten.
+4. Nach dem Merge: „Tageslauf“ von Hand starten.
+
+### Quellen und Skripte
+| Name in run.py | tool.py-Quelle | Skript | Art |
+|---|---|---|---|
+| bund, wien, eu | bund, wien, eu | `fetch/portals.py` + `fetch/js/*.js` (Snippets aus Abschnitt 1–3, unverändert; Bund-Detail zusätzlich `Payment`/`Rating` für `sal`) | Headless-Chromium |
+| ezb, eib | ecb, eib | `fetch/portals.py` + Snippets Abschnitt 4–5 | Headless-Chromium |
+| eu-extra | eu-extra | `fetch/traeger.py`: esma, europol, esm, eppo, fra | HTTP / Chromium (Europol, EPPO, FRA) |
+| fma, oenb, e-control, rtr, statistik, oebfa, schienen-control | manual:… | `fetch/aufsicht.py` | HTTP |
+| int-org, wohnen, wiener-stadtwerke, wien-holding, brz, oebb, asfinag, post, verbund, orf, sozialversicherung, ak-wien, at-banken, coinfinity | manual:… / krypto-manual | `fetch/traeger.py` | HTTP / Chromium (GESIBA, ASFINAG, ORF) |
+| ai, krypto, fintech | ai, krypto, fintech | `fetch/firms.py` (Python-Fassung von Abschnitt 8 + 11b.7, dazu SmartRecruiters) | HTTP (Job-APIs) |
 
