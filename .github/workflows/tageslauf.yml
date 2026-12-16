@@ -5,9 +5,11 @@
 name: Tageslauf
 
 on:
+  # >>> AGY [2026-12-16] Off-Peak-Minute (:17 statt :00), da GitHub Actions volle-Stunde-Crons bei Last oft verwirft
   schedule:
-    - cron: "0 7 * * *"   # MEZ (UTC+1): 8:00 Wien
-    - cron: "0 6 * * *"   # MESZ (UTC+2): 8:00 Wien
+    - cron: "17 7 * * *"   # MEZ (UTC+1): 8:17 Wien
+    - cron: "17 6 * * *"   # MESZ (UTC+2): 8:17 Wien
+  # <<< AGY
   workflow_dispatch:
     inputs:
       quellen:
@@ -37,7 +39,9 @@ jobs:
         run: |
           off=$(TZ=Europe/Vienna date +%z)
           s="${{ github.event.schedule }}"
-          if [ -n "$s" ] && { { [ "$off" = "+0100" ] && [ "$s" != "0 7 * * *" ]; } || { [ "$off" = "+0200" ] && [ "$s" != "0 6 * * *" ]; }; }; then
+          # >>> AGY [2026-12-16] Zeitzonen-Check an :17-Cron angepasst
+          if [ -n "$s" ] && { { [ "$off" = "+0100" ] && [ "$s" != "17 7 * * *" ]; } || { [ "$off" = "+0200" ] && [ "$s" != "17 6 * * *" ]; }; }; then
+          # <<< AGY
             echo "Falsche Zeile für die aktuelle Wiener Zeit ($off) – Ende."; echo "los=nein" >> "$GITHUB_OUTPUT"
           else
             echo "los=ja" >> "$GITHUB_OUTPUT"

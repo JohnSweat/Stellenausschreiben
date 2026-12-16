@@ -45,7 +45,7 @@ PRUNE_MIN = 0.85                      # prune bricht ab, wenn die neue Liste < 8
 PRUNE_TOTAL = ("bund", "wien", "eu")  # Quellen, die eine Gesamtzahl melden: Abgleich Pflicht
 UPDATE_EMPTY_F = ("bund",)            # Quellen, bei denen eine leere Frist in der Liste „ohne Frist (9999)“ bedeutet
 BASE_FS = "2026-12-11"                # Beginn der Übersicht: Datensätze ohne fs gelten als seit diesem Tag erfasst
-# >>> AGY [2026-12-14] Neue Quellen (Erst-Erfassung 2026-12-14) + Ausschluss-Filter (Pflege, Medizin, Psychologie, Lehramt, Anwalt/Recht)
+# >>> AGY [2026-12-14] Neue Quellen (Erst-Erfassung 2026-12-14, Big 4 2026-12-16) + Ausschluss-Filter (Pflege, Medizin, Psychologie, Sozialarbeit, Lehramt, Anwalt/Recht)
 BASE_FS_TR = {
     "Wohnen & Immobilien": "2026-12-13",
     "FinTech & RegTech": "2026-12-14",
@@ -62,25 +62,29 @@ BASE_FS_TR = {
     "VERBUND": "2026-12-14",
     "ORF": "2026-12-14",
     "Sozialversicherung": "2026-12-14",
+    "Big 4": "2026-12-16",
 }
 EXCL_FILE = os.environ.get("EXCLUDED", "excluded.json")
 EXCL_CATS = {"Medizin", "Pflege", "Therapie & Labor", "Bildung & Soziales"}
-# Gesundheit/Pflege/Therapie und Unterricht: immer ausgeschlossen
+EXCL_B = {"Pflege", "Zahngesundheit", "Sonstige Gesundheitsberufe"}
+# Gesundheit/Pflege/Therapie, Sozialarbeit und Unterricht: immer ausgeschlossen
 EXCL_TITLE = re.compile(
     r"Krankenpfleg|\bDGKP\b|\bFBKP\b|Pflegekraft|Pflegeassist|Pflegefach|Pflegedienst|Pflegeperson|Heimhilf|Tierpfleg|School Nurses|"
     r"Ärzt|Arzt|ärzt|Chirurg|Psycholog|Psychotherap|Ergotherap|Physiotherap|Logopäd|Diätolog|Radiolog|Orthopt|Biomedizin|Pharmaz|Gesundheitsberuf|Hebamme|Ordinationsassist|OP-Assist|Apothek|Sanitäter|Medizinstudent|"
+    r"Zahntechniker|Masseur|Medizinische\S*\s+(?:Fachkraft|Schreibkraft)|Therapieleitung|Operationsassistenz|Operationstechnische|OP-\s*und\s*Gipsassistenz|Gipsassistenz|Sterilisationsassistenz|\bAEMP\b|Famulatur|Anästhesiologie|Intensivmedizin|Arbeitsmedizin|"
+    r"Sozialarbeit|"
     r"Lehrer|Lehramt|Lehrperson|Lehrkraft|Lehrbeauftragt|Schulleit|Schulassist|Elementarpädagog|Hortpädagog|Sozialpädagog|Freizeitpädagog|Kindergartenpäd|Professur|\bLecturer\b",
     re.I,
 )
 # Anwalt/Recht (AGY-Entscheidung): Justiz-Ämter immer ausgeschlossen, juristische Stellen nur ohne Finanz-/AML-Bezug (p = 0)
 EXCL_JUSTIZ = re.compile(r"\bAnwalt\b|\bAnwält|Rechtsanwalt|Rechtsanwält|Staatsanwalt|Staatsanwält|Oberstaatsanw|Staatsanwaltschaftliche|Richter:in|Richter/|Richteramts|Rechtspfleger|\bAttorney\b|Litigation", re.I)
-EXCL_RECHT = re.compile(r"\bLawyer\b|\bCounsel\b|Jurist|Rechtsabteilung|Rechtsbüro", re.I)
+EXCL_RECHT = re.compile(r"\bLawyer\b|\bCounsel\b|Jurist|Rechtsabteilung|Rechtsbüro|\bLegal\b|\bLegislation\b|Rechtsangelegenheiten|Rechts-\s*und\s*Grundsatz|Anwaltschaft", re.I)
 EXCL_KEEP = re.compile(r"Baumpfleg|Grünanlagenpfleg|Sekretariatskraft|Arztsekretariat|Medizincontrolling|Medizintechni", re.I)
 def excl_reason(j):
-    """Grund des Ausschlusses oder "" (Pflege/Medizin/Therapie, Unterricht, Justiz, Recht ohne Finanzbezug)."""
+    """Grund des Ausschlusses oder "" (Pflege/Medizin/Therapie, Unterricht/Sozialarbeit, Justiz, Recht ohne Finanzbezug)."""
     t = j.get("t") or ""
     if EXCL_KEEP.search(t): return ""
-    if j.get("c") in EXCL_CATS or EXCL_TITLE.search(t): return "Gesundheit/Unterricht"
+    if j.get("c") in EXCL_CATS or (j.get("b") or "") in EXCL_B or EXCL_TITLE.search(t): return "Gesundheit/Unterricht"
     if EXCL_JUSTIZ.search(t): return "Justiz"
     if j.get("c") == "Recht" or EXCL_RECHT.search(t):
         if EXCL_JUSTIZ.search(j.get("g") or ""): return "Justiz"
@@ -737,6 +741,9 @@ def main(a):
         for j in d:
             for lk in ("l", "l2"):  # HTML-Entities aus Links (z. B. &amp;) entfernen
                 if j.get(lk) and "&" in j[lk]: j[lk] = html.unescape(j[lk])
+            # >>> AGY [2026-12-16] HTML-Entities auch aus Titeln entfernen (z. B. oegk-2165 &amp;)
+            if j.get("t") and "&" in j["t"]: j["t"] = html.unescape(j["t"])
+            # <<< AGY
             apply_dauer(j, a[1])
             if "p" not in j: j["p"] = calc_p(j)
             if j.get("id", "").startswith("eu-"):

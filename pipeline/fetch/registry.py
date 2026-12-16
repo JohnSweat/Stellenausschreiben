@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import json
 
-from . import aufsicht, firms, portals, traeger
+# >>> AGY [2026-12-16] Big 4 Österreich
+from . import aufsicht, big4, firms, portals, traeger
+# <<< AGY
 from .base import DiffSource, Part, RawReplace, RecordGroup
 
 
@@ -99,6 +101,14 @@ SOURCES = [
         Part("Erste Group", ("erste-",), traeger.erste),
         Part("RBI", ("rbi-",), traeger.rbi),
     ]),
+    # >>> AGY [2026-12-16] Big 4 Österreich (Deloitte, EY, KPMG, PwC)
+    RecordGroup("big4", "manual:Big 4", [
+        Part("Deloitte", ("deloitte-",), big4.deloitte),
+        Part("EY", ("ey-",), big4.ey),
+        Part("KPMG", ("kpmg-",), big4.kpmg),
+        Part("PwC", ("pwc-",), big4.pwc),
+    ]),
+    # <<< AGY
     _firms("ai", "ai"),
     _firms("krypto", "krypto"),
     _firms("fintech", "fintech"),

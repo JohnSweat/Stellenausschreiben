@@ -201,6 +201,11 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
      - SmartRecruiters (`https://api.smartrecruiters.com/v1/companies/<slug>/postings?limit=100`, `releasedDate` → `pd`): `Wise` (`Wise`), `Scalable Capital` (`ScalableGmbH`)
    - **Krypto-Firmen (Ergänzung zu Abschnitt 8)**: `Crypto.com` (Lever `crypto`), `Binance` (Lever `binance`), `Copper` (Greenhouse `copperco`).
    - **AI-Unternehmen (Ergänzung zu Abschnitt 8)**: `DeepL` (Ashby `deepl`), `ElevenLabs` (Ashby `elevenlabs`), `Synthesia` (Ashby `synthesia`), `Scale AI` (Greenhouse `scaleai`), `Harvey AI` (Ashby `harvey`), `Black Forest Labs` (Ashby `black-forest-labs`), `Wayve` (Ashby `wayve`).
+8. **Big 4 Österreich (`big4` / `manual:Big 4`, Erst-Erfassung 2026-12-16, Skript `fetch/big4.py`)**:
+   - **Deloitte Österreich** (`deloitte-<id>`): SmartRecruiters-API `https://api.smartrecruiters.com/v1/companies/DeloitteAT/postings?limit=100&offset=…` (`check_robots=False` wie Wise/Scalable Capital; `releasedDate` → `pd`, `remote`/`hybrid` → `m`, Abteilung → `b`).
+   - **EY Österreich** (`ey-<id>`): SAP SuccessFactors `https://careers.ey.com/ey/search/?q=&optionsFacetsDD_country=AT` (HTTP, Initiativbewerbungen ausgefiltert).
+   - **KPMG Österreich** (`kpmg-<id>`): SAP SuccessFactors CSB `https://bewerbung.kpmg.at/go/Alle-Stellen/9402055/?pageNumber=N&sortBy=date` (Headless-Chromium, strukturierte Antwort von `/services/recruiting/v1/jobs`, Initiativbewerbungen ausgefiltert).
+   - **PwC Österreich** (`pwc-<jobreqid>`): `https://www.pwc.at/de/karriere/jobsuche/suchergebnisse.html` (HTTP, eingebettetes `var jsondata = [...]`, `date` → `pd`, Link `stellenbeschreibung.html?wdjobreqid=…`).
 
 ### 11c Optionales Gehalts-/Einstufungsfeld `sal` & `jobs-data.js`
 - `sal` (optional, z. B. `€ 6.004,70 · RIVIT 3`, `€ 4.672,30` oder `€ 56.854,00 /Jahr`): kann beim Bund direkt als 13./14. Feld (`x.Payment`, `x.Rating`) im Detail-Snippet übergeben oder per `python3 tool.py setsal SRC datei.tsv [--force]` nachgetragen werden. In `index.html` normalisiert `parseSalNum` Jahresgehälter (`/Jahr`) durch Division durch 14 für den direkten Sortiervergleich mit Monatsgehältern.
@@ -242,7 +247,9 @@ Geprüft am 15.12.2026 aus GitHub Actions. Alle Abrufe beachten robots.txt (`Htt
 | ESMA | esmacareers.adequasys.com | `Disallow: /` |
 | GESIBA | gesiba.pi-asp.de | `Disallow: /` |
 | ÖGK (XML-Export) | recruitingapp-5692.de.umantis.com | `Disallow: /` |
-| Wise, Scalable Capital | api.smartrecruiters.com | `Disallow: /` (nur LinkedInBot erlaubt) |
+<!-- >>> AGY [2026-12-16] Big 4: Deloitte nutzt ebenfalls api.smartrecruiters.com -->
+| Wise, Scalable Capital, Deloitte | api.smartrecruiters.com | `Disallow: /` (nur LinkedInBot erlaubt) |
+<!-- <<< AGY -->
 
 **Entscheidung des Nutzers am 15.12.2026: diese Quellen trotzdem abrufen (private Nutzung).** Im Code: `check_robots=False` nur an diesen Stellen.
 Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitenabruf selbst funktioniert.
@@ -261,5 +268,8 @@ Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitena
 | eu-extra | eu-extra | `fetch/traeger.py`: esma, europol, esm, eppo, fra | HTTP / Chromium (Europol, EPPO, FRA) |
 | fma, oenb, e-control, rtr, statistik, oebfa, schienen-control | manual:… | `fetch/aufsicht.py` | HTTP |
 | int-org, wohnen, wiener-stadtwerke, wien-holding, brz, oebb, asfinag, post, verbund, orf, sozialversicherung, ak-wien, at-banken, coinfinity | manual:… / krypto-manual | `fetch/traeger.py` | HTTP / Chromium (GESIBA, ASFINAG, ORF) |
+<!-- >>> AGY [2026-12-16] Big 4 Österreich -->
+| big4 | manual:Big 4 | `fetch/big4.py`: deloitte, ey, kpmg, pwc | HTTP / Chromium (KPMG) |
+<!-- <<< AGY -->
 | ai, krypto, fintech | ai, krypto, fintech | `fetch/firms.py` (Python-Fassung von Abschnitt 8 + 11b.7, dazu SmartRecruiters) | HTTP (Job-APIs) |
 
