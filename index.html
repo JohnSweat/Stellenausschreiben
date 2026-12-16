@@ -206,11 +206,12 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .ctl-wrap{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--sh-sm);display:grid;gap:10px}
 .ctl-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .ctl-row.ctl-main{grid-template-columns:minmax(220px,1.45fr) repeat(4,minmax(130px,1fr))}
+.ctl-row.ctl-main.no-loc{grid-template-columns:repeat(4,minmax(130px,1fr))}
 .ctl-more{padding-top:10px;border-top:1px dashed var(--rule)}
 .ctl-more[hidden]{display:none}
 .ctl-more-tog{display:none}
 .ctl-wrap label,.loc-field{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--mut);align-content:start}
-.ctl-wrap label[hidden]{display:none}
+.ctl-wrap label[hidden],.loc-field[hidden]{display:none}
 .ctl-wrap select{min-height:40px;border:1px solid var(--rule);border-radius:var(--r-sm);padding:6px 10px;background:var(--bg);font-size:14.5px;color:var(--ink)}
 .ctl-wrap select:focus{border-color:var(--ink);outline:none}
 
@@ -230,6 +231,7 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .loc-pop{position:absolute;left:0;top:calc(100% + 6px);z-index:35;width:min(410px,90vw);max-height:440px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--r-md);box-shadow:var(--sh-md);overflow:hidden}
 .loc-pop[hidden]{display:none}
 .loc-q{padding:8px 10px;border-bottom:1px solid var(--rule);background:var(--bg);flex-shrink:0}
+.loc-q[hidden]{display:none}
 .loc-q input{width:100%;min-height:36px;border:1px solid var(--rule);border-radius:var(--r-sm);padding:6px 10px;background:var(--surface);font-size:14px;color:var(--ink)}
 .loc-q input:focus{border-color:var(--ink);outline:none}
 .loc-tree{overflow-y:auto;padding:6px;display:grid;gap:2px;-webkit-overflow-scrolling:touch}
@@ -535,16 +537,16 @@ dialog.modal::backdrop{background:rgba(30,32,36,.44);backdrop-filter:blur(3px)}
       <div>
         <span class="fs-sec-lbl">Details filtern</span>
         <div class="ctl-wrap" id="ctlWrap">
-          <div class="ctl-row ctl-main">
+          <div class="ctl-row ctl-main" id="ctlMain">
             <div class="loc-field" id="locField">
-              <span>Standort</span>
+              <span id="locFieldLbl">Standort</span>
               <div class="loc-wrap" id="locWrap">
                 <div class="loc-trig">
                   <button type="button" class="loc-btn" id="locBtn" aria-expanded="false" aria-controls="locPop"><span class="loc-btn-txt" id="locBtnTxt">Alle Standorte</span><span class="loc-chev" aria-hidden="true">▾</span></button>
                   <button type="button" class="loc-clr" id="locClr" aria-label="Standortfilter entfernen" hidden>×</button>
                 </div>
                 <div class="loc-pop" id="locPop" hidden>
-                  <div class="loc-q"><input type="search" id="locSearch" aria-label="Standort suchen" placeholder="Land, Bundesland oder Ort suchen (z. B. Wien, Niederösterreich, Graz) …" autocomplete="off"></div>
+                  <div class="loc-q" id="locQWrap"><input type="search" id="locSearch" aria-label="Standort suchen" placeholder="Land, Bundesland oder Ort suchen (z. B. Wien, Niederösterreich, Graz) …" autocomplete="off"></div>
                   <div class="loc-tree" id="locTree" role="listbox" aria-label="Standorte"></div>
                 </div>
               </div>
@@ -848,9 +850,10 @@ const AT_TR=new Set(["Bund","BRZ","FMA","OeNB","E-Control","RTR","Statistik Aust
 // <<< AGY
 const CM=[["Österreich",/österreich|austria|\bwien\b|vienna|graz|linz|salzburg|innsbruck/i],["Remote",/remote|\bemea\b|\beurope\b/i],["Belgien",/belgien|belgium|brüssel|brussels/i],["Dänemark",/dänemark|denmark|kopenhagen|copenhagen/i],["Deutschland",/deutschland|germany|frankfurt|berlin|münchen|munich|hamburg/i],["Estland",/estland|estonia|tallinn/i],["Frankreich",/frankreich|france|paris|marseille|lyon/i],["Griechenland",/griechenland|greece|athen|thessaloniki/i],["Irland",/irland|ireland|dublin|grange/i],["Italien",/italien|italy|ispra|mailand|milan|parma|rom\b/i],["Luxemburg",/luxemburg|luxembourg/i],["Malta",/malta|valletta|sliema/i],["Niederlande",/niederlande|netherlands|amsterdam|den haag|hague|petten/i],["Polen",/polen|poland|warschau|warsaw|krakau|krakow/i],["Portugal",/portugal|lissabon|lisbon/i],["Rumänien",/rumänien|romania|bukarest|bucharest/i],["Schweden",/schweden|sweden|stockholm/i],["Schweiz",/schweiz|switzerland|zürich|zurich|zug\b|genf|geneva/i],["Serbien",/serbien|serbia|belgrad|belgrade/i],["Slowakei",/slowakei|slovakia|bratislava/i],["Slowenien",/slowenien|slovenia|ljubljana/i],["Spanien",/spanien|spain|madrid|barcelona|sevilla|seville/i],["Tschechien",/tschechien|czech|prag\b|prague/i],["Ukraine",/ukraine|kiew|kyiv/i],["Ungarn",/ungarn|hungary|budapest/i],["Vereinigtes Königreich",/\buk\b|united kingdom|england|london|edinburgh/i],["Zypern",/zypern|cyprus/i]];
 const countries=j=>AT_TR.has(j.tr)?["Österreich"]:CM.filter(([,re])=>re.test(j.o||"")).map(([n])=>n);
-// >>> AGY [2026-12-16] Aufklappbarer & durchsuchbarer Standort-Filter (Land -> Bundesland -> Ort)
+// >>> AGY [2026-12-16] Intelligenter Standort-Filter: kreuzgefiltert mit aktiven Filtern, blendet nicht filterbare Ebenen/Optionen aus
 function buildLocStats(){
-  const P=pool();
+  const P=listWithoutLoc();
+  const total=P.length;
   const cc=new Map(),atRegC=new Map(),atCityC=new Map(),frCityC=new Map();
   P.forEach(j=>{
     j.cs.forEach(c=>cc.set(c,(cc.get(c)||0)+1));
@@ -864,79 +867,181 @@ function buildLocStats(){
       const m=frCityC.get(c);m.set(city,(m.get(city)||0)+1);
     });
   });
-  return {P,cc,atRegC,atCityC,frCityC};
-}
-function drawLocTree(stats){
-  const {P,cc,atRegC,atCityC,frCityC}=stats||buildLocStats();
-  const q=locQuery.trim().toLowerCase();
   const rest=[...cc.keys()].filter(c=>c!=="Österreich"&&c!=="Remote").sort((a,b)=>a.localeCompare(b,"de"));
   const cOrder=["Österreich","Remote",...rest].filter(c=>cc.has(c));
   const atBlOrder=[...AT_BL.map(([n])=>n),AT_MULTI_LBL].filter(r=>atRegC.has(r));
-  const onlyAT=cOrder.length===1&&cOrder[0]==="Österreich";
+  const singleCountry=cOrder.length===1&&cc.get(cOrder[0])===total?cOrder[0]:"";
+  const narrowCitiesForBl=bl=>{
+    const blCnt=atRegC.get(bl)||0;
+    const cm=atCityC.get(bl);
+    if(!cm)return [];
+    return [...cm.entries()].filter(([,n])=>n>0&&n<blCnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"de"));
+  };
+  const singleCityHintForBl=bl=>{
+    const blCnt=atRegC.get(bl)||0;
+    const cm=atCityC.get(bl);
+    if(!cm||cm.size!==1)return "";
+    const [[city,n]]=[...cm.entries()];
+    return n===blCnt&&city!==bl&&!city.startsWith(bl)?city:"";
+  };
+  const narrowCitiesForCountry=c=>{
+    const cCnt=cc.get(c)||0;
+    const cm=frCityC.get(c);
+    if(!cm)return [];
+    return [...cm.entries()].filter(([,n])=>n>0&&n<cCnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"de"));
+  };
+  const singleCityHintForCountry=c=>{
+    const cCnt=cc.get(c)||0;
+    const cm=frCityC.get(c);
+    if(!cm||cm.size!==1)return "";
+    const [[city,n]]=[...cm.entries()];
+    return n===cCnt&&city!==c?city:"";
+  };
+  const singleAtBl=singleCountry==="Österreich"&&atBlOrder.length===1&&atRegC.get(atBlOrder[0])===total?atBlOrder[0]:"";
+  const narrowAtBls=atBlOrder.filter(bl=>atRegC.get(bl)<total||narrowCitiesForBl(bl).length>0);
+  const hasNarrowCountry=cOrder.some(c=>cc.get(c)<total);
+  const hasNarrowAtBl=atBlOrder.some(bl=>atRegC.get(bl)<total);
+  const hasNarrowAtCity=atBlOrder.some(bl=>narrowCitiesForBl(bl).length>0);
+  const hasNarrowFrCity=cOrder.some(c=>narrowCitiesForCountry(c).length>0);
+  const filterable=total>1&&(hasNarrowCountry||hasNarrowAtBl||hasNarrowAtCity||hasNarrowFrCity);
+  let optCount=0;
+  if(singleAtBl){
+    optCount=narrowCitiesForBl(singleAtBl).length;
+  }else if(singleCountry==="Österreich"){
+    optCount=narrowAtBls.length+narrowAtBls.reduce((s,bl)=>s+narrowCitiesForBl(bl).length,0);
+  }else if(singleCountry){
+    optCount=narrowCitiesForCountry(singleCountry).length;
+  }else{
+    const atCnt=cc.get("Österreich")||0;
+    const atSub=atBlOrder.filter(bl=>atRegC.get(bl)<atCnt||narrowCitiesForBl(bl).length>0);
+    optCount=cOrder.length+(atSub.length?atSub.length:0)+cOrder.reduce((s,c)=>s+narrowCitiesForCountry(c).length,0);
+  }
+  return {P,total,cc,atRegC,atCityC,frCityC,cOrder,atBlOrder,narrowAtBls,singleCountry,singleAtBl,filterable,optCount,narrowCitiesForBl,singleCityHintForBl,narrowCitiesForCountry,singleCityHintForCountry};
+}
+function drawLocTree(stats){
+  const st=stats||buildLocStats();
+  const {P,total,cc,atRegC,cOrder,atBlOrder,narrowAtBls,singleCountry,singleAtBl,optCount,narrowCitiesForBl,singleCityHintForBl,narrowCitiesForCountry,singleCityHintForCountry}=st;
+  const q=locQuery.trim().toLowerCase();
+  const qWrap=$("locQWrap");
+  if(qWrap)qWrap.hidden=!q&&optCount<6;
   const html=[];
+  const renderBlRow=(bl,inSingleAt)=>{
+    const blCnt=atRegC.get(bl)||0;
+    const sel=S.land==="Österreich"&&S.reg===bl&&!S.ort;
+    const cities=narrowCitiesForBl(bl);
+    const hint=!cities.length?singleCityHintForBl(bl):"";
+    const showCities=S.land==="Österreich"&&S.reg===bl&&cities.length>0;
+    const lbl=hint?`${esc(bl)}<small>${esc(hint)}</small>`:esc(bl);
+    const rowHtml=`<div class="loc-row"><button type="button" class="loc-pick" data-loc-reg="Österreich||${esc(bl)}" data-has-cities="${cities.length>0?1:0}" aria-selected="${sel}"><span>${lbl}</span><b>${blCnt}</b></button></div>`;
+    if(!showCities)return rowHtml;
+    const pills=`<div class="loc-cities"><button type="button" class="loc-city" data-loc-reg="Österreich||${esc(bl)}" data-loc-close="1" aria-selected="${!S.ort}">Alle in ${esc(bl)}</button>${cities.map(([city,n])=>`<button type="button" class="loc-city" data-loc-ort="Österreich||${esc(bl)}||${esc(city)}" aria-selected="${S.ort===city}">${esc(city)} <b>${n}</b></button>`).join("")}</div>`;
+    return rowHtml+pills;
+  };
   if(q){
-    for(const c of cOrder){
-      if(c.toLowerCase().includes(q))html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-land="${esc(c)}" data-loc-close="1" aria-selected="${S.land===c&&!S.reg&&!S.ort}"><span>${esc(c)}</span><b>${cc.get(c)}</b></button></div>`);
+    const hitCounts=new Set();
+    if(!singleCountry){
+      for(const c of cOrder){
+        const n=cc.get(c);
+        if(n<total&&c.toLowerCase().includes(q)){
+          hitCounts.add(n);
+          html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-land="${esc(c)}" data-loc-close="1" aria-selected="${S.land===c&&!S.reg&&!S.ort}"><span>${esc(c)}</span><b>${n}</b></button></div>`);
+        }
+      }
     }
     for(const bl of atBlOrder){
-      if(bl.toLowerCase().includes(q))html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-reg="Österreich||${esc(bl)}" data-loc-close="1" aria-selected="${S.land==="Österreich"&&S.reg===bl&&!S.ort}"><span>${esc(bl)}<small>Österreich</small></span><b>${atRegC.get(bl)}</b></button></div>`);
-      const cm=atCityC.get(bl);
-      if(cm){
-        for(const [city,n] of [...cm.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"de"))){
-          if(city.toLowerCase().includes(q))html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-ort="Österreich||${esc(bl)}||${esc(city)}" aria-selected="${S.ort===city&&S.reg===bl}"><span>${esc(city)}<small>${esc(bl)}</small></span><b>${n}</b></button></div>`);
+      const blCnt=atRegC.get(bl);
+      if(blCnt<total&&bl.toLowerCase().includes(q)){
+        hitCounts.add(blCnt);
+        html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-reg="Österreich||${esc(bl)}" data-loc-close="1" aria-selected="${S.land==="Österreich"&&S.reg===bl&&!S.ort}"><span>${esc(bl)}${singleCountry?"":"<small>Österreich</small>"}</span><b>${blCnt}</b></button></div>`);
+      }
+      for(const [city,n] of narrowCitiesForBl(bl)){
+        if(n<total&&city.toLowerCase().includes(q)){
+          hitCounts.add(n);
+          html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-ort="Österreich||${esc(bl)}||${esc(city)}" aria-selected="${S.ort===city&&S.reg===bl}"><span>${esc(city)}<small>${esc(bl)}</small></span><b>${n}</b></button></div>`);
         }
       }
     }
     for(const c of cOrder){
-      const cm=frCityC.get(c);
-      if(cm){
-        for(const [city,n] of [...cm.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"de"))){
-          if(city.toLowerCase().includes(q))html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-reg="${esc(c)}||${esc(city)}" data-loc-close="1" aria-selected="${S.land===c&&S.reg===city}"><span>${esc(city)}<small>${esc(c)}</small></span><b>${n}</b></button></div>`);
+      for(const [city,n] of narrowCitiesForCountry(c)){
+        if(n<total&&city.toLowerCase().includes(q)){
+          hitCounts.add(n);
+          html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-reg="${esc(c)}||${esc(city)}" data-loc-close="1" aria-selected="${S.land===c&&S.reg===city}"><span>${esc(city)}${singleCountry?"":`<small>${esc(c)}</small>`}</span><b>${n}</b></button></div>`);
         }
       }
     }
     const rawCnt=P.filter(j=>j.locHay.includes(q)).length;
-    if(rawCnt>0)html.push(`<div class="loc-row"><button type="button" class="loc-pick loc-custom" data-loc-ort="||||${esc(locQuery.trim())}" aria-selected="${S.ort.toLowerCase()===q&&!S.land&&!S.reg}"><span>Ort enthält „${esc(locQuery.trim())}“</span><b>${rawCnt}</b></button></div>`);
-    $("locTree").innerHTML=html.length?html.join(""):`<div class="loc-empty">Kein Standort für „${esc(locQuery.trim())}“ im aktuellen Bestand.</div>`;
+    if(rawCnt>0&&rawCnt<total&&(!html.length||!hitCounts.has(rawCnt))){
+      html.push(`<div class="loc-row"><button type="button" class="loc-pick loc-custom" data-loc-ort="||||${esc(locQuery.trim())}" aria-selected="${S.ort.toLowerCase()===q&&!S.land&&!S.reg}"><span>Ort enthält „${esc(locQuery.trim())}“</span><b>${rawCnt}</b></button></div>`);
+    }
+    $("locTree").innerHTML=html.length?html.join(""):`<div class="loc-empty">Kein weiter filterbarer Standort für „${esc(locQuery.trim())}“.</div>`;
     return;
   }
-  html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-all="1" aria-selected="${!S.land&&!S.reg&&!S.ort}"><span>Alle Standorte</span><b>${P.length}</b></button></div>`);
+  if(singleAtBl){
+    html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-all="1" aria-selected="${!S.ort}"><span>Alle in ${esc(singleAtBl)}</span><b>${total}</b></button></div>`);
+    for(const [city,n] of narrowCitiesForBl(singleAtBl)){
+      html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-ort="Österreich||${esc(singleAtBl)}||${esc(city)}" aria-selected="${S.ort===city}"><span>${esc(city)}</span><b>${n}</b></button></div>`);
+    }
+    $("locTree").innerHTML=html.join("");
+    return;
+  }
+  if(singleCountry==="Österreich"){
+    html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-all="1" aria-selected="${!S.reg&&!S.ort}"><span>Alle Bundesländer</span><b>${total}</b></button></div>`);
+    for(const bl of narrowAtBls)html.push(renderBlRow(bl,true));
+    $("locTree").innerHTML=html.join("");
+    return;
+  }
+  if(singleCountry){
+    html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-all="1" aria-selected="${!S.reg&&!S.ort}"><span>Alle in ${esc(singleCountry)}</span><b>${total}</b></button></div>`);
+    for(const [city,n] of narrowCitiesForCountry(singleCountry)){
+      html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-reg="${esc(singleCountry)}||${esc(city)}" data-loc-close="1" aria-selected="${S.reg===city}"><span>${esc(city)}</span><b>${n}</b></button></div>`);
+    }
+    $("locTree").innerHTML=html.join("");
+    return;
+  }
+  html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-all="1" aria-selected="${!S.land&&!S.reg&&!S.ort}"><span>Alle Standorte</span><b>${total}</b></button></div>`);
   for(const c of cOrder){
+    const cCnt=cc.get(c);
     const isAT=c==="Österreich";
-    const subAT=isAT?atBlOrder:[];
-    const subFr=!isAT&&frCityC.has(c)?[...frCityC.get(c).entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"de")):[];
-    const hasSub=isAT?subAT.length>0:subFr.length>=2;
-    const isExp=hasSub&&(onlyAT||S.land===c||locExpanded.has(c));
-    html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-land="${esc(c)}" data-has-sub="${hasSub?1:0}" aria-selected="${S.land===c&&!S.reg&&!S.ort}"><span>${esc(c)}</span><b>${cc.get(c)}</b></button>${hasSub?`<button type="button" class="loc-exp" data-exp="${esc(c)}" aria-expanded="${isExp}" aria-label="${esc(c)} aufklappen">${isExp?"▾":"▸"}</button>`:""}</div>`);
+    const subAT=isAT?atBlOrder.filter(bl=>atRegC.get(bl)<cCnt||narrowCitiesForBl(bl).length>0):[];
+    const subFr=!isAT?narrowCitiesForCountry(c):[];
+    const hasSub=isAT?subAT.length>0:subFr.length>0;
+    if(cCnt>=total&&!hasSub)continue;
+    const leafHint=!hasSub?(isAT?(atBlOrder.length===1&&atRegC.get(atBlOrder[0])===cCnt?atBlOrder[0]:""):singleCityHintForCountry(c)):"";
+    const isExp=hasSub&&(S.land===c||locExpanded.has(c));
+    const cLbl=leafHint?`${esc(c)}<small>${esc(leafHint)}</small>`:esc(c);
+    html.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-land="${esc(c)}" data-has-sub="${hasSub?1:0}" aria-selected="${S.land===c&&!S.reg&&!S.ort}"><span>${cLbl}</span><b>${cCnt}</b></button>${hasSub?`<button type="button" class="loc-exp" data-exp="${esc(c)}" aria-expanded="${isExp}" aria-label="${esc(c)} aufklappen">${isExp?"▾":"▸"}</button>`:""}</div>`);
     if(isExp&&isAT){
-      const subHtml=[`<div class="loc-sub-hdr">Bundesländer in Österreich</div>`];
-      for(const bl of subAT){
-        const sel=S.land==="Österreich"&&S.reg===bl&&!S.ort;
-        const cm=atCityC.get(bl);
-        const cities=cm?[...cm.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"de")):[];
-        const showCities=S.land==="Österreich"&&S.reg===bl&&cities.length>=2;
-        subHtml.push(`<div class="loc-row"><button type="button" class="loc-pick" data-loc-reg="Österreich||${esc(bl)}" data-has-cities="${cities.length>=2?1:0}" aria-selected="${sel}"><span>${esc(bl)}</span><b>${atRegC.get(bl)}</b></button></div>`);
-        if(showCities){
-          subHtml.push(`<div class="loc-cities"><button type="button" class="loc-city" data-loc-reg="Österreich||${esc(bl)}" data-loc-close="1" aria-selected="${!S.ort}">Alle in ${esc(bl)}</button>${cities.map(([city,n])=>`<button type="button" class="loc-city" data-loc-ort="Österreich||${esc(bl)}||${esc(city)}" aria-selected="${S.ort===city}">${esc(city)} <b>${n}</b></button>`).join("")}</div>`);
-        }
-      }
-      html.push(`<div class="loc-sub">${subHtml.join("")}</div>`);
-    }else if(isExp&&subFr.length>=2){
+      html.push(`<div class="loc-sub"><div class="loc-sub-hdr">Bundesländer in Österreich</div>${subAT.map(bl=>renderBlRow(bl,false)).join("")}</div>`);
+    }else if(isExp&&subFr.length>0){
       html.push(`<div class="loc-sub"><div class="loc-sub-hdr">Städte / Regionen</div>${subFr.map(([city,n])=>`<div class="loc-row"><button type="button" class="loc-pick" data-loc-reg="${esc(c)}||${esc(city)}" data-loc-close="1" aria-selected="${S.land===c&&S.reg===city}"><span>${esc(city)}</span><b>${n}</b></button></div>`).join("")}</div>`);
     }
   }
   $("locTree").innerHTML=html.join("");
 }
-function drawLoc(){
-  const stats=buildLocStats();
-  if(S.land&&!stats.cc.has(S.land)){S.land="";S.reg="";S.ort=""}
-  if(S.reg){
-    const valid=S.land==="Österreich"?stats.atRegC.has(S.reg):Boolean(stats.frCityC.get(S.land)?.has(S.reg));
-    if(!valid){S.reg="";S.ort=""}
+function drawLoc(pruneAgainstPool){
+  if(pruneAgainstPool){
+    const P0=pool();
+    const c0=new Set(),r0=new Set(),f0=new Map();
+    P0.forEach(j=>{j.cs.forEach(c=>c0.add(c));j.atRegs.forEach(r=>r0.add(r));j.frCities.forEach(({c,city})=>{if(!f0.has(c))f0.set(c,new Set());f0.get(c).add(city)})});
+    if(S.land&&!c0.has(S.land)){S.land="";S.reg="";S.ort=""}
+    if(S.reg){
+      const ok=S.land==="Österreich"?r0.has(S.reg):Boolean(f0.get(S.land)?.has(S.reg));
+      if(!ok){S.reg="";S.ort=""}
+    }
   }
-  const parts=[S.land,S.reg,S.ort].filter(Boolean);
-  const hasVal=parts.length>0;
-  $("locBtnTxt").textContent=hasVal?(parts.length===1&&S.ort?`Ort: „${S.ort}“`:parts.join(" › ")):"Alle Standorte";
+  const stats=buildLocStats();
+  const hasVal=!!(S.land||S.reg||S.ort);
+  const showField=stats.filterable||hasVal;
+  $("locField").hidden=!showField;
+  $("ctlMain").classList.toggle("no-loc",!showField);
+  if(!showField){locOpen=false;$("locPop").hidden=true;return}
+  const lbl=$("locFieldLbl");
+  if(lbl){
+    lbl.textContent=stats.singleAtBl?`Ort (${stats.singleAtBl})`:stats.singleCountry==="Österreich"?"Bundesland / Ort":stats.singleCountry?`Ort (${stats.singleCountry})`:"Standort";
+  }
+  const parts=stats.singleCountry&&S.land===stats.singleCountry&&(S.reg||S.ort)?[S.reg,S.ort].filter(Boolean):[S.land,S.reg,S.ort].filter(Boolean);
+  const defTxt=stats.singleAtBl?`Alle in ${stats.singleAtBl}`:stats.singleCountry==="Österreich"?"Alle Bundesländer":stats.singleCountry?`Alle in ${stats.singleCountry}`:"Alle Standorte";
+  $("locBtnTxt").textContent=hasVal?(parts.length===1&&S.ort&&!S.land&&!S.reg?`Ort: „${S.ort}“`:parts.join(" › ")):defTxt;
   $("locBtn").classList.toggle("has-val",hasVal);
   $("locBtn").setAttribute("aria-expanded",String(locOpen));
   $("locClr").hidden=!hasVal;
@@ -948,7 +1053,7 @@ function drawCtl(){
   $("nwl").hidden=false;
   $("nwsel").innerHTML=[...(S.tr==="Neu"?[]:[["","Alle Stellen"]]),["last",LAST?`Seit letztem Update (${fsTxt(LAST)})`:"Seit letztem Update"],["3","Letzte 3 Tage"],["7","Letzte 7 Tage"],["30","Letzte 30 Tage"]].map(([v,l])=>`<option value="${v}"${(S.nw||(S.tr==="Neu"?"last":""))===v?" selected":""}>${esc(l)}</option>`).join("");
   // >>> AGY [2026-12-16] Standort-Drilldown, Formularelemente, Such-Clear-Button, Filter-Badge & Reset-Button synchron halten
-  drawLoc();
+  drawLoc(true);
   $("q").value=S.q;$("qClr").hidden=!S.q;$("p").value=S.p;$("lvl").value=S.lvl;$("fr").value=S.fr;$("lang").value=S.lang;$("mode").value=S.mode;$("bef").value=S.bef;$("on").value=S.on;$("st").value=S.st;$("sort").value=S.sort;
   applyFiltVis();
   // <<< AGY
@@ -1144,9 +1249,13 @@ function matchQ(j,q){
   }
   return true;
 }
-function list(ignoreStatus){
-  let L=pool().filter(j=>(S.tr==="Neu"||inWin(j,S.nw))&&matchLoc(j)&&(!S.p||(j.p||0)>=+S.p)&&(!S.lvl||j.lvl===S.lvl)&&(!S.lang||j.lang===S.lang)&&(!S.mode||j.wmode===S.mode)&&(!S.sim||j.simKey===S.sim)&&(!S.g||(S.tr==="Neu"?j.tr===S.g:j.g===S.g))&&(!S.cats.size||S.cats.has(j.c))&&(!S.bef||(S.bef==="bef"?j.bef:!j.bef))&&(!S.on||onlineGt(j,+S.on))&&matchFrist(j)&&(ignoreStatus||matchStatus(j)));
+function listWithoutLoc(ignoreStatus){
+  let L=pool().filter(j=>(S.tr==="Neu"||inWin(j,S.nw))&&(!S.p||(j.p||0)>=+S.p)&&(!S.lvl||j.lvl===S.lvl)&&(!S.lang||j.lang===S.lang)&&(!S.mode||j.wmode===S.mode)&&(!S.sim||j.simKey===S.sim)&&(!S.g||(S.tr==="Neu"?j.tr===S.g:j.g===S.g))&&(!S.cats.size||S.cats.has(j.c))&&(!S.bef||(S.bef==="bef"?j.bef:!j.bef))&&(!S.on||onlineGt(j,+S.on))&&matchFrist(j)&&(ignoreStatus||matchStatus(j)));
   if(S.q)L=L.filter(j=>matchQ(j,S.q));
+  return L;
+}
+function list(ignoreStatus){
+  const L=listWithoutLoc(ignoreStatus).filter(matchLoc);
   const big=9e15;
   const fdRank=j=>j.fd?(j.left<0?big+1e12-j.fd.getTime():j.fd.getTime()):big;
   L.sort(S.sort==="alt"?(a,b)=>onRank(a)-onRank(b)||a.st.localeCompare(b.st)||fdRank(a)-fdRank(b):S.sort==="neu"?(a,b)=>onRankNeu(a)-onRankNeu(b)||b.st.localeCompare(a.st)||fdRank(a)-fdRank(b):S.sort==="sal"?(a,b)=>(b.salNum-a.salNum)||fdRank(a)-fdRank(b)||a.t.localeCompare(b.t,"de"):S.sort==="t"?(a,b)=>a.t.localeCompare(b.t,"de"):S.sort==="d"?(a,b)=>a.d.localeCompare(b.d,"de")||fdRank(a)-fdRank(b):(a,b)=>fdRank(a)-fdRank(b)||a.t.localeCompare(b.t,"de"));
@@ -1209,7 +1318,8 @@ function openHistory(){
 // <<< AGY
 function drawCards(){
   const L=list();
-  // >>> AGY [2026-12-16] Aktive Filter-Chips (inkl. Land/Bundesland/Ort), Reset im Empty-State, Kompakt-/Karten-Umschalter & Karten-Anatomie
+  // >>> AGY [2026-12-16] Aktive Filter-Chips (inkl. Land/Bundesland/Ort), Live-Standort-Sync, Reset im Empty-State & Karten-Anatomie
+  drawLoc(false);
   const hiddenInView=S.st===""?list(true).length-L.length:0;
   const act=[`<strong>${L.length} ${L.length===1?"Stelle":"Stellen"}</strong>`];
   if(hiddenInView>0)act.push(`<span class="na">(${hiddenInView} ausgeblendet)</span>`);
@@ -1221,7 +1331,7 @@ function drawCards(){
     const nwL=S.nw==="last"?`Seit ${fsTxt(LAST)||"letztem Update"}`:`Letzte ${S.nw} Tage`;
     act.push(chip(nwL,"nw"));
   }
-  if(S.land)act.push(chip(S.land,"land"));
+  if(S.land&&!($("locFieldLbl")?.textContent.startsWith("Bundesland")&&S.reg))act.push(chip(S.land,"land"));
   if(S.reg)act.push(chip(S.reg,"reg"));
   if(S.ort)act.push(chip(`Ort: ${S.ort}`,"ort"));
   if(S.p)act.push(chip(S.p==="2"?"Nur AML-Kern":"AML / Finanzbezug","p"));
@@ -1394,7 +1504,7 @@ $("locBtn").addEventListener("click",e=>{
     if(S.land)locExpanded.add(S.land);
   }
   drawLoc();
-  if(locOpen&&!isMob())$("locSearch").focus();
+  if(locOpen&&!isMob()&&!$("locQWrap").hidden)$("locSearch").focus();
 });
 $("locClr").addEventListener("click",e=>{
   e.stopPropagation();
@@ -1508,7 +1618,7 @@ $("act").addEventListener("click",e=>{
   if(e.target.id==="rstAll"){resetFilters();render();return}
   const b=e.target.closest("button[data-clr]");if(!b)return;
   const k=b.dataset.clr;
-  if(k==="tr")S.tr="Alle";else if(k==="cat")S.cats.delete(b.dataset.val);else if(k==="prak")S.showPrak=true;else if(k==="wienrem")S.wienRem=false;else if(k==="dauer")S.noDauer=false;else if(k==="sne")S.noSne=false;else if(k==="land"){S.land="";S.reg="";S.ort=""}else if(k==="reg"){S.reg="";S.ort=""}else S[k]="";
+  if(k==="tr")S.tr="Alle";else if(k==="cat")S.cats.delete(b.dataset.val);else if(k==="prak")S.showPrak=true;else if(k==="wienrem")S.wienRem=false;else if(k==="dauer")S.noDauer=false;else if(k==="sne")S.noSne=false;else if(k==="land"){S.land="";S.reg="";S.ort=""}else if(k==="reg"){const st=buildLocStats();S.reg="";S.ort="";if(st.singleCountry&&S.land===st.singleCountry)S.land=""}else if(k==="ort"){const st=buildLocStats();S.ort="";if(st.singleAtBl&&S.reg===st.singleAtBl){S.land="";S.reg=""}}else S[k]="";
   S.show=60;render();
 });
 $("cards").addEventListener("click",e=>{
