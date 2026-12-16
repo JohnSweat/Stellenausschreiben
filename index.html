@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- >>> AGY [2026-12-14] Mobile App Meta, Theme-Color, Favicon & Noindex für GitHub Pages -->
+<!-- >>> AGY [2026-12-16] Mobile App Meta, sanfte Theme-Color, Favicon & Noindex für GitHub Pages -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#c8102e">
+<meta name="theme-color" content="#f4f1ea">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8102e'/%3E%3Crect x='6' y='8' width='20' height='3.5' rx='1.5' fill='%23fff'/%3E%3Crect x='6' y='14.2' width='15' height='3.5' rx='1.5' fill='%23fff' opacity='.9'/%3E%3Crect x='6' y='20.5' width='10' height='3.5' rx='1.5' fill='%23fff' opacity='.75'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a63a3a'/%3E%3Crect x='6' y='8' width='20' height='3.5' rx='1.5' fill='%23fbf9f5'/%3E%3Crect x='6' y='14.2' width='15' height='3.5' rx='1.5' fill='%23fbf9f5' opacity='.9'/%3E%3Crect x='6' y='20.5' width='10' height='3.5' rx='1.5' fill='%23fbf9f5' opacity='.75'/%3E%3C/svg%3E">
 <!-- <<< AGY -->
 <title>Stellen im öffentlichen Dienst &amp; EU</title>
 <meta name="claude:search" content="Interaktive Übersicht offener Stellen bei EU-Institutionen und -Agenturen (EU-Portal, EZB, EIB-Gruppe, ESMA, Europol) und im öffentlichen Dienst in Österreich: Stadt Wien, Bund (Ministerien, Zollamt, Amt für Betrugsbekämpfung, Finanzamt), Finanzmarktaufsicht, Nationalbank, E-Control, RTR, Statistik Austria und Bundesfinanzierungsagentur, dazu öffentliche Wohnbau-, Hausverwaltungs- und Immobilienträger in Wien sowie Krypto- und AI-Firmen (Compliance, AML, Risk). Balken zeigen je Dienststelle, wie viele Stellen in welchem Bereich ausgeschrieben sind; ein Klick filtert die Liste. Jede Stelle zeigt Bewerbungsfrist, Start, Befristung und den Link zum Inserat. Ähnlich einem Stellenmarkt oder Jobbörsen-Filter.">
@@ -16,38 +16,61 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a public job board, clear and calm
-   IDEA the Amtsblatt Stellenmarkt: red strip, ruled rows, one card per Inserat
+   IDEA the Amtsblatt Stellenmarkt: warm terracotta strip, ruled rows, one card per Inserat
    PICTURE stacked horizontal bars per Dienststelle, coloured by Bereich, click to filter
-   COLOUR warm-neutral canvas, crisp white cards, editorial red, teal & forest accents
+   COLOUR eye-friendly warm linen canvas, soft ivory cards, calm charcoal ink, muted terracotta & sage accents
    TYPE Inter Tight 700 headings + Source Sans 3 text
-   LAYOUT compact header + swipeable KPIs, employer switcher + collapsible chart, sticky search dock + progressive filters, scannable cards */
-/* >>> AGY [2026-12-14] UI-Redesign Desktop & Mobile App: Design-Tokens, Tiefenwirkung & Touch-Optimierung */
+   LAYOUT compact header + swipeable KPIs, employer tabs with Neu/Alle on top, sticky search dock + clean mobile filter sheet, scannable cards */
+/* >>> AGY [2026-12-16] Augenschonende helle Farbpalette, kompakte Arbeitgeber-Tabs & schlankes Mobile-Filter-Sheet */
 :root{
-  color-scheme:light dark;
-  --bg:light-dark(#f6f7f9,#0d1117);
-  --surface:light-dark(#ffffff,#161b22);
-  --panel:light-dark(#eef1f5,#1e242d);
-  --glass:light-dark(rgba(246,247,249,.88),rgba(13,17,23,.88));
-  --ink:light-dark(#111827,#edf0f5);
-  --mut:light-dark(#525d6b,#8e99a8);
-  --rule:light-dark(#dfe4ea,#2a313c);
-  --rule-strong:light-dark(#c5cdd8,#3c4554);
-  --red:light-dark(#c8102e,#ff5a67);
-  --teal:light-dark(#0b6e78,#4fd1c5);
-  --ok:light-dark(#1d7a52,#4ade80);
-  --track:light-dark(#e6eaef,#242b35);
-  --sh-sm:light-dark(0 1px 2px rgba(16,24,40,.05),0 1px 2px rgba(0,0,0,.35));
-  --sh-md:light-dark(0 6px 18px rgba(16,24,40,.08),0 8px 24px rgba(0,0,0,.45));
+  color-scheme:light;
+  --bg:#f4f1ea;
+  --surface:#fbf9f5;
+  --panel:#eae5dc;
+  --glass:rgba(244,241,234,.92);
+  --ink:#2a2d32;
+  --mut:#60666f;
+  --rule:#dfd9ce;
+  --rule-strong:#c9c1b4;
+  --red:#a63a3a;
+  --teal:#2b6b6b;
+  --ok:#2f6f52;
+  --sal-bg:#e5f0ea;
+  --sal-ink:#245942;
+  --sal-bd:#c2dacd;
+  --track:#e3ddd3;
+  --sh-sm:0 1px 2px rgba(42,45,50,.05);
+  --sh-md:0 6px 18px rgba(42,45,50,.08);
   --r-sm:8px;--r-md:12px;--r-lg:16px;
 }
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#181a1d;
+  --surface:#212428;
+  --panel:#2a2e34;
+  --glass:rgba(24,26,29,.92);
+  --ink:#e5e3de;
+  --mut:#9ca2ab;
+  --rule:#32373e;
+  --rule-strong:#464d56;
+  --red:#d97575;
+  --teal:#6cb8b4;
+  --ok:#6bc494;
+  --sal-bg:#1c3028;
+  --sal-ink:#87d4ab;
+  --sal-bd:#2a4d3e;
+  --track:#2c3138;
+  --sh-sm:0 1px 2px rgba(0,0,0,.28);
+  --sh-md:0 8px 22px rgba(0,0,0,.38);
+}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15.5px/1.5 "Source Sans 3",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.band{padding:clamp(16px,2.4vw,28px) max(3vw,16px)}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.55 "Source Sans 3",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.sheet-lock{overflow:hidden}
+.band{padding:clamp(16px,2.4vw,26px) max(3vw,16px)}
 .wrap{max-width:1280px;margin:0 auto}
-h1,h2,h3{font-family:"Inter Tight",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Inter Tight",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.18;margin:0;text-wrap:balance}
 a{color:inherit}
 button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 :focus-visible{outline:2.5px solid var(--red);outline-offset:2px}
@@ -55,60 +78,65 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 
 /* Header & KPIs */
 .strip{height:4px;background:var(--red)}
-.top{background:var(--surface);border-bottom:1px solid var(--rule);padding-top:clamp(16px,2vw,24px);padding-bottom:clamp(16px,2vw,22px)}
+.top{background:var(--surface);border-bottom:1px solid var(--rule);padding-top:clamp(16px,2vw,22px);padding-bottom:clamp(16px,2vw,20px)}
 .top-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
-.brand h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.025em}
-.sub{color:var(--mut);margin:4px 0 0;font-size:14px;line-height:1.4}
+.brand h1{font-size:clamp(22px,3vw,31px);letter-spacing:-.025em}
+.sub{color:var(--mut);margin:4px 0 0;font-size:14px;line-height:1.45}
 .top-utils{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.u-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.u-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
 .u-btn:hover{border-color:var(--rule-strong);background:var(--panel)}
 .u-btn[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .u-btn .cnt{font-variant-numeric:tabular-nums;opacity:.75;font-weight:600}
 .u-menu{position:relative}
 .u-menu>summary{list-style:none}
 .u-menu>summary::-webkit-details-marker{display:none}
-.u-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:170px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);box-shadow:var(--sh-md);padding:6px;display:grid;gap:4px}
+.u-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:178px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);box-shadow:var(--sh-md);padding:6px;display:grid;gap:4px}
 .u-pop button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:var(--r-sm);font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .u-pop button:hover{background:var(--panel)}
-.thm{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13.5px;color:var(--mut);cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
+.thm{border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13.5px;color:var(--mut);cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
 .thm:hover{border-color:var(--rule-strong);color:var(--ink)}
 
-.figs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:15px}
 button.fg{position:relative;border:1px solid var(--rule);background:var(--bg);text-align:left;padding:11px 13px;margin:0;cursor:pointer;border-radius:var(--r-md);transition:transform .14s,border-color .14s,box-shadow .14s,background .14s;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
 button.fg:hover{border-color:var(--rule-strong);background:var(--surface);transform:translateY(-1px);box-shadow:var(--sh-sm)}
-button.fg b{display:block;font:700 clamp(22px,2.2vw,28px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+button.fg b{display:block;font:700 clamp(22px,2.2vw,27px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 button.fg span{color:var(--mut);font-size:12.5px;line-height:1.25;font-weight:600}
 button.fg.hot b{color:var(--red)}
 button.fg[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink);box-shadow:var(--sh-sm)}
-button.fg[aria-pressed=true] span{color:var(--surface);opacity:.82}
-button.fg.hot[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#fff;opacity:1}
+button.fg[aria-pressed=true] span{color:var(--surface);opacity:.85}
+button.fg.hot[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fbf9f5}
+button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#fbf9f5;opacity:1}
 
-/* Section 1: Employer Navigation + Quick Switches + Collapsible Chart */
-.nav-sec{padding-bottom:14px}
-.ch-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+/* Section 1: Employer Tabs (Neu + Alle stacked first) + Collapsible Chart */
+.nav-sec{padding-bottom:10px}
+.ch-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .ch-head-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.ch-head h2{font-size:clamp(19px,2vw,23px)}
+.ch-head h2{font-size:clamp(18px,2vw,22px)}
 .ch-head-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.mob-tr-wrap{display:none;gap:8px;align-items:center;margin-bottom:10px}
-.mob-tr-sel{flex:1;min-height:44px;border:1px solid var(--rule-strong);border-radius:var(--r-md);padding:8px 12px;background:var(--surface);font-size:15px;font-weight:600;box-shadow:var(--sh-sm)}
-.tabs{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 12px;padding:12px 14px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);box-shadow:var(--sh-sm);align-items:flex-end}
+.tabs{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 12px;padding:12px 14px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);box-shadow:var(--sh-sm);align-items:flex-start}
 .tabs.is-collapsed{display:none}
+.mob-rail{display:contents}
 .tg{display:grid;gap:5px}
+.tg-start{padding-right:16px;border-right:1px solid var(--rule)}
+.tg-start .tgb{display:grid;gap:6px}
+.tg-start .tab{justify-content:space-between;text-align:left;min-width:152px}
 .tgl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .tgb{display:flex;flex-wrap:wrap;gap:5px}
-.tab{border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:5px 11px;min-height:34px;font-size:13.5px;cursor:pointer;white-space:nowrap;transition:background .13s,border-color .13s,color .13s}
+.tab{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:5px 11px;min-height:34px;font-size:13.5px;cursor:pointer;white-space:nowrap;transition:background .13s,border-color .13s,color .13s}
+.tab b{font-weight:600;opacity:.7;font-variant-numeric:tabular-nums}
 .tab:hover{border-color:var(--rule-strong);background:var(--panel)}
 .tab[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:600}
+.tab.tab-all{background:var(--panel);border-color:var(--rule-strong);font-weight:600}
+.tab.tab-all[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 
-.swbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px;padding:8px 14px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);font-size:13.5px;box-shadow:var(--sh-sm)}
+.swbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 10px;padding:8px 14px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);font-size:13.5px;box-shadow:var(--sh-sm)}
 .sw{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;user-select:none}
 .sw input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .sw-trk{position:relative;flex:0 0 38px;width:38px;height:22px;border-radius:999px;background:var(--track);border:1px solid var(--rule-strong);transition:background .16s,border-color .16s}
-.sw-trk::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.22);transition:transform .16s}
+.sw-trk::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.18);transition:transform .16s}
 .sw input:checked+.sw-trk{background:var(--ink);border-color:var(--ink)}
 .sw input:checked+.sw-trk::after{transform:translateX(16px)}
-.sw.prak input:checked+.sw-trk{background:#c2456b;border-color:#c2456b}
+.sw.prak input:checked+.sw-trk{background:#9f4b67;border-color:#9f4b67}
 .sw.wrem input:checked+.sw-trk{background:var(--teal);border-color:var(--teal)}
 .sw input:focus-visible+.sw-trk{outline:2.5px solid var(--red);outline-offset:2px}
 .sw-lbl{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:600}
@@ -140,18 +168,8 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .row .n{font-weight:700;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
 .hint{color:var(--mut);font-size:13px;margin:10px 0 0}
 
-/* Section 2: Presets + Sticky Search Dock + Progressive Filters + Cards */
-.list{padding-top:8px;padding-bottom:clamp(32px,5vw,60px)}
-.presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:13px}
-.presets-lbl{color:var(--mut);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
-.pr-chip{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:999px;background:var(--surface);overflow:hidden;box-shadow:var(--sh-sm)}
-.pr-chip button.pr-go{border:0;background:none;padding:5px 11px;min-height:32px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)}
-.pr-chip button.pr-go:hover{background:var(--panel)}
-.pr-chip button.pr-rm{border:0;border-left:1px solid var(--rule);background:none;padding:0 8px;min-height:32px;cursor:pointer;color:var(--mut);font-size:14px}
-.pr-chip button.pr-rm:hover{color:var(--red)}
-.pr-form{display:inline-flex;gap:6px;align-items:center}
-.pr-form input{min-height:34px;border:1px solid var(--rule-strong);border-radius:999px;padding:4px 12px;background:var(--surface);font-size:13.5px;width:190px}
-
+/* Section 2: Sticky Search Dock + Unified Filter Panel (Inline on Desktop, Clean Sheet on Mobile) + Cards */
+.list{padding-top:6px;padding-bottom:clamp(32px,5vw,60px)}
 .search-dock{position:sticky;top:0;z-index:18;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--rule);border-radius:var(--r-md);padding:10px 12px;margin:0 0 10px;box-shadow:var(--sh-sm);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
 .qbox{position:relative;display:flex;align-items:center}
 .qbox svg{position:absolute;left:12px;width:17px;height:17px;color:var(--mut);pointer-events:none}
@@ -164,13 +182,27 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .filt-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;border:1px solid var(--rule);border-radius:var(--r-sm);padding:8px 13px;background:var(--surface);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .14s,border-color .14s,color .14s}
 .filt-btn:hover{border-color:var(--rule-strong);background:var(--panel)}
 .filt-btn[aria-expanded=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-.filt-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.filt-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fbf9f5;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
 .filt-badge[hidden]{display:none}
 
-.ctl-wrap{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);padding:12px 14px;margin:0 0 12px;box-shadow:var(--sh-sm);display:grid;gap:10px}
+.filt-sheet{display:grid;gap:10px;margin:0 0 12px}
+.fs-hd,.fs-ft,.fs-sec-lbl{display:none}
+.fs-body{display:grid;gap:10px}
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;font-size:13px}
+.presets-lbl{color:var(--mut);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+.pr-chip{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:999px;background:var(--surface);overflow:hidden;box-shadow:var(--sh-sm)}
+.pr-chip button.pr-go{border:0;background:none;padding:5px 11px;min-height:32px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)}
+.pr-chip button.pr-go:hover{background:var(--panel)}
+.pr-chip button.pr-rm{border:0;border-left:1px solid var(--rule);background:none;padding:0 8px;min-height:32px;cursor:pointer;color:var(--mut);font-size:14px}
+.pr-chip button.pr-rm:hover{color:var(--red)}
+.pr-form{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pr-form input{min-height:34px;border:1px solid var(--rule-strong);border-radius:999px;padding:4px 12px;background:var(--surface);font-size:13.5px;width:190px}
+
+.ctl-wrap{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--sh-sm);display:grid;gap:10px}
 .ctl-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .ctl-more{padding-top:10px;border-top:1px dashed var(--rule)}
 .ctl-more[hidden]{display:none}
+.ctl-more-tog{display:none}
 .ctl-wrap label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--mut)}
 .ctl-wrap label[hidden]{display:none}
 .ctl-wrap select{min-height:40px;border:1px solid var(--rule);border-radius:var(--r-sm);padding:6px 10px;background:var(--bg);font-size:14.5px;color:var(--ink)}
@@ -180,7 +212,7 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .act>strong{font-family:"Inter Tight",sans-serif;font-size:17px;letter-spacing:-.01em}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule-strong);border-radius:999px;padding:3px 5px 3px 11px;background:var(--surface);font-size:13px;font-weight:600;box-shadow:var(--sh-sm)}
 .chip button{border:0;background:var(--panel);color:var(--ink);border-radius:999px;width:22px;height:22px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
-.chip button:hover{background:var(--red);color:#fff}
+.chip button:hover{background:var(--red);color:#fbf9f5}
 .view-sw{margin-left:auto;display:inline-flex;border:1px solid var(--rule);border-radius:999px;background:var(--surface);overflow:hidden;box-shadow:var(--sh-sm)}
 .view-sw button{border:0;background:none;padding:5px 13px;min-height:34px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mut);transition:background .14s,color .14s}
 .view-sw button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
@@ -196,7 +228,7 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .c-emp{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600;color:var(--ink)}
 .tag{display:inline-flex;align-items:center;gap:5px;color:var(--mut);font-size:12.5px;font-weight:400}
 .tag i{width:8px;height:8px;border-radius:2px;display:inline-block;flex-shrink:0}
-.card h3{margin:0;font:700 17.5px/1.28 "Inter Tight",system-ui,sans-serif;letter-spacing:-.015em;overflow-wrap:anywhere}
+.card h3{margin:0;font:700 17.5px/1.3 "Inter Tight",system-ui,sans-serif;letter-spacing:-.015em;overflow-wrap:anywhere}
 .card h3 a{text-decoration:none;display:inline}
 .card h3 a:hover{color:var(--red)}
 .card h3 a::after{content:" ↗";font-size:13px;opacity:.35;font-weight:600;transition:opacity .14s}
@@ -214,10 +246,10 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .ort a:hover{text-decoration:underline}
 
 /* Badges */
-.nb{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--red);color:#fff;letter-spacing:.01em}
+.nb{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--red);color:#fbf9f5;letter-spacing:.01em}
 .pf{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;border:1px solid var(--ink);color:var(--ink)}.pf.p2{background:var(--ink);color:var(--surface)}
 .lvl{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--panel);border:1px solid var(--rule);color:var(--ink)}
-.sal-b{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:light-dark(#e3f5f0,#12352f);color:light-dark(#0a5c4f,#6ee7d4);border:1px solid light-dark(#b2e0d6,#1f5c52)}
+.sal-b{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--sal-bg);color:var(--sal-ink);border:1px solid var(--sal-bd)}
 .bd{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;border:1px dashed var(--rule-strong);color:var(--mut);cursor:default}
 .bd.rp{border-style:solid;border-color:var(--red);color:var(--red)}
 .sim-b{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--surface);border:1px dashed var(--ink);color:var(--ink);cursor:pointer;transition:background .13s,color .13s}
@@ -225,11 +257,11 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 
 /* Card Actions */
 .cact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:10px;margin-top:auto;border-top:1px solid var(--rule)}
-.cb{border:1px solid var(--rule);background:var(--surface);color:var(--mut);border-radius:999px;padding:4px 10px;min-height:34px;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2;transition:border-color .13s,color .13s,background .13s}
+.cb{border:1px solid var(--rule);background:var(--bg);color:var(--mut);border-radius:999px;padding:4px 10px;min-height:34px;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2;transition:border-color .13s,color .13s,background .13s}
 .cb:hover{border-color:var(--rule-strong);color:var(--ink);background:var(--panel)}
 .cb[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-.cb.ap[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
-.cb.cm[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cb.ap[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fbf9f5}
+.cb.cm[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fbf9f5}
 .cb.hd{margin-left:auto}
 .cnote{font-size:13px;color:var(--ink);background:var(--panel);border-radius:var(--r-sm);padding:7px 10px;margin:0;overflow-wrap:anywhere}
 .cnote-ed{display:flex;gap:6px}
@@ -247,7 +279,7 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .crow-act{display:flex;gap:5px;align-items:center}
 .crow-act .cb{padding:2px 9px;min-height:32px;font-size:12.5px}
 
-/* Gone Box, Compare Bar, Modals, Footer, To-Top */
+/* Gone Box, Compare Bar, Modals, Hidden Footer, To-Top */
 .gone-box{margin:0 0 14px;padding:11px 14px;background:var(--surface);border:1px dashed var(--rule-strong);border-radius:var(--r-md);font-size:14px}
 .gone-box summary{cursor:pointer;font-weight:600}
 .gone-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
@@ -257,15 +289,15 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .more{display:block;margin:20px auto 0;min-height:44px;padding:10px 22px;border:1px solid var(--ink);border-radius:999px;background:var(--surface);font-weight:600;cursor:pointer;transition:background .14s,color .14s}
 .more[hidden]{display:none}
 .more:hover{background:var(--ink);color:var(--surface)}
-.cmpbar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:22;margin-top:16px;padding:11px 16px;background:var(--ink);color:var(--surface);border-radius:var(--r-md);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;box-shadow:0 12px 32px rgba(0,0,0,.28);font-size:14px}
+.cmpbar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:22;margin-top:16px;padding:11px 16px;background:var(--ink);color:var(--surface);border-radius:var(--r-md);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;box-shadow:0 12px 32px rgba(42,45,50,.22);font-size:14px}
 .cmpbar[hidden]{display:none}
 .cmp-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 6px 4px 11px;font-size:13px;max-width:240px}
 .cmp-tag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmp-tag button{border:0;background:none;color:inherit;cursor:pointer;font-size:15px;padding:0 4px}
-.cmpbar .cmp-go{margin-left:auto;border:0;background:var(--red);color:#fff;border-radius:999px;padding:7px 16px;min-height:38px;font-weight:700;cursor:pointer}
+.cmpbar .cmp-go{margin-left:auto;border:0;background:var(--red);color:#fbf9f5;border-radius:999px;padding:7px 16px;min-height:38px;font-weight:700;cursor:pointer}
 .cmpbar .cmp-clr{border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:6px 13px;min-height:38px;cursor:pointer;opacity:.85}
-dialog.modal{max-width:min(96vw,1080px);width:100%;max-height:88dvh;border:1px solid var(--rule);border-radius:var(--r-lg);padding:0;background:var(--surface);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.4);overscroll-behavior:contain}
-dialog.modal::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(3px)}
+dialog.modal{max-width:min(96vw,1080px);width:100%;max-height:88dvh;border:1px solid var(--rule);border-radius:var(--r-lg);padding:0;background:var(--surface);color:var(--ink);box-shadow:0 24px 64px rgba(42,45,50,.32);overscroll-behavior:contain}
+dialog.modal::backdrop{background:rgba(30,32,36,.44);backdrop-filter:blur(3px)}
 .md-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--surface);z-index:2}
 .md-hd h3{margin:0;font-size:20px}
 .md-bd{padding:14px 18px;overflow:auto;max-height:calc(88dvh - 64px);-webkit-overflow-scrolling:touch}
@@ -276,39 +308,64 @@ dialog.modal::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(3px)}
 .cmptbl tr.diff td{background:var(--panel)}
 .histtbl th{color:var(--mut);font-weight:600;font-size:13px}
 .foot-notes{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);display:grid;gap:10px}
+.foot-notes[hidden]{display:none}
 .note{font-size:13.5px;color:var(--mut);margin:0;max-width:85ch;line-height:1.5}
 .to-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);box-shadow:var(--sh-md);cursor:pointer;font-size:18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .18s,transform .18s,background .14s}
 .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
 .to-top:hover{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 
-/* Responsive Breakpoints (Tablet + Mobile App Feel) */
+/* Responsive Breakpoints (Tablet + Clean Mobile App UX) */
 @media(max-width:1040px){
   .figs{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
 }
 @media(max-width:760px){
-  .band{padding:14px 12px}
+  .band{padding:12px}
   .sub{font-size:13px;line-height:1.35}
   .top-row{align-items:flex-start}
   .top-utils{width:100%;justify-content:flex-start}
   .u-pop{left:0;right:auto}
-  .u-btn,.thm{min-height:38px;padding:6px 11px;font-size:13px}
-  .figs{display:flex;overflow-x:auto;gap:8px;margin:12px -12px 0;padding:2px 12px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .u-btn,.thm{min-height:36px;padding:5px 10px;font-size:13px}
+  .figs{display:flex;overflow-x:auto;gap:8px;margin:12px -12px 0;padding:2px 12px 4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .figs::-webkit-scrollbar{display:none}
-  button.fg{flex:0 0 auto;min-width:132px;scroll-snap-align:start;padding:10px 12px}
-  .mob-tr-wrap{display:flex}
-  .tabs{padding:10px 12px;gap:10px}
-  .swbar{gap:6px 12px;padding:8px 12px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .swbar::-webkit-scrollbar{display:none}
-  .sw{flex:0 0 auto;min-height:40px}
-  .presets{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .presets::-webkit-scrollbar{display:none}
-  .presets>*{flex:0 0 auto}
+  button.fg{flex:0 0 auto;min-width:126px;scroll-snap-align:start;padding:9px 11px}
+
+  /* Mobile Employer Tabs: Neu + Alle always directly accessible, employers as compact horizontal strip unless expanded */
+  .tabs{padding:10px;gap:10px;flex-direction:column;align-items:stretch;max-width:100%;overflow:hidden}
+  .tg-start{padding-right:0;border-right:0;padding-bottom:8px;border-bottom:1px solid var(--rule);width:100%;max-width:100%}
+  .tg-start .tgb{display:grid;grid-template-columns:1fr;gap:6px;width:100%}
+  .tg-start .tab{width:100%;min-width:0;min-height:38px;padding:6px 13px}
+  .tabs.mob-strip{gap:8px}
+  .tabs.mob-strip .tg:not(.tg-start),.tabs.mob-strip .tg:not(.tg-start) .tgb{display:contents}
+  .tabs.mob-strip .tg:not(.tg-start) .tgl{display:none}
+  .tabs.mob-strip .mob-rail{display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;gap:6px;width:100%;max-width:100%;padding:2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs.mob-strip .mob-rail::-webkit-scrollbar{display:none}
+  .tabs.mob-strip .mob-rail .tab{flex:0 0 auto;min-height:36px}
+  .tabs:not(.mob-strip) .mob-rail{display:grid;gap:10px}
+
   .search-dock{grid-template-columns:minmax(0,1fr) auto;padding:8px 10px;border-radius:var(--r-md)}
   .qbox{grid-column:1/-1}
   .dock-sort{max-width:none;width:100%;min-height:40px}
   .filt-btn{min-height:40px}
-  .ctl-wrap.mob-closed{display:none}
-  .ctl-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  /* Clean Full-Screen Mobile Filter Sheet (all features, zero page clutter) */
+  .filt-sheet{display:none}
+  .filt-sheet.mob-open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:40;margin:0;background:var(--bg);gap:0}
+  .filt-sheet.mob-open .fs-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--rule);flex-shrink:0}
+  .filt-sheet.mob-open .fs-hd h3{font-size:18px}
+  .filt-sheet.mob-open .fs-hd-r{display:flex;align-items:center;gap:6px}
+  .filt-sheet.mob-open .fs-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 12px 20px;display:flex;flex-direction:column;gap:14px}
+  .filt-sheet.mob-open .fs-sec-lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+  .filt-sheet.mob-open .swbar{flex-direction:column;align-items:stretch;gap:4px;margin:0;padding:8px 12px}
+  .filt-sheet.mob-open .sw{justify-content:space-between;flex-direction:row-reverse;padding:6px 0;border-bottom:1px solid var(--rule);min-height:42px}
+  .filt-sheet.mob-open .sw:last-child{border-bottom:0}
+  .filt-sheet.mob-open .presets{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);padding:10px 12px;box-shadow:var(--sh-sm)}
+  .filt-sheet.mob-open .presets-lbl{display:none}
+  .filt-sheet.mob-open .ctl-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .filt-sheet.mob-open .ctl-wrap select{min-height:42px}
+  .filt-sheet.mob-open .ctl-more-tog{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:38px;border:1px dashed var(--rule-strong);border-radius:var(--r-sm);background:var(--bg);color:var(--mut);font-size:13.5px;font-weight:600;cursor:pointer}
+  .filt-sheet.mob-open .fs-ft{display:block;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--rule);flex-shrink:0}
+  .fs-apply{width:100%;min-height:46px;border:0;border-radius:var(--r-md);background:var(--ink);color:var(--surface);font-size:15px;font-weight:700;cursor:pointer}
+
   .row{grid-template-columns:minmax(0,1fr) 2.6em;row-gap:4px}
   .row .trk{grid-column:1/-1;grid-row:2}
   .crow{grid-template-columns:1fr;gap:8px}
@@ -342,7 +399,7 @@ dialog.modal::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(3px)}
         </div>
       </details>
       <input type="file" id="impFile" accept=".json,application/json" hidden>
-      <button type="button" class="thm" id="thm" title="Farbschema umschalten (System / Hell / Dunkel)">Darstellung: System</button>
+      <button type="button" class="thm" id="thm" title="Farbschema umschalten (Hell / Dunkel)">Darstellung: Hell</button>
     </div>
   </div>
   <!-- <<< AGY -->
@@ -350,45 +407,18 @@ dialog.modal::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(3px)}
 </div></header>
 
 <section class="band nav-sec" id="chart"><div class="wrap">
-  <!-- >>> AGY [2026-12-14] Arbeitgeber-Auswahl (Desktop-Leiste + Mobile-Dropdown) & klappbares Balkendiagramm -->
+  <!-- >>> AGY [2026-12-16] Arbeitgeber-Tabs (ohne redundantes Dropdown) & klappbares Balkendiagramm -->
   <div class="ch-head">
     <div class="ch-head-l">
-      <h2>Arbeitgeber &amp; Übersicht</h2>
+      <h2>Arbeitgeber</h2>
     </div>
     <div class="ch-head-r">
-      <button type="button" class="sw-btn" id="btnTabs" aria-expanded="true">Arbeitgeber-Tabs ausblenden</button>
+      <button type="button" class="sw-btn" id="btnTabs" aria-expanded="true">Gruppen ausblenden</button>
       <button type="button" class="sw-btn" id="btnChart" aria-expanded="true">Diagramm ausblenden</button>
     </div>
   </div>
-  <div class="mob-tr-wrap">
-    <select id="trMobSel" class="mob-tr-sel" aria-label="Arbeitgeber wählen"></select>
-  </div>
   <!-- <<< AGY -->
   <div class="tabs" id="tabs" role="group" aria-label="Arbeitgeber"></div>
-  <!-- >>> AGY [2026-12-14] Schnellfilter-Slider-Leiste -->
-  <div class="swbar" role="region" aria-label="Schnellfilter">
-    <label class="sw prak" title="Lehren und Praktika auf einmal ein- oder ausblenden">
-      <input type="checkbox" role="switch" id="swPrak" checked>
-      <span class="sw-trk" aria-hidden="true"></span>
-      <span class="sw-lbl">Lehren &amp; Praktika <b id="swPrakN"></b><small id="swPrakS">sichtbar</small></span>
-    </label>
-    <label class="sw wrem" title="Nur Stellen mit Dienstort Wien oder echtem Full Remote (AT / EMEA / EU, ohne Hybrid oder landesgebundenes UK/US-Remote)">
-      <input type="checkbox" role="switch" id="swWienRem">
-      <span class="sw-trk" aria-hidden="true"></span>
-      <span class="sw-lbl">Nur Wien &amp; Full Remote <b id="swWienRemN"></b></span>
-    </label>
-    <label class="sw" title="Laufende Aufrufe, Initiativbewerbungen und Talentpools ausblenden">
-      <input type="checkbox" role="switch" id="swDauer">
-      <span class="sw-trk" aria-hidden="true"></span>
-      <span class="sw-lbl">Daueraufrufe ausblenden <b id="swDauerN"></b></span>
-    </label>
-    <label class="sw" id="swSneWrap" title="Abgeordnete nationale Expert:innen (SNE) und interne EU-Stellen (restricted) ausblenden">
-      <input type="checkbox" role="switch" id="swSne">
-      <span class="sw-trk" aria-hidden="true"></span>
-      <span class="sw-lbl">EU: SNE &amp; intern ausblenden <b id="swSneN"></b></span>
-    </label>
-  </div>
-  <!-- <<< AGY -->
   <div id="chartBody" class="chart-card">
     <div class="legend" id="legend"></div>
     <div class="bars" id="bars"></div>
@@ -397,8 +427,7 @@ dialog.modal::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(3px)}
 </div></section>
 
 <section class="band list" id="liste"><div class="wrap">
-  <!-- >>> AGY [2026-12-14] Gespeicherte 1-Klick-Suchprofile, Sticky-Suchleiste & aufklappbare Filter -->
-  <div class="presets" id="presets" aria-label="Gespeicherte Suchprofile"></div>
+  <!-- >>> AGY [2026-12-16] Sticky-Suchleiste & aufgeräumtes Filter-Panel (Desktop inline, Mobile als sauberes Sheet) -->
   <div class="search-dock">
     <div class="qbox">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18" stroke-linecap="round"/></svg>
@@ -415,20 +444,67 @@ dialog.modal::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(3px)}
     </select>
     <button type="button" class="filt-btn" id="btnFilt" aria-expanded="false">Filter <span class="filt-badge" id="filtCnt" hidden>0</span></button>
   </div>
-  <div class="ctl-wrap mob-closed" id="ctlWrap">
-    <div class="ctl-row">
-      <label>Profilbezug<select id="p"><option value="">Alle Stellen</option><option value="1">AML- oder Finanzbezug</option><option value="2">nur AML / Finanzkriminalität</option></select></label>
-      <label>Level<select id="lvl"><option value="">Alle Level</option><option value="entry">Einstieg / Praktikum</option><option value="junior">Junior / Regular</option><option value="senior">Senior</option><option value="lead">Lead / Leitung</option></select></label>
-      <label>Frist<select id="fr"><option value="">Alle</option><option value="7">in ≤ 7 Tagen</option><option value="14">in ≤ 14 Tagen</option><option value="has">Nur mit Frist</option><option value="none">Ohne Frist</option></select></label>
-      <label>Arbeitsmodus<select id="mode"><option value="">Alle</option><option value="Remote">Full Remote</option><option value="Hybrid">Hybrid</option><option value="Vor Ort">Vor Ort</option></select></label>
+  <div class="filt-sheet" id="filtSheet" role="region" aria-label="Filter">
+    <div class="fs-hd">
+      <h3>Filter</h3>
+      <div class="fs-hd-r">
+        <button type="button" class="sw-btn" id="sheetRst">Zurücksetzen</button>
+        <button type="button" class="sw-btn" id="sheetClose" aria-label="Filter schließen">✕</button>
+      </div>
     </div>
-    <div class="ctl-row ctl-more" id="ctlMore" hidden>
-      <label id="nwl">Zeitraum<select id="nwsel"></select></label>
-      <label id="landl">Land<select id="land"></select></label>
-      <label>Sprache<select id="lang"><option value="">Alle</option><option value="DE">Deutsch</option><option value="EN">Englisch</option></select></label>
-      <label>Befristung<select id="bef"><option value="">Alle</option><option value="bef">Befristet</option><option value="unbef">Unbefristet / k. A.</option></select></label>
-      <label>Online seit<select id="on"><option value="">Alle</option><option value="30">länger als 30 Tage</option><option value="60">länger als 60 Tage</option><option value="90">länger als 90 Tage</option></select></label>
-      <label>Mein Status<select id="st"><option value="">Standard (ohne Ausgeblendete)</option><option value="sb">Gemerkt &amp; Beworben</option><option value="saved">Nur Gemerkt</option><option value="applied">Nur Beworben</option><option value="hidden">Nur Ausgeblendete</option><option value="all">Alle inkl. Ausgeblendete</option></select></label>
+    <div class="fs-body">
+      <div>
+        <span class="fs-sec-lbl">Schnellfilter</span>
+        <div class="swbar" role="region" aria-label="Schnellfilter">
+          <label class="sw prak" title="Lehren und Praktika auf einmal ein- oder ausblenden">
+            <input type="checkbox" role="switch" id="swPrak" checked>
+            <span class="sw-trk" aria-hidden="true"></span>
+            <span class="sw-lbl">Lehren &amp; Praktika <b id="swPrakN"></b><small id="swPrakS">sichtbar</small></span>
+          </label>
+          <label class="sw wrem" title="Nur Stellen mit Dienstort Wien oder echtem Full Remote (AT / EMEA / EU, ohne Hybrid oder landesgebundenes UK/US-Remote)">
+            <input type="checkbox" role="switch" id="swWienRem">
+            <span class="sw-trk" aria-hidden="true"></span>
+            <span class="sw-lbl">Nur Wien &amp; Full Remote <b id="swWienRemN"></b></span>
+          </label>
+          <label class="sw" title="Laufende Aufrufe, Initiativbewerbungen und Talentpools ausblenden">
+            <input type="checkbox" role="switch" id="swDauer">
+            <span class="sw-trk" aria-hidden="true"></span>
+            <span class="sw-lbl">Daueraufrufe ausblenden <b id="swDauerN"></b></span>
+          </label>
+          <label class="sw" id="swSneWrap" title="Abgeordnete nationale Expert:innen (SNE) und interne EU-Stellen (restricted) ausblenden">
+            <input type="checkbox" role="switch" id="swSne">
+            <span class="sw-trk" aria-hidden="true"></span>
+            <span class="sw-lbl">EU: SNE &amp; intern ausblenden <b id="swSneN"></b></span>
+          </label>
+        </div>
+      </div>
+      <div>
+        <span class="fs-sec-lbl">Suchprofile</span>
+        <div class="presets" id="presets" aria-label="Gespeicherte Suchprofile"></div>
+      </div>
+      <div>
+        <span class="fs-sec-lbl">Details filtern</span>
+        <div class="ctl-wrap" id="ctlWrap">
+          <div class="ctl-row">
+            <label>Profilbezug<select id="p"><option value="">Alle Stellen</option><option value="1">AML- oder Finanzbezug</option><option value="2">nur AML / Finanzkriminalität</option></select></label>
+            <label>Level<select id="lvl"><option value="">Alle Level</option><option value="entry">Einstieg / Praktikum</option><option value="junior">Junior / Regular</option><option value="senior">Senior</option><option value="lead">Lead / Leitung</option></select></label>
+            <label>Frist<select id="fr"><option value="">Alle</option><option value="7">in ≤ 7 Tagen</option><option value="14">in ≤ 14 Tagen</option><option value="has">Nur mit Frist</option><option value="none">Ohne Frist</option></select></label>
+            <label>Arbeitsmodus<select id="mode"><option value="">Alle</option><option value="Remote">Full Remote</option><option value="Hybrid">Hybrid</option><option value="Vor Ort">Vor Ort</option></select></label>
+          </div>
+          <button type="button" class="ctl-more-tog" id="mobMoreFilt" aria-expanded="false">Weitere Filter (Zeitraum, Sprache, Status …) ▾</button>
+          <div class="ctl-row ctl-more" id="ctlMore" hidden>
+            <label id="nwl">Zeitraum<select id="nwsel"></select></label>
+            <label id="landl">Land<select id="land"></select></label>
+            <label>Sprache<select id="lang"><option value="">Alle</option><option value="DE">Deutsch</option><option value="EN">Englisch</option></select></label>
+            <label>Befristung<select id="bef"><option value="">Alle</option><option value="bef">Befristet</option><option value="unbef">Unbefristet / k. A.</option></select></label>
+            <label>Online seit<select id="on"><option value="">Alle</option><option value="30">länger als 30 Tage</option><option value="60">länger als 60 Tage</option><option value="90">länger als 90 Tage</option></select></label>
+            <label>Mein Status<select id="st"><option value="">Standard (ohne Ausgeblendete)</option><option value="sb">Gemerkt &amp; Beworben</option><option value="saved">Nur Gemerkt</option><option value="applied">Nur Beworben</option><option value="hidden">Nur Ausgeblendete</option><option value="all">Alle inkl. Ausgeblendete</option></select></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fs-ft">
+      <button type="button" class="fs-apply" id="sheetApply">Stellen anzeigen</button>
     </div>
   </div>
   <!-- <<< AGY -->
@@ -444,12 +520,12 @@ dialog.modal::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(3px)}
   <dialog class="modal" id="histDlg"><div class="md-hd"><h3>Kürzlich weggefallene Stellen</h3><button type="button" class="sw-btn" id="histClose">Schließen</button></div><div class="md-bd" id="histBody"></div></dialog>
   <button type="button" class="to-top" id="toTop" aria-label="Nach oben scrollen" title="Nach oben">↑</button>
   <!-- <<< AGY -->
-  <div class="foot-notes">
-  <!-- >>> AGY [2026-12-14] Quellen-Fußnote um alle neuen Österreich-, SV- & Big-4-Quellen ergänzt -->
+  <!-- >>> AGY [2026-12-16] Footer ausgeblendet (DOM-Anker für drawNote & tool.py Stand-Regex bleiben erhalten) -->
+  <div class="foot-notes" hidden>
   <p class="note"><strong>Quellen:</strong> EU &amp; International: eu-careers.europa.eu, EZB, EIB-Gruppe, ESM, ESMA, Europol sowie Internationale Organisationen in Wien (UN/UNODC, UNIDO, OPEC Fund/OFID, OSZE). Österreich · Öffentlicher Dienst &amp; staatsnahe Betriebe: Bund (bund.jobboerse.gv.at, inkl. Gehalt/Einstufung), BRZ (brz-jobs.at), FMA, OeNB, E-Control, RTR, Schienen-Control, Statistik Austria, OeBFA, Stadt Wien (jobs.wien.gv.at), Wiener Stadtwerke (aufgeteilt nach WienIT, Wien Energie, Wiener Linien, Wiener Netze, immOH! u. a. inkl. KV-Gehalt), Wien Holding, AK Wien, ÖBB (14 Gesellschaften inkl. KV-Gehalt), ASFINAG, Österreichische Post &amp; bank99, VERBUND, ORF sowie die Sozialversicherungsträger (ÖGK, PVA, ITSV, AUVA, BVAEB, SVS). Wohnen &amp; Immobilien (Wien): Stadt Wien, Bund, SOZIALBAU AG, ÖSW. Privatwirtschaft: Big 4 Österreich (Deloitte, KPMG, PwC, EY), AT-Banken (Erste Group &amp; RBI Wien), FinTech &amp; RegTech (Wise, Adyen, Scalable Capital, N26, Stripe, Monzo, Mollie, ComplyAdvantage), Krypto-Firmen<span id="crfirms"></span> und AI-Firmen<span id="aiat"></span>. Ausgeschlossen sind Stellen aus Pflege, Medizin/Arzt/Chirurg, Psychologie/Therapie, Lehramt/Pädagogik und Anwalt/Recht. Ohne Frist = läuft bis Besetzung. Stand 16. 12. 2026.</p>
-  <!-- <<< AGY -->
   <p class="note" id="pdnote"><strong>Online seit &amp; Gehalt:</strong> Das Veröffentlichungsdatum stammt direkt von den jeweiligen Quellen (wo nicht ausgewiesen, gilt „erfasst seit“). „Neu“ heißt: erstmals im gewählten Zeitraum erfasst und höchstens 7 Tage vorher veröffentlicht. Österreichische Jahresgehälter (z. B. ÖBB <code>/Jahr</code>) werden beim Sortieren nach Gehalt automatisch durch 14 dividiert, um sie direkt mit Monatsgehältern (Bund, Wiener Stadtwerke) zu vergleichen.</p>
   </div>
+  <!-- <<< AGY -->
 </div></section>
 
 <script>
@@ -460,11 +536,11 @@ const TODAY=(()=>{const [y,m,d]=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europ
 // >>> AGY [2026-12-14] Neue Quellen (Erst-Erfassung 2026-12-14, Gruppen, Labels & AT-Zuordnung)
 const BASE_FS="2026-12-11",BASE_FS_TR={"Wohnen & Immobilien":"2026-12-13","FinTech & RegTech":"2026-12-14","Internationale Org.":"2026-12-14","Wiener Stadtwerke":"2026-12-14","ÖBB":"2026-12-14","BRZ":"2026-12-14","Wien Holding":"2026-12-14","ASFINAG":"2026-12-14","Österreichische Post":"2026-12-14","VERBUND":"2026-12-14","ORF":"2026-12-14","Sozialversicherung":"2026-12-14","Big 4":"2026-12-16","AK Wien":"2026-12-14","Schienen-Control":"2026-12-14","AT-Banken":"2026-12-14"};
 const CR_EU=["TRM Labs","Chainalysis","Elliptic","Coinbase","Kraken","OKX","Blockchain.com","Ripple","Consensys","Gemini","Fireblocks","Bitvavo","Ledger","Paxos","Upvest","Circle","MoonPay","Anchorage","Crypto.com","Binance","Copper"];
-const COL={"Finanz & Aufsicht":"#0e7c86","Recht":"#8b5a2b","Medizin":"#3b6ea5","Pflege":"#7fb8e0","Therapie & Labor":"#7b5ea7","Verwaltung":"#8a9098","Technik & IT":"#e08a00","Bildung & Soziales":"#2e9a6b","Sicherheit":"#5b6b2f","Politik & Programme":"#3f4a8a","Handwerk & Service":"#8fb339","Praktikum & Lehre":"#c2456b"};
-const GROUPS=[["Neu",["Neu"]],["EU & International",["EU","Internationale Org."]],["Österreich · Bund",["Bund","BRZ"]],["Österreich · Aufsicht & Agenturen",["FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","Schienen-Control"]],["Stadt Wien",["Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","AK Wien"]],["Staatsnahe Betriebe & SV",["ÖBB","ASFINAG","Österreichische Post","VERBUND","ORF","Sozialversicherung"]],["Wohnen & Immobilien (öffentlich & GBV)",["Wohnen & Immobilien"]],["Privatwirtschaft",["Big 4","Krypto-Firmen","FinTech & RegTech","AT-Banken","AI-Unternehmen"]],["",["Alle"]]];
+const COL={"Finanz & Aufsicht":"#2b6b6b","Recht":"#8a613b","Medizin":"#4a7099","Pflege":"#7aa9cf","Therapie & Labor":"#7a629e","Verwaltung":"#858b94","Technik & IT":"#c47e24","Bildung & Soziales":"#3a8a64","Sicherheit":"#5f6d3b","Politik & Programme":"#4a558c","Handwerk & Service":"#7e9a40","Praktikum & Lehre":"#a34d69"};
+const GROUPS=[["Überblick",["Neu","Alle"]],["EU & International",["EU","Internationale Org."]],["Österreich · Bund",["Bund","BRZ"]],["Österreich · Aufsicht & Agenturen",["FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","Schienen-Control"]],["Stadt Wien",["Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","AK Wien"]],["Staatsnahe Betriebe & SV",["ÖBB","ASFINAG","Österreichische Post","VERBUND","ORF","Sozialversicherung"]],["Wohnen & Immobilien (öffentlich & GBV)",["Wohnen & Immobilien"]],["Privatwirtschaft",["Big 4","Krypto-Firmen","FinTech & RegTech","AT-Banken","AI-Unternehmen"]]];
 const TR=GROUPS.flatMap(g=>g[1]);
 const AG=GROUPS.find(g=>g[0].includes("Aufsicht"))[1];
-const TRLABEL={"Bund":"Bund","BRZ":"BRZ · Bundesrechenzentrum","FMA":"Finanzmarktaufsicht","OeNB":"Nationalbank","E-Control":"E-Control","RTR":"RTR","Statistik Austria":"Statistik Austria","OeBFA":"OeBFA","Schienen-Control":"Schienen-Control","Wien · Magistrat":"Magistrat","Wien · Gesundheitsverbund":"Gesundheitsverbund","Wien · Wiener Wohnen":"Wiener Wohnen","Wiener Stadtwerke":"Wiener Stadtwerke","Wien Holding":"Wien Holding","ÖBB":"ÖBB","ASFINAG":"ASFINAG","Österreichische Post":"Post & bank99","VERBUND":"VERBUND","ORF":"ORF","Sozialversicherung":"Sozialversicherung · ÖGK & Co.","Big 4":"Big 4 · Österreich","AK Wien":"AK Wien","EU":"EU-Institutionen & Agenturen","Internationale Org.":"Internationale Org. · Wien","Krypto-Firmen":"Krypto-Firmen · Wien & Europa","FinTech & RegTech":"FinTech & RegTech · EU/UK/CH","AT-Banken":"AT-Banken · Wien","AI-Unternehmen":"AI-Firmen · EU, UK, Schweiz","Alle":"Alle","Neu":"Neue Stellen","Wohnen & Immobilien":"Wohnbau, Hausverwaltung & Immobilien","AG":"AT-Aufsicht & Agenturen","Wien":"Stadt Wien","EUINT":"EU & International","PRIV":"FinTech & Krypto"};
+const TRLABEL={"Bund":"Bund","BRZ":"BRZ · Bundesrechenzentrum","FMA":"Finanzmarktaufsicht","OeNB":"Nationalbank","E-Control":"E-Control","RTR":"RTR","Statistik Austria":"Statistik Austria","OeBFA":"OeBFA","Schienen-Control":"Schienen-Control","Wien · Magistrat":"Magistrat","Wien · Gesundheitsverbund":"Gesundheitsverbund","Wien · Wiener Wohnen":"Wiener Wohnen","Wiener Stadtwerke":"Wiener Stadtwerke","Wien Holding":"Wien Holding","ÖBB":"ÖBB","ASFINAG":"ASFINAG","Österreichische Post":"Post & bank99","VERBUND":"VERBUND","ORF":"ORF","Sozialversicherung":"Sozialversicherung · ÖGK & Co.","Big 4":"Big 4 · Österreich","AK Wien":"AK Wien","EU":"EU-Institutionen & Agenturen","Internationale Org.":"Internationale Org. · Wien","Krypto-Firmen":"Krypto-Firmen · Wien & Europa","FinTech & RegTech":"FinTech & RegTech · EU/UK/CH","AT-Banken":"AT-Banken · Wien","AI-Unternehmen":"AI-Firmen · EU, UK, Schweiz","Alle":"Alle Stellen","Neu":"Neue Stellen","Wohnen & Immobilien":"Wohnbau, Hausverwaltung & Immobilien","AG":"AT-Aufsicht & Agenturen","Wien":"Stadt Wien","EUINT":"EU & International","PRIV":"FinTech & Krypto"};
 // <<< AGY
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pd=s=>{const m=/(\d\d)\.(\d\d)\.(\d{4})/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -523,7 +599,7 @@ const simBaseTitle=t=>String(t||"")
   .replace(/\b(?:im bereich der|für die abteilung|in der abteilung|für den bereich)\b/gi," ")
   .replace(/\s*[-–—(].*(?:case management|karenzvertretung|teilzeit|vollzeit).*$/i,"")
   .toLowerCase().replace(/[^a-zäöüß0-9]+/g," ").trim();
-const THEME_KEY="stellen_theme_v1",USER_KEY="stellen_user_v1",VIEW_KEY="stellen_view_v1",CHART_KEY="stellen_chart_v1",TABS_KEY="stellen_tabs_v1",PRESET_KEY="stellen_presets_v1";
+const THEME_KEY="stellen_theme_v2",USER_KEY="stellen_user_v1",VIEW_KEY="stellen_view_v1",CHART_KEY="stellen_chart_v1",TABS_KEY="stellen_tabs_v1",PRESET_KEY="stellen_presets_v1";
 const isMob=()=>window.innerWidth<=760;
 const DEF_PRESETS=[
   {name:"Wien · AML & Finanz",q:"tr=Alle&wienrem=1&prak=0&p=1"},
@@ -533,11 +609,11 @@ const DEF_PRESETS=[
 const API_TR=new Set(["AI-Unternehmen","Krypto-Firmen","FinTech & RegTech"]);
 const jobKey=j=>API_TR.has(j.tr)&&j.l?j.l:`${j.tr}::${j.id}`;
 const histKey=j=>j.id.startsWith("eu-")?j.id.slice(3):API_TR.has(j.tr)&&j.l?j.l:j.id;
-let U={},HIST=[],PRESETS=[],CMP=[],editNoteKey="",addingPreset=false,hashReady=false,viewMode="cards",chartHidden=false,tabsOpen=true,filtOpen=false;
+let U={},HIST=[],PRESETS=[],CMP=[],editNoteKey="",addingPreset=false,hashReady=false,viewMode="cards",chartHidden=false,tabsOpen=true,mobTabsExpanded=false,filtOpen=false,mobMoreOpen=false;
 try{U=JSON.parse(localStorage.getItem(USER_KEY)||"{}")||{}}catch(e){U={}}
 try{viewMode=localStorage.getItem(VIEW_KEY)==="compact"?"compact":"cards"}catch(e){viewMode="cards"}
 try{const ch=localStorage.getItem(CHART_KEY);chartHidden=ch===null?isMob():ch==="1"}catch(e){chartHidden=isMob()}
-try{const tb=localStorage.getItem(TABS_KEY);tabsOpen=isMob()?false:(tb===null?true:tb==="1")}catch(e){tabsOpen=!isMob()}
+try{const tb=localStorage.getItem(TABS_KEY);tabsOpen=tb===null?true:tb==="1"}catch(e){tabsOpen=true}
 try{const sp=JSON.parse(localStorage.getItem(PRESET_KEY)||"null");PRESETS=Array.isArray(sp)?sp:DEF_PRESETS.slice()}catch(e){PRESETS=DEF_PRESETS.slice()}
 function saveU(){try{localStorage.setItem(USER_KEY,JSON.stringify(U))}catch(e){}}
 function savePresets(){try{localStorage.setItem(PRESET_KEY,JSON.stringify(PRESETS))}catch(e){}}
@@ -555,9 +631,12 @@ function setJobNote(j,note){
 }
 function applyTheme(mode){
   const r=document.documentElement;
-  if(mode==="light"||mode==="dark")r.dataset.theme=mode;else delete r.dataset.theme;
-  $("thm").textContent="Darstellung: "+(mode==="light"?"Hell":mode==="dark"?"Dunkel":"System");
-  try{if(mode)localStorage.setItem(THEME_KEY,mode);else localStorage.removeItem(THEME_KEY)}catch(e){}
+  const dark=mode==="dark";
+  if(dark)r.dataset.theme="dark";else delete r.dataset.theme;
+  $("thm").textContent="Darstellung: "+(dark?"Dunkel":"Hell");
+  const mc=document.querySelector('meta[name="theme-color"]');
+  if(mc)mc.setAttribute("content",dark?"#181a1d":"#f4f1ea");
+  try{localStorage.setItem(THEME_KEY,dark?"dark":"light")}catch(e){}
 }
 function applyChartVis(){
   $("chartBody").hidden=chartHidden;
@@ -565,22 +644,41 @@ function applyChartVis(){
   $("btnChart").setAttribute("aria-expanded",String(!chartHidden));
 }
 function applyTabsVis(){
-  $("tabs").classList.toggle("is-collapsed",!tabsOpen);
-  $("btnTabs").textContent=tabsOpen?"Alle Arbeitgeber ausblenden":"Alle Arbeitgeber zeigen";
-  $("btnTabs").setAttribute("aria-expanded",String(tabsOpen));
+  const mob=isMob();
+  if(mob){
+    $("tabs").classList.remove("is-collapsed");
+    $("tabs").classList.toggle("mob-strip",!mobTabsExpanded);
+    $("btnTabs").textContent=mobTabsExpanded?"Kompakt":"Alle Gruppen ▾";
+    $("btnTabs").setAttribute("aria-expanded",String(mobTabsExpanded));
+  }else{
+    $("tabs").classList.remove("mob-strip");
+    $("tabs").classList.toggle("is-collapsed",!tabsOpen);
+    $("btnTabs").textContent=tabsOpen?"Gruppen ausblenden":"Alle Gruppen zeigen";
+    $("btnTabs").setAttribute("aria-expanded",String(tabsOpen));
+  }
 }
-function countActiveDropdowns(){
+function countActiveFilters(includeSwitches){
   let n=0;
   if(S.p)n++;if(S.lvl)n++;if(S.fr)n++;if(S.mode)n++;
   if(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))n++;
   if(S.land)n++;if(S.lang)n++;if(S.bef)n++;if(S.on)n++;if(S.st)n++;
+  if(includeSwitches){
+    if(!S.showPrak)n++;if(S.wienRem)n++;if(S.noDauer)n++;if(S.noSne)n++;
+  }
   return n;
 }
 function applyFiltVis(){
   const mob=isMob();
-  $("ctlWrap").classList.toggle("mob-closed",mob&&!filtOpen);
-  $("ctlMore").hidden=!filtOpen;
-  const btn=$("btnFilt"),cnt=countActiveDropdowns();
+  const sheet=$("filtSheet");
+  sheet.classList.toggle("mob-open",mob&&filtOpen);
+  document.body.classList.toggle("sheet-lock",mob&&filtOpen);
+  $("ctlMore").hidden=mob?!mobMoreOpen:!filtOpen;
+  const mt=$("mobMoreFilt");
+  if(mt){
+    mt.setAttribute("aria-expanded",String(mobMoreOpen));
+    mt.textContent=mobMoreOpen?"Weitere Filter ausblenden ▴":"Weitere Filter (Zeitraum, Sprache, Status …) ▾";
+  }
+  const btn=$("btnFilt"),cnt=countActiveFilters(mob);
   btn.setAttribute("aria-expanded",String(filtOpen));
   btn.firstChild.nodeValue=(mob?"Filter ":"Weitere Filter ");
   const b=$("filtCnt");
@@ -590,16 +688,21 @@ function applyFiltVis(){
 // <<< AGY
 let D=[];
 const $=id=>document.getElementById(id);
-// >>> AGY [2026-12-14] Item 4 & 6 + Responsive UI: Theme, Diagramm, Tabs, Filter-Drawer, Zurück-nach-oben
-try{applyTheme(localStorage.getItem(THEME_KEY)||"")}catch(e){applyTheme("")}
+// >>> AGY [2026-12-16] Sanftes Hell-Theme als Standard, Mobile Arbeitgeber-Leiste & Mobile Filter-Sheet
+try{applyTheme(localStorage.getItem(THEME_KEY)||"light")}catch(e){applyTheme("light")}
 applyChartVis();
 applyTabsVis();
 applyFiltVis();
-$("thm").addEventListener("click",()=>{const c=document.documentElement.dataset.theme||"";applyTheme(c===""?"light":c==="light"?"dark":"")});
+$("thm").addEventListener("click",()=>{applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark")});
 $("btnChart").addEventListener("click",()=>{chartHidden=!chartHidden;try{localStorage.setItem(CHART_KEY,chartHidden?"1":"0")}catch(e){}applyChartVis()});
-$("btnTabs").addEventListener("click",()=>{tabsOpen=!tabsOpen;if(!isMob())try{localStorage.setItem(TABS_KEY,tabsOpen?"1":"0")}catch(e){}applyTabsVis()});
+$("btnTabs").addEventListener("click",()=>{if(isMob()){mobTabsExpanded=!mobTabsExpanded}else{tabsOpen=!tabsOpen;try{localStorage.setItem(TABS_KEY,tabsOpen?"1":"0")}catch(e){}}applyTabsVis()});
 $("btnFilt").addEventListener("click",()=>{filtOpen=!filtOpen;applyFiltVis()});
-window.addEventListener("resize",()=>{applyFiltVis()},{passive:true});
+$("sheetClose").addEventListener("click",()=>{filtOpen=false;applyFiltVis()});
+$("sheetApply").addEventListener("click",()=>{filtOpen=false;applyFiltVis()});
+$("sheetRst").addEventListener("click",()=>{resetFilters();render()});
+$("mobMoreFilt").addEventListener("click",()=>{mobMoreOpen=!mobMoreOpen;applyFiltVis()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&isMob()&&filtOpen){filtOpen=false;applyFiltVis()}});
+window.addEventListener("resize",()=>{applyTabsVis();applyFiltVis()},{passive:true});
 $("toTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 window.addEventListener("scroll",()=>$("toTop").classList.toggle("show",window.scrollY>480),{passive:true});
 document.addEventListener("click",e=>{const dm=$("dataMenu");if(dm&&dm.open&&!dm.contains(e.target))dm.open=false});
@@ -686,18 +789,13 @@ function drawNote(){
   const ai=[...new Set(D.filter(j=>j.tr==="AI-Unternehmen"&&countries(j).includes("Österreich")).map(j=>j.g))];
   $("aiat").textContent=ai.length?`. In Österreich schreibt derzeit ${L(ai)} aus`:". Keine dieser Firmen schreibt derzeit in Österreich aus";
 }
-// >>> AGY [2026-12-14] Arbeitgeber-Tabs (Desktop) & kompaktes Arbeitgeber-Dropdown (Mobile) synchron rendern
+// >>> AGY [2026-12-16] Arbeitgeber-Tabs: Überblick (Neu + Alle direkt darunter) & Arbeitgeber-Leiste ohne redundantes Dropdown
 function drawTabs(){
-  $("tabs").innerHTML=GROUPS.map(([gl,ts])=>`<div class="tg">${gl?`<span class="tgl">${esc(gl)}</span>`:""}<div class="tgb">${ts.map(t=>`<button class="tab" data-t="${esc(t)}" aria-pressed="${S.tr===t}">${esc(TRLABEL[t])} · ${cnt(t)}</button>`).join("")}</div></div>`).join("");
-  const sel=$("trMobSel");
-  if(sel){
-    const virt=["AG","Wien","EUINT","PRIV"].includes(S.tr)?`<option value="${esc(S.tr)}" selected>${esc(TRLABEL[S.tr])} · ${pool().length}</option>`:"";
-    sel.innerHTML=virt+GROUPS.map(([gl,ts])=>{
-      const opts=ts.map(t=>`<option value="${esc(t)}"${S.tr===t?" selected":""}>${esc(TRLABEL[t])} · ${cnt(t)}</option>`).join("");
-      return gl?`<optgroup label="${esc(gl)}">${opts}</optgroup>`:opts;
-    }).join("");
-    sel.value=S.tr;
-  }
+  const mkBtn=t=>`<button type="button" class="tab${t==="Alle"?" tab-all":""}" data-t="${esc(t)}" aria-pressed="${S.tr===t}"><span>${esc(TRLABEL[t])}</span><b>· ${cnt(t)}</b></button>`;
+  const [[g0,ts0],...rest]=GROUPS;
+  const startHtml=`<div class="tg tg-start"><span class="tgl">${esc(g0)}</span><div class="tgb">${ts0.map(mkBtn).join("")}</div></div>`;
+  const restHtml=rest.map(([gl,ts])=>`<div class="tg">${gl?`<span class="tgl">${esc(gl)}</span>`:""}<div class="tgb">${ts.map(mkBtn).join("")}</div></div>`).join("");
+  $("tabs").innerHTML=`${startHtml}<div class="mob-rail">${restHtml}</div>`;
 }
 // <<< AGY
 // >>> AGY [2026-12-14] Extra + Item 1, 3, 4 & 10: Slider-Zustände, History-Zähler & 1-Klick-Suchprofile rendern
@@ -900,6 +998,8 @@ function drawCards(){
   if(hasFilter)act.push(`<button type="button" class="lg rst" id="rstAll">Alle Filter zurücksetzen</button>`);
   act.push(`<span class="view-sw" role="group" aria-label="Ansicht"><button type="button" data-vw="cards" aria-pressed="${viewMode==="cards"}">Karten</button><button type="button" data-vw="compact" aria-pressed="${viewMode==="compact"}">Kompakt</button></span>`);
   $("act").innerHTML=act.join(" ");
+  const sa=$("sheetApply");
+  if(sa)sa.textContent=`${L.length} ${L.length===1?"Stelle":"Stellen"} anzeigen`;
   applyFiltVis();
   drawGoneSaved();
   drawCmpBar();
@@ -1022,7 +1122,6 @@ function selectTr(nextTr){
   S.g="";S.sim="";S.show=60;render();
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;selectTr(b.dataset.t)});
-$("trMobSel").addEventListener("change",e=>selectTr(e.target.value));
 $("figs").addEventListener("click",e=>{
   const b=e.target.closest("button.fg");if(!b)return;const k=b.dataset.kpi;
   S.g="";S.st="";S.sim="";S.show=60;
@@ -1057,7 +1156,7 @@ $("presets").addEventListener("click",e=>{
   if(e.target.id==="prAdd"){addingPreset=true;drawPresets();const inp=$("prName");if(inp)inp.focus();return}
   if(e.target.id==="prCancel"){addingPreset=false;drawPresets();return}
   const go=e.target.closest("button[data-pr]");
-  if(go){const pr=PRESETS[+go.dataset.pr];if(pr){applyQueryString(pr.q);render()}return}
+  if(go){const pr=PRESETS[+go.dataset.pr];if(pr){applyQueryString(pr.q);if(isMob())filtOpen=false;render()}return}
   const rm=e.target.closest("button[data-prrm]");
   if(rm){PRESETS.splice(+rm.dataset.prrm,1);savePresets();drawPresets()}
 });
