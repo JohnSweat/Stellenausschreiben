@@ -225,9 +225,10 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .mini-pill:hover{border-color:var(--ink)}
 .mini-pill[aria-expanded=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 
-/* >>> AGY [2026-12-17] Kombinierter 1-Klick-Filter-Hub: Schnellfilter, Berufsgruppen, Inline-Arbeitgeber-Akkordeon & Live-Radar */
+/* >>> AGY [2026-12-17] Kombinierter 1-Klick-Filter-Hub: Schnellfilter, Berufsgruppen, klappbares Arbeitgeber-Panel & Live-Radar */
 .qbar{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .qpill{display:flex;align-items:center;justify-content:space-between;gap:5px;border:1px solid var(--rule);background:var(--surface-alt);color:var(--ink);border-radius:var(--r-sm);padding:6px 9px;min-height:33px;font-size:12px;font-weight:600;cursor:pointer;text-align:left;transition:background .13s,border-color .13s,color .13s}
+.qpill:last-child:nth-child(odd){grid-column:1/-1}
 .qpill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qpill b{font-size:11px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;flex-shrink:0}
 .qpill:hover{border-color:var(--ink);background:var(--surface)}
@@ -245,8 +246,18 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .catpill[aria-pressed=true] b{color:inherit;opacity:.82}
 .catpill.is-zero{opacity:.42}
 
-.rail-hd-r{display:inline-flex;align-items:center;gap:5px}
+.rail-hd-r{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.emp-panel-tog{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--rule);background:var(--surface-alt);color:var(--ink);border-radius:var(--r-sm);padding:6px 10px;min-height:34px;cursor:pointer;text-align:left;transition:background .13s,border-color .13s}
+.emp-panel-tog:hover{border-color:var(--ink);background:var(--surface)}
+.emp-panel-tog[aria-expanded=true]{border-color:var(--rule-strong);background:var(--surface)}
+.emp-panel-tog .rail-lbl{color:var(--ink);flex-shrink:0}
+.emp-panel-meta{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emp-panel-meta[hidden]{display:none}
+.emp-panel-meta.has-act{color:var(--teal)}
+.emp-panel-tog .seg-chev{transition:transform .16s var(--ease)}
+.emp-panel-tog[aria-expanded=true] .seg-chev{transform:rotate(180deg);opacity:1}
 .emp-list{display:grid;gap:4px}
+.emp-list[hidden]{display:none}
 .emp-cat{border:1px solid transparent;border-radius:var(--r-sm);transition:background .14s,border-color .14s}
 .emp-cat.is-open{background:var(--surface-alt);border-color:var(--rule);padding-bottom:8px}
 .emp-cat.has-act{border-color:var(--ink);background:var(--bg)}
@@ -274,7 +285,7 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .emp-cat-body .tab.is-zero:not([aria-pressed=true]){opacity:.42}
 
 /* Live-Auswahl-Radar (ersetzt redundante Markt-Signale mit echten Live-Kennzahlen der aktuellen Filterung) */
-.radar-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.radar-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .rd-tile{border:1px solid var(--rule);background:var(--surface);border-radius:var(--r-md);padding:10px 13px;box-shadow:var(--sh-xs);display:grid;gap:3px;text-align:left;cursor:pointer;transition:border-color .14s,transform .14s var(--ease),background .14s}
 .rd-tile:hover{border-color:var(--ink);transform:translateY(-1px)}
 .rd-tile[aria-pressed=true]{border-color:#000000;background:var(--primary);color:#000000}
@@ -494,7 +505,6 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 
 /* Badges */
 .nb{font-size:11px;font-weight:700;border-radius:var(--r-pill);padding:2px 9px;background:var(--primary);color:#000000;border:1px solid #000000;letter-spacing:.01em}
-.pf{font-size:11px;font-weight:700;border-radius:var(--r-pill);padding:2px 9px;border:1px solid var(--ink);color:var(--ink)}.pf.p2{background:var(--ink);color:var(--surface)}
 .lvl{font-size:11px;font-weight:600;border-radius:var(--r-pill);padding:2px 9px;background:var(--surface-alt);border:1px solid var(--rule);color:var(--ink)}
 .sal-b{font-size:11.5px;font-weight:700;border-radius:var(--r-pill);padding:2px 10px;background:var(--sal-bg);color:var(--sal-ink);border:1px solid var(--sal-bd)}
 /* >>> AGY [2026-12-17] White-/Blue-Collar-Badges inkl. proportionalem Anteil-Balken <<< AGY */
@@ -598,6 +608,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
   .rail-sec{padding:0;border:0;gap:8px}
   .rail-sec.rail-emp{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);padding:10px;max-width:100%;overflow:hidden;box-shadow:var(--sh-xs)}
   .radar-bar{grid-template-columns:1fr 1fr;gap:8px}
+  .radar-bar .rd-tile:last-child:nth-child(odd){grid-column:1/-1}
   .rd-tile{padding:9px 11px}
   .rd-val{font-size:17px}
 
@@ -644,7 +655,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
   <div class="cmd-search">
     <div class="qbox">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="9" cy="9" r="5.8"/><path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"/></svg>
-      <input id="q" type="search" aria-label="Suche in Titel, Dienststelle, Ort" placeholder="Suchen … z. B. AML wien -praktikum">
+      <input id="q" type="search" aria-label="Suche in Titel, Dienststelle, Ort" placeholder="Suchen … z. B. IT wien -praktikum">
       <kbd class="qkbd" id="qKbd" aria-hidden="true">/</kbd>
       <button type="button" class="qclr" id="qClr" aria-label="Suche leeren" hidden>×</button>
     </div>
@@ -667,7 +678,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
       <span>Verlauf</span> <span class="cnt" id="histCnt">0</span>
     </button>
     <details class="u-menu" id="dataMenu">
-      <summary class="u-btn" title="Merkliste &amp; Suchprofile sichern oder importieren">
+      <summary class="u-btn" title="Merkliste sichern oder importieren">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9m0 0l-3-3m3 3l3-3M4 14.5v1.2A1.3 1.3 0 005.3 17h9.4a1.3 1.3 0 001.3-1.3v-1.2"/></svg>
         <span>Daten</span>
       </summary>
@@ -702,18 +713,22 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
       <div class="catbar" id="catBar" role="group" aria-label="Berufsgruppen"></div>
 
       <div class="rail-hd">
-        <span class="rail-lbl" id="empLbl">Arbeitgeber</span>
+        <button type="button" class="emp-panel-tog" id="btnEmpPanel" aria-expanded="false" aria-controls="empList">
+          <span class="rail-lbl" id="empLbl">Arbeitgeber</span>
+          <span class="emp-panel-meta" id="empPanelMeta">13 Kategorien</span>
+          <svg class="seg-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
         <div class="rail-hd-r">
           <button type="button" class="mini-pill" id="btnEmpClr" hidden>Leeren</button>
-          <button type="button" class="mini-pill" id="btnTabs" aria-expanded="false" title="Alle 13 Kategorien mit allen Firmen auf einen Blick auf- oder zuklappen"><span id="btnTabsTxt">Aufklappen</span></button>
+          <button type="button" class="mini-pill" id="btnTabs" aria-expanded="false" hidden title="Alle 13 Kategorien mit allen Firmen auf einen Blick auf- oder zuklappen"><span id="btnTabsTxt">Aufklappen</span></button>
         </div>
       </div>
-      <div class="emp-list" id="empList"></div>
+      <div class="emp-list" id="empList" hidden></div>
     </section>
 
     <div class="filt-sheet" id="filtSheet" role="region" aria-label="Filter">
       <div class="fs-hd">
-        <h3>Filter &amp; Profile</h3>
+        <h3>Filter</h3>
         <div class="fs-hd-r">
           <button type="button" class="sw-btn" id="sheetRst">Zurücksetzen</button>
           <button type="button" class="sw-btn" id="sheetClose" aria-label="Filter schließen">✕</button>
@@ -737,12 +752,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
                   </div>
                 </div>
               </div>
-              <!-- >>> AGY [2026-12-17] White-/Blue-Collar-Filter <<< AGY -->
+              <!-- >>> AGY [2026-12-17] White-/Blue-Collar-Filter (Profilbezug entfernt) <<< AGY -->
               <label class="col-wide">Arbeitsart<select id="collar"><option value="">Alle (White &amp; Blue)</option><option value="white">White Collar (Büro · IT)</option><option value="mixed">Gemischt (Büro &amp; Praxis)</option><option value="blue">Blue Collar (Handwerk · Betrieb)</option><option value="w50">Mind. 50 % Büro (ohne reines Handwerk)</option></select></label>
-              <label>Profilbezug<select id="p"><option value="">Alle Stellen</option><option value="1">AML / Finanz</option><option value="2">Nur AML-Kern</option></select></label>
               <label>Level<select id="lvl"><option value="">Alle Level</option><option value="entry">Einstieg</option><option value="junior">Junior / Reg.</option><option value="senior">Senior</option><option value="lead">Lead / Leitung</option></select></label>
               <label>Frist<select id="fr"><option value="">Alle</option><option value="7">≤ 7 Tage</option><option value="14">≤ 14 Tage</option><option value="has">Mit Frist</option><option value="none">Ohne Frist</option></select></label>
-              <label>Modus<select id="mode"><option value="">Alle</option><option value="Remote">Full Remote</option><option value="Hybrid">Hybrid</option><option value="Vor Ort">Vor Ort</option></select></label>
+              <label class="col-wide">Modus<select id="mode"><option value="">Alle</option><option value="Remote">Full Remote</option><option value="Hybrid">Hybrid</option><option value="Vor Ort">Vor Ort</option></select></label>
             </div>
             <button type="button" class="ctl-more-tog" id="mobMoreFilt" aria-expanded="false">Weitere Filter (Zeitraum, Sprache, Status …) ▾</button>
             <div class="ctl-row ctl-more" id="ctlMore" hidden>
@@ -755,10 +769,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
           </div>
         </div>
 
+        <!-- >>> AGY [2026-12-17] Suchprofile vorerst auskommentiert (aktuell nicht verwendet)
         <div class="rail-sec">
           <div class="rail-hd"><span class="rail-lbl">Suchprofile</span></div>
           <div class="presets" id="presets" aria-label="Gespeicherte Suchprofile"></div>
         </div>
+        <<< AGY -->
       </div>
       <div class="fs-ft">
         <button type="button" class="fs-apply" id="sheetApply">Stellen anzeigen</button>
@@ -831,7 +847,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const pd=s=>{const m=/(\d\d)\.(\d\d)\.(\d{4})/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]):null};
 const url=j=>j.l?j.l:j.tr==="Bund"?"https://bund.jobboerse.gv.at/sap/bc/jobs/#/details/"+encodeURIComponent(j.id):j.tr==="FMA"?"https://karriere.fma.gv.at/de/?yid="+encodeURIComponent(j.id):j.tr==="OeNB"?"https://karriere.oenb.at/Job/"+encodeURIComponent(j.id):"https://jobs.wien.gv.at/stellenangebote/details.html?jobId="+encodeURIComponent(j.id);
 // >>> AGY [2026-12-14] Items 1-10 (ohne 8): Zustand, Level/Sprache/Modus/Gehalt/Ähnlich-Erkennung, Presets, Vergleich, Kompakt-Ansicht, History & Theme
-const S={land:"",reg:"",ort:"",nw:"",tr:"Alle",p:"",collar:"",g:"",q:"",emps:new Set(),cats:new Set(),bef:"",on:"",fr:"",st:"",lvl:"",lang:"",mode:"",sim:"",showPrak:true,wienRem:false,noDauer:false,noSne:false,sort:"f",show:48};
+const S={land:"",reg:"",ort:"",nw:"",tr:"Alle",collar:"",g:"",q:"",emps:new Set(),cats:new Set(),bef:"",on:"",fr:"",st:"",lvl:"",lang:"",mode:"",sim:"",showPrak:true,wienRem:false,noDauer:false,noSne:false,sort:"f",show:48};
 const COLLAR_LBL={white:"White Collar (Büro · IT)",mixed:"Gemischt (Büro & Praxis)",blue:"Blue Collar (Handwerk · Betrieb)",w50:"Mind. 50 % Büro"};
 const WIEN_TR_ALL=new Set(["Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","BRZ","ORF","AK Wien","Wohnen & Immobilien","AT-Banken","Schienen-Control","FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","OeSD","Münze Österreich"]);
 const DE_TR=new Set(["Bund","BRZ","FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","Schienen-Control","Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","ÖBB","ASFINAG","Österreichische Post","VERBUND","ORF","Flughafen Wien","A1 Telekom Austria","Lotterien & Casinos","EVN","OeSD","Münze Österreich","Sozialversicherung","AK Wien","Wohnen & Immobilien"]);
@@ -1024,21 +1040,23 @@ function classifyEmp(j){
 let EMP_BY_CAT=new Map(),EMP_LBL_MAP=new Map();
 /* <<< AGY */
 const isMob=()=>window.innerWidth<=920;
+/* >>> AGY [2026-12-17] Suchprofile vorerst auskommentiert (aktuell nicht verwendet)
 const DEF_PRESETS=[
-  {name:"Wien · AML & Finanz",q:"tr=Alle&wienrem=1&prak=0&p=1"},
-  {name:"Wien · IT & Verwaltung",q:"tr=Alle&wienrem=1&prak=0&cats=Technik+%26+IT%7CVerwaltung"},
-  {name:"EU & International · AML",q:"tr=Alle&ecats=eu%7Cintorg&p=1&nosne=1"}
+  {name:"Wien · IT & Verwaltung",q:"tr=Alle&wienrem=1&prak=0&cats=Technik+%26+IT%7CVerwaltung"}
 ];
+<<< AGY */
 const API_TR=new Set(["AI-Unternehmen","Krypto-Firmen","FinTech & RegTech"]);
 const jobKey=j=>API_TR.has(j.tr)&&j.l?j.l:`${j.tr}::${j.id}`;
 const histKey=j=>j.id.startsWith("eu-")?j.id.slice(3):API_TR.has(j.tr)&&j.l?j.l:j.id;
-let U={},HIST=[],PRESETS=[],CMP=[],editNoteKey="",addingPreset=false,hashReady=false,viewMode="cards",chartHidden=true,openCats=new Set(),filtOpen=false,mobMoreOpen=false,locOpen=false,locQuery="",locExpanded=new Set();
+let U={},HIST=[],PRESETS=[],CMP=[],editNoteKey="",addingPreset=false,hashReady=false,viewMode="cards",chartHidden=true,empPanelOpen=false,openCats=new Set(),filtOpen=false,mobMoreOpen=false,locOpen=false,locQuery="",locExpanded=new Set();
 try{U=JSON.parse(localStorage.getItem(USER_KEY)||"{}")||{}}catch(e){U={}}
 try{viewMode=localStorage.getItem(VIEW_KEY)==="compact"?"compact":"cards"}catch(e){viewMode="cards"}
 try{const ch=localStorage.getItem(CHART_KEY);chartHidden=ch===null?true:ch==="1"}catch(e){chartHidden=true}
+/* >>> AGY [2026-12-17] Suchprofile-Storage vorerst auskommentiert
 try{const sp=JSON.parse(localStorage.getItem(PRESET_KEY)||"null");PRESETS=Array.isArray(sp)?sp:DEF_PRESETS.slice()}catch(e){PRESETS=DEF_PRESETS.slice()}
-function saveU(){try{localStorage.setItem(USER_KEY,JSON.stringify(U))}catch(e){}}
 function savePresets(){try{localStorage.setItem(PRESET_KEY,JSON.stringify(PRESETS))}catch(e){}}
+<<< AGY */
+function saveU(){try{localStorage.setItem(USER_KEY,JSON.stringify(U))}catch(e){}}
 function getU(k){return U[k]||{}}
 function setJobState(j,stVal){
   const k=jobKey(j),cur=U[k]||{};
@@ -1071,8 +1089,11 @@ function applyChartVis(){
   if(txt)txt.textContent="Diagramm";
 }
 function applyTabsVis(){
+  const pBtn=$("btnEmpPanel"),list=$("empList"),btn=$("btnTabs"),txt=$("btnTabsTxt");
+  if(pBtn)pBtn.setAttribute("aria-expanded",String(empPanelOpen));
+  if(list)list.hidden=!empPanelOpen;
+  if(btn)btn.hidden=!empPanelOpen;
   const allOpen=openCats.size>=EMP_CATS.length;
-  const btn=$("btnTabs"),txt=$("btnTabsTxt");
   if(btn)btn.setAttribute("aria-expanded",String(allOpen));
   if(txt)txt.textContent=allOpen?"Zuklappen":"Aufklappen";
   if(D.length)drawTabs();
@@ -1080,7 +1101,7 @@ function applyTabsVis(){
 function countActiveFilters(includeSwitches){
   let n=0;
   if(S.land||S.reg||S.ort)n++;
-  if(S.p)n++;if(S.collar)n++;if(S.lvl)n++;if(S.fr)n++;if(S.mode)n++;
+  if(S.collar)n++;if(S.lvl)n++;if(S.fr)n++;if(S.mode)n++;
   if(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))n++;
   if(S.lang)n++;if(S.bef)n++;if(S.on)n++;if(S.st)n++;
   if(includeSwitches){
@@ -1091,7 +1112,7 @@ function countActiveFilters(includeSwitches){
   return n;
 }
 function hasAnyResettable(){
-  return !!(S.tr==="Neu"||S.emps.size||S.cats.size||S.land||S.reg||S.ort||S.p||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||!S.showPrak||S.wienRem||S.noDauer||S.noSne||S.sort!=="f");
+  return !!(S.tr==="Neu"||S.emps.size||S.cats.size||S.land||S.reg||S.ort||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||!S.showPrak||S.wienRem||S.noDauer||S.noSne||S.sort!=="f");
 }
 function applyFiltVis(){
   const mob=isMob();
@@ -1126,6 +1147,7 @@ applyTabsVis();
 applyFiltVis();
 $("thm").addEventListener("click",()=>{applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark")});
 $("btnChart").addEventListener("click",()=>{chartHidden=!chartHidden;try{localStorage.setItem(CHART_KEY,chartHidden?"1":"0")}catch(e){}applyChartVis()});
+$("btnEmpPanel").addEventListener("click",()=>{empPanelOpen=!empPanelOpen;applyTabsVis()});
 $("btnTabs").addEventListener("click",()=>{
   if(openCats.size>=EMP_CATS.length)openCats.clear();
   else EMP_CATS.forEach(c=>openCats.add(c.id));
@@ -1433,7 +1455,7 @@ function drawCtl(){
   $("nwsel").innerHTML=[...(S.tr==="Neu"?[]:[["","Alle Stellen"]]),["last",LAST?`Seit letztem Update (${fsTxt(LAST)})`:"Seit letztem Update"],["3","Letzte 3 Tage"],["7","Letzte 7 Tage"],["30","Letzte 30 Tage"]].map(([v,l])=>`<option value="${v}"${(S.nw||(S.tr==="Neu"?"last":""))===v?" selected":""}>${esc(l)}</option>`).join("");
   // >>> AGY [2026-12-17] Standort-Drilldown, Formularelemente, Such-Clear-Button, Shortcut-Badge & Reset-Button synchron halten
   drawLoc(true);
-  $("q").value=S.q;$("qClr").hidden=!S.q;if($("qKbd"))$("qKbd").hidden=!!S.q;$("p").value=S.p;$("collar").value=S.collar;$("lvl").value=S.lvl;$("fr").value=S.fr;$("lang").value=S.lang;$("mode").value=S.mode;$("bef").value=S.bef;$("on").value=S.on;$("st").value=S.st;$("sort").value=S.sort;
+  $("q").value=S.q;$("qClr").hidden=!S.q;if($("qKbd"))$("qKbd").hidden=!!S.q;$("collar").value=S.collar;$("lvl").value=S.lvl;$("fr").value=S.fr;$("lang").value=S.lang;$("mode").value=S.mode;$("bef").value=S.bef;$("on").value=S.on;$("st").value=S.st;$("sort").value=S.sort;
   applyFiltVis();
   // <<< AGY
 }
@@ -1458,7 +1480,6 @@ function matchFacet(j,o){
   if(!o.skipSne&&S.noSne&&(j.isSne||j.isRestr))return false;
   if(!o.skipEmp&&S.emps.size&&!S.emps.has(j.empId))return false;
   if(!o.skipCat&&S.cats.size&&!S.cats.has(j.c))return false;
-  if(!o.skipP&&S.p&&(j.p||0)<+S.p)return false;
   if(!matchCollar(j))return false;
   if(S.lvl&&j.lvl!==S.lvl)return false;
   if(S.lang&&j.lang!==S.lang)return false;
@@ -1496,7 +1517,7 @@ const onRank=j=>j.dauer?2:j.st?0:1;
 const onRankNeu=j=>j.dauer?3:j.age!==null?0:j.ageMin!==null?1:2;
 // <<< AGY
 
-// >>> AGY [2026-12-17] Live-Auswahl-Radar (ersetzt redundante Markt-Signale durch echte Live-Analytik der aktuellen Auswahl)
+// >>> AGY [2026-12-17] Live-Auswahl-Radar (3 Kacheln: Median-Gehalt, Frist ≤ 7 Tage, White / Blue Mix — ohne Profilbezug)
 function drawStatic(){}
 function drawRadar(L){
   const el=$("radar");
@@ -1510,8 +1531,6 @@ function drawRadar(L){
   const urgSoon=L.filter(j=>j.left!==null&&j.left>=0&&j.left<=1).length;
   const whiteN=L.filter(j=>(typeof j.wc==="number"?j.wc:100)>=50).length;
   const whitePct=n?Math.round(whiteN/n*100):0;
-  const aml1=L.filter(j=>(j.p||0)>=1).length;
-  const aml2=L.filter(j=>j.p===2).length;
   el.innerHTML=`
     <button type="button" class="rd-tile" data-rd="sal" aria-pressed="${S.sort==="sal"}" title="Nach höchstem Gehalt sortieren">
       <span class="rd-lbl"><span>Median-Gehalt</span><span>${S.sort==="sal"?"↓ aktiv":"↕"}</span></span>
@@ -1527,11 +1546,6 @@ function drawRadar(L){
       <span class="rd-lbl"><span>White / Blue Mix</span><span>${n?`${whitePct} %`:"–"}</span></span>
       <span class="rd-val">${n?`${whitePct} % White`:"k. A."}</span>
       <span class="rd-mix"${!n?' style="background:var(--surface-sunk)"':""} aria-hidden="true"><i style="width:${n?whitePct:0}%"></i></span>
-    </button>
-    <button type="button" class="rd-tile" data-rd="aml" aria-pressed="${!!S.p}" title="Profilbezug umschalten: Alle → AML/Finanz → AML-Kern">
-      <span class="rd-lbl"><span>AML &amp; Finanz</span><span>${S.p==="2"?"Kern":S.p==="1"?"aktiv":"→"}</span></span>
-      <span class="rd-val">${aml1}</span>
-      <span class="rd-sub">davon ${aml2} AML-Kern</span>
     </button>`;
 }
 // <<< AGY
@@ -1543,7 +1557,7 @@ function drawNote(){
   const ai=[...new Set(D.filter(j=>j.tr==="AI-Unternehmen"&&countries(j).includes("Österreich")).map(j=>j.g))];
   $("aiat").textContent=ai.length?`. In Österreich schreibt derzeit ${L(ai)} aus`:". Keine dieser Firmen schreibt derzeit in Österreich aus";
 }
-// >>> AGY [2026-12-17] Kombinierter 1-Klick-Hub: Schnellfilter + Berufsgruppen (Multi-Select) + 13 Arbeitgeber-Kategorien (Multi-Select)
+// >>> AGY [2026-12-17] Kombinierter 1-Klick-Hub: Schnellfilter + Berufsgruppen (Multi-Select) + klappbare 13 Arbeitgeber-Kategorien
 function drawTabs(){
   // 1. Alle / Neu Rocker (Standard: Alle — damit alle Firmen sofort ihre echten Stellen zeigen)
   const mkScope=(t,lbl)=>`<button type="button" class="tab ${t==="Neu"?"tab-neu":"tab-all"}" data-t="${t}" aria-pressed="${S.tr===t}"><span>${lbl}</span><b>${cnt(t)}</b></button>`;
@@ -1552,14 +1566,12 @@ function drawTabs(){
   // 2. Schnellfilter (1-Klick rein / raus) — exakt kreuzgefiltert nach allen anderen aktiven Filtern
   const nWienRem=D.filter(j=>matchFacet(j,{skipWienRem:true})&&j.isWienRem).length;
   const nPrak=D.filter(j=>matchFacet(j,{skipPrak:true})&&j.c==="Praktikum & Lehre").length;
-  const nAml=D.filter(j=>matchFacet(j,{skipP:true})&&(j.p||0)>=1).length;
   const nDauer=D.filter(j=>matchFacet(j,{skipDauer:true})&&j.dauer).length;
   const nSne=D.filter(j=>matchFacet(j,{skipSne:true})&&(j.isSne||j.isRestr)).length;
   const nFr7=D.filter(j=>matchFacet(j,{skipFr:true})&&j.left!==null&&j.left>=0&&j.left<=7).length;
   const qItems=[
     ["wienrem","Wien & Remote",nWienRem,S.wienRem,"q-mint","Nur Wien oder echtes Full Remote"],
     ["noprak","Ohne Praktika",nPrak,!S.showPrak,"","Lehren & Praktika ausblenden"],
-    ["aml","AML / Finanz",nAml,!!S.p,"","Nur Stellen mit AML- oder Finanzbezug"],
     ["nodauer","Ohne Dauer",nDauer,S.noDauer,"","Laufende Aufrufe & Talentpools ausblenden"],
     ["nosne","Ohne EU-SNE",nSne,S.noSne,"","EU-Entsendungen (SNE) & interne Stellen ausblenden"],
     ["fr7","Frist ≤ 7 Tage",nFr7,S.fr==="7","","Nur Stellen mit Frist in den nächsten 7 Tagen"]
@@ -1584,14 +1596,19 @@ function drawTabs(){
   }
   if($("btnCatClr"))$("btnCatClr").hidden=S.cats.size===0;
 
-  // 4. Arbeitgeber (13 Kategorien, Inline-Akkordeon, Multi-Select) — exakt kreuzgefiltert nach allen anderen Filtern
+  // 4. Arbeitgeber (13 Kategorien, standardmäßig eingeklappt, Multi-Select) — exakt kreuzgefiltert
   const empBase=D.filter(j=>matchFacet(j,{skipEmp:true,skipG:true}));
   const empCounts=new Map(),catTotals=new Map();
   empBase.forEach(j=>{
     empCounts.set(j.empId,(empCounts.get(j.empId)||0)+1);
     catTotals.set(j.catId,(catTotals.get(j.catId)||0)+1);
   });
-  if($("empLbl"))$("empLbl").textContent=S.emps.size?`Arbeitgeber · ${S.emps.size}`:"Arbeitgeber";
+  const empMeta=$("empPanelMeta");
+  if(empMeta){
+    empMeta.hidden=empPanelOpen;
+    empMeta.textContent=S.emps.size?`${S.emps.size} aktiv`:`${EMP_CATS.length} Kategorien`;
+    empMeta.classList.toggle("has-act",S.emps.size>0);
+  }
   if($("btnEmpClr"))$("btnEmpClr").hidden=S.emps.size===0;
 
   const chev=`<svg class="seg-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
@@ -1642,7 +1659,6 @@ function buildHashParams(){
   if(S.land)p.set("land",S.land);
   if(S.reg)p.set("reg",S.reg);
   if(S.ort)p.set("ort",S.ort);
-  if(S.p)p.set("p",S.p);
   if(S.collar)p.set("collar",S.collar);
   if(S.lvl)p.set("lvl",S.lvl);
   if(S.fr)p.set("fr",S.fr);
@@ -1661,6 +1677,7 @@ function buildHashParams(){
   if(S.noSne)p.set("nosne","1");
   return p.toString();
 }
+/* >>> AGY [2026-12-17] Suchprofile-Renderer vorerst auskommentiert
 function drawPresets(){
   const items=PRESETS.map((pr,i)=>`<span class="pr-chip"><button type="button" class="pr-go" data-pr="${i}">${esc(pr.name)}</button><button type="button" class="pr-rm" data-prrm="${i}" aria-label="Profil entfernen">×</button></span>`).join("");
   const add=addingPreset
@@ -1668,6 +1685,7 @@ function drawPresets(){
     :`<button type="button" class="sw-btn" id="prAdd">+ Aktuelle Filter speichern</button>`;
   $("presets").innerHTML=`<span class="presets-lbl">Suchprofile:</span>${items}${add}`;
 }
+<<< AGY */
 // <<< AGY
 function drawBars(){
   // >>> AGY [2026-12-17] Balkendiagramm: bei 1 Arbeitgeber nach Dienststelle (g), sonst nach Arbeitgeber (empLbl)
@@ -1781,7 +1799,6 @@ function openCompare(){
     /* >>> AGY [2026-12-17] White-/Blue-Collar-Anteil im Vergleichsmodal anzeigen <<< AGY */
     ["Arbeitsart",j=>collarBadge(j)+(j.wcInfo?`<br><small style="color:var(--mut)">${esc(j.wcInfo)}</small>`:""),j=>String(j.wc??100)],
     ["Level",j=>j.lvl?esc(LVL_LBL[j.lvl]):'<span class="na">k. A.</span>',j=>j.lvl||""],
-    ["Profilbezug",j=>j.p===2?'<span class="pf p2">AML-Kern</span>':j.p===1?'<span class="pf p1">Finanzbezug</span>':'<span class="na">–</span>',j=>String(j.p||0)],
     ["Bewerbungsfrist",j=>fmtF(j),j=>j.f||""],
     ["Ort",j=>j.o?esc(j.o):'<span class="na">–</span>',j=>j.o||""],
     ["Arbeitsmodus & Sprache",j=>`${j.wmode?esc(j.wmode):'<span class="na">k. A.</span>'} · ${esc(j.lang)}`,j=>`${j.wmode}|${j.lang}`],
@@ -1829,7 +1846,7 @@ function renderCrowHtml(j){
   return `<article class="crow${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
     <div class="crow-main">
       <div class="crow-t"><a href="${esc(url(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></div>
-      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${collarBadge(j)}${j.p?`<span class="pf p${j.p}">${j.p===2?"AML":"Finanz"}</span>`:""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(j.d)}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
+      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${collarBadge(j)}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(j.d)}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
     </div>
     <div class="crow-meta">${fmtF(j)}</div>
     <div class="crow-meta" style="color:var(--mut)">${esc(ageShort)}</div>
@@ -1847,7 +1864,6 @@ function renderCardHtml(j){
   const neuB=fsIn(j,"last")?(fresh(j)?`<span class="nb">neu ${esc(fsTxt(j.fs))}</span>`:`<span class="bd" title="Erstmals am ${esc(dmy(j.fs))} erfasst, aber schon länger veröffentlicht">neu erfasst ${esc(fsTxt(j.fs))}</span>`):"";
   const sigs=[
     collarBadge(j),
-    j.p?`<span class="pf p${j.p}">${j.p===2?"AML-Kern":"Finanzbezug"}</span>`:"",
     j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:"",
     j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:"",
     j.rp?`<span class="bd rp" title="Frühere, inzwischen weggefallene gleichartige Ausschreibung vom ${esc(dmy(j.rp))}">erneut ausgeschrieben</span>`:"",
@@ -1953,7 +1969,6 @@ function drawCards(keepRendered){
   if(S.land&&!($("locFieldLbl")?.textContent.startsWith("Bundesland")&&S.reg))act.push(chip(S.land,"land"));
   if(S.reg)act.push(chip(S.reg,"reg"));
   if(S.ort)act.push(chip(`Ort: ${S.ort}`,"ort"));
-  if(S.p)act.push(chip(S.p==="2"?"Nur AML-Kern":"AML / Finanzbezug","p"));
   if(S.collar)act.push(chip(COLLAR_LBL[S.collar]||S.collar,"collar"));
   if(S.lvl)act.push(chip(`Level: ${LVL_LBL[S.lvl]||S.lvl}`,"lvl"));
   if(S.fr){const frL={"7":"Frist ≤ 7 Tage","14":"Frist ≤ 14 Tage","has":"Mit Frist","none":"Ohne Frist"}[S.fr];act.push(chip(frL,"fr"))}
@@ -2013,12 +2028,12 @@ function applyQueryString(raw){
     else if(rawTr==="AG")D.filter(j=>AG.includes(j.tr)).forEach(j=>S.emps.add(j.empId));
     else D.filter(j=>j.tr===rawTr).forEach(j=>S.emps.add(j.empId));
   }
+  if(S.emps.size)empPanelOpen=true;
   S.g=p.get("g")||"";
   S.nw=p.get("nw")||"";
   S.land=p.get("land")||"";
   S.reg=p.get("reg")||"";
   S.ort=p.get("ort")||"";
-  S.p=p.get("p")||"";
   S.collar=p.get("collar")||"";
   S.lvl=p.get("lvl")||"";
   S.fr=p.get("fr")||"";
@@ -2045,12 +2060,12 @@ function readHash(){
   return true;
 }
 function resetFilters(){
-  S.emps.clear();S.cats.clear();
-  S.g="";S.nw="";S.land="";S.reg="";S.ort="";S.p="";S.collar="";S.lvl="";S.fr="";S.lang="";S.mode="";S.bef="";S.on="";S.st="";S.sim="";S.q="";S.sort="f";
+  S.tr="Alle";S.emps.clear();S.cats.clear();
+  S.g="";S.nw="";S.land="";S.reg="";S.ort="";S.collar="";S.lvl="";S.fr="";S.lang="";S.mode="";S.bef="";S.on="";S.st="";S.sim="";S.q="";S.sort="f";
   S.showPrak=true;S.wienRem=false;S.noDauer=false;S.noSne=false;S.show=BATCH_SIZE;
   locOpen=false;locQuery="";if($("locSearch"))$("locSearch").value="";
 }
-function render(){drawTabs();drawSwitches();drawPresets();drawBars();drawCtl();drawCards();writeHash()}
+function render(){applyTabsVis();drawSwitches();/* drawPresets(); */drawBars();drawCtl();drawCards();writeHash()}
 // <<< AGY
 // >>> AGY [2026-12-17] 1-Klick Event-Handler für Schnellfilter, Berufsgruppen, Multi-Select Arbeitgeber & Live-Radar
 $("tabs").addEventListener("click",e=>{
@@ -2066,7 +2081,6 @@ $("quickBar").addEventListener("click",e=>{
   const k=b.dataset.qf;
   if(k==="wienrem")S.wienRem=!S.wienRem;
   else if(k==="noprak"){S.showPrak=!S.showPrak;if(!S.showPrak)S.cats.delete("Praktikum & Lehre")}
-  else if(k==="aml")S.p=S.p?"":"1";
   else if(k==="nodauer")S.noDauer=!S.noDauer;
   else if(k==="nosne")S.noSne=!S.noSne;
   else if(k==="fr7")S.fr=S.fr==="7"?"":"7";
@@ -2125,7 +2139,6 @@ $("radar").addEventListener("click",e=>{
   if(k==="sal")S.sort=S.sort==="sal"?"f":"sal";
   else if(k==="fr7")S.fr=S.fr==="7"?"":"7";
   else if(k==="white")S.collar=S.collar==="white"?"":"white";
-  else if(k==="aml")S.p=S.p===""?"1":S.p==="1"?"2":"";
   S.show=BATCH_SIZE;render();
 });
 $("bars").addEventListener("click",e=>{
@@ -2136,7 +2149,7 @@ $("bars").addEventListener("click",e=>{
 });
 $("q").addEventListener("input",e=>{S.q=e.target.value.trim();$("qClr").hidden=!S.q;if($("qKbd"))$("qKbd").hidden=!!S.q;S.show=BATCH_SIZE;drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash()});
 $("qClr").addEventListener("click",()=>{S.q="";$("q").value="";$("qClr").hidden=true;if($("qKbd"))$("qKbd").hidden=false;S.show=BATCH_SIZE;drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash();$("q").focus()});
-["p","collar","lvl","fr","lang","mode","bef","on","st","sort"].forEach(id=>$(id).addEventListener("change",e=>{S[id]=e.target.value;S.show=BATCH_SIZE;drawTabs();drawSwitches();drawBars();drawLoc(true);applyFiltVis();drawCards();writeHash()}));
+["collar","lvl","fr","lang","mode","bef","on","st","sort"].forEach(id=>$(id).addEventListener("change",e=>{S[id]=e.target.value;S.show=BATCH_SIZE;drawTabs();drawSwitches();drawBars();drawLoc(true);applyFiltVis();drawCards();writeHash()}));
 $("locBtn").addEventListener("click",e=>{
   e.stopPropagation();
   locOpen=!locOpen;
@@ -2206,6 +2219,7 @@ $("btnHist").addEventListener("click",openHistory);
 $("histClose").addEventListener("click",()=>$("histDlg").close());
 $("cmpClose").addEventListener("click",()=>$("cmpDlg").close());
 ["cmpDlg","histDlg"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))$(id).close()}));
+/* >>> AGY [2026-12-17] Suchprofile-Events vorerst auskommentiert
 $("presets").addEventListener("click",e=>{
   if(e.target.id==="prAdd"){addingPreset=true;drawPresets();const inp=$("prName");if(inp)inp.focus();return}
   if(e.target.id==="prCancel"){addingPreset=false;drawPresets();return}
@@ -2221,6 +2235,7 @@ $("presets").addEventListener("submit",e=>{
   PRESETS.push({name:nm,q:buildHashParams()});
   savePresets();addingPreset=false;drawPresets();
 });
+<<< AGY */
 $("btnExport").addEventListener("click",()=>{
   const dm=$("dataMenu");if(dm)dm.open=false;
   const blob=new Blob([JSON.stringify({version:1,exported:new Date().toISOString(),items:U,presets:PRESETS},null,2)],{type:"application/json"});
@@ -2243,7 +2258,7 @@ $("impFile").addEventListener("change",e=>{
     }
     if(Array.isArray(parsed?.presets)){
       PRESETS=parsed.presets.filter(p=>p&&typeof p.name==="string"&&typeof p.q==="string").map(p=>({name:p.name.slice(0,40),q:p.q.slice(0,400)}));
-      savePresets();
+      /* savePresets(); */
     }
     saveU();render();alert(`${n} Einträge importiert.`);
   }catch(err){alert("Backup-Datei konnte nicht gelesen werden.")}};
