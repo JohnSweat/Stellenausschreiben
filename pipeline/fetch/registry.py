@@ -13,8 +13,8 @@ from __future__ import annotations
 
 import json
 
-# >>> AGY [2026-12-16] Big 4 Österreich
-from . import aufsicht, big4, firms, portals, traeger
+# >>> AGY [2026-12-17] Big 4 + Paket 1 (IntOrg), Paket 2 (EU-Agenturen), Paket 4 (Leitbetriebe)
+from . import at_leitbetriebe, aufsicht, big4, eu_agencies, firms, intorg_extra, portals, traeger
 # <<< AGY
 from .base import DiffSource, Part, RawReplace, RecordGroup
 
@@ -58,6 +58,15 @@ SOURCES = [
         Part("ESM", ("esm-",), traeger.esm),
         Part("EPPO", ("eppo-",), traeger.eppo),
         Part("FRA", ("fra-",), traeger.fra),
+        # >>> AGY [2026-12-17] Paket 2: EU-Finanz- & Schlüsselagenturen
+        Part("AMLA", ("amla-",), eu_agencies.amla),
+        Part("EBA", ("eba-",), eu_agencies.eba),
+        Part("EIOPA", ("eiopa-",), eu_agencies.eiopa),
+        Part("SRB", ("srb-",), eu_agencies.srb),
+        Part("ACER", ("acer-",), eu_agencies.acer),
+        Part("ENISA", ("enisa-",), eu_agencies.enisa),
+        Part("eu-LISA", ("eulisa-",), eu_agencies.eulisa),
+        # <<< AGY
     ]),
     RecordGroup("fma", "manual:FMA", [Part("FMA", ("",), aufsicht.fma)]),
     RecordGroup("oenb", "manual:OeNB", [Part("OeNB", ("",), aufsicht.oenb)]),
@@ -71,6 +80,14 @@ SOURCES = [
         Part("UNIDO", ("unido-",), traeger.unido),
         Part("OPEC Fund", ("ofid-",), traeger.ofid),
         Part("OSZE", ("osce-",), traeger.osce),
+        # >>> AGY [2026-12-17] Paket 1: Internationale Organisationen Wien & EPO
+        Part("IAEA", ("iaea-",), intorg_extra.iaea),
+        Part("CTBTO", ("ctbto-",), intorg_extra.ctbto),
+        Part("ICMPD", ("icmpd-",), intorg_extra.icmpd),
+        Part("OPEC Sekretariat", ("opec-",), intorg_extra.opec, blocked="Cloudflare-WAF (HTTP 403 auf Cloud-IPs)"),
+        Part("EPO", ("epo-",), intorg_extra.epo),
+        Part("IIASA", ("iiasa-",), intorg_extra.iiasa),
+        # <<< AGY
     ]),
     RecordGroup("wohnen", "manual:Wohnen & Immobilien", [
         Part("GESIBA", ("gesiba-",), traeger.gesiba),
@@ -88,6 +105,15 @@ SOURCES = [
     RecordGroup("post", "manual:Österreichische Post", [Part("Post & bank99", ("post-",), traeger.post)]),
     RecordGroup("verbund", "manual:VERBUND", [Part("VERBUND", ("verbund-",), traeger.verbund)]),
     RecordGroup("orf", "manual:ORF", [Part("ORF", ("orf-",), traeger.orf)]),
+    # >>> AGY [2026-12-17] Paket 4: Staatsnahe & große Wiener Leitbetriebe
+    RecordGroup("flughafen-wien", "manual:Flughafen Wien", [Part("Flughafen Wien (VIE)", ("vie-",), at_leitbetriebe.vie)]),
+    RecordGroup("omv", "manual:OMV", [Part("OMV", ("omv-",), at_leitbetriebe.omv)]),
+    RecordGroup("a1", "manual:A1 Telekom Austria", [Part("A1 Telekom Austria", ("a1-",), at_leitbetriebe.a1)]),
+    RecordGroup("lotterien", "manual:Lotterien & Casinos", [Part("Österr. Lotterien / Casinos Austria", ("lot-",), at_leitbetriebe.lotterien)]),
+    RecordGroup("evn", "manual:EVN", [Part("EVN", ("evn-",), at_leitbetriebe.evn)]),
+    RecordGroup("oesd", "manual:OeSD", [Part("Österr. Staatsdruckerei (OeSD)", ("oesd-",), at_leitbetriebe.oesd)]),
+    RecordGroup("muenze", "manual:Münze Österreich", [Part("Münze Österreich", ("muenze-",), at_leitbetriebe.muenze)]),
+    # <<< AGY
     RecordGroup("sozialversicherung", "manual:Sozialversicherung", [
         Part("ÖGK", ("oegk-",), traeger.oegk),
         Part("PVA", ("pva-",), traeger.pva),
