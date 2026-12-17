@@ -225,22 +225,26 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .mini-pill:hover{border-color:var(--ink)}
 .mini-pill[aria-expanded=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 
-.emp-tray{padding:10px;background:var(--surface-alt);border:1px solid var(--rule);border-radius:var(--r-md);display:grid;gap:8px;animation:trayIn .16s var(--ease)}
+/* >>> AGY [2026-12-17] Einheitliches Arbeitgeber-Tray (scrollable, Untergruppen & Alle-Pill) */
+.emp-tray{padding:10px;background:var(--surface-alt);border:1px solid var(--rule);border-radius:var(--r-md);display:grid;gap:8px;max-height:380px;overflow-y:auto;animation:trayIn .16s var(--ease)}
 .emp-tray[hidden]{display:none}
 @keyframes trayIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
 .emp-tray-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .emp-tray-lbl{font-family:var(--disp);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
-.emp-tray-close{border:1px solid var(--rule);background:var(--surface);color:var(--mut);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.emp-sub-lbl{width:100%;font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-top:4px;padding-top:6px;border-top:1px solid var(--rule)}
+.emp-tray-close{border:1px solid var(--rule);background:var(--surface);color:var(--mut);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .emp-tray-close:hover{border-color:var(--ink);color:var(--ink)}
 .emp-tray-row{display:flex;flex-wrap:wrap;gap:5px}
 .emp-tray .tab{background:var(--surface);border-color:var(--rule);border-radius:var(--r-pill);padding:5px 11px;min-height:30px;font-size:12.5px;font-weight:500;max-width:100%}
+.emp-tray .tab.tab-cat-all{font-weight:700;border-color:var(--rule-strong)}
 .emp-tray .tab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.emp-tray .tab:hover{border-color:var(--ink);background:var(--surface)}
+.emp-tray .tab:not([aria-pressed=true]):hover{border-color:var(--ink);background:var(--surface)}
 .emp-tray .tab[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:600}
 .emp-matrix{display:grid;gap:10px}
 .tg{display:grid;gap:6px}
 .tgl{font-family:var(--disp);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .tgb{display:flex;flex-wrap:wrap;gap:5px}
+/* <<< AGY */
 
 /* Filter Sheet Container (Inline inside Left Card on Desktop, Full-Screen Sheet on Mobile) */
 .filt-sheet{display:flex;flex-direction:column}
@@ -801,7 +805,7 @@ const COL={"Finanz & Aufsicht":"#2b6b6b","Recht":"#8a613b","Medizin":"#4a7099","
 const GROUPS=[["Überblick",["Neu","Alle"]],["EU & International",["EU","Internationale Org."]],["Österreich · Bund",["Bund","BRZ"]],["Österreich · Aufsicht & Agenturen",["FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","Schienen-Control"]],["Stadt Wien",["Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","AK Wien"]],["Staatsnahe Betriebe & SV",["ÖBB","ASFINAG","Österreichische Post","VERBUND","ORF","Flughafen Wien","OMV","A1 Telekom Austria","Lotterien & Casinos","EVN","OeSD","Münze Österreich","Sozialversicherung"]],["Wohnen & Immobilien (öffentlich & GBV)",["Wohnen & Immobilien"]],["Privatwirtschaft",["Big 4","Krypto-Firmen","FinTech & RegTech","AT-Banken","AI-Unternehmen"]]];
 const TR=GROUPS.flatMap(g=>g[1]);
 const AG=GROUPS.find(g=>g[0].includes("Aufsicht"))[1];
-const TRLABEL={"Bund":"Bund","BRZ":"BRZ · Bundesrechenzentrum","FMA":"Finanzmarktaufsicht","OeNB":"Nationalbank","E-Control":"E-Control","RTR":"RTR","Statistik Austria":"Statistik Austria","OeBFA":"OeBFA","Schienen-Control":"Schienen-Control","Wien · Magistrat":"Magistrat","Wien · Gesundheitsverbund":"Gesundheitsverbund","Wien · Wiener Wohnen":"Wiener Wohnen","Wiener Stadtwerke":"Wiener Stadtwerke","Wien Holding":"Wien Holding","ÖBB":"ÖBB","ASFINAG":"ASFINAG","Österreichische Post":"Post & bank99","VERBUND":"VERBUND","ORF":"ORF","Flughafen Wien":"Flughafen Wien (VIE)","OMV":"OMV","A1 Telekom Austria":"A1 Telekom Austria","Lotterien & Casinos":"Lotterien & Casinos","EVN":"EVN","OeSD":"Staatsdruckerei (OeSD)","Münze Österreich":"Münze Österreich","Sozialversicherung":"Sozialversicherung · ÖGK & Co.","Big 4":"Big 4 · Österreich","AK Wien":"AK Wien","EU":"EU-Institutionen & Agenturen","Internationale Org.":"Internationale Org. · Wien","Krypto-Firmen":"Krypto-Firmen · Wien & Europa","FinTech & RegTech":"FinTech & RegTech · EU/UK/CH","AT-Banken":"AT-Banken · Wien","AI-Unternehmen":"AI-Firmen · EU, UK, Schweiz","Alle":"Alle Stellen","Neu":"Neue Stellen","Wohnen & Immobilien":"Wohnbau, Hausverwaltung & Immobilien","AG":"AT-Aufsicht & Agenturen","Wien":"Stadt Wien","EUINT":"EU & International","PRIV":"FinTech & Krypto"};
+const TRLABEL={"Bund":"Bund","BRZ":"BRZ · Bundesrechenzentrum","FMA":"Finanzmarktaufsicht","OeNB":"Nationalbank","E-Control":"E-Control","RTR":"RTR","Statistik Austria":"Statistik Austria","OeBFA":"OeBFA","Schienen-Control":"Schienen-Control","Wien · Magistrat":"Magistrat","Wien · Gesundheitsverbund":"Gesundheitsverbund","Wien · Wiener Wohnen":"Wiener Wohnen","Wiener Stadtwerke":"Wiener Stadtwerke","Wien Holding":"Wien Holding","ÖBB":"ÖBB","ASFINAG":"ASFINAG","Österreichische Post":"Post & bank99","VERBUND":"VERBUND","ORF":"ORF","Flughafen Wien":"Flughafen Wien (VIE)","OMV":"OMV","A1 Telekom Austria":"A1 Telekom Austria","Lotterien & Casinos":"Lotterien & Casinos","EVN":"EVN","OeSD":"Staatsdruckerei (OeSD)","Münze Österreich":"Münze Österreich","Sozialversicherung":"Sozialversicherung · ÖGK & Co.","Big 4":"Big 4 · Österreich","AK Wien":"AK Wien","EU":"EU-Institutionen & Agenturen","Internationale Org.":"Internationale Org. · Wien","Krypto-Firmen":"Krypto-Firmen · Wien & Europa","FinTech & RegTech":"FinTech & RegTech · EU/UK/CH","AT-Banken":"AT-Banken · Wien","AI-Unternehmen":"AI-Firmen · EU, UK, Schweiz","Alle":"Alle Stellen","Neu":"Neue Stellen","Wohnen & Immobilien":"Wohnbau, Hausverwaltung & Immobilien","AG":"AT-Aufsicht & Agenturen","Wien":"Stadt Wien","EUINT":"EU & International","PRIV":"FinTech & Krypto","BUND_ALL":"Bund & Aufsicht","WIEN_ALL":"Stadt Wien","KONZ_ALL":"Konzerne & SV"};
 // <<< AGY
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pd=s=>{const m=/(\d\d)\.(\d\d)\.(\d{4})/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -918,13 +922,35 @@ const simBaseTitle=t=>String(t||"")
   .replace(/\s*[-–—(].*(?:case management|karenzvertretung|teilzeit|vollzeit).*$/i,"")
   .toLowerCase().replace(/[^a-zäöüß0-9]+/g," ").trim();
 const THEME_KEY="stellen_theme_v2",USER_KEY="stellen_user_v1",VIEW_KEY="stellen_view_v1",CHART_KEY="stellen_chart_v2",PRESET_KEY="stellen_presets_v1";
+const ORG_TR=new Set(["EU","Internationale Org.","Big 4","AT-Banken","FinTech & RegTech","Krypto-Firmen","AI-Unternehmen"]);
+const VIRT_TR=new Set(["AG","Wien","EUINT","PRIV","BUND_ALL","WIEN_ALL","KONZ_ALL"]);
+const canonOrg=j=>{
+  const raw=String(j.g||"").trim();
+  if(!ORG_TR.has(j.tr))return raw;
+  if(/^Europäische Kommission$/i.test(raw))return "EU-Kommission";
+  if(/^Europäisches Parlament\b/i.test(raw))return "EU-Parlament";
+  if(/^Übersetzungszentrum CdT\b/i.test(raw))return "CdT";
+  if(/^OSZE\s*\/\s*OSCE\b/i.test(raw))return "OSZE";
+  let s=raw.replace(/\s*[–—-]\s+.*$/,"").replace(/\s*\([^)]*\)\s*$/,"").trim();
+  if(j.tr==="Big 4")s=s.replace(/\s+Österreich$/i,"").trim();
+  return s||raw;
+};
 const EMP_SEGS=[
-  {id:"eu",label:"EU & Intl.",items:["EU","Internationale Org."]},
-  {id:"bund",label:"Bund & Aufsicht",items:["Bund","BRZ","FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","Schienen-Control"]},
-  {id:"wien",label:"Stadt Wien",items:["Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","AK Wien","Wohnen & Immobilien"]},
-  {id:"konz",label:"Konzerne & SV",items:["ÖBB","ASFINAG","Österreichische Post","VERBUND","ORF","Flughafen Wien","OMV","A1 Telekom Austria","Lotterien & Casinos","EVN","OeSD","Münze Österreich","Sozialversicherung"]},
-  {id:"priv",label:"Privat & Big 4",items:["Big 4","Krypto-Firmen","FinTech & RegTech","AT-Banken","AI-Unternehmen"]}
+  {id:"eu",label:"EU & Intl.",kind:"eu_intl",allTr:"EUINT",allLabel:"Alle EU & Intl.",items:["EU","Internationale Org."]},
+  {id:"bund",label:"Bund & Aufsicht",kind:"tr",allTr:"BUND_ALL",allLabel:"Alle Bund & Aufsicht",items:["Bund","BRZ","FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","Schienen-Control"]},
+  {id:"wien",label:"Stadt Wien",kind:"tr",allTr:"WIEN_ALL",allLabel:"Alle Stadt Wien",items:["Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","AK Wien","Wohnen & Immobilien"]},
+  {id:"konz",label:"Konzerne & SV",kind:"tr",allTr:"KONZ_ALL",allLabel:"Alle Konzerne & SV",items:["ÖBB","ASFINAG","Österreichische Post","VERBUND","ORF","Flughafen Wien","OMV","A1 Telekom Austria","Lotterien & Casinos","EVN","OeSD","Münze Österreich","Sozialversicherung"]},
+  {id:"big4",label:"Big 4",kind:"org",allTr:"Big 4",allLabel:"Alle Big 4",items:["Big 4"]},
+  {id:"bank",label:"Banken",kind:"org",allTr:"AT-Banken",allLabel:"Alle Banken",items:["AT-Banken"]},
+  {id:"fintech",label:"FinTech & RegTech",kind:"org",allTr:"FinTech & RegTech",allLabel:"Alle FinTech",items:["FinTech & RegTech"]},
+  {id:"krypto",label:"Krypto",kind:"org",allTr:"Krypto-Firmen",allLabel:"Alle Krypto",items:["Krypto-Firmen"]},
+  {id:"ai",label:"AI-Firmen",kind:"org",allTr:"AI-Unternehmen",allLabel:"Alle AI",items:["AI-Unternehmen"]}
 ];
+const SEG_TR_MAP={
+  BUND_ALL:new Set(["Bund","BRZ","FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","Schienen-Control"]),
+  WIEN_ALL:new Set(["Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","AK Wien","Wohnen & Immobilien"]),
+  KONZ_ALL:new Set(["ÖBB","ASFINAG","Österreichische Post","VERBUND","ORF","Flughafen Wien","OMV","A1 Telekom Austria","Lotterien & Casinos","EVN","OeSD","Münze Österreich","Sozialversicherung"])
+};
 const isMob=()=>window.innerWidth<=920;
 const DEF_PRESETS=[
   {name:"Wien · AML & Finanz",q:"tr=Alle&wienrem=1&prak=0&p=1"},
@@ -975,7 +1001,7 @@ function applyChartVis(){
 function applyTabsVis(){
   const btn=$("btnTabs"),txt=$("btnTabsTxt");
   if(btn)btn.setAttribute("aria-expanded",String(tabsOpen));
-  if(txt)txt.textContent=tabsOpen?"Schließen":`Alle ${TR.length-2}`;
+  if(txt)txt.textContent=tabsOpen?"Schließen":"Übersicht";
   if(D.length)drawTabs();
 }
 function countActiveFilters(includeSwitches){
@@ -990,7 +1016,7 @@ function countActiveFilters(includeSwitches){
   return n;
 }
 function hasAnyResettable(){
-  return !!(S.land||S.reg||S.ort||S.p||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||S.cats.size||!S.showPrak||S.wienRem||S.noDauer||S.noSne||S.sort!=="f"||S.tr==="AG"||S.tr==="Wien"||S.tr==="EUINT"||S.tr==="PRIV");
+  return !!(S.land||S.reg||S.ort||S.p||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||S.cats.size||!S.showPrak||S.wienRem||S.noDauer||S.noSne||S.sort!=="f"||VIRT_TR.has(S.tr));
 }
 function applyFiltVis(){
   const mob=isMob();
@@ -1341,8 +1367,8 @@ const fresh=j=>{const p=j.pd||j.pv;if(p)return p>=addD(j.fs,-7);return !!j.fs&&j
 const inWin=(j,w)=>!w||(fsIn(j,w)&&fresh(j));
 const isNew=j=>inWin(j,S.nw||"last");
 const cnt=t=>poolOf(t).filter(swOk).length;
-// >>> AGY [2026-12-14] Extra + Item 3 & 6: Basis-Pool (inkl. virtueller KPI-Gruppen AG/Wien/EUINT/PRIV) + Slider-Filter
-const poolOf=t=>t==="Alle"?D:t==="Neu"?D.filter(isNew):t==="AG"?D.filter(j=>AG.includes(j.tr)):t==="Wien"?D.filter(j=>j.tr.startsWith("Wien")):t==="EUINT"?D.filter(j=>j.tr==="EU"||j.tr==="Internationale Org."):t==="PRIV"?D.filter(j=>j.tr==="Krypto-Firmen"||j.tr==="FinTech & RegTech"):D.filter(j=>j.tr===t);
+// >>> AGY [2026-12-17] Einheitliche Arbeitgeber-Pools (inkl. BUND_ALL/WIEN_ALL/KONZ_ALL/EUINT/PRIV) + Slider-Filter
+const poolOf=t=>t==="Alle"?D:t==="Neu"?D.filter(isNew):t==="AG"?D.filter(j=>AG.includes(j.tr)):t==="Wien"?D.filter(j=>j.tr.startsWith("Wien")):t==="EUINT"?D.filter(j=>j.tr==="EU"||j.tr==="Internationale Org."):t==="PRIV"?D.filter(j=>j.tr==="Krypto-Firmen"||j.tr==="FinTech & RegTech"):SEG_TR_MAP[t]?D.filter(j=>SEG_TR_MAP[t].has(j.tr)):D.filter(j=>j.tr===t);
 const basePool=()=>poolOf(S.tr);
 // Schalter-Filter (Lehre & Praktika, Wien & Full Remote, Daueraufrufe, SNE): gelten für Liste, Tab-Zähler und Kennzahlen
 const swOk=j=>(S.showPrak||j.c!=="Praktikum & Lehre")&&(!S.wienRem||j.isWienRem)&&(!S.noDauer||!j.dauer)&&(!S.noSne||!(j.isSne||j.isRestr));
@@ -1395,17 +1421,52 @@ function drawNote(){
   const ai=[...new Set(D.filter(j=>j.tr==="AI-Unternehmen"&&countries(j).includes("Österreich")).map(j=>j.g))];
   $("aiat").textContent=ai.length?`. In Österreich schreibt derzeit ${L(ai)} aus`:". Keine dieser Firmen schreibt derzeit in Österreich aus";
 }
-// >>> AGY [2026-12-17] 2045 Segmentierte Arbeitgeber-Leiste (Neu + Alle + 5 Kategorien-Segmente + Schwebendes Auswahl-Tray)
+// >>> AGY [2026-12-17] Einheitliche Arbeitgeber-Kategorien (alle 9 Kategorien mit Einzelarbeitgeber-Pills & Alle-Filter)
+function orgCountsFor(tr){
+  const m=new Map();
+  D.forEach(j=>{
+    if(j.tr!==tr||!swOk(j))return;
+    const k=j.org||j.g;
+    if(k)m.set(k,(m.get(k)||0)+1);
+  });
+  return [...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"de"));
+}
 function segActiveMatch(seg){
+  if(seg.kind==="org"){
+    if(S.tr===seg.allTr)return S.g||"Alle";
+    if((seg.id==="fintech"||seg.id==="krypto")&&S.tr==="PRIV")return "FinTech & Krypto";
+    return "";
+  }
+  if(seg.kind==="eu_intl"){
+    if(S.tr==="EUINT")return "Alle";
+    if(S.tr==="EU")return S.g||"Alle EU";
+    if(S.tr==="Internationale Org.")return S.g||"Intl. Org.";
+    return "";
+  }
+  if(S.tr===seg.allTr)return "Alle";
   if(seg.items.includes(S.tr))return TRLABEL[S.tr]||S.tr;
-  if(seg.id==="eu"&&S.tr==="EUINT")return "EU & Intl.";
   if(seg.id==="bund"&&S.tr==="AG")return "Aufsicht";
   if(seg.id==="wien"&&S.tr==="Wien")return "Stadt Wien";
-  if(seg.id==="priv"&&S.tr==="PRIV")return "FinTech & Krypto";
   return "";
 }
 function drawTabs(){
-  const mkBtn=t=>`<button type="button" class="tab${t==="Neu"?" tab-neu":t==="Alle"?" tab-all":""}" data-t="${esc(t)}" aria-pressed="${S.tr===t}"><span>${esc(t==="Neu"?"Neu":t==="Alle"?"Alle":TRLABEL[t])}</span><b>${cnt(t)}</b></button>`;
+  const mkBtn=(t,lbl,extraCls)=>`<button type="button" class="tab${t==="Neu"?" tab-neu":t==="Alle"?" tab-all":""}${extraCls?" "+extraCls:""}" data-t="${esc(t)}" aria-pressed="${S.tr===t&&!S.g}"><span>${esc(lbl||(t==="Neu"?"Neu":t==="Alle"?"Alle":TRLABEL[t]))}</span><b>${cnt(t)}</b></button>`;
+  const mkOrgBtn=(tr,org,n)=>`<button type="button" class="tab" data-t="${esc(tr)}" data-g="${esc(org)}" aria-pressed="${S.tr===tr&&S.g===org}"><span>${esc(org)}</span><b>${n}</b></button>`;
+  const segPills=seg=>{
+    if(seg.kind==="tr"){
+      return mkBtn(seg.allTr,seg.allLabel,"tab-cat-all")+seg.items.map(t=>mkBtn(t)).join("");
+    }
+    if(seg.kind==="org"){
+      const orgs=orgCountsFor(seg.allTr);
+      return mkBtn(seg.allTr,seg.allLabel,"tab-cat-all")+orgs.map(([o,n])=>mkOrgBtn(seg.allTr,o,n)).join("");
+    }
+    const euOrgs=orgCountsFor("EU"),intOrgs=orgCountsFor("Internationale Org.");
+    return mkBtn("EUINT","Alle EU & Intl.","tab-cat-all")
+      +`<div class="emp-sub-lbl">EU-Institutionen &amp; Agenturen</div>`
+      +mkBtn("EU","Alle EU","tab-cat-all")+euOrgs.map(([o,n])=>mkOrgBtn("EU",o,n)).join("")
+      +`<div class="emp-sub-lbl">Internationale Organisationen</div>`
+      +mkBtn("Internationale Org.","Alle Intl. Org.","tab-cat-all")+intOrgs.map(([o,n])=>mkOrgBtn("Internationale Org.",o,n)).join("");
+  };
   $("tabs").innerHTML=`<div class="emp-anchors">${mkBtn("Neu")}${mkBtn("Alle")}</div>`;
   const chev=`<svg class="seg-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
   const segsHtml=EMP_SEGS.map(seg=>{
@@ -1417,13 +1478,13 @@ function drawTabs(){
   const tray=$("empTray");
   if(!tray)return;
   if(tabsOpen){
-    const matHtml=EMP_SEGS.map(seg=>`<div class="tg"><span class="tgl">${esc(seg.label)}</span><div class="tgb">${seg.items.map(mkBtn).join("")}</div></div>`).join("");
-    tray.innerHTML=`<div class="emp-tray-head"><span class="emp-tray-lbl">Alle ${TR.length-2} Arbeitgeber</span><button type="button" class="emp-tray-close" data-tray-close="1" aria-label="Übersicht schließen">×</button></div><div class="emp-matrix">${matHtml}</div>`;
+    const matHtml=EMP_SEGS.map(seg=>`<div class="tg"><span class="tgl">${esc(seg.label)}</span><div class="tgb">${segPills(seg)}</div></div>`).join("");
+    tray.innerHTML=`<div class="emp-tray-head"><span class="emp-tray-lbl">Alle Arbeitgeber</span><button type="button" class="emp-tray-close" data-tray-close="1" aria-label="Übersicht schließen">×</button></div><div class="emp-matrix">${matHtml}</div>`;
     tray.hidden=false;
   }else if(openSeg){
     const seg=EMP_SEGS.find(s=>s.id===openSeg);
     if(seg){
-      tray.innerHTML=`<div class="emp-tray-head"><span class="emp-tray-lbl">${esc(seg.label)}</span><button type="button" class="emp-tray-close" data-tray-close="1" aria-label="Auswahl schließen">×</button></div><div class="emp-tray-row">${seg.items.map(mkBtn).join("")}</div>`;
+      tray.innerHTML=`<div class="emp-tray-head"><span class="emp-tray-lbl">${esc(seg.label)}</span><button type="button" class="emp-tray-close" data-tray-close="1" aria-label="Auswahl schließen">×</button></div><div class="emp-tray-row">${segPills(seg)}</div>`;
       tray.hidden=false;
     }else{tray.hidden=true;tray.innerHTML=""}
   }else{
@@ -1431,7 +1492,7 @@ function drawTabs(){
   }
 }
 // <<< AGY
-// >>> AGY [2026-12-14] Extra + Item 1, 3, 4 & 10: Slider-Zustände, History-Zähler & 1-Klick-Suchprofile rendern
+// >>> AGY [2026-12-17] Einheitliche Schnellfilter-Schalter über alle Arbeitgeber-Kategorien
 function drawSwitches(){
   const B=basePool();
   const nPrak=B.filter(j=>j.c==="Praktikum & Lehre").length;
@@ -1447,7 +1508,7 @@ function drawSwitches(){
   $("swDauerN").textContent=`· ${nDauer}`;
   $("swSne").checked=S.noSne;
   $("swSneN").textContent=`· ${nSne}`;
-  $("swSneWrap").hidden=!(S.tr==="EU"||S.tr==="EUINT"||S.tr==="Alle"||S.tr==="Neu");
+  $("swSneWrap").hidden=false;
   const nSaved=Object.values(U).filter(v=>v&&(v.st==="saved"||v.st==="applied")).length;
   $("savedCnt").textContent=nSaved;
   $("btnSaved").setAttribute("aria-pressed",String(S.st==="sb"));
@@ -1489,9 +1550,9 @@ function drawPresets(){
 }
 // <<< AGY
 function drawBars(){
-  // >>> AGY [2026-12-14] Item 3, 4 & 6: Gruppenansichten nach tr aufschlüsseln + korrigierter Hinweis-Text im Tab Neu
-  const isTrGrp=S.tr==="Alle"||S.tr==="Neu"||S.tr==="AG"||S.tr==="Wien"||S.tr==="EUINT"||S.tr==="PRIV";
-  const P0=pool(),P=S.cats.size?P0.filter(j=>S.cats.has(j.c)):P0,key=isTrGrp?"tr":"g";
+  // >>> AGY [2026-12-17] Gruppenansichten nach tr, ORG_TR nach kanonischem Arbeitgeber (org) aufschlüsseln
+  const isTrGrp=S.tr==="Alle"||S.tr==="Neu"||VIRT_TR.has(S.tr);
+  const P0=pool(),P=S.cats.size?P0.filter(j=>S.cats.has(j.c)):P0,key=isTrGrp?"tr":ORG_TR.has(S.tr)?"org":"g";
   // <<< AGY
   const g=new Map();P.forEach(j=>{const k=j[key];if(!g.has(k))g.set(k,[]);g.get(k).push(j)});
   const rows=[...g.entries()].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],"de"));
@@ -1562,7 +1623,7 @@ function matchCollar(j){
   return true;
 }
 function listWithoutLoc(ignoreStatus){
-  let L=pool().filter(j=>(S.tr==="Neu"||inWin(j,S.nw))&&(!S.p||(j.p||0)>=+S.p)&&matchCollar(j)&&(!S.lvl||j.lvl===S.lvl)&&(!S.lang||j.lang===S.lang)&&(!S.mode||j.wmode===S.mode)&&(!S.sim||j.simKey===S.sim)&&(!S.g||(S.tr==="Neu"?j.tr===S.g:j.g===S.g))&&(!S.cats.size||S.cats.has(j.c))&&(!S.bef||(S.bef==="bef"?j.bef:!j.bef))&&(!S.on||onlineGt(j,+S.on))&&matchFrist(j)&&(ignoreStatus||matchStatus(j)));
+  let L=pool().filter(j=>(S.tr==="Neu"||inWin(j,S.nw))&&(!S.p||(j.p||0)>=+S.p)&&matchCollar(j)&&(!S.lvl||j.lvl===S.lvl)&&(!S.lang||j.lang===S.lang)&&(!S.mode||j.wmode===S.mode)&&(!S.sim||j.simKey===S.sim)&&(!S.g||(S.tr==="Neu"?j.tr===S.g:(j.g===S.g||j.org===S.g)))&&(!S.cats.size||S.cats.has(j.c))&&(!S.bef||(S.bef==="bef"?j.bef:!j.bef))&&(!S.on||onlineGt(j,+S.on))&&matchFrist(j)&&(ignoreStatus||matchStatus(j)));
   if(S.q)L=L.filter(j=>matchQ(j,S.q));
   return L;
 }
@@ -1750,7 +1811,7 @@ function drawCards(keepRendered){
   const act=[`<strong>${L.length} ${L.length===1?"Stelle":"Stellen"}</strong>`];
   if(hiddenInView>0)act.push(`<span class="na">(${hiddenInView} ausgeblendet)</span>`);
   const chip=(lbl,clr,val="")=>`<span class="chip">${esc(lbl)}<button type="button" data-clr="${clr}"${val?` data-val="${esc(val)}"`:""} aria-label="Filter entfernen">×</button></span>`;
-  if(S.tr==="AG"||S.tr==="Wien"||S.tr==="EUINT"||S.tr==="PRIV")act.push(chip(TRLABEL[S.tr],"tr"));
+  if(VIRT_TR.has(S.tr))act.push(chip(TRLABEL[S.tr],"tr"));
   if(S.g)act.push(chip(S.tr==="Neu"?(TRLABEL[S.g]||S.g):S.g,"g"));
   for(const c of S.cats)act.push(chip(c,"cat",c));
   if(S.nw&&(S.tr!=="Neu"||S.nw!=="last")){
@@ -1807,7 +1868,7 @@ function writeHash(){
 }
 function applyQueryString(raw){
   const p=new URLSearchParams(String(raw||"").replace(/^#/,""));
-  const validTr=new Set([...TR,"AG","Wien","EUINT","PRIV"]);
+  const validTr=new Set([...TR,...VIRT_TR]);
   S.tr=p.has("tr")&&validTr.has(p.get("tr"))?p.get("tr"):"Alle";
   S.g=p.get("g")||"";
   S.nw=p.get("nw")||"";
@@ -1841,7 +1902,7 @@ function readHash(){
   return true;
 }
 function resetFilters(){
-  if(S.tr==="AG"||S.tr==="Wien"||S.tr==="EUINT"||S.tr==="PRIV")S.tr="Alle";
+  if(VIRT_TR.has(S.tr))S.tr="Alle";
   S.g="";S.nw="";S.land="";S.reg="";S.ort="";S.p="";S.collar="";S.lvl="";S.fr="";S.lang="";S.mode="";S.bef="";S.on="";S.st="";S.sim="";S.q="";S.sort="f";
   S.cats.clear();S.showPrak=true;S.wienRem=false;S.noDauer=false;S.noSne=false;S.show=BATCH_SIZE;
   locOpen=false;locQuery="";if($("locSearch"))$("locSearch").value="";
@@ -1849,10 +1910,10 @@ function resetFilters(){
 function render(){drawStatic();drawTabs();drawSwitches();drawPresets();drawBars();drawCtl();drawCards();writeHash()}
 // <<< AGY
 // >>> AGY [2026-12-16] Event-Handler für Tabs, KPIs, Suche, Standort-Drilldown, Slider, Presets, Vergleich, History & Karten/Kompakt
-function selectTr(nextTr){
+function selectTr(nextTr,nextG=""){
   const prev=S.tr;S.tr=nextTr;
   if(prev==="Neu"&&S.tr!=="Neu"&&S.nw==="last")S.nw="";
-  S.g="";S.sim="";S.show=BATCH_SIZE;render();
+  S.g=nextG||"";S.sim="";S.show=BATCH_SIZE;render();
 }
 $("tabs").addEventListener("click",e=>{
   const b=e.target.closest(".tab");
@@ -1873,7 +1934,7 @@ $("empTray").addEventListener("click",e=>{
   const b=e.target.closest(".tab");
   if(!b)return;
   if(tabsOpen||isMob()){openSeg="";tabsOpen=false;applyTabsVis()}
-  selectTr(b.dataset.t);
+  selectTr(b.dataset.t,b.dataset.g||"");
 });
 $("figs").addEventListener("click",e=>{
   const b=e.target.closest("button.fg");if(!b)return;const k=b.dataset.kpi;
@@ -1889,7 +1950,7 @@ $("figs").addEventListener("click",e=>{
   applyTabsVis();render();
   if(isMob())$("liste").scrollIntoView({behavior:"smooth"});
 });
-$("bars").addEventListener("click",e=>{const b=e.target.closest(".row");if(!b)return;if(S.tr==="Alle"||S.tr==="AG"||S.tr==="Wien"||S.tr==="EUINT"||S.tr==="PRIV"){S.tr=b.dataset.k;S.g="";S.show=BATCH_SIZE;render();return}if(S.tr==="Neu"){S.g=S.g===b.dataset.k?"":b.dataset.k;S.show=BATCH_SIZE;render();return}S.g=S.g===b.dataset.k?"":b.dataset.k;S.show=BATCH_SIZE;render();if(S.g)$("liste").scrollIntoView({behavior:"smooth"})});
+$("bars").addEventListener("click",e=>{const b=e.target.closest(".row");if(!b)return;if(S.tr==="Alle"||VIRT_TR.has(S.tr)){S.tr=b.dataset.k;S.g="";S.show=BATCH_SIZE;render();return}if(S.tr==="Neu"){S.g=S.g===b.dataset.k?"":b.dataset.k;S.show=BATCH_SIZE;render();return}S.g=S.g===b.dataset.k?"":b.dataset.k;S.show=BATCH_SIZE;render();if(S.g)$("liste").scrollIntoView({behavior:"smooth"})});
 $("q").addEventListener("input",e=>{S.q=e.target.value.trim();$("qClr").hidden=!S.q;if($("qKbd"))$("qKbd").hidden=!!S.q;S.show=BATCH_SIZE;drawCards();writeHash()});
 $("qClr").addEventListener("click",()=>{S.q="";$("q").value="";$("qClr").hidden=true;if($("qKbd"))$("qKbd").hidden=false;S.show=BATCH_SIZE;drawCards();writeHash();$("q").focus()});
 ["p","collar","lvl","fr","lang","mode","bef","on","st","sort"].forEach(id=>$(id).addEventListener("change",e=>{S[id]=e.target.value;S.show=BATCH_SIZE;drawStatic();drawSwitches();applyFiltVis();drawCards();writeHash()}));
@@ -2066,13 +2127,14 @@ function boot(data){
   D=data;
   const simCounts=new Map();
   D.forEach(j=>{
+    j.org=canonOrg(j);
     j.fd=pd(j.f);j.left=j.fd?Math.round((j.fd-TODAY)/864e5):null;j.cs=countries(j);
     j.atRegs=getAtRegs(j);
     const jc=getJobCities(j);j.atCities=jc.at;j.frCities=jc.fr;
     j.locHay=((j.o||"")+" "+j.cs.join(" ")+" "+j.atRegs.join(" ")+" "+j.atCities.map(x=>x.city).join(" ")+" "+j.frCities.map(x=>x.city).join(" ")+(/standorte verfügbar/i.test(j.o||"")?" "+(j.t||""):"")).toLowerCase();
     if(typeof j.wc!=="number")j.wc=j.c==="Handwerk & Service"?0:100;
     const colTxt=j.wc>=80?"white collar büro":j.wc<=20?"blue collar handwerk praxis":"gemischt white blue collar";
-    j.hay=(j.t+" "+j.d+" "+j.o+" "+j.g+" "+j.b+" "+j.c+" "+(j.unit||"")+" "+(j.sal||"")+" "+colTxt+" "+j.atRegs.join(" ")).toLowerCase();
+    j.hay=(j.t+" "+j.d+" "+j.o+" "+j.g+" "+j.org+" "+j.b+" "+j.c+" "+(j.unit||"")+" "+(j.sal||"")+" "+colTxt+" "+j.atRegs.join(" ")).toLowerCase();
     const a=isoD(j.pd),v=isoD(j.pv);j.age=a?Math.round((TODAY-a)/864e5):null;j.ageMin=!a&&v?Math.round((TODAY-v)/864e5):null;j.st=a?j.pd:v?j.pv:"";
     j.uk=jobKey(j);
     j.isFullRemote=isFullRemoteJob(j);
