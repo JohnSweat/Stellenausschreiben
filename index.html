@@ -1288,7 +1288,8 @@ function openCompare(){
   const rows=[
     ["Titel",j=>`<a href="${esc(url(j))}" target="_blank" rel="noopener"><strong>${esc(j.t)}</strong></a>`,j=>j.t],
     ["Arbeitgeber",j=>`${esc(j.d)}<br><small style="color:var(--mut)">${esc(TRLABEL[j.tr]||j.tr)}</small>`,j=>j.d],
-    ["Gehalt / Einstufung",j=>j.sal?`<span class="sal-b">${esc(j.sal)}</span>`:'<span class="na">nicht angegeben</span>',j=>j.sal||""],
+    /* >>> AGY [2026-12-17] Gehalt-Quelle (salInfo) auch im Vergleichsmodal anzeigen <<< AGY */
+    ["Gehalt / Einstufung",j=>j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>${j.salInfo?`<br><small style="color:var(--mut)">${esc(j.salInfo)}</small>`:""}`:'<span class="na">nicht angegeben</span>',j=>j.sal||""],
     ["Level",j=>j.lvl?esc(LVL_LBL[j.lvl]):'<span class="na">k. A.</span>',j=>j.lvl||""],
     ["Profilbezug",j=>j.p===2?'<span class="pf p2">AML-Kern</span>':j.p===1?'<span class="pf p1">Finanzbezug</span>':'<span class="na">–</span>',j=>String(j.p||0)],
     ["Bewerbungsfrist",j=>fmtF(j),j=>j.f||""],
@@ -1369,7 +1370,7 @@ function drawCards(){
       return `<article class="crow${stCls}" data-uk="${esc(j.uk)}">
         <div class="crow-main">
           <div class="crow-t"><a href="${esc(url(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></div>
-          <div class="crow-sub">${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${j.p?`<span class="pf p${j.p}">${j.p===2?"AML":"Finanz"}</span>`:""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b">${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(j.d)}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
+          <div class="crow-sub">${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${j.p?`<span class="pf p${j.p}">${j.p===2?"AML":"Finanz"}</span>`:""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(j.d)}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
         </div>
         <div class="crow-meta">${fmtF(j)}</div>
         <div class="crow-meta" style="color:var(--mut)">${esc(ageShort)}</div>
@@ -1389,7 +1390,8 @@ function drawCards(){
       const sigs=[
         j.p?`<span class="pf p${j.p}">${j.p===2?"AML-Kern":"Finanzbezug"}</span>`:"",
         j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:"",
-        j.sal?`<span class="sal-b">${esc(j.sal)}</span>`:"",
+        /* >>> AGY [2026-12-17] Offizielle Gehaltsquellen-Info (salInfo) als Tooltip anzeigen <<< AGY */
+        j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:"",
         j.rp?`<span class="bd rp" title="Frühere, inzwischen weggefallene gleichartige Ausschreibung vom ${esc(dmy(j.rp))}">erneut ausgeschrieben</span>`:"",
         j.dauer?`<span class="bd" title="Laufender Aufruf, Initiativbewerbung oder Talentpool – nicht dringend">Daueraufruf</span>`:"",
         j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""

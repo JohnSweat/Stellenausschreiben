@@ -28,6 +28,9 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 
 from fetch.common import Browser, Http, SourceError, today  # noqa: E402
 from fetch import registry  # noqa: E402
+# >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen & Gehaltsergänzung
+from fetch import salary  # noqa: E402
+# <<< AGY
 
 RUNDATE = os.environ.get("RUNDATE") or today()
 DATA = {"JOBS": "jobs.json", "INDEX": "index.html", "HISTORY": "pipeline/history.json", "EXCLUDED": "pipeline/excluded.json"}
@@ -42,6 +45,11 @@ class Ctx:
             for rel in DATA.values():
                 (self.data / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(ROOT / rel, self.data / rel)
+            # >>> AGY [2026-12-17] Skalen-Cache auch im Probelauf kopieren
+            sc = ROOT / "pipeline/salary_scales.json"
+            if sc.exists():
+                shutil.copy(sc, self.data / "pipeline/salary_scales.json")
+            # <<< AGY
         self.env = dict(os.environ, RUNDATE=RUNDATE, **{k: str(self.data / v) for k, v in DATA.items()})
         self.http = Http()
         self.browser = Browser()
@@ -84,11 +92,20 @@ def main(argv):
                 report.append((s.name, "ok", msg, time.time() - t0))
             except SourceError as e:
                 report.append((s.name, "übersprungen", str(e), time.time() - t0))
-            except Exception as e:  # unerwarteter Fehler im Skript: Quelle überspringen, Lauf geht weiter
+            except Exception as e:  # unerwarteter Fehler im Skript: Quelle übersprungen, Lauf geht weiter
                 report.append((s.name, "übersprungen", f"Skriptfehler: {e!r}\n{traceback.format_exc()[-1500:]}", time.time() - t0))
             print(f"[{report[-1][1]:>12}] {s.name} ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
     finally:
         ctx.browser.close()
+    # >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen (UN/ICSC, OneHR Wien, EU-Statut, EZB) & Detail-Gehälter aktualisieren
+    t_sal = time.time()
+    try:
+        sal_msg = salary.run_enrichment(ctx.data / "jobs.json", ctx.data / "pipeline/salary_scales.json")
+        report.append(("gehaelter", "ok", sal_msg, time.time() - t_sal))
+    except Exception as e:
+        report.append(("gehaelter", "übersprungen", f"Gehalt-Aktualisierung: {e!r}", time.time() - t_sal))
+    print(f"[{report[-1][1]:>12}] gehaelter ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
+    # <<< AGY
     fin_ok, fin_out = True, ""
     try:
         fin_out = ctx.tool("finalize", RUNDATE)
