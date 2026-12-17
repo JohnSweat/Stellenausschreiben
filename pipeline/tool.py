@@ -754,6 +754,12 @@ def main(a):
             if j.get("tr") == "EU" and not j.get("bef") and eu_is_bef(j.get("d"), j.get("t"), j.get("u")):
                 j["bef"] = True
             # <<< AGY
+        # >>> AGY [2026-12-17] Deterministische White-/Blue-Collar-Einordnung (wc 0..100 & wcInfo) bei jedem finalize berechnen
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from fetch import collar as _collar
+        _cst = _collar.apply_collar(d)
+        print(f"White-/Blue-Collar: White={_cst['white']} | Gemischt={_cst['mixed']} | Blue={_cst['blue']}")
+        # <<< AGY
         save(d)
         # >>> AGY [2026-12-14] Lokaler file://-Fallback: jobs-data.js (inkl. history) neben jobs.json mitaktualisieren
         js_path = os.path.join(os.path.dirname(J) or ".", "jobs-data.js")
