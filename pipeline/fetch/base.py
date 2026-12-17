@@ -152,7 +152,12 @@ def _of(src, j, tr):
     if tr is not None:
         return j["tr"] == tr
     if src == "eu-extra":
-        return j["id"].split("-")[0] in ("esma", "europol", "eppo", "fra", "esm")
+        # >>> AGY [2026-12-17] Paket 2: AMLA, EBA, EIOPA, SRB, ACER, ENISA, eu-LISA
+        return j["id"].split("-")[0] in (
+            "esma", "europol", "eppo", "fra", "esm",
+            "amla", "eba", "eiopa", "srb", "acer", "enisa", "eulisa",
+        )
+        # <<< AGY
     if src == "krypto-manual":
         return j["tr"] == "Krypto-Firmen" and (j.get("g") or "").startswith("Coinfinity")
     raise SourceError("unbekannte Quelle " + src)

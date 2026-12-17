@@ -63,6 +63,13 @@ BASE_FS_TR = {
     "ORF": "2026-12-14",
     "Sozialversicherung": "2026-12-14",
     "Big 4": "2026-12-16",
+    "Flughafen Wien": "2026-12-17",
+    "OMV": "2026-12-17",
+    "A1 Telekom Austria": "2026-12-17",
+    "Lotterien & Casinos": "2026-12-17",
+    "EVN": "2026-12-17",
+    "OeSD": "2026-12-17",
+    "Münze Österreich": "2026-12-17",
 }
 EXCL_FILE = os.environ.get("EXCLUDED", "excluded.json")
 EXCL_CATS = {"Medizin", "Pflege", "Therapie & Labor", "Bildung & Soziales"}
@@ -303,9 +310,9 @@ def of(src, j):
     if src == "ai": return tr == "AI-Unternehmen"
     if src == "krypto": return tr == "Krypto-Firmen" and not j["g"].startswith("Coinfinity")
     if src == "krypto-manual": return tr == "Krypto-Firmen" and j["g"].startswith("Coinfinity")
-    # >>> AGY [2026-12-14] Neue Quellen: FinTech & RegTech + ESM in eu-extra
+    # >>> AGY [2026-12-17] Neue Quellen: FinTech & RegTech + Paket 2 EU-Agenturen in eu-extra
     if src == "fintech": return tr == "FinTech & RegTech"
-    if src == "eu-extra": return j["id"].split("-")[0] in ("esma", "europol", "eppo", "fra", "esm")
+    if src == "eu-extra": return j["id"].split("-")[0] in ("esma", "europol", "eppo", "fra", "esm", "amla", "eba", "eiopa", "srb", "acer", "enisa", "eulisa")
     # <<< AGY
     if src.startswith("manual:"): return tr == src.split(":", 1)[1]
     raise SystemExit("unbekannte Quelle " + src)

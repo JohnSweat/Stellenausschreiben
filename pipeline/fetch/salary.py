@@ -634,8 +634,8 @@ def apply_scale_salaries(jobs: list[dict], scales: dict) -> dict[str, int]:
 
     for j in jobs:
         jid = j.get("id", "")
-        # 1. UN Wien / UNODC (un-*)
-        if jid.startswith("un-"):
+        # 1. UN Wien / UNODC / IAEA / CTBTO (UN Common System ICSC Wien)
+        if jid.startswith(("un-", "iaea-", "ctbto-")):
             g = _un_grade_from_job(j)
             if g and _apply_un_scale(j, scales, g):
                 stats["un"] += 1
@@ -761,6 +761,8 @@ def _detail_url_for(j: dict) -> str:
 AT_DETAIL_TR = {
     "BRZ", "VERBUND", "ASFINAG", "ORF", "OeNB", "RTR", "FMA", "Wien Holding",
     "AK Wien", "Österreichische Post", "AT-Banken", "Big 4", "Sozialversicherung",
+    "Flughafen Wien", "OMV", "A1 Telekom Austria", "Lotterien & Casinos", "EVN",
+    "OeSD", "Münze Österreich",
 }
 
 
