@@ -199,7 +199,7 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .tab{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:var(--r-pill);padding:6px 12px;min-height:34px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s var(--ease),border-color .15s,color .15s}
 .tab b{font-weight:600;font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
 .tab:hover{background:var(--panel-hover)}
-.emp-anchors .tab:hover{background:var(--surface)}
+.emp-anchors .tab:not([aria-pressed=true]):hover{background:var(--surface)}
 .tab[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .tab[aria-pressed=true] b{opacity:.85}
 /* Signature Jobright Green Pill ("button-green") */
@@ -408,6 +408,27 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .c-emp{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600;color:var(--ink)}
 .tag{display:inline-flex;align-items:center;gap:5px;color:var(--mut);font-size:12px;font-weight:500}
 .tag i{width:7px;height:7px;border-radius:2px;display:inline-block;flex-shrink:0}
+/* >>> AGY [2026-12-17] Sanft im Wind wehende Landes- & EU-Remote-Flaggen (inline SVG, GPU-komposit) */
+.cflags{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;margin-right:2px}
+.cflag{position:relative;display:inline-flex;width:25px;height:17px;border-radius:3px;overflow:hidden;flex-shrink:0;border-left:1.5px solid rgba(0,0,0,.22);box-shadow:0 1px 3px rgba(0,0,0,.16),inset 0 0 0 .5px rgba(0,0,0,.14);transform-origin:left center;will-change:transform;animation:flagWave 3.6s ease-in-out infinite;contain:layout paint}
+.cflag svg{width:100%;height:100%;display:block}
+.cflag::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(106deg,rgba(0,0,0,.13) 0%,rgba(255,255,255,.30) 24%,rgba(0,0,0,.11) 48%,rgba(255,255,255,.24) 72%,rgba(0,0,0,.09) 100%);background-size:240% 100%;animation:flagCloth 3.1s linear infinite}
+.card:nth-child(3n+2) .cflag,.card:nth-child(3n+2) .cflag::after,.crow:nth-child(3n+2) .cflag,.crow:nth-child(3n+2) .cflag::after{animation-delay:-1.15s}
+.card:nth-child(3n) .cflag,.card:nth-child(3n) .cflag::after,.crow:nth-child(3n) .cflag,.crow:nth-child(3n) .cflag::after{animation-delay:-2.3s}
+.crow .cflag{width:19px;height:13px;border-radius:2px}
+:root[data-theme=dark] .cflag{border-left-color:rgba(255,255,255,.32);box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(255,255,255,.22)}
+@keyframes flagWave{
+  0%,100%{transform:perspective(70px) rotateY(0deg) skewY(0deg) scaleX(1)}
+  25%{transform:perspective(70px) rotateY(-10deg) skewY(-2.3deg) scaleX(.985)}
+  50%{transform:perspective(70px) rotateY(4deg) skewY(1.5deg) scaleX(1)}
+  75%{transform:perspective(70px) rotateY(-6deg) skewY(-1.2deg) scaleX(.99)}
+}
+@keyframes flagCloth{
+  0%{background-position:120% 0}
+  100%{background-position:-120% 0}
+}
+@media (prefers-reduced-motion:reduce){.cflag,.cflag::after{animation:none!important}}
+/* <<< AGY */
 .card h3{margin:0;font:700 19px/1.24 var(--disp);letter-spacing:-.01em;overflow-wrap:anywhere}
 .card h3 a{text-decoration:none;display:inline}
 .card h3 a:hover{text-decoration:underline;text-decoration-color:var(--primary);text-underline-offset:3px;text-decoration-thickness:2px}
@@ -855,9 +876,9 @@ const isWienJob=j=>{
 const isFullRemoteJob=j=>{
   const o=j.o||"",m=j.m||"";
   if(/teilweise\s*remote|hybrid|vor ort|on-?site/i.test(o+" "+m))return false;
-  if(!/\bremote\b|home\s?office|ortsunabhängig/i.test(o+" "+m))return false;
+  if(!/\bremote\b|home\s?office|homebased|ortsunabhängig/i.test(o+" "+m))return false;
   if(/ausgeschrieben für (?!österreich)/i.test(o))return false;
-  if(/\b(emea|europe|europa|österreich|austria|graz|wien|niederösterreich|global|worldwide|anywhere)\b/i.test(o))return true;
+  if(/\b(emea|europe|europa|österreich|austria|graz|wien|niederösterreich|global|worldwide|anywhere|homebased)\b/i.test(o))return true;
   if(/\b(uk|united kingdom|london|cardiff|irland|ireland|luxemburg|luxembourg|frankreich|france|usa|us)\b/i.test(o))return false;
   return true;
 };
@@ -877,7 +898,7 @@ const getLang=j=>{
 const getWorkMode=j=>{
   const o=j.o||"",m=j.m||"",t=j.t||"";
   if(/hybrid|teilweise\s*remote/i.test(o+" "+m+" "+t))return "Hybrid";
-  if(/\bremote\b|ortsunabhängig/i.test(o+" "+m)&&!/vor ort|on-?site/i.test(m))return "Remote";
+  if(/\bremote\b|homebased|ortsunabhängig/i.test(o+" "+m)&&!/vor ort|on-?site/i.test(m))return "Remote";
   if(/vor ort|on-?site/i.test(o+" "+m))return "Vor Ort";
   return "";
 };
@@ -1036,8 +1057,74 @@ let LAST="";
 // >>> AGY [2026-12-17] Neue AT-Träger (inkl. Paket 4) in AT_TR aufgenommen
 const AT_TR=new Set(["Bund","BRZ","FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","Schienen-Control","Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","ÖBB","ASFINAG","Österreichische Post","VERBUND","ORF","Flughafen Wien","OMV","A1 Telekom Austria","Lotterien & Casinos","EVN","OeSD","Münze Österreich","Sozialversicherung","Big 4","AK Wien","Wohnen & Immobilien","AT-Banken"]);
 // <<< AGY
-const CM=[["Österreich",/österreich|austria|\bwien\b|vienna|graz|linz|salzburg|innsbruck/i],["Remote",/remote|\bemea\b|\beurope\b/i],["Belgien",/belgien|belgium|brüssel|brussels/i],["Dänemark",/dänemark|denmark|kopenhagen|copenhagen/i],["Deutschland",/deutschland|germany|frankfurt|berlin|münchen|munich|hamburg/i],["Estland",/estland|estonia|tallinn/i],["Frankreich",/frankreich|france|paris|straßburg|strasbourg|marseille|lyon/i],["Griechenland",/griechenland|greece|athen|thessaloniki|heraklion/i],["Irland",/irland|ireland|dublin|grange/i],["Italien",/italien|italy|ispra|mailand|milan|parma|rom\b/i],["Luxemburg",/luxemburg|luxembourg/i],["Malta",/malta|valletta|sliema/i],["Niederlande",/niederlande|netherlands|amsterdam|den haag|hague|petten/i],["Polen",/polen|poland|warschau|warsaw|krakau|krakow/i],["Portugal",/portugal|lissabon|lisbon/i],["Rumänien",/rumänien|romania|bukarest|bucharest/i],["Schweden",/schweden|sweden|stockholm/i],["Schweiz",/schweiz|switzerland|zürich|zurich|zug\b|genf|geneva/i],["Serbien",/serbien|serbia|belgrad|belgrade/i],["Slowakei",/slowakei|slovakia|bratislava/i],["Slowenien",/slowenien|slovenia|ljubljana/i],["Spanien",/spanien|spain|madrid|barcelona|sevilla|seville/i],["Tschechien",/tschechien|czech|prag\b|prague/i],["Ukraine",/ukraine|kiew|kyiv/i],["Ungarn",/ungarn|hungary|budapest/i],["Vereinigtes Königreich",/\buk\b|united kingdom|england|london|edinburgh/i],["Zypern",/zypern|cyprus/i]];
+// >>> AGY [2026-12-17] Erweiterte Ländererkennung + Inline-SVG-Flaggen (inkl. EU-Flagge für Full Remote)
+const CM=[["Österreich",/österreich|austria|\bwien\b|vienna|graz|linz|salzburg|innsbruck|laxenburg|seibersdorf|st\.?\s*johann/i],["Remote",/remote|homebased|\bemea\b|\beurope\b/i],["Afghanistan",/afghanistan|kabul/i],["Albanien",/albanien|albania|tirana/i],["Belgien",/belgien|belgium|brüssel|brussels/i],["Bosnien und Herzegowina",/bosnien|bosnia|sarajevo/i],["Bulgarien",/bulgarien|bulgaria|sofia/i],["Dänemark",/dänemark|denmark|kopenhagen|copenhagen/i],["Deutschland",/deutschland|germany|frankfurt|berlin|münchen|munich|hamburg/i],["Estland",/estland|estonia|tallinn/i],["Finnland",/finnland|finland|helsinki/i],["Frankreich",/frankreich|france|paris|straßburg|strasbourg|marseille|lyon|angers|lille/i],["Griechenland",/griechenland|greece|athen|thessaloniki|heraklion/i],["Irland",/irland|ireland|dublin|grange/i],["Italien",/italien|italy|ispra|mailand|milan|parma|turin|torino|\brom\b|\brome\b/i],["Kroatien",/kroatien|croatia|zagreb/i],["Kuba",/\bkuba\b|\bcuba\b|havana|havanna/i],["Lettland",/lettland|latvia|riga/i],["Litauen",/litauen|lithuania|vilnius/i],["Luxemburg",/luxemburg|luxembourg/i],["Malta",/malta|valletta|sliema/i],["Niederlande",/niederlande|netherlands|amsterdam|den haag|hague|petten|rotterdam/i],["Norwegen",/norwegen|norway|oslo/i],["Polen",/polen|poland|warschau|warsaw|krakau|krakow|\bodi\s*-/i],["Portugal",/portugal|lissabon|lisbon/i],["Rumänien",/rumänien|romania|bukarest|bucharest/i],["Schweden",/schweden|sweden|stockholm/i],["Schweiz",/schweiz|switzerland|zürich|zurich|\bzug\b|genf|geneva|basel/i],["Serbien",/serbien|serbia|belgrad|belgrade/i],["Slowakei",/slowakei|slovakia|bratislava/i],["Slowenien",/slowenien|slovenia|ljubljana/i],["Spanien",/spanien|spain|madrid|barcelona|sevilla|seville|alicante|bilbao|vigo/i],["Tadschikistan",/tadschikistan|tajikistan|dushanbe|duschanbe/i],["Tschechien",/tschechien|czech|prag\b|prague/i],["Ukraine",/ukraine|kiew|kyiv/i],["Ungarn",/ungarn|hungary|budapest/i],["Vereinigtes Königreich",/\buk\b|united kingdom|england|london|edinburgh|cardiff/i],["Zypern",/zypern|cyprus|nikosia|nicosia/i]];
 const countries=j=>AT_TR.has(j.tr)?["Österreich"]:CM.filter(([,re])=>re.test(j.o||"")).map(([n])=>n);
+const FLAG_CODE={"Österreich":"AT","Deutschland":"DE","Belgien":"BE","Frankreich":"FR","Niederlande":"NL","Luxemburg":"LU","Vereinigtes Königreich":"GB","Irland":"IE","Estland":"EE","Malta":"MT","Polen":"PL","Ungarn":"HU","Spanien":"ES","Slowenien":"SI","Griechenland":"GR","Italien":"IT","Rumänien":"RO","Tschechien":"CZ","Slowakei":"SK","Ukraine":"UA","Schweden":"SE","Portugal":"PT","Zypern":"CY","Schweiz":"CH","Dänemark":"DK","Finnland":"FI","Kroatien":"HR","Lettland":"LV","Litauen":"LT","Bulgarien":"BG","Norwegen":"NO","Serbien":"RS","Albanien":"AL","Bosnien und Herzegowina":"BA","Tadschikistan":"TJ","Afghanistan":"AF","Kuba":"CU"};
+const _h3=(a,b,c)=>`<rect width="24" height="5.4" fill="${a}"/><rect y="5.3" width="24" height="5.4" fill="${b}"/><rect y="10.6" width="24" height="5.4" fill="${c}"/>`;
+const _v3=(a,b,c)=>`<rect width="8.1" height="16" fill="${a}"/><rect x="8" width="8.1" height="16" fill="${b}"/><rect x="16" width="8" height="16" fill="${c}"/>`;
+const _euStars=[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const a=i*Math.PI/6;return `<circle cx="${(12+4.8*Math.sin(a)).toFixed(2)}" cy="${(8-4.8*Math.cos(a)).toFixed(2)}" r=".78"/>`}).join("");
+const FLAG_SVG={
+  EU:`<rect width="24" height="16" fill="#003399"/><g fill="#FFCC00">${_euStars}</g>`,
+  AT:_h3("#ED2939","#FFFFFF","#ED2939"),
+  DE:_h3("#000000","#DD0000","#FFCE00"),
+  BE:_v3("#000000","#FDDA24","#EF3340"),
+  FR:_v3("#002395","#FFFFFF","#ED2939"),
+  NL:_h3("#AE1C28","#FFFFFF","#21468B"),
+  LU:_h3("#EA141D","#FFFFFF","#51ADDA"),
+  IE:_v3("#169B62","#FFFFFF","#FF883E"),
+  EE:_h3("#0072CE","#000000","#FFFFFF"),
+  IT:_v3("#009246","#FFFFFF","#CE2B37"),
+  RO:_v3("#002B7F","#FCD116","#CE1126"),
+  HU:_h3("#CD2A3E","#FFFFFF","#436F4D"),
+  BG:_h3("#FFFFFF","#00966E","#D62612"),
+  LT:_h3("#FDB913","#006A44","#C1272D"),
+  PL:`<rect width="24" height="8" fill="#FFFFFF"/><rect y="8" width="24" height="8" fill="#DC143C"/>`,
+  UA:`<rect width="24" height="8" fill="#0057B7"/><rect y="8" width="24" height="8" fill="#FFD700"/>`,
+  GB:`<rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3.2"/><path d="M0 0l24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0v16M0 8h24" stroke="#FFFFFF" stroke-width="4.6"/><path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="2.6"/>`,
+  MT:`<rect width="12" height="16" fill="#FFFFFF"/><rect x="12" width="12" height="16" fill="#CF142B"/><path d="M3.2 2h1.6v1.2H6v1.6H4.8V6H3.2V4.8H2V3.2h1.2z" fill="#B8BDC4" stroke="#CF142B" stroke-width=".3"/>`,
+  ES:`<rect width="24" height="4" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/><rect y="12" width="24" height="4" fill="#AA151B"/><rect x="6" y="6.2" width="2.8" height="3.6" rx=".6" fill="#AA151B"/>`,
+  SI:`${_h3("#FFFFFF","#005DA4","#ED1C24")}<path d="M4.5 3.6h3.2v2.4c0 1.2-1.6 2-1.6 2s-1.6-.8-1.6-2z" fill="#005DA4" stroke="#ED1C24" stroke-width=".4"/><path d="M5.1 6.4l1-1.3 1 1.3z" fill="#FFFFFF"/>`,
+  GR:`<rect width="24" height="16" fill="#0D5EAF"/><g fill="#FFFFFF"><rect y="1.8" width="24" height="1.8"/><rect y="5.4" width="24" height="1.8"/><rect y="9" width="24" height="1.8"/><rect y="12.6" width="24" height="1.8"/></g><rect width="9.6" height="9" fill="#0D5EAF"/><rect x="3.9" width="1.8" height="9" fill="#FFFFFF"/><rect y="3.6" width="9.6" height="1.8" fill="#FFFFFF"/>`,
+  CZ:`<rect width="24" height="8" fill="#FFFFFF"/><rect y="8" width="24" height="8" fill="#D7141A"/><polygon points="0,0 11,8 0,16" fill="#11457E"/>`,
+  SK:`${_h3("#FFFFFF","#0B4EA2","#EE1C25")}<path d="M5.2 4.6h3.8v3.6c0 1.8-1.9 2.9-1.9 2.9s-1.9-1.1-1.9-2.9z" fill="#EE1C25" stroke="#FFFFFF" stroke-width=".5"/><path d="M7.1 5.6v4M6.1 6.6h2M5.9 7.8h2.4" stroke="#FFFFFF" stroke-width=".6"/>`,
+  SE:`<rect width="24" height="16" fill="#006AA7"/><rect x="6.5" width="3" height="16" fill="#FECC02"/><rect y="6.5" width="24" height="3" fill="#FECC02"/>`,
+  DK:`<rect width="24" height="16" fill="#C60C30"/><rect x="6.5" width="2.8" height="16" fill="#FFFFFF"/><rect y="6.6" width="24" height="2.8" fill="#FFFFFF"/>`,
+  FI:`<rect width="24" height="16" fill="#FFFFFF"/><rect x="6.5" width="3.2" height="16" fill="#003580"/><rect y="6.4" width="24" height="3.2" fill="#003580"/>`,
+  NO:`<rect width="24" height="16" fill="#BA0C2F"/><rect x="6" width="4" height="16" fill="#FFFFFF"/><rect y="6" width="24" height="4" fill="#FFFFFF"/><rect x="7" width="2" height="16" fill="#00205B"/><rect y="7" width="24" height="2" fill="#00205B"/>`,
+  PT:`<rect width="9.6" height="16" fill="#006600"/><rect x="9.6" width="14.4" height="16" fill="#FF0000"/><circle cx="9.6" cy="8" r="2.6" fill="#FFCC00"/><circle cx="9.6" cy="8" r="1.5" fill="#FF0000"/>`,
+  CY:`<rect width="24" height="16" fill="#FFFFFF"/><path d="M7.5 8.5c1.5-2 5.2-3 8.8-2.2-.8 1.2-2.2 2.2-2.6 3.2-1.8.8-4.5.6-6.2-1z" fill="#D57800"/><path d="M8.8 11.4c1.6 1 4.8 1 6.4 0" fill="none" stroke="#4E5B31" stroke-width="1" stroke-linecap="round"/>`,
+  CH:`<rect width="24" height="16" fill="#D52B1E"/><rect x="10.2" y="3.2" width="3.6" height="9.6" fill="#FFFFFF"/><rect x="7.2" y="6.2" width="9.6" height="3.6" fill="#FFFFFF"/>`,
+  HR:`${_h3("#FF0000","#FFFFFF","#171796")}<rect x="10" y="5.4" width="4" height="5" rx=".5" fill="#FF0000" stroke="#171796" stroke-width=".4"/><rect x="11.2" y="6.6" width="1.6" height="1.6" fill="#FFFFFF"/>`,
+  LV:`<rect width="24" height="6.4" fill="#9E3039"/><rect y="6.4" width="24" height="3.2" fill="#FFFFFF"/><rect y="9.6" width="24" height="6.4" fill="#9E3039"/>`,
+  RS:`${_h3("#C6363C","#0C4076","#FFFFFF")}<rect x="6.5" y="5.2" width="2.8" height="4.4" rx=".6" fill="#C6363C" stroke="#F8C300" stroke-width=".45"/>`,
+  AL:`<rect width="24" height="16" fill="#E41E20"/><path d="M12 4.2l1.4 1.8 2.4-.5-1.4 2.5 1.6 2.2-2.5-.5L12 12l-1.5-2.3-2.5.5 1.6-2.2-1.4-2.5 2.4.5z" fill="#000000"/>`,
+  BA:`<rect width="24" height="16" fill="#002395"/><polygon points="7,0 20,0 20,16" fill="#FECB00"/><g fill="#FFFFFF"><circle cx="6.2" cy="2.2" r=".75"/><circle cx="8.8" cy="5.5" r=".75"/><circle cx="11.4" cy="8.8" r=".75"/><circle cx="14" cy="12.1" r=".75"/></g>`,
+  TJ:`${_h3("#CC0000","#FFFFFF","#006600")}<circle cx="12" cy="8" r="1.4" fill="#F8C300"/>`,
+  AF:_v3("#000000","#BF0000","#009900"),
+  CU:`<rect width="24" height="16" fill="#002A8F"/><rect y="3.2" width="24" height="3.2" fill="#FFFFFF"/><rect y="9.6" width="24" height="3.2" fill="#FFFFFF"/><polygon points="0,0 11,8 0,16" fill="#CF142B"/><circle cx="3.8" cy="8" r="1.5" fill="#FFFFFF"/>`
+};
+function flagListFor(j){
+  const landCs=(j.cs||[]).filter(c=>c!=="Remote"&&FLAG_CODE[c]);
+  const onlyRem=j.cs&&j.cs.length===1&&j.cs[0]==="Remote";
+  if(j.isFullRemote||onlyRem)return [["EU","Full Remote · EU"]];
+  if(j.wmode==="Remote"){
+    const nonEuOnly=landCs.length>0&&landCs.every(c=>c==="Vereinigtes Königreich"||c==="Schweiz"||c==="Norwegen");
+    if(nonEuOnly)return landCs.slice(0,2).map(c=>[FLAG_CODE[c],`${c} · Remote`]);
+    const out=[["EU","Full Remote · EU"]];
+    for(const c of landCs.slice(0,2))out.push([FLAG_CODE[c],c]);
+    return out;
+  }
+  if(landCs.length)return landCs.slice(0,3).map(c=>[FLAG_CODE[c],c]);
+  if(j.tr==="EU")return [["EU","EU"]];
+  return [];
+}
+function flagHtml(j){
+  const list=flagListFor(j);
+  if(!list.length)return "";
+  return `<span class="cflags">${list.map(([code,lbl])=>`<span class="cflag" title="${esc(lbl)}" aria-label="${esc(lbl)}"><svg viewBox="0 0 24 16" aria-hidden="true">${FLAG_SVG[code]||""}</svg></span>`).join("")}</span>`;
+}
+// <<< AGY
 // >>> AGY [2026-12-16] Intelligenter Standort-Filter: kreuzgefiltert mit aktiven Filtern, blendet nicht filterbare Ebenen/Optionen aus
 function buildLocStats(){
   const P=listWithoutLoc();
@@ -1566,7 +1653,7 @@ function renderCrowHtml(j){
   return `<article class="crow${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
     <div class="crow-main">
       <div class="crow-t"><a href="${esc(url(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></div>
-      <div class="crow-sub">${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${collarBadge(j)}${j.p?`<span class="pf p${j.p}">${j.p===2?"AML":"Finanz"}</span>`:""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(j.d)}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
+      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${collarBadge(j)}${j.p?`<span class="pf p${j.p}">${j.p===2?"AML":"Finanz"}</span>`:""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(j.d)}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
     </div>
     <div class="crow-meta">${fmtF(j)}</div>
     <div class="crow-meta" style="color:var(--mut)">${esc(ageShort)}</div>
@@ -1601,7 +1688,7 @@ function renderCardHtml(j){
     `<div class="wide"><dt>Veröffentlichung</dt><dd>${onTxt(j)}</dd></div>`
   ].filter(Boolean).join("");
   return `<article class="card${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
-  <div class="c-top"><span class="c-emp">${esc(j.d)}<span class="tag"><i style="background:${COL[j.c]||"#999"}"></i>${esc(j.c)}</span></span>${neuB}</div>
+  <div class="c-top"><span class="c-emp">${j.flags||""}${esc(j.d)}<span class="tag"><i style="background:${COL[j.c]||"#999"}"></i>${esc(j.c)}</span></span>${neuB}</div>
   <h3><a href="${esc(url(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></h3>
   ${sigs?`<div class="who">${sigs}</div>`:""}
   <dl class="facts">${facts}</dl>
@@ -1988,12 +2075,14 @@ function boot(data){
     j.hay=(j.t+" "+j.d+" "+j.o+" "+j.g+" "+j.b+" "+j.c+" "+(j.unit||"")+" "+(j.sal||"")+" "+colTxt+" "+j.atRegs.join(" ")).toLowerCase();
     const a=isoD(j.pd),v=isoD(j.pv);j.age=a?Math.round((TODAY-a)/864e5):null;j.ageMin=!a&&v?Math.round((TODAY-v)/864e5):null;j.st=a?j.pd:v?j.pv:"";
     j.uk=jobKey(j);
-    j.isWienRem=isWienJob(j)||isFullRemoteJob(j);
+    j.isFullRemote=isFullRemoteJob(j);
+    j.isWienRem=isWienJob(j)||j.isFullRemote;
     j.isSne=j.tr==="EU"&&/\bSNE\b|Seconded|Abgeordnete:r nationale:r/i.test((j.d||"")+" "+(j.t||""));
     j.isRestr=j.tr==="EU"&&/\brestricted\b|nur für bereits/i.test((j.d||"")+" "+(j.t||"")+" "+(j.u||""));
     j.lvl=getLevel(j);
     j.lang=getLang(j);
     j.wmode=getWorkMode(j);
+    j.flags=flagHtml(j);
     j.salNum=parseSalNum(j.sal);
     const bt=simBaseTitle(j.t);
     j.simKey=bt.length>=8?`${j.tr}::${j.g}::${bt}`:"";
