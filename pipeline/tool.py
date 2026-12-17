@@ -679,8 +679,8 @@ def main(a):
                     if src in ("ecb", "eib"):  # bekannte Stelle: bereinigte Felder behalten, nur Frist/Laufzeit (und fehlendes pd) aktualisieren
                         f_new, u_new, pd_new = x.get("f", ""), x.get("u", ""), x.get("pd", ""); x.clear(); x.update(o); x["f"] = f_new; x["u"] = u_new
                         if pd_new and not o.get("pd"): x["pd"] = pd_new
-                    # >>> AGY [2026-12-14] Item 3: sal beim replace ebenfalls bewahren
-                    for f in ("pd", "pv", "rp", "sal"):
+                    # >>> AGY [2026-12-14] Item 3 + [2026-12-17] salInfo/_salMeta/_salChecked beim replace bewahren
+                    for f in ("pd", "pv", "rp", "sal", "salInfo", "_salMeta", "_salChecked"):
                         if o.get(f) and not x.get(f): x[f] = o[f]
                     # <<< AGY
                     x["fs"] = o.get("fs") or x.get("fs") or BASE_FS

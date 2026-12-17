@@ -1,0 +1,265 @@
+{
+  "updated": "2026-12-17",
+  "fx": {
+    "usd_per_eur": 1.0704,
+    "date": "2026-12-16",
+    "source": "ECB eurofxref"
+  },
+  "un_pd": {
+    "effective": "January 2026",
+    "url": "https://icsc.un.org/Home/GetDataFile/8956",
+    "grades": {
+      "USG": {
+        "gross_usd": 239200,
+        "net_usd": 173372
+      },
+      "ASG": {
+        "gross_usd": 217448,
+        "net_usd": 159016
+      },
+      "D-2": {
+        "gross_usd": 174208,
+        "net_usd": 130477
+      },
+      "D-1": {
+        "gross_usd": 155232,
+        "net_usd": 117953
+      },
+      "P-5": {
+        "gross_usd": 133807,
+        "net_usd": 103165
+      },
+      "P-4": {
+        "gross_usd": 109324,
+        "net_usd": 86027
+      },
+      "P-3": {
+        "gross_usd": 89257,
+        "net_usd": 71335
+      },
+      "P-2": {
+        "gross_usd": 69139,
+        "net_usd": 56046
+      },
+      "P-1": {
+        "gross_usd": 53071,
+        "net_usd": 43834
+      }
+    }
+  },
+  "un_pa": {
+    "label": "CIRC/PAC/624, December 2026",
+    "effective": "Effective 1 December 2026",
+    "url": "https://icsc.un.org/Home/GetDataFile/9372",
+    "stations": {
+      "Austria": {
+        "multiplier": 43.7,
+        "un_fx": 0.925
+      },
+      "Denmark": {
+        "multiplier": 64.6,
+        "un_fx": 6.917
+      },
+      "Netherlands": {
+        "multiplier": 38.7,
+        "un_fx": 0.925
+      },
+      "Switzerland": {
+        "multiplier": 74.8,
+        "un_fx": 0.861
+      }
+    }
+  },
+  "un_gs_vienna": {
+    "revision": "Revision 40",
+    "effective": "2025-11-01",
+    "url": "https://onehr.un.org/media/salarySurvey/salaryScale/dutyStationDocs/files-1767011800450.xlsx",
+    "grades": {
+      "G-1": {
+        "gross_eur": 42373,
+        "gross_max_eur": 58204,
+        "net_eur": 33186,
+        "net_max_eur": 44835
+      },
+      "G-2": {
+        "gross_eur": 49395,
+        "gross_max_eur": 67972,
+        "net_eur": 38382,
+        "net_max_eur": 51868
+      },
+      "G-3": {
+        "gross_eur": 57610,
+        "gross_max_eur": 79437,
+        "net_eur": 44407,
+        "net_max_eur": 60060
+      },
+      "G-4": {
+        "gross_eur": 67300,
+        "gross_max_eur": 92718,
+        "net_eur": 51384,
+        "net_max_eur": 69490
+      },
+      "G-5": {
+        "gross_eur": 78562,
+        "gross_max_eur": 108061,
+        "net_eur": 59439,
+        "net_max_eur": 80383
+      },
+      "G-6": {
+        "gross_eur": 91730,
+        "gross_max_eur": 125799,
+        "net_eur": 68788,
+        "net_max_eur": 92977
+      },
+      "G-7": {
+        "gross_eur": 106932,
+        "gross_max_eur": 146408,
+        "net_eur": 79582,
+        "net_max_eur": 107610
+      }
+    }
+  },
+  "eu": {
+    "effective": "01/07/2026",
+    "ad_ast": {
+      "1": 3908.32,
+      "2": 4422.02,
+      "3": 5003.22,
+      "4": 5660.86,
+      "5": 6404.9,
+      "6": 7246.7,
+      "7": 8199.2,
+      "8": 9276.85,
+      "9": 10496.16,
+      "10": 11875.76,
+      "11": 13436.61,
+      "12": 15202.68,
+      "13": 17200.87,
+      "14": 19461.63,
+      "15": 22019.63,
+      "16": 24913.78
+    },
+    "ast_sc": {
+      "1": 3426.91,
+      "2": 3877.31,
+      "3": 4386.93,
+      "4": 4963.55,
+      "5": 5615.91,
+      "6": 6354.07
+    },
+    "fg": {
+      "FG IV": {
+        "min": 4631.73,
+        "max": 8588.42
+      },
+      "FG III": {
+        "min": 3618.12,
+        "max": 5929.33
+      },
+      "FG II": {
+        "min": 2826.03,
+        "max": 4093.58
+      },
+      "FG I": {
+        "min": 2720.88,
+        "max": 3481.47
+      }
+    },
+    "cc": {
+      "Bulgaria": 67.8,
+      "Czechia": 90.0,
+      "Denmark": 127.8,
+      "Germany": 100.9,
+      "Münich": 109.3,
+      "Estonia": 91.3,
+      "Ireland": 129.1,
+      "Greece": 88.0,
+      "Spain": 92.5,
+      "France": 112.0,
+      "Croatia": 84.8,
+      "Italy": 87.0,
+      "Varese": 85.8,
+      "Cyprus": 78.5,
+      "Latvia": 83.0,
+      "Lithuania": 88.0,
+      "Hungary": 84.8,
+      "Malta": 92.1,
+      "Netherlands": 111.6,
+      "Austria": 105.9,
+      "Poland": 80.2,
+      "Portugal": 92.3,
+      "Romania": 75.1,
+      "Slovenia": 86.1,
+      "Slovakia": 83.3,
+      "Finland": 107.9,
+      "Sweden": 117.5
+    },
+    "celex": "52026DC0653",
+    "url": "https://publications.europa.eu/resource/cellar/aced69b5-f233-11f1-a9c0-01aa75ed71a1.0019.03/DOC_2"
+  },
+  "ecb": {
+    "url": "https://www.ecb.europa.eu/careers/what-we-offer/contract/html/minimum_net_salary.en.html",
+    "bands": {
+      "A": {
+        "fixed_net": 3071,
+        "short_net": 4007
+      },
+      "B": {
+        "fixed_net": 3332,
+        "short_net": 4818
+      },
+      "C": {
+        "fixed_net": 3709,
+        "short_net": 4817
+      },
+      "D": {
+        "fixed_net": 4278,
+        "short_net": 5526
+      },
+      "E": {
+        "fixed_net": 4982,
+        "short_net": 6390
+      },
+      "E/F": {
+        "fixed_net": 4982,
+        "short_net": 6390
+      },
+      "F": {
+        "fixed_net": 5876,
+        "short_net": 7465
+      },
+      "F/G": {
+        "fixed_net": 5876,
+        "short_net": 7465
+      },
+      "G": {
+        "fixed_net": 6895,
+        "short_net": 8665
+      },
+      "H": {
+        "fixed_net": 8318,
+        "short_net": 10223
+      },
+      "I": {
+        "fixed_net": 8948,
+        "short_net": 10924
+      },
+      "J": {
+        "fixed_net": 9657,
+        "short_net": 11776
+      },
+      "K": {
+        "fixed_net": 12510,
+        "short_net": null
+      },
+      "L": {
+        "fixed_net": 14345,
+        "short_net": null
+      },
+      "M": {
+        "fixed_net": 18103,
+        "short_net": null
+      }
+    }
+  }
+}
