@@ -57,7 +57,11 @@
     "0050568463D31FD1BDA7C3CED74B8000",
     "0050568463D31FD1BDF2AFD4B0F8C000",
     "0050568463D31FD1BDF8169926C40000",
+    "0050568463D31FD1BEA251EAFD3B6000",
+    "0050568463D31FD1BEA6E89700E1E000",
+    "0050568463D31FD1BEBA353107148000",
     "00505684AF8F1FE0B1BEA9CB0413EF15",
+    "00505684AF8F1FE18E932E0E45E70F22",
     "00505684E5641FD1AB9B8E4F82608000",
     "00505684E5641FD1B79CA9C5BCD24000",
     "00505684E5641FD1B7CBD260A07F6000",
@@ -126,6 +130,9 @@
     "00505684ED691FD1BD8CFE906EB9C000",
     "00505684ED691FD1BDF6D58D00948000",
     "00505684ED691FD1BDF7316455500000",
+    "00505684ED691FD1BE8C4E042D6B8000",
+    "00505684ED691FD1BEA2237CBFFC6000",
+    "00505684ED691FD1BEA430CE3630E000",
     "00505684EFE71EDFACDEFA3A743FE108",
     "00505684EFE71FD09B8F41C64435A108"
   ],
@@ -136,11 +143,14 @@
     "eib-111985"
   ],
   "eu": [
+    "case-handler-officer-6_en",
     "data-protection-assistant_en",
     "ip-specialist-mf_en",
     "legal-assistant-2_en",
     "legal-officer-15_en",
     "legal-officer-16_en",
+    "legal-officer-17_en",
+    "legal-officer-18_en",
     "psychologist-and-organisational-development-officer_en"
   ],
   "eu-extra": [
@@ -174,7 +184,8 @@
     "https://ripple.com/careers/all-jobs/job/8020278?gh_jid=8020278"
   ],
   "manual:ASFINAG": [
-    "asfinag-5912"
+    "asfinag-5912",
+    "asfinag-5933"
   ],
   "manual:AT-Banken": [
     "rbi-1377407757",
@@ -202,6 +213,7 @@
   "manual:Internationale Org.": [
     "osce-national-media-legislation-officer-np1-5206",
     "un-289994",
+    "un-290416",
     "unido-1380893355"
   ],
   "manual:Sozialversicherung": [
@@ -549,6 +561,16 @@
     "60431",
     "60440",
     "60452",
-    "60454"
+    "60454",
+    "60464",
+    "60467",
+    "60474",
+    "60476",
+    "60479",
+    "60488",
+    "60491",
+    "60493",
+    "60499",
+    "60507"
   ]
 }
