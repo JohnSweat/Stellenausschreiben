@@ -1091,7 +1091,7 @@ function countActiveFilters(includeSwitches){
   return n;
 }
 function hasAnyResettable(){
-  return !!(S.emps.size||S.cats.size||S.land||S.reg||S.ort||S.p||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||!S.showPrak||S.wienRem||S.noDauer||S.noSne||S.sort!=="f");
+  return !!(S.tr==="Neu"||S.emps.size||S.cats.size||S.land||S.reg||S.ort||S.p||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||!S.showPrak||S.wienRem||S.noDauer||S.noSne||S.sort!=="f");
 }
 function applyFiltVis(){
   const mob=isMob();
@@ -1444,10 +1444,36 @@ const addD=(s,n)=>{const d=isoD(s);if(!d)return "";d.setDate(d.getDate()+n);retu
 const fresh=j=>{const p=j.pd||j.pv;if(p)return p>=addD(j.fs,-7);return !!j.fs&&j.fs>(BASE_FS_TR[j.tr]||BASE_FS)};
 const inWin=(j,w)=>!w||(fsIn(j,w)&&fresh(j));
 const isNew=j=>inWin(j,S.nw||"last");
-// >>> AGY [2026-12-17] Multi-Select Arbeitgeber- & Berufsgruppen-Pool + Live-Auswahl-Radar
+// >>> AGY [2026-12-17] Multi-Select Arbeitgeber- & Berufsgruppen-Pool + exaktes Facetten-Kreuzfiltern
 const scopeRaw=t=>t==="Neu"?D.filter(isNew):D;
 const swOk=j=>(S.showPrak||j.c!=="Praktikum & Lehre")&&(!S.wienRem||j.isWienRem)&&(!S.noDauer||!j.dauer)&&(!S.noSne||!(j.isSne||j.isRestr));
-const cnt=t=>scopeRaw(t).filter(swOk).length;
+function matchFacet(j,o){
+  o=o||{};
+  const sc=o.scope??S.tr;
+  if(sc==="Neu"){if(!isNew(j))return false}
+  else if(!inWin(j,S.nw))return false;
+  if(!o.skipPrak&&!S.showPrak&&j.c==="Praktikum & Lehre")return false;
+  if(!o.skipWienRem&&S.wienRem&&!j.isWienRem)return false;
+  if(!o.skipDauer&&S.noDauer&&j.dauer)return false;
+  if(!o.skipSne&&S.noSne&&(j.isSne||j.isRestr))return false;
+  if(!o.skipEmp&&S.emps.size&&!S.emps.has(j.empId))return false;
+  if(!o.skipCat&&S.cats.size&&!S.cats.has(j.c))return false;
+  if(!o.skipP&&S.p&&(j.p||0)<+S.p)return false;
+  if(!matchCollar(j))return false;
+  if(S.lvl&&j.lvl!==S.lvl)return false;
+  if(S.lang&&j.lang!==S.lang)return false;
+  if(S.mode&&j.wmode!==S.mode)return false;
+  if(S.sim&&j.simKey!==S.sim)return false;
+  if(!o.skipG&&S.g&&j.g!==S.g&&j.org!==S.g)return false;
+  if(S.bef&&(S.bef==="bef"?!j.bef:j.bef))return false;
+  if(S.on&&!onlineGt(j,+S.on))return false;
+  if(!o.skipFr&&!matchFrist(j))return false;
+  if(!o.ignoreStatus&&!matchStatus(j))return false;
+  if(!o.skipLoc&&!matchLoc(j))return false;
+  if(S.q&&!matchQ(j,S.q))return false;
+  return true;
+}
+const cnt=t=>D.filter(j=>matchFacet(j,{scope:t})).length;
 const basePool=()=>scopeRaw(S.tr).filter(j=>!S.emps.size||S.emps.has(j.empId));
 const pool=()=>basePool().filter(swOk);
 // <<< AGY
@@ -1519,18 +1545,17 @@ function drawNote(){
 }
 // >>> AGY [2026-12-17] Kombinierter 1-Klick-Hub: Schnellfilter + Berufsgruppen (Multi-Select) + 13 Arbeitgeber-Kategorien (Multi-Select)
 function drawTabs(){
-  // 1. Neu / Alle Rocker
+  // 1. Alle / Neu Rocker (Standard: Alle — damit alle Firmen sofort ihre echten Stellen zeigen)
   const mkScope=(t,lbl)=>`<button type="button" class="tab ${t==="Neu"?"tab-neu":"tab-all"}" data-t="${t}" aria-pressed="${S.tr===t}"><span>${lbl}</span><b>${cnt(t)}</b></button>`;
-  $("tabs").innerHTML=`<div class="emp-anchors">${mkScope("Neu","Neu")}${mkScope("Alle","Alle")}</div>`;
+  $("tabs").innerHTML=`<div class="emp-anchors">${mkScope("Alle","Alle")}${mkScope("Neu","Neu")}</div>`;
 
-  // 2. Schnellfilter (1-Klick rein / raus) — gezählt im aktuellen Scope + Arbeitgeber + Berufsgruppen
-  const qBase=basePool().filter(j=>!S.cats.size||S.cats.has(j.c));
-  const nWienRem=qBase.filter(j=>j.isWienRem).length;
-  const nPrak=qBase.filter(j=>j.c==="Praktikum & Lehre").length;
-  const nAml=qBase.filter(swOk).filter(j=>(j.p||0)>=1).length;
-  const nDauer=qBase.filter(j=>j.dauer).length;
-  const nSne=qBase.filter(j=>j.isSne||j.isRestr).length;
-  const nFr7=qBase.filter(swOk).filter(j=>j.left!==null&&j.left>=0&&j.left<=7).length;
+  // 2. Schnellfilter (1-Klick rein / raus) — exakt kreuzgefiltert nach allen anderen aktiven Filtern
+  const nWienRem=D.filter(j=>matchFacet(j,{skipWienRem:true})&&j.isWienRem).length;
+  const nPrak=D.filter(j=>matchFacet(j,{skipPrak:true})&&j.c==="Praktikum & Lehre").length;
+  const nAml=D.filter(j=>matchFacet(j,{skipP:true})&&(j.p||0)>=1).length;
+  const nDauer=D.filter(j=>matchFacet(j,{skipDauer:true})&&j.dauer).length;
+  const nSne=D.filter(j=>matchFacet(j,{skipSne:true})&&(j.isSne||j.isRestr)).length;
+  const nFr7=D.filter(j=>matchFacet(j,{skipFr:true})&&j.left!==null&&j.left>=0&&j.left<=7).length;
   const qItems=[
     ["wienrem","Wien & Remote",nWienRem,S.wienRem,"q-mint","Nur Wien oder echtes Full Remote"],
     ["noprak","Ohne Praktika",nPrak,!S.showPrak,"","Lehren & Praktika ausblenden"],
@@ -1543,8 +1568,8 @@ function drawTabs(){
     $("quickBar").innerHTML=qItems.map(([k,lbl,n,on,cls,tip])=>`<button type="button" class="qpill${cls?" "+cls:""}" data-qf="${k}" aria-pressed="${!!on}" title="${esc(tip)}"><span>${esc(lbl)}</span><b>${n}</b></button>`).join("");
   }
 
-  // 3. Berufsgruppen (1-Klick Multi-Select) — kreuzgefiltert nach aktuellen Arbeitgebern & Schaltern
-  const catBase=pool();
+  // 3. Berufsgruppen (1-Klick Multi-Select) — exakt kreuzgefiltert nach allen anderen Filtern
+  const catBase=D.filter(j=>matchFacet(j,{skipCat:true}));
   const catCounts=new Map();
   catBase.forEach(j=>catCounts.set(j.c,(catCounts.get(j.c)||0)+1));
   const allCatsPresent=new Set(D.map(j=>j.c));
@@ -1559,8 +1584,8 @@ function drawTabs(){
   }
   if($("btnCatClr"))$("btnCatClr").hidden=S.cats.size===0;
 
-  // 4. Arbeitgeber (13 Kategorien, Inline-Akkordeon, Multi-Select) — kreuzgefiltert nach Scope, Schaltern & Berufsgruppen
-  const empBase=scopeRaw(S.tr).filter(j=>swOk(j)&&(!S.cats.size||S.cats.has(j.c)));
+  // 4. Arbeitgeber (13 Kategorien, Inline-Akkordeon, Multi-Select) — exakt kreuzgefiltert nach allen anderen Filtern
+  const empBase=D.filter(j=>matchFacet(j,{skipEmp:true,skipG:true}));
   const empCounts=new Map(),catTotals=new Map();
   empBase.forEach(j=>{
     empCounts.set(j.empId,(empCounts.get(j.empId)||0)+1);
@@ -1580,7 +1605,7 @@ function drawTabs(){
       const tot=catTotals.get(cat.id)||0;
       const actTxt=allSel?"Alle":selInCat.length===1?selInCat[0].lbl:selInCat.length>1?`${selInCat.length} aktiv`:"";
       const pillsHtml=isOpen?`<div class="emp-cat-body">
-        <button type="button" class="tab tab-cat-all" data-catall="${esc(cat.id)}" aria-pressed="${allSel}"><span>Alle ${esc(cat.label.split(/[(&,]/)[0].trim())}</span><b>${tot}</b></button>
+        <button type="button" class="tab tab-cat-all" data-catall="${esc(cat.id)}" aria-pressed="${allSel}" title="Alle in ${esc(cat.label)} auswählen/abwählen"><span>Alle</span><b>${tot}</b></button>
         ${emps.map(e=>{
           const n=empCounts.get(e.id)||0;
           const on=S.emps.has(e.id);
@@ -1647,7 +1672,7 @@ function drawPresets(){
 function drawBars(){
   // >>> AGY [2026-12-17] Balkendiagramm: bei 1 Arbeitgeber nach Dienststelle (g), sonst nach Arbeitgeber (empLbl)
   const singleEmp=S.emps.size===1;
-  const P0=pool(),P=S.cats.size?P0.filter(j=>S.cats.has(j.c)):P0,key=singleEmp?"g":"empId";
+  const P0=D.filter(j=>matchFacet(j,{skipCat:true})),P=S.cats.size?P0.filter(j=>S.cats.has(j.c)):P0,key=singleEmp?"g":"empId";
   // <<< AGY
   const g=new Map();P.forEach(j=>{const k=j[key];if(!g.has(k))g.set(k,[]);g.get(k).push(j)});
   const rows=[...g.entries()].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],"de"));
@@ -1715,9 +1740,7 @@ function matchCollar(j){
   return true;
 }
 function listWithoutLoc(ignoreStatus){
-  let L=pool().filter(j=>(S.tr==="Neu"||inWin(j,S.nw))&&(!S.p||(j.p||0)>=+S.p)&&matchCollar(j)&&(!S.lvl||j.lvl===S.lvl)&&(!S.lang||j.lang===S.lang)&&(!S.mode||j.wmode===S.mode)&&(!S.sim||j.simKey===S.sim)&&(!S.g||(S.tr==="Neu"?j.tr===S.g:(j.g===S.g||j.org===S.g)))&&(!S.cats.size||S.cats.has(j.c))&&(!S.bef||(S.bef==="bef"?j.bef:!j.bef))&&(!S.on||onlineGt(j,+S.on))&&matchFrist(j)&&(ignoreStatus||matchStatus(j)));
-  if(S.q)L=L.filter(j=>matchQ(j,S.q));
-  return L;
+  return D.filter(j=>matchFacet(j,{skipLoc:true,ignoreStatus:!!ignoreStatus}));
 }
 function list(ignoreStatus){
   const L=listWithoutLoc(ignoreStatus).filter(matchLoc);
@@ -1904,6 +1927,7 @@ function drawCards(keepRendered){
   const act=[`<strong>${L.length} ${L.length===1?"Stelle":"Stellen"}</strong>`];
   if(hiddenInView>0)act.push(`<span class="na">(${hiddenInView} ausgeblendet)</span>`);
   const chip=(lbl,clr,val="")=>`<span class="chip">${esc(lbl)}<button type="button" data-clr="${clr}"${val?` data-val="${esc(val)}"`:""} aria-label="Filter entfernen">×</button></span>`;
+  if(S.tr==="Neu")act.push(chip("Nur neue Stellen","neu"));
   if(S.emps.size){
     const rem=new Set(S.emps);
     for(const cat of EMP_CATS){
@@ -2072,15 +2096,25 @@ $("empList").addEventListener("click",e=>{
   }
   const allB=e.target.closest("button[data-catall]");
   if(allB){
-    const items=EMP_BY_CAT.get(allB.dataset.catall)||[];
+    const cid=allB.dataset.catall;
+    const items=EMP_BY_CAT.get(cid)||[];
     const allSel=items.length>0&&items.every(x=>S.emps.has(x.id));
+    if(!allSel&&S.tr==="Neu"&&!D.some(j=>j.catId===cid&&matchFacet(j,{skipEmp:true,skipG:true}))){
+      S.tr="Alle";if(S.nw==="last")S.nw="";
+    }
     items.forEach(x=>allSel?S.emps.delete(x.id):S.emps.add(x.id));
     S.g="";S.show=BATCH_SIZE;render();return;
   }
   const empB=e.target.closest("button[data-emp]");
   if(empB){
     const id=empB.dataset.emp;
-    if(S.emps.has(id))S.emps.delete(id);else S.emps.add(id);
+    if(S.emps.has(id)){S.emps.delete(id)}
+    else{
+      if(S.tr==="Neu"&&!D.some(j=>j.empId===id&&matchFacet(j,{skipEmp:true,skipG:true}))){
+        S.tr="Alle";if(S.nw==="last")S.nw="";
+      }
+      S.emps.add(id);
+    }
     S.g="";S.show=BATCH_SIZE;render();
   }
 });
@@ -2100,9 +2134,9 @@ $("bars").addEventListener("click",e=>{
   else{if(S.emps.has(b.dataset.k))S.emps.delete(b.dataset.k);else S.emps.add(b.dataset.k);S.g=""}
   S.show=BATCH_SIZE;render();
 });
-$("q").addEventListener("input",e=>{S.q=e.target.value.trim();$("qClr").hidden=!S.q;if($("qKbd"))$("qKbd").hidden=!!S.q;S.show=BATCH_SIZE;drawCards();writeHash()});
-$("qClr").addEventListener("click",()=>{S.q="";$("q").value="";$("qClr").hidden=true;if($("qKbd"))$("qKbd").hidden=false;S.show=BATCH_SIZE;drawCards();writeHash();$("q").focus()});
-["p","collar","lvl","fr","lang","mode","bef","on","st","sort"].forEach(id=>$(id).addEventListener("change",e=>{S[id]=e.target.value;S.show=BATCH_SIZE;drawTabs();drawSwitches();applyFiltVis();drawCards();writeHash()}));
+$("q").addEventListener("input",e=>{S.q=e.target.value.trim();$("qClr").hidden=!S.q;if($("qKbd"))$("qKbd").hidden=!!S.q;S.show=BATCH_SIZE;drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash()});
+$("qClr").addEventListener("click",()=>{S.q="";$("q").value="";$("qClr").hidden=true;if($("qKbd"))$("qKbd").hidden=false;S.show=BATCH_SIZE;drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash();$("q").focus()});
+["p","collar","lvl","fr","lang","mode","bef","on","st","sort"].forEach(id=>$(id).addEventListener("change",e=>{S[id]=e.target.value;S.show=BATCH_SIZE;drawTabs();drawSwitches();drawBars();drawLoc(true);applyFiltVis();drawCards();writeHash()}));
 $("locBtn").addEventListener("click",e=>{
   e.stopPropagation();
   locOpen=!locOpen;
@@ -2115,8 +2149,8 @@ $("locBtn").addEventListener("click",e=>{
 });
 $("locClr").addEventListener("click",e=>{
   e.stopPropagation();
-  S.land="";S.reg="";S.ort="";locQuery="";$("locSearch").value="";S.show=60;
-  drawLoc();drawCards();writeHash();
+  S.land="";S.reg="";S.ort="";locQuery="";$("locSearch").value="";S.show=BATCH_SIZE;
+  drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash();
 });
 $("locSearch").addEventListener("input",e=>{
   locQuery=e.target.value;
@@ -2161,7 +2195,7 @@ $("locTree").addEventListener("click",e=>{
     if(S.land)locExpanded.add(S.land);
     locOpen=false;locQuery="";$("locSearch").value="";
   }
-  S.show=60;drawLoc();drawCards();writeHash();
+  S.show=BATCH_SIZE;drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash();
 });
 $("legend").addEventListener("click",e=>{const b=e.target.closest(".lg");if(!b)return;const c=b.dataset.c;if(!c)S.cats.clear();else{if(c==="Praktikum & Lehre"&&!S.showPrak)S.showPrak=true;if(S.cats.has(c))S.cats.delete(c);else S.cats.add(c)}S.g="";S.show=BATCH_SIZE;render()});
 $("btnSaved").addEventListener("click",()=>{
@@ -2221,7 +2255,8 @@ $("act").addEventListener("click",e=>{
   if(e.target.id==="rstAll"){resetFilters();render();return}
   const b=e.target.closest("button[data-clr]");if(!b)return;
   const k=b.dataset.clr;
-  if(k==="emp")S.emps.delete(b.dataset.val);
+  if(k==="neu"){S.tr="Alle";if(S.nw==="last")S.nw=""}
+  else if(k==="emp")S.emps.delete(b.dataset.val);
   else if(k==="ecat")(EMP_BY_CAT.get(b.dataset.val)||[]).forEach(x=>S.emps.delete(x.id));
   else if(k==="emps")S.emps.clear();
   else if(k==="cat")S.cats.delete(b.dataset.val);
@@ -2249,7 +2284,7 @@ $("cards").addEventListener("click",e=>{
     drawCards(true);return;
   }
   if(a==="note"){editNoteKey=editNoteKey===j.uk?"":j.uk;drawCards(true);const inp=$("cards").querySelector(".cnote-ed input");if(inp)inp.focus();return}
-  setJobState(j,a);drawSwitches();drawCards(true);
+  setJobState(j,a);drawTabs();drawSwitches();drawCards(true);
 });
 $("cmpbar").addEventListener("click",e=>{
   if(e.target.id==="cmpOpen"){openCompare();return}
@@ -2318,7 +2353,7 @@ function boot(data){
   });
   D.forEach(j=>{j.simCnt=j.simKey?(simCounts.get(j.simKey)||1):1});
   LAST=D.reduce((m,j)=>j.fs&&j.fs>m?j.fs:m,"");
-  if(!readHash()&&D.some(isNew))S.tr="Neu";
+  readHash();
   hashReady=true;
   drawNote();render();
   if(Array.isArray(window.__HIST__)){HIST=window.__HIST__;drawSwitches();drawGoneSaved()}
