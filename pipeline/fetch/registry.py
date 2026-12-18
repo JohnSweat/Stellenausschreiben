@@ -13,8 +13,8 @@ from __future__ import annotations
 
 import json
 
-# >>> AGY [2026-12-17] Big 4 + Paket 1 (IntOrg), Paket 2 (EU-Agenturen), Paket 4 (Leitbetriebe)
-from . import at_leitbetriebe, aufsicht, big4, eu_agencies, firms, intorg_extra, portals, traeger
+# >>> AGY [2026-12-18] Big 4 + Paket 1/2/4 + Hausverwaltung & Immobilien (immo)
+from . import at_leitbetriebe, aufsicht, big4, eu_agencies, firms, immo, intorg_extra, portals, traeger
 # <<< AGY
 from .base import DiffSource, Part, RawReplace, RecordGroup
 
@@ -96,6 +96,13 @@ SOURCES = [
         Part("BIG", ("big-",), traeger.big),
         Part("SOZIALBAU", ("sozialbau-",), traeger.sozialbau),
         Part("ÖSW", ("oesw-",), traeger.oesw),
+        # >>> AGY [2026-12-18] Hausverwaltung & Immobilien-Erweiterung
+        Part("IMV Immobilien", ("imv-",), immo.imv),
+        Part("Rustler Gruppe", ("rustler-",), immo.rustler),
+        Part("BWSG", ("bwsg-",), immo.bwsg),
+        Part("Heimat Österreich", ("ho-",), immo.heimat_oe),
+        Part("CA Immo", ("caimmo-",), immo.caimmo),
+        # <<< AGY
     ]),
     RecordGroup("wiener-stadtwerke", "manual:Wiener Stadtwerke", [Part("Wiener Stadtwerke", ("wstw-",), traeger.wstw)]),
     RecordGroup("wien-holding", "manual:Wien Holding", [Part("Wien Holding", ("wh-",), traeger.wienholding)]),

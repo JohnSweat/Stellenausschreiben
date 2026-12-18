@@ -36,6 +36,14 @@
     [/ögk|gesundheitskasse/i, "U6/S Meidling", "ÖGK Wien, Wienerbergstraße 15-19, 1100 Wien"],
     [/\biiasa\b/i, "Laxenburg · Bus 200", "IIASA, Schlossplatz 1, 2361 Laxenburg"],
     [/\bbig\b|bundesimmobiliengesellschaft/i, "U3/U4 Landstraße", "BIG Bundesimmobiliengesellschaft, Wien"],
+    [/\bimv\b|imv immobilien/i, "U1 Taubstummengasse", "IMV Immobilien Management, Paulanergasse, 1040 Wien"],
+    [/\brustler\b/i, "U4/U6 Längenfeldgasse", "Rustler Gruppe, 1150 Wien"],
+    [/\bbwsg\b|bws-gruppe/i, "U3/U4 Landstraße", "BWSG, 1030 Wien"],
+    [/\bgesiba\b/i, "U2/U4 Schottenring", "GESIBA, Eßlinggasse 8-10, 1010 Wien"],
+    [/\bösw\b|siedlungswerk/i, "U6 Alser Straße", "ÖSW, Feldgasse 6-8, 1080 Wien"],
+    [/\bsozialbau\b/i, "U3 Neubaugasse", "SOZIALBAU AG, Lindengasse 55, 1070 Wien"],
+    [/\bca immo\b/i, "U3/U4 Landstraße", "CA Immo, Mechelgasse 1, 1030 Wien"],
+    [/\bimmoh\b/i, "U3 Erdberg", "immOH! Wiener Stadtwerke, 1030 Wien"],
     [/\borf\b|rundfunk/i, "Küniglberg · 60/56A", "ORF-Zentrum, Würzburggasse 30, 1136 Wien"],
     [/\bverbund\b/i, "U3 Herrengasse", "VERBUND, Am Hof 6a, 1010 Wien"],
     [/\bomv\b/i, "U2 Stadion", "OMV, Trabrennstraße 6-8, 1020 Wien"],
@@ -67,7 +75,8 @@
     ["assistant", "assistenz", "sekretariat", "office", "kanzlei", "teamassistenz"],
     ["legal", "recht", "jurist", "vertrags", "vergabe", "beschaffung", "procurement"],
     ["finance", "finanz", "buchhaltung", "rechnungswesen", "accounting", "treasury", "steuer", "tax"],
-    ["policy", "politik", "strategie", "strategy", "public affairs", "programm", "förderung"]
+    ["policy", "politik", "strategie", "strategy", "public affairs", "programm", "förderung"],
+    ["hausverwaltung", "immobilienverwaltung", "objektverwaltung", "property management", "liegenschaftsverwaltung", "immobilienmanager", "immobilienverwalter", "hausverwalter"]
   ];
   const SYN_MAP = new Map(), SYN_RE = new Map();
   for (const g of SYN_GROUPS) for (const t of g) { if (!SYN_MAP.has(t)) SYN_MAP.set(t, new Set()); g.forEach(x => SYN_MAP.get(t).add(x)); }
