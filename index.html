@@ -639,6 +639,9 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
 }
 /* <<< AGY */
 </style>
+<!-- >>> AGY [2026-12-18] Leverage Features 1-9 Stylesheet -->
+<link rel="stylesheet" href="features/features.css">
+<!-- <<< AGY -->
 </head>
 <body>
 <!-- >>> AGY [2026-12-17] 2045 Sticky Top Command Bar (Brand + Zentrale Spotlight-Suche + Utilities) -->
@@ -829,8 +832,15 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
 </div>
 <!-- <<< AGY -->
 
+<!-- >>> AGY [2026-12-18] Leverage Features 1-9 Module (KISS/DRY/YAGNI) -->
+<script src="features/core.js"></script>
+<script src="features/card-intel.js"></script>
+<script src="features/workflow.js"></script>
+<script src="features/matcher.js"></script>
+<!-- <<< AGY -->
 <script>
 {
+const JF=window.JOB_FEATS;
 // heute (Wiener Kalendertag) – „online seit“ und Frist-Countdown stimmen auch Tage nach dem letzten Update; LAST kommt aus den Daten
 const TODAY=(()=>{const [y,m,d]=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Vienna"}).format(new Date()).split("-").map(Number);return new Date(y,m-1,d)})(); // Wiener Kalendertag, unabhängig von der Zeitzone des Browsers
 // Beginn der Erfassung (gleich wie BASE_FS / BASE_FS_TR in pipeline/tool.py): Stellen ohne Veröffentlichungsdatum aus der Erst-Erfassung zählen nicht als neu
@@ -1112,7 +1122,7 @@ function countActiveFilters(includeSwitches){
   return n;
 }
 function hasAnyResettable(){
-  return !!(S.tr==="Neu"||S.emps.size||S.cats.size||S.land||S.reg||S.ort||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||!S.showPrak||S.wienRem||S.noDauer||S.noSne||S.sort!=="f");
+  return !!(S.tr==="Neu"||S.emps.size||S.cats.size||S.land||S.reg||S.ort||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||!S.showPrak||S.wienRem||S.noDauer||S.noSne||S.sort!=="f"||(JF&&JF.hasResettable()));
 }
 function applyFiltVis(){
   const mob=isMob();
@@ -1492,6 +1502,7 @@ function matchFacet(j,o){
   if(!o.ignoreStatus&&!matchStatus(j))return false;
   if(!o.skipLoc&&!matchLoc(j))return false;
   if(S.q&&!matchQ(j,S.q))return false;
+  if(JF&&!JF.extraFilter(j))return false;
   return true;
 }
 const cnt=t=>D.filter(j=>matchFacet(j,{scope:t})).length;
@@ -1675,6 +1686,7 @@ function buildHashParams(){
   if(S.wienRem)p.set("wienrem","1");
   if(S.noDauer)p.set("nodauer","1");
   if(S.noSne)p.set("nosne","1");
+  if(JF)JF.onHashWrite(p);
   return p.toString();
 }
 /* >>> AGY [2026-12-17] Suchprofile-Renderer vorerst auskommentiert
@@ -1741,6 +1753,7 @@ function matchStatus(j){
   return u===S.st;
 }
 function matchQ(j,q){
+  if(JF){const r=JF.matchQuery(j,q);if(r!==null)return r}
   const toks=q.toLowerCase().split(/\s+/).filter(Boolean);
   for(const tok of toks){
     if(tok.startsWith("-")&&tok.length>1){if(j.hay.includes(tok.slice(1)))return false}
@@ -1764,7 +1777,7 @@ function list(ignoreStatus){
   const L=listWithoutLoc(ignoreStatus).filter(matchLoc);
   const big=9e15;
   const fdRank=j=>j.fd?(j.left<0?big+1e12-j.fd.getTime():j.fd.getTime()):big;
-  L.sort(S.sort==="alt"?(a,b)=>onRank(a)-onRank(b)||a.st.localeCompare(b.st)||fdRank(a)-fdRank(b):S.sort==="neu"?(a,b)=>onRankNeu(a)-onRankNeu(b)||b.st.localeCompare(a.st)||fdRank(a)-fdRank(b):S.sort==="sal"?(a,b)=>(b.salNum-a.salNum)||fdRank(a)-fdRank(b)||a.t.localeCompare(b.t,"de"):S.sort==="t"?(a,b)=>a.t.localeCompare(b.t,"de"):S.sort==="d"?(a,b)=>a.d.localeCompare(b.d,"de")||fdRank(a)-fdRank(b):(a,b)=>fdRank(a)-fdRank(b)||a.t.localeCompare(b.t,"de"));
+  L.sort(S.sort==="match"?(a,b)=>((JF?JF.sortScore(b)-JF.sortScore(a):0)||fdRank(a)-fdRank(b)||a.t.localeCompare(b.t,"de")):S.sort==="alt"?(a,b)=>onRank(a)-onRank(b)||a.st.localeCompare(b.st)||fdRank(a)-fdRank(b):S.sort==="neu"?(a,b)=>onRankNeu(a)-onRankNeu(b)||b.st.localeCompare(a.st)||fdRank(a)-fdRank(b):S.sort==="sal"?(a,b)=>(b.salNum-a.salNum)||fdRank(a)-fdRank(b)||a.t.localeCompare(b.t,"de"):S.sort==="t"?(a,b)=>a.t.localeCompare(b.t,"de"):S.sort==="d"?(a,b)=>a.d.localeCompare(b.d,"de")||fdRank(a)-fdRank(b):(a,b)=>fdRank(a)-fdRank(b)||a.t.localeCompare(b.t,"de"));
   return L;
 }
 // <<< AGY
@@ -1846,7 +1859,7 @@ function renderCrowHtml(j){
   return `<article class="crow${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
     <div class="crow-main">
       <div class="crow-t"><a href="${esc(url(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></div>
-      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${collarBadge(j)}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(j.d)}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
+      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${collarBadge(j)}${JF?JF.cardBadges(j,true).join(""):""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(j.d)}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
     </div>
     <div class="crow-meta">${fmtF(j)}</div>
     <div class="crow-meta" style="color:var(--mut)">${esc(ageShort)}</div>
@@ -1866,6 +1879,7 @@ function renderCardHtml(j){
     collarBadge(j),
     j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:"",
     j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:"",
+    ...(JF?JF.cardBadges(j,false):[]),
     j.rp?`<span class="bd rp" title="Frühere, inzwischen weggefallene gleichartige Ausschreibung vom ${esc(dmy(j.rp))}">erneut ausgeschrieben</span>`:"",
     j.dauer?`<span class="bd" title="Laufender Aufruf, Initiativbewerbung oder Talentpool – nicht dringend">Daueraufruf</span>`:"",
     j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""
@@ -1892,6 +1906,7 @@ function renderCardHtml(j){
     <button type="button" class="cb ap" data-act="applied" aria-pressed="${u.st==="applied"}">${u.st==="applied"?"✓ Beworben":"Beworben"}</button>
     <button type="button" class="cb cm" data-act="cmp" aria-pressed="${inCmp}">⇄ ${inCmp?"Im Vergleich":"Vergleichen"}</button>
     <button type="button" class="cb" data-act="note" aria-pressed="${isEd}">${u.note?"✎ Notiz":"+ Notiz"}</button>
+    ${JF?JF.cardActions(j).join(""):""}
     <button type="button" class="cb hd" data-act="hidden" aria-pressed="${u.st==="hidden"}">${u.st==="hidden"?"Einblenden":"× Ausblenden"}</button>
   </div>
 </article>`;
@@ -1939,11 +1954,13 @@ function drawCards(keepRendered){
   // >>> AGY [2026-12-17] Live-Auswahl-Radar + Multi-Select Arbeitgeber-Chips + 75-%-Infinite-Scroll
   drawLoc(false);
   drawRadar(L);
+  if(JF)JF.onRender(L);
   const hiddenInView=S.st===""?list(true).length-L.length:0;
   const act=[`<strong>${L.length} ${L.length===1?"Stelle":"Stellen"}</strong>`];
   if(hiddenInView>0)act.push(`<span class="na">(${hiddenInView} ausgeblendet)</span>`);
   const chip=(lbl,clr,val="")=>`<span class="chip">${esc(lbl)}<button type="button" data-clr="${clr}"${val?` data-val="${esc(val)}"`:""} aria-label="Filter entfernen">×</button></span>`;
   if(S.tr==="Neu")act.push(chip("Nur neue Stellen","neu"));
+  if(JF)act.push(...JF.activeChips(chip));
   if(S.emps.size){
     const rem=new Set(S.emps);
     for(const cat of EMP_CATS){
@@ -2050,6 +2067,7 @@ function applyQueryString(raw){
   S.wienRem=p.get("wienrem")==="1";
   S.noDauer=p.get("nodauer")==="1";
   S.noSne=p.get("nosne")==="1";
+  if(JF)JF.onHashRead(p);
   S.show=BATCH_SIZE;
   if(!isMob()&&(S.lang||S.bef||S.on||S.st||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))))mobMoreOpen=true;
 }
@@ -2064,6 +2082,7 @@ function resetFilters(){
   S.g="";S.nw="";S.land="";S.reg="";S.ort="";S.collar="";S.lvl="";S.fr="";S.lang="";S.mode="";S.bef="";S.on="";S.st="";S.sim="";S.q="";S.sort="f";
   S.showPrak=true;S.wienRem=false;S.noDauer=false;S.noSne=false;S.show=BATCH_SIZE;
   locOpen=false;locQuery="";if($("locSearch"))$("locSearch").value="";
+  if(JF)JF.onReset();
 }
 function render(){applyTabsVis();drawSwitches();/* drawPresets(); */drawBars();drawCtl();drawCards();writeHash()}
 // <<< AGY
@@ -2270,6 +2289,7 @@ $("act").addEventListener("click",e=>{
   if(e.target.id==="rstAll"){resetFilters();render();return}
   const b=e.target.closest("button[data-clr]");if(!b)return;
   const k=b.dataset.clr;
+  if(JF&&JF.clearChip(k,b.dataset.val)){S.show=BATCH_SIZE;render();return}
   if(k==="neu"){S.tr="Alle";if(S.nw==="last")S.nw=""}
   else if(k==="emp")S.emps.delete(b.dataset.val);
   else if(k==="ecat")(EMP_BY_CAT.get(b.dataset.val)||[]).forEach(x=>S.emps.delete(x.id));
@@ -2293,6 +2313,7 @@ $("cards").addEventListener("click",e=>{
   const card=b.closest("[data-uk]");if(!card)return;
   const j=D.find(x=>x.uk===card.dataset.uk);if(!j)return;
   const a=b.dataset.act;
+  if(JF&&JF.onCardClick(a,j,b))return;
   if(a==="cmp"){
     const i=CMP.indexOf(j.uk);
     if(i>=0)CMP.splice(i,1);else{if(CMP.length>=3)CMP.shift();CMP.push(j.uk)}
@@ -2368,11 +2389,28 @@ function boot(data){
   });
   D.forEach(j=>{j.simCnt=j.simKey?(simCounts.get(j.simKey)||1):1});
   LAST=D.reduce((m,j)=>j.fs&&j.fs>m?j.fs:m,"");
+  if(JF)JF.init({
+    S,
+    getJobs:()=>D,
+    getFiltered:()=>list(),
+    getState:()=>S,
+    getUserMap:()=>U,
+    getHistory:()=>HIST,
+    getUrl:url,
+    setJobState,
+    render,
+    drawCards,
+    resetFilters,
+    applyQueryString,
+    getToday:()=>TODAY,
+    getLast:()=>LAST,
+    isFreshNew:j=>fsIn(j,"last")&&fresh(j)
+  });
   readHash();
   hashReady=true;
   drawNote();render();
-  if(Array.isArray(window.__HIST__)){HIST=window.__HIST__;drawSwitches();drawGoneSaved()}
-  else fetch("pipeline/history.json").then(r=>r.ok?r.json():[]).then(h=>{if(Array.isArray(h)){HIST=h;drawSwitches();drawGoneSaved()}}).catch(()=>{});
+  if(Array.isArray(window.__HIST__)){HIST=window.__HIST__;drawSwitches();drawGoneSaved();if(JF)JF.onRender(list())}
+  else fetch("pipeline/history.json").then(r=>r.ok?r.json():[]).then(h=>{if(Array.isArray(h)){HIST=h;drawSwitches();drawGoneSaved();if(JF)JF.onRender(list())}}).catch(()=>{});
 }
 function showLoadErr(){
   $("figs").innerHTML='<div class="fg hot" style="grid-column:1/-1"><b>!</b><span>Daten konnten nicht geladen werden (lokale <code>file://</code>-Sicherheitsregel oder <code>jobs.json</code> nicht im selben Ordner). <button type="button" class="sw-btn" id="btnPickJobs" style="margin-left:8px">jobs.json auswählen …</button><input type="file" id="pickJobs" accept=".json,application/json" hidden></span></div>';

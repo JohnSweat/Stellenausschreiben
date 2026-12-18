@@ -1,0 +1,94 @@
+/* >>> AGY [2026-12-18] Cohesive Jobright-Style CSS for Leverage Features 1-9 (Light + Dark + Mobile) */
+
+/* Toast Notification */
+.jf-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);background:var(--ink);color:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--r-pill);padding:8px 16px;font-size:12.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;z-index:999;transition:opacity .18s,transform .18s}
+.jf-toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+/* Card Badges (Effort, Transit, Grade Decoder, Skill Match) */
+.jf-b{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:var(--r-pill);padding:2px 8px;border:1px solid var(--rule);background:var(--surface-alt);color:var(--ink);line-height:1.35;white-space:nowrap}
+button.jf-b{cursor:pointer;transition:border-color .13s,background .13s,color .13s}
+button.jf-b:hover{border-color:var(--ink);background:var(--surface)}
+.jf-eff{color:var(--mut)}
+.jf-transit{border-color:rgba(13,122,95,.35);color:var(--teal);background:rgba(13,122,95,.07)}
+:root[data-theme=dark] .jf-transit{background:rgba(0,240,160,.1);border-color:rgba(0,240,160,.35);color:var(--primary)}
+.jf-dec{border-color:rgba(74,85,140,.35);background:rgba(74,85,140,.07)}
+:root[data-theme=dark] .jf-dec{border-color:rgba(165,180,252,.35);background:rgba(165,180,252,.1)}
+.jf-match{border-color:var(--rule-strong);background:var(--surface-alt)}
+.jf-match.is-hi{background:var(--primary);color:#000000;border-color:#000000;font-weight:700}
+
+/* Search Synonym Toggle inside .qbox */
+.qbox:has(.jf-syn) input{padding-right:104px}
+.jf-syn{position:absolute;right:38px;top:50%;transform:translateY(-50%);z-index:2;border:1px solid var(--rule);background:var(--surface-alt);color:var(--mut);border-radius:var(--r-pill);padding:2px 8px;height:24px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .13s,color .13s,border-color .13s}
+.jf-syn:hover{border-color:var(--ink);color:var(--ink)}
+.jf-syn[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+/* Feature #7: Since-Last-Visit Briefing Banner */
+.jf-brief{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;border:1px solid var(--rule);background:var(--surface);border-radius:var(--r-md);padding:8px 12px;box-shadow:var(--sh-xs);font-size:12.5px}
+.jf-brief[hidden]{display:none}
+.jf-brief-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);white-space:nowrap}
+.jf-brief-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--surface-alt);color:var(--ink);border-radius:var(--r-pill);padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer;transition:border-color .13s,background .13s}
+.jf-brief-btn:hover{border-color:var(--ink);background:var(--surface)}
+.jf-brief-btn.is-hot{border-color:#000000;background:var(--primary);color:#000000}
+.jf-brief-x{margin-left:auto;border:0;background:transparent;color:var(--mut);font-size:15px;line-height:1;padding:2px 6px;cursor:pointer;border-radius:var(--r-sm)}
+.jf-brief-x:hover{color:var(--ink);background:var(--surface-alt)}
+
+/* Feature #1: Zero-Inbox Triage Modal */
+.jf-triage-dlg{max-width:600px;width:min(600px,calc(100vw - 24px))}
+.jf-tr-prog{height:5px;border-radius:var(--r-pill);background:var(--surface-alt);overflow:hidden;margin-bottom:12px}
+.jf-tr-prog>i{display:block;height:100%;background:var(--primary);border-radius:var(--r-pill);transition:width .18s}
+.jf-tr-card{border:1px solid var(--rule);background:var(--surface-alt);border-radius:var(--r-md);padding:16px;display:grid;gap:10px;touch-action:pan-y;user-select:none}
+.jf-tr-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut)}
+.jf-tr-title{font-family:var(--disp);font-size:20px;font-weight:700;line-height:1.25;color:var(--ink);margin:0}
+.jf-tr-title a{color:inherit;text-decoration:none}
+.jf-tr-title a:hover{text-decoration:underline}
+.jf-tr-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;border-top:1px solid var(--rule);padding-top:10px}
+.jf-tr-facts span{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.jf-tr-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.jf-tr-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);padding:9px 6px;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .13s,border-color .13s,transform .1s}
+.jf-tr-btn small{font-size:10.5px;font-weight:500;color:var(--mut)}
+.jf-tr-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.jf-tr-btn.is-save{background:var(--primary);color:#000000;border-color:#000000}
+.jf-tr-btn.is-save small{color:#000000;opacity:.75}
+.jf-tr-btn.is-hide:hover{background:#fee2e2;border-color:#b91c1c;color:#991b1b}
+.jf-tr-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;color:var(--mut);flex-wrap:wrap}
+.jf-tr-chk{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.jf-tr-done{margin-top:12px}
+
+/* Feature #4 & #6: Info / Transit Dialog */
+.jf-info-dlg{max-width:460px;width:min(460px,calc(100vw - 24px))}
+.jf-dlg-p{margin:0 0 10px}
+.jf-dlg-p small{color:var(--mut)}
+.jf-dlg-note{margin:12px 0 0;font-size:12px;color:var(--mut)}
+.jf-kv{display:grid;gap:8px;margin:0}
+.jf-kv div{border:1px solid var(--rule);background:var(--surface-alt);border-radius:var(--r-sm);padding:8px 10px}
+.jf-kv dt{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:2px}
+.jf-kv dd{margin:0;font-size:13px;color:var(--ink)}
+.jf-home-row{display:flex;gap:6px;margin:10px 0}
+.jf-home-row input{flex:1;min-width:0;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);padding:7px 10px;font-size:13px}
+.jf-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.jf-link-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ink);background:var(--ink);color:var(--surface);border-radius:var(--r-pill);padding:7px 13px;font-size:12.5px;font-weight:600;text-decoration:none}
+.jf-link-btn.is-sec{background:var(--surface);color:var(--ink);border-color:var(--rule-strong)}
+
+/* Feature #8: Private Skill-Matcher Panel */
+.jf-m-body{display:grid;gap:10px}
+.jf-m-body[hidden]{display:none}
+.jf-m-form{display:flex;gap:5px}
+.jf-m-form input{flex:1;min-width:0;border:1px solid var(--rule);background:var(--surface-alt);color:var(--ink);border-radius:var(--r-sm);padding:5px 8px;font-size:12px}
+.jf-m-ctrl{display:flex;flex-wrap:wrap;gap:5px}
+.jf-m-ctrl .mini-pill[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.jf-gap-box{border-top:1px solid var(--rule);padding-top:8px;display:grid;gap:5px}
+.jf-gap-box[hidden]{display:none}
+.jf-gap-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.jf-gap-list{display:flex;flex-wrap:wrap;gap:4px}
+.jf-gap-btn{border:1px dashed var(--rule-strong);background:var(--surface-alt);color:var(--ink);border-radius:var(--r-pill);padding:3px 9px;font-size:11.5px;font-weight:600;cursor:pointer}
+.jf-gap-btn:hover{border-style:solid;border-color:var(--ink);background:var(--primary);color:#000000}
+
+@media(max-width:920px){
+  .jf-tr-actions{grid-template-columns:1fr 1fr}
+  .jf-tr-facts{grid-template-columns:1fr}
+  .jf-syn{display:none}
+  .qbox:has(.jf-syn) input{padding-right:42px}
+  .top-utils{gap:4px}
+  .brand h1{font-size:18px}
+}
+/* <<< AGY */
