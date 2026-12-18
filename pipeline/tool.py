@@ -37,11 +37,17 @@ Weggefallene Stellen landen in history.json (Umgebungsvariable HISTORY, Standard
 im Artifact pipeline/history.json): Liste {key, tr, g, d, t, o, pd, fs, ls, gone, (unit)}; Einträge älter als 180 Tage werden entfernt.
 """
 import html, json, re, sys, collections, os, datetime, email.utils
+# >>> AGY [2026-12-18] Functional Core für Delta-Abgleich & 2-Tage-Bestätigung einbinden
+_TOOL_DIR = os.path.dirname(os.path.abspath(__file__))
+if _TOOL_DIR not in sys.path:
+    sys.path.insert(0, _TOOL_DIR)
+from fetch.reconcile import clear_miss_flag, reconcile_missing
+# <<< AGY
 J = os.environ.get("JOBS", "jobs.json")
 H = os.environ.get("INDEX", "index.html")
 HIST = os.environ.get("HISTORY", "history.json")
 HIST_DAYS = 180
-PRUNE_MIN = 0.85                      # prune bricht ab, wenn die neue Liste < 85 % der bekannten ist
+PRUNE_MIN = 0.85                      # Referenz-Schwelle (Details in fetch/reconcile.py)
 PRUNE_TOTAL = ("bund", "wien", "eu")  # Quellen, die eine Gesamtzahl melden: Abgleich Pflicht
 UPDATE_EMPTY_F = ("bund",)            # Quellen, bei denen eine leere Frist in der Liste „ohne Frist (9999)“ bedeutet
 BASE_FS = "2026-12-11"                # Beginn der Übersicht: Datensätze ohne fs gelten als seit diesem Tag erfasst
@@ -575,15 +581,34 @@ def main(a):
             raise SystemExit(f"Abbruch: {src} meldet eine Gesamtzahl – bitte '#total<TAB>N' in der Liste oder --total N angeben (Abgleich Pflicht)")
         if total is not None and total != len(have) and not force:
             raise SystemExit(f"Abbruch: Liste für {src} hat {len(have)} Schlüssel, die Quelle meldet {total} – Liste unvollständig, nichts gelöscht")
-        if len(have) < PRUNE_MIN * len(known) and not force:
-            raise SystemExit(f"Abbruch: nur {len(have)} aktuelle gegenüber {len(known)} bekannten Einträgen (< {PRUNE_MIN:.0%}) – Liste vermutlich unvollständig; "
-                             f"Quelle prüfen und nur bei belegtem Rückgang mit --force erzwingen")
-        gone = [j for j in d if of(src, j) and key(src, j) not in have]
-        keep = [j for j in d if not (of(src, j) and key(src, j) not in have)]
-        for j in keep:
-            if of(src, j): j["ls"] = today
+        # >>> AGY [2026-12-18] Imperative Shell: Delta-Abgleich + 2-Tage-Bestätigung bei prune (statt hartem Freeze)
+        gone_cands = [j for j in d if of(src, j) and key(src, j) not in have]
+        if force:
+            held, gone, note = (), tuple(clear_miss_flag(j) for j in gone_cands), ""
+        else:
+            res = reconcile_missing(gone_cands, len(known), len(have), today)
+            held = tuple({k: v for k, v in j.items() if k != "_frozen"} for j in res.kept)
+            gone = res.removed
+            note = f", vorgemerkt {len(held)} ({res.decision.reason})" if held else ""
+        held_by_key = {key(src, j): j for j in held}
+        gone_keys = {key(src, j) for j in gone}
+        keep = []
+        for j in d:
+            if not of(src, j):
+                keep.append(j)
+                continue
+            k = key(src, j)
+            if k in gone_keys:
+                continue
+            if k in held_by_key:
+                keep.append(held_by_key[k])
+                continue
+            live_j = clear_miss_flag(j)
+            live_j["ls"] = today
+            keep.append(live_j)
         hist = load_hist(); hist.extend(to_hist(j, key(src, j), today) for j in gone); save_hist(hist, today)
-        print(f"{src}: {len(gone)} entfernt (→ history.json), ls={today} für {sum(1 for j in keep if of(src, j))}"); save(keep)
+        print(f"{src}: {len(gone)} entfernt (→ history.json){note}, ls={today} für {sum(1 for j in keep if of(src, j) and not j.get('_miss'))}"); save(keep)
+        # <<< AGY
     elif cmd == "update":
         # bestehende Datensätze: Frist (und optional Titel/Ort) aus der aktuellen Liste übernehmen
         src, fn = a[1], a[2]; d = load(); today = rundate()
@@ -678,12 +703,21 @@ def main(a):
         if cmd == "replace":
             if not new and "--allow-empty" not in a: raise SystemExit("keine Zeilen – Abbruch")  # --allow-empty: run.py, Quelle meldet selbst 0 Stellen
             d = [j for j in d if not of(src, j)]
+            # >>> AGY [2026-12-18] RawReplace (ecb/eib): Delta + 2-Tage-Bestätigung statt hartem Freeze
+            if src in ("ecb", "eib") and "--force" not in a:
+                live_keys = {key(src, x) for x in new}
+                missing_old = [o for k, o in old.items() if k not in live_keys]
+                res = reconcile_missing(missing_old, len(old), len(live_keys), today)
+                if res.kept:
+                    new.extend(res.kept)
+                    print(f"{src}: vorgemerkt {len(res.kept)} ({res.decision.reason})")
+            # <<< AGY
             newkeys = {key(src, x) for x in new}
             hist.extend(to_hist(o, k, today) for k, o in old.items() if k not in newkeys)
             for x in new:
                 if key(src, x) in old:
                     o = old[key(src, x)]
-                    if src in ("ecb", "eib"):  # bekannte Stelle: bereinigte Felder behalten, nur Frist/Laufzeit (und fehlendes pd) aktualisieren
+                    if src in ("ecb", "eib") and not x.get("_frozen"):  # bekannte Stelle: bereinigte Felder behalten, nur Frist/Laufzeit (und fehlendes pd) aktualisieren
                         f_new, u_new, pd_new = x.get("f", ""), x.get("u", ""), x.get("pd", ""); x.clear(); x.update(o); x["f"] = f_new; x["u"] = u_new
                         if pd_new and not o.get("pd"): x["pd"] = pd_new
                     # >>> AGY [2026-12-14] Item 3 + [2026-12-17] salInfo/_salMeta/_salChecked beim replace bewahren
@@ -705,8 +739,10 @@ def main(a):
                 hist = [e for e in hist if e is not h]
         cur_all = d + new
         for x in new:
-            # >>> run.py: eingefrorene Datensätze (Teil-Quelle gesperrt oder gescheitert) behalten ihr altes ls
-            if not x.pop("_frozen", False): x["ls"] = today
+            # >>> run.py: eingefrorene Datensätze (Teil-Quelle gesperrt, gescheitert oder in 2-Tage-Karenz) behalten altes ls & _miss
+            if not x.pop("_frozen", False):
+                x["ls"] = today
+                x.pop("_miss", None)
             # <<< run.py
             apply_dauer(x, today)
         nrp = 0

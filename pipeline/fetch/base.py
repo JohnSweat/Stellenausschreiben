@@ -12,16 +12,21 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable
 
-from .common import SourceError
+from .common import SourceError, today as vienna_today
+from .reconcile import clear_miss_flag, reconcile_missing
 
-MIN_RATIO = 0.85
-REF = re.compile(r"\b[A-Za-z]+/\d{4}/[A-Za-z0-9]+(?:/[A-Za-z0-9]+)*")  # wie prune: weniger als 85 % der bekannten Stellen -> Liste vermutlich unvollständig
+REF = re.compile(r"\b[A-Za-z]+/\d{4}/[A-Za-z0-9]+(?:/[A-Za-z0-9]+)*")
 
 
 def ntitle(t):
     s = re.sub(r"\((?:[^()]*\b(?:m|w|d|f|x|all genders?|alle geschlechter)\b[^()]*)\)", " ", t or "", flags=re.I)
     s = re.sub(r"[*:_/]\s?(?:in|innen|r|e|n)\b", "", s.lower())
     return re.sub(r"[^a-z0-9äöüß]+", " ", s).strip()
+
+
+def _rundate(ctx) -> str:
+    env = getattr(ctx, "env", None) or {}
+    return env.get("RUNDATE") or vienna_today()
 
 
 @dataclass
@@ -67,11 +72,8 @@ class RawReplace:
     def run(self, ctx) -> str:
         tsv = self.fetch(ctx).strip()
         n = len([l for l in tsv.splitlines() if l.strip()])
-        known = sum(1 for j in ctx.jobs() if j["id"].startswith(self.src + "-"))
         if n < self.min_rows:
             raise SourceError(f"nur {n} Zeilen geliefert")
-        if known >= 4 and n < MIN_RATIO * known:
-            raise SourceError(f"nur {n} Zeilen gegenüber {known} bekannten (< 85 %) – Liste vermutlich unvollständig")
         f = ctx.write(f"{self.src}.tsv", tsv + "\n")
         return ctx.tool("replace", self.src, f).strip()
 
@@ -88,6 +90,20 @@ class Part:
     prefixes: tuple
     fetch: Callable | None = None
     blocked: str = ""
+
+
+# >>> AGY [2026-12-18] Imperative Shell: Delta-Abgleich + 2-Tage-Bestätigung statt starrem 85-%-Freeze
+def _reconcile_part(mine, recs, keep_fields, update_fields, today_iso):
+    """Kombiniert merge (neue Stellen immer sofort) mit rein funktionalem reconcile_missing."""
+    merged, ch = merge(mine, recs, keep_fields, update_fields)
+    live_ids = {x["id"] for x in merged}
+    missing = [j for j in mine if j["id"] not in live_ids]
+    res = reconcile_missing(missing, len(mine), len(recs), today_iso)
+    combined = merged + list(res.kept)
+    if not res.kept:
+        return combined, ch
+    return combined, f"{ch}, vorgemerkt {len(res.kept)} ({res.decision.reason})"
+# <<< AGY
 
 
 @dataclass
@@ -108,6 +124,7 @@ class RecordGroup:
     def run(self, ctx) -> str:
         src_tr = self.src.split(":", 1)[1] if self.src.startswith("manual:") else None
         old = [j for j in ctx.jobs() if _of(self.src, j, src_tr)]
+        today_iso = _rundate(ctx)
         final, msgs, failed = [], [], []
         orphan = [j for j in old if self.owner(j) is None]
         if orphan:
@@ -121,9 +138,9 @@ class RecordGroup:
                 continue
             try:
                 recs = p.fetch(ctx)  # Vertrag: [] nur, wenn die Seite selbst „keine Stellen“ sagt; sonst SourceError
-                if len(mine) >= 4 and len(recs) < MIN_RATIO * len(mine):
-                    raise SourceError(f"nur {len(recs)} gegenüber {len(mine)} bekannten Stellen (< 85 %)")
-                merged, ch = merge(mine, recs, self.keep_fields, self.update_fields)
+                if not isinstance(recs, list):
+                    raise SourceError(f"ungültige Rückgabe von fetch: {type(recs).__name__}")
+                merged, ch = _reconcile_part(mine, recs, self.keep_fields, self.update_fields, today_iso)
                 final += merged
                 msgs.append(f"{p.name}: {len(recs)} Stellen live, bisher {len(mine)}; {ch}")
             except SourceError as e:
@@ -164,10 +181,7 @@ def _of(src, j, tr):
 
 
 def merge(old, new, keep_fields, update_fields):
-    """Neue Datensätze mit bekannten abgleichen. Zuerst Treffer über gleiche id; für den Rest gleicher Link, sonst gleicher
-    normalisierter Titel, sonst gleiches Aktenzeichen – jeweils nur eindeutig und nur mit bekannten Stellen, deren id nicht
-    selbst noch live ist. Bekannte Stellen behalten ihre (teils von Hand gepflegten) Felder und ihre id; übernommen werden nur
-    update_fields und Felder, die bisher leer waren (z. B. pd, sal). Rückgabe: (Datensätze, Kurztext der Änderungen)."""
+    """Neue Datensätze mit bekannten abgleichen (immutabel — Eingaben werden nicht verändert)."""
     by_id = {j["id"]: j for j in old}
     live_ids = {x["id"] for x in new}
     pool = [j for j in old if j["id"] not in live_ids]  # Kandidaten für die Zuordnung ohne gleiche id
@@ -200,19 +214,19 @@ def merge(old, new, keep_fields, update_fields):
                 break
     out, n_new, n_upd, n_skip = [], 0, 0, 0
     for x, o in pairs:
+        clean_x = {k: v for k, v in x.items() if k != "_neu_ausfiltern"}
         if o is None:
-            if x.pop("_neu_ausfiltern", False):  # passt nicht zum Filter der Quelle: neue Stelle nicht aufnehmen
+            if x.get("_neu_ausfiltern", False):  # passt nicht zum Filter der Quelle: neue Stelle nicht aufnehmen
                 n_skip += 1
                 continue
-            out.append(x); n_new += 1
+            out.append(clear_miss_flag(clean_x)); n_new += 1
             continue
-        x.pop("_neu_ausfiltern", None)  # bekannte Stelle bleibt, auch wenn der Filter sie heute nicht wählen würde
-        y = dict(o)
+        y = clear_miss_flag(o)
         changed = False
         for f in update_fields:
-            if x.get(f) and x[f] != y.get(f, ""):  # leerer neuer Wert löscht nichts (Skript hat ihn evtl. nicht gelesen)
-                y[f] = x[f]; changed = True
-        for f, v in x.items():
+            if clean_x.get(f) and clean_x[f] != y.get(f, ""):  # leerer neuer Wert löscht nichts
+                y[f] = clean_x[f]; changed = True
+        for f, v in clean_x.items():
             if v not in ("", None, False) and not y.get(f) and f not in keep_fields:
                 y[f] = v; changed = True
         n_upd += changed
