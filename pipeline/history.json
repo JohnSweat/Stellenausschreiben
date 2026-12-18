@@ -3057,5 +3057,101 @@
 "fs": "2026-12-14",
 "ls": "2026-12-17",
 "gone": "2026-12-18"
+},
+{
+"key": "1199",
+"tr": "FMA",
+"g": "Kryptoaufsicht & Finanzinnovationen",
+"d": "Finanzmarktaufsicht (FMA)",
+"t": "Praktikant:in (all genders) Aufsicht über Finanzinnovationen (20 Wochenstunden, befristet)",
+"o": "Wien",
+"pd": "2026-11-25",
+"fs": "2026-12-11",
+"ls": "2026-12-15",
+"gone": "2026-12-18"
+},
+{
+"key": "1203",
+"tr": "FMA",
+"g": "Abwicklung (Versicherungen, Banken)",
+"d": "Finanzmarktaufsicht (FMA)",
+"t": "Praktikant:in (all genders) Office Management und Abwicklungsplanung (20 Wochenstunden)",
+"o": "Wien",
+"pd": "2026-12-09",
+"fs": "2026-12-11",
+"ls": "2026-12-15",
+"gone": "2026-12-18"
+},
+{
+"key": "rtr1",
+"tr": "RTR",
+"g": "Vertrauensdienste & e-Signatur",
+"d": "RTR (Medien-, Telekom- und Postregulator)",
+"t": "Expert:in für elektronische Signaturen und Vertrauensdienste (m/w/d)",
+"o": "Wien",
+"pd": "",
+"fs": "2026-12-11",
+"ls": "2026-12-17",
+"gone": "2026-12-18"
+},
+{
+"key": "958",
+"tr": "Statistik Austria",
+"g": "Statistik Austria",
+"d": "Statistik Austria",
+"t": "Mitarbeiter:in im Controlling (befristet bis 31.12.2028)",
+"o": "Wien",
+"pd": "",
+"fs": "2026-12-15",
+"ls": "2026-12-15",
+"gone": "2026-12-18"
+},
+{
+"key": "gesiba-e29c5743",
+"tr": "Wohnen & Immobilien",
+"g": "GESIBA – Gemeinnützige Siedlungs- und Baugesellschaft (Wien)",
+"d": "GESIBA",
+"t": "Mitarbeiter*in Administration & Ausschreibungen (w/m/d)",
+"o": "Wien",
+"pd": "2026-10-22",
+"fs": "2026-12-13",
+"ls": "2026-12-15",
+"gone": "2026-12-18"
+},
+{
+"key": "gesiba-81c1d650",
+"tr": "Wohnen & Immobilien",
+"g": "GESIBA – Gemeinnützige Siedlungs- und Baugesellschaft (Wien)",
+"d": "GESIBA",
+"t": "Bauleiter*in (w/m/d)",
+"o": "Wien",
+"pd": "2026-08-19",
+"fs": "2026-12-13",
+"ls": "2026-12-15",
+"gone": "2026-12-18"
+},
+{
+"key": "wwhb-1378656057",
+"tr": "Wohnen & Immobilien",
+"g": "Wiener Wohnen Hausbetreuung GmbH (Wien)",
+"d": "Wiener Wohnen Hausbetreuung",
+"t": "Teamleiter*in in der Hausbetreuung",
+"o": "ganz Wien",
+"pd": "2026-11-27",
+"fs": "2026-12-13",
+"ls": "2026-12-15",
+"gone": "2026-12-18"
+},
+{
+"key": "wwhb-1333628857",
+"tr": "Wohnen & Immobilien",
+"g": "Wiener Wohnen Hausbetreuung GmbH (Wien)",
+"d": "Wiener Wohnen Hausbetreuung",
+"t": "Fenster- und Grundreiniger*in",
+"o": "ganz Wien",
+"pd": "2026-11-17",
+"fs": "2026-12-13",
+"ls": "2026-12-15",
+"gone": "2026-12-18"
 }
 ]
