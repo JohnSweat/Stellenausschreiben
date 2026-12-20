@@ -1988,7 +1988,18 @@ function maybeLoadMore(){
     }
   }
 }
-// <<< AGY
+// >>> [2026-12-20] Filterwechsel: Ansicht springt an den Anfang der Stellenliste, wenn man schon tiefer gescrollt hat
+function scrollListTop(){
+  const st=$("liste");if(!st)return;
+  const hdr=document.querySelector(".cmd-bar");
+  const hh=hdr?hdr.getBoundingClientRect().height:0;
+  const top=st.getBoundingClientRect().top-hh-8;
+  if(top>=0)return;
+  let y=window.scrollY+top;
+  if(y<40)y=0;
+  window.scrollTo({top:Math.max(0,y),behavior:"instant"});
+}
+// <<<
 function drawCards(keepRendered){
   const L=list();
   // >>> AGY [2026-12-17] Live-Auswahl-Radar + Multi-Select Arbeitgeber-Chips + 75-%-Infinite-Scroll
@@ -2055,6 +2066,7 @@ function drawCards(keepRendered){
   curList=L;
   const target=keepRendered?Math.max(BATCH_SIZE,renderedCount):BATCH_SIZE;
   renderedCount=0;
+  if(!keepRendered)scrollListTop();
   cardsEl.innerHTML="";
   if(!curList.length){
     cardsEl.innerHTML=`<div class="empty">Keine Stelle passt zu diesen Filtern.${hasAnyResettable()?'<div style="margin-top:12px"><button type="button" class="sw-btn" id="emptyRst">↺ Alle Filter zurücksetzen</button></div>':""}</div>`;
