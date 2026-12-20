@@ -1,20 +1,15 @@
 # Tageslauf 2026-12-20
 
-- Quellen: 39, davon übersprungen: 5
+- Quellen: 39, davon übersprungen: 3
 - finalize: ok
-- Dauer der Abrufe: 837 s
+- Dauer der Abrufe: 491 s
 
 ## Übersprungene Quellen (Daten unverändert)
 
-### eu
-```
-tool.py prune eu /tmp/lauf-ayp2284q/cur_eu.tsv: Abbruch: Liste für eu hat 57 Schlüssel, die Quelle meldet 133 – Liste unvollständig, nichts gelöscht
-```
 ### wohnen
 ```
 Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert):
 BIG: HTTP 403 bei https://jobs.big.at/Jobs/1?lang=ger&Reset=G
-BWSG: Netzfehler bei https://www.bwsg.at/unternehmen/offene-stellen/: HTTPSConnectionPool(host='www.bwsg.at', port=443): Max retries exceeded with url: /unternehmen/offene-stellen/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.bwsg.at', port=443) at 0x7efc2bd460f0>, 'Connection to www.bwsg.at timed out. (connect timeout=45)'))
 ---
 GESIBA: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0
 Wiener Wohnen Hausbetreuung: 11 Stellen live, bisher 11; neu 0, weggefallen 0, geändert 0
@@ -23,21 +18,15 @@ SOZIALBAU: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0
 ÖSW: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0
 IMV Immobilien: 16 Stellen live, bisher 16; neu 0, weggefallen 0, geändert 0
 Rustler Gruppe: 11 Stellen live, bisher 11; neu 0, weggefallen 0, geändert 0
+BWSG: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0
 Heimat Österreich: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0
 CA Immo: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0
 manual:Wohnen & Immobilien: 69 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 1
 ```
-### wien-holding
-```
-Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert):
-Wien Holding: Netzfehler bei https://who-rexx.wienholding.at/de/: HTTPSConnectionPool(host='who-rexx.wienholding.at', port=443): Max retries exceeded with url: /de/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='who-rexx.wienholding.at', port=443) at 0x7efc2bf3a7e0>, 'Connection to who-rexx.wienholding.at timed out. (connect timeout=45)'))
----
-manual:Wien Holding: 16 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
 ### orf
 ```
 Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert):
-ORF: Skriptfehler TimeoutError('ElementHandle.click: Timeout 120000ms exceeded.\nCall log:\n  - attempting click action\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div id="didomi-popup" class="didomi-popup-backdrop didomi-notice-popup didomi-popup__backdrop">…</div> from <div lang="de" id="didomi-host" class="didomi-host" data-lang-dir="ltr" data-nosnippet="true">…</div> subtree intercepts pointer events\n  -     - retrying click action\n  -     - waiting 20ms\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div id="didomi-popup" class="didomi-popup-backdrop didomi-notice-popup didomi-popup__backdrop">…</div> from <div lang="de" id="didomi-host" class="didomi-host" data-lang-dir="ltr" data-nosnippet="true">…</div> subtree intercepts pointer events\n  -     - retrying click action\n  -       - waiting 100ms\n  -     232 × waiting for element to be visible, enabled and stable\n  -         - element is visible, enabled and stable\n  -         - scrolling into view if needed\n  -         - done scrolling\n  -         - <div id="didomi-popup" class="didomi-popup-backdrop didomi-notice-popup didomi-popup__backdrop">…</div> from <div lang="de" id="didomi-host" class="didomi-host" data-lang-dir="ltr" data-nosnippet="true">…</div> subtree intercepts pointer events\n  -       - retrying click action\n  -         - waiting 500ms\n')
+ORF: Skriptfehler TimeoutError('ElementHandle.click: Timeout 120000ms exceeded.\nCall log:\n  - attempting click action\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div id="didomi-popup" class="didomi-popup-backdrop didomi-notice-popup didomi-popup__backdrop">…</div> from <div lang="de" id="didomi-host" aria-hidden="true" class="didomi-host" data-lang-dir="ltr" data-nosnippet="true">…</div> subtree intercepts pointer events\n  -     - retrying click action\n  -     - waiting 20ms\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div id="didomi-popup" class="didomi-popup-backdrop didomi-notice-popup didomi-popup__backdrop">…</div> from <div lang="de" id="didomi-host" aria-hidden="true" class="didomi-host" data-lang-dir="ltr" data-nosnippet="true">…</div> subtree intercepts pointer events\n  -     - retrying click action\n  -       - waiting 100ms\n  -     232 × waiting for element to be visible, enabled and stable\n  -         - element is visible, enabled and stable\n  -         - scrolling into view if needed\n  -         - done scrolling\n  -         - <div id="didomi-popup" class="didomi-popup-backdrop didomi-notice-popup didomi-popup__backdrop">…</div> from <div lang="de" id="didomi-host" aria-hidden="true" class="didomi-host" data-lang-dir="ltr" data-nosnippet="true">…</div> subtree intercepts pointer events\n  -       - retrying click action\n  -         - waiting 500ms\n')
 ---
 manual:ORF: 9 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
@@ -59,12 +48,12 @@ manual:Sozialversicherung: 93 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-A
 
 | Quelle | Status | Sekunden | Ergebnis |
 |---|---|---:|---|
-| bund | ok | 11 | Liste: 253 Stellen, #total	253 |
-| wien | ok | 121 | Liste: 190 von 190 Stellen |
-| eu | übersprungen | 7 | tool.py prune eu /tmp/lauf-ayp2284q/cur_eu.tsv: Abbruch: Liste für eu hat 57 Schlüssel, die Quelle meldet 133 – Liste unvollständig, nichts gelöscht |
-| ezb | ok | 7 | ecb: 14 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0 |
+| bund | ok | 10 | Liste: 253 Stellen, #total	253 |
+| wien | ok | 96 | Liste: 190 von 190 Stellen |
+| eu | ok | 6 | Liste: 132 Stellen; #total	133 / #excluded	1 / # gemeldet 136, davon abgelaufen/unsichtbar 3, je Seite 17/20/20/20/20/20/16/0 |
+| ezb | ok | 8 | ecb: 14 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0 |
 | eib | ok | 12 | eib: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json) |
-| eu-extra | ok | 35 | ESMA: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0 |
+| eu-extra | ok | 38 | ESMA: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0 |
 | fma | ok | 2 | FMA: 4 Stellen live, bisher 4; neu 0, weggefallen 0, geändert 0 |
 | oenb | ok | 1 | OeNB: 7 Stellen live, bisher 7; neu 0, weggefallen 0, geändert 0 |
 | e-control | ok | 1 | E-Control: 3 Stellen live, bisher 2; neu 1, weggefallen 0, geändert 0 |
@@ -72,30 +61,30 @@ manual:Sozialversicherung: 93 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-A
 | statistik | ok | 1 | Statistik Austria: 4 Stellen live, bisher 4; neu 0, weggefallen 0, geändert 0 |
 | oebfa | ok | 1 | OeBFA: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0 |
 | schienen-control | ok | 1 | Schienen-Control: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0 |
-| int-org | ok | 37 | UN Wien: 18 Stellen live, bisher 17; neu 1, weggefallen 0, geändert 0 |
-| wohnen | übersprungen | 217 | Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert): |
+| int-org | ok | 39 | UN Wien: 18 Stellen live, bisher 17; neu 1, weggefallen 0, geändert 0 |
+| wohnen | übersprungen | 55 | Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert): |
 | wiener-stadtwerke | ok | 2 | Wiener Stadtwerke: 69 Stellen live, bisher 68; neu 1, weggefallen 0, geändert 0 |
-| wien-holding | übersprungen | 173 | Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert): |
-| brz | ok | 1 | BRZ: 47 Stellen live, bisher 46; neu 1, weggefallen 0, geändert 0 |
+| wien-holding | ok | 1 | Wien Holding: 16 Stellen live, bisher 16; neu 0, weggefallen 0, geändert 0 |
+| brz | ok | 2 | BRZ: 47 Stellen live, bisher 46; neu 1, weggefallen 0, geändert 0 |
 | oebb | ok | 7 | ÖBB: 332 Stellen live, bisher 327; neu 5, weggefallen 0, geändert 0 |
 | asfinag | ok | 11 | ASFINAG: 18 Stellen live, bisher 16; neu 2, weggefallen 0, geändert 0 |
 | post | ok | 6 | Post & bank99: 430 Stellen live, bisher 81; neu 2, weggefallen 0, geändert 0, nicht im Filter 347 |
 | verbund | ok | 1 | VERBUND: 40 Stellen live, bisher 40; neu 0, weggefallen 0, geändert 0 |
-| orf | übersprungen | 128 | Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert): |
-| flughafen-wien | ok | 5 | Flughafen Wien (VIE): 24 Stellen live, bisher 24; neu 0, weggefallen 0, geändert 0 |
-| omv | ok | 5 | OMV: 15 Stellen live, bisher 15; neu 0, weggefallen 0, geändert 0 |
-| a1 | ok | 1 | A1 Telekom Austria: 46 Stellen live, bisher 46; neu 0, weggefallen 0, geändert 0 |
-| lotterien | ok | 1 | Österr. Lotterien / Casinos Austria: 72 Stellen live, bisher 72; neu 0, weggefallen 0, geändert 0 |
+| orf | übersprungen | 129 | Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert): |
+| flughafen-wien | ok | 4 | Flughafen Wien (VIE): 24 Stellen live, bisher 24; neu 0, weggefallen 0, geändert 0 |
+| omv | ok | 6 | OMV: 15 Stellen live, bisher 15; neu 0, weggefallen 0, geändert 0 |
+| a1 | ok | 2 | A1 Telekom Austria: 46 Stellen live, bisher 46; neu 0, weggefallen 0, geändert 0 |
+| lotterien | ok | 2 | Österr. Lotterien / Casinos Austria: 72 Stellen live, bisher 72; neu 0, weggefallen 0, geändert 0 |
 | evn | ok | 1 | EVN: 29 Stellen live, bisher 29; neu 0, weggefallen 0, geändert 0 |
 | oesd | ok | 1 | Österr. Staatsdruckerei (OeSD): 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0 |
 | muenze | ok | 1 | Münze Österreich: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0 |
-| sozialversicherung | übersprungen | 6 | Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert): |
-| ak-wien | ok | 2 | AK Wien: 6 Stellen live, bisher 6; neu 0, weggefallen 0, geändert 0 |
-| at-banken | ok | 2 | Erste Group: 24 Stellen live, bisher 20; neu 0, weggefallen 0, geändert 0, nicht im Filter 4 |
-| big4 | ok | 11 | Deloitte: 112 Stellen live, bisher 108; neu 4, weggefallen 0, geändert 0 |
+| sozialversicherung | übersprungen | 8 | Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert): |
+| ak-wien | ok | 3 | AK Wien: 6 Stellen live, bisher 6; neu 0, weggefallen 0, geändert 0 |
+| at-banken | ok | 3 | Erste Group: 24 Stellen live, bisher 20; neu 0, weggefallen 0, geändert 0, nicht im Filter 4 |
+| big4 | ok | 13 | Deloitte: 112 Stellen live, bisher 108; neu 4, weggefallen 0, geändert 0 |
 | ai | ok | 1 | 28 passende Stellen |
 | krypto | ok | 2 | 102 passende Stellen |
-| fintech | ok | 2 | 146 passende Stellen |
+| fintech | ok | 3 | 146 passende Stellen |
 | coinfinity | ok | 0 | Coinfinity: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0 |
 | gehaelter | ok | 11 | Skalen: fx: ok, un_pd: ok, un_pa: ok, un_gs_vienna: ok, eu: ok, ecb: ok / Skalen-Gehälter: UN=36, UNIDO=7, EU=132, EZB=14, OSZE=6 / Details: 0 geprüft (Intl +0, AT +0) / Gesamt mit Gehalt: 1132/1949 |
 
@@ -104,10 +93,8 @@ manual:Sozialversicherung: 93 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-A
 ### bund
 ```
 Liste: 253 Stellen, #total	253
-# bund: aktuell 253, bekannt 131, ausgeschlossen 121, neu 1, weggefallen 0
-bund: 0 entfernt (→ history.json), ls=2026-12-20 für 131
-bund: 1 hinzugefügt, davon neu 1 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-   + 00505684E5641FD1BCF907D4D99F0000 | Akademiker (m/w/d) für die Abteilung IV/7 (Lohnsteuer) im Bundesminist | f 18.01.2027 | pd 2026-12-20 | p 1
+# bund: aktuell 253, bekannt 132, ausgeschlossen 121, neu 0, weggefallen 0
+bund: 0 entfernt (→ history.json), ls=2026-12-20 für 132
 bund: 0 aktualisiert
 ```
 ### wien
@@ -116,6 +103,13 @@ Liste: 190 von 190 Stellen
 # wien: aktuell 190, bekannt 53, ausgeschlossen 137, neu 0, weggefallen 0
 wien: 0 entfernt (→ history.json), ls=2026-12-20 für 53
 wien: 0 aktualisiert
+```
+### eu
+```
+Liste: 132 Stellen; #total	133 | #excluded	1 | # gemeldet 136, davon abgelaufen/unsichtbar 3, je Seite 17/20/20/20/20/20/16/0
+# eu: aktuell 132, bekannt 123, ausgeschlossen 9, neu 0, weggefallen 0
+eu: 0 entfernt (→ history.json), ls=2026-12-20 für 123
+eu: 0 aktualisiert
 ```
 ### ezb
 ```
@@ -187,19 +181,23 @@ OPEC Fund: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0
 OSZE: 9 Stellen live, bisher 8; neu 1, weggefallen 0, geändert 0
 IAEA: 14 Stellen live, bisher 9; neu 5, weggefallen 0, geändert 0
 CTBTO: 10 Stellen live, bisher 10; neu 0, weggefallen 0, geändert 0
-ICMPD: 5 Stellen live, bisher 4; neu 1, weggefallen 0, geändert 0
+ICMPD: 5 Stellen live, bisher 5; neu 0, weggefallen 0, geändert 0
 OPEC Sekretariat: nicht abgerufen (Cloudflare-WAF (HTTP 403 auf Cloud-IPs)); 0 Einträge unverändert
 EPO: 4 Stellen live, bisher 3; neu 1, weggefallen 0, geändert 0
 IIASA: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0
 manual:Internationale Org.: 9 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:Internationale Org.: 63 ersetzt, davon neu 1 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-   + icmpd-1267 | Project Manager (IP3) | f 04.01.2027 | pd 2026-12-20 | p 0
+manual:Internationale Org.: 63 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
 ### wiener-stadtwerke
 ```
 Wiener Stadtwerke: 69 Stellen live, bisher 68; neu 1, weggefallen 0, geändert 0
 manual:Wiener Stadtwerke: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
 manual:Wiener Stadtwerke: 68 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
+```
+### wien-holding
+```
+Wien Holding: 16 Stellen live, bisher 16; neu 0, weggefallen 0, geändert 0
+manual:Wien Holding: 16 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
 ### brz
 ```
@@ -280,7 +278,7 @@ manual:AT-Banken: 30 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreib
 ### big4
 ```
 Deloitte: 112 Stellen live, bisher 108; neu 4, weggefallen 0, geändert 0
-EY: 37 Stellen live, bisher 48; neu 1, weggefallen 15, geändert 0, nicht im Filter 3
+EY: 37 Stellen live, bisher 33; neu 1, weggefallen 0, geändert 0, nicht im Filter 3
 KPMG: 68 Stellen live, bisher 62; neu 2, weggefallen 0, geändert 0, nicht im Filter 4
 PwC: 52 Stellen live, bisher 50; neu 2, weggefallen 0, geändert 0
 manual:Big 4: 9 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
