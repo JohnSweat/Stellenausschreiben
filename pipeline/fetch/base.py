@@ -85,12 +85,15 @@ class Part:
     fetch: ctx -> list[dict] (fertige Datensätze mit id, t, d, f, o, a, m, b, s, u, bef, c, g, l, optional pd, sal …)
     prefixes: id-Präfixe dieser Teil-Quelle (für eingefrorene Datensätze bei Fehler/Sperre)
     blocked: Grund, warum nicht abgerufen wird (z. B. robots.txt). Dann bleiben die Datensätze eingefroren.
+    drop: nur mit blocked: bisherige Datensätze entfernen statt einfrieren (→ history.json), damit keine
+          veralteten Links stehen bleiben. Der Lauf zählt das nicht als Fehler.
     Vertrag für fetch: eine leere Liste nur zurückgeben, wenn die Seite das Fehlen offener Stellen selbst belegt
     (z. B. Text „derzeit keine offenen Stellen“ oder gemeldete Anzahl 0). Sonst SourceError auslösen."""
     name: str
     prefixes: tuple
     fetch: Callable | None = None
     blocked: str = ""
+    drop: bool = False
 
 
 # >>> AGY [2026-12-18] Imperative Shell: Delta-Abgleich + 2-Tage-Bestätigung statt starrem 85-%-Freeze
@@ -133,6 +136,9 @@ class RecordGroup:
             final += [dict(j, _frozen=True) for j in orphan]
         for p in self.parts:
             mine = [j for j in old if self.owner(j) == p.name]
+            if p.blocked and p.drop:
+                msgs.append(f"{p.name}: nicht abgerufen ({p.blocked}); {len(mine)} Einträge entfernt")
+                continue
             if p.blocked:
                 final += [dict(j, _frozen=True) for j in mine]
                 msgs.append(f"{p.name}: nicht abgerufen ({p.blocked}); {len(mine)} Einträge unverändert")

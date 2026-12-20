@@ -46,6 +46,11 @@ def _oebb(ctx):
     return recs
 
 
+# Umantis-Portale (BIG, ÖGK, PVA, AUVA) lehnen seit 17.12.2026 Abrufe aus GitHub Actions mit HTTP 403 ab;
+# im normalen Browser laden sie. Keine Umgehung der Sperre. Nutzerentscheidung 20.12.2026: nicht abrufen,
+# bisherige Stellen entfernen (keine veralteten Links). Zum Wiederaufnehmen blocked/drop entfernen.
+UMANTIS_403 = "Portal sperrt Abrufe aus GitHub Actions (HTTP 403 seit 17.12.2026)"
+
 SOURCES = [
     DiffSource("bund", "bund", portals.bund_list, portals.bund_details),
     DiffSource("wien", "wien", portals.wien_list, portals.wien_details),
@@ -93,7 +98,7 @@ SOURCES = [
         Part("GESIBA", ("gesiba-",), traeger.gesiba),
         Part("Wiener Wohnen Hausbetreuung", ("wwhb-",), traeger.wwhb),
         Part("WrWKS", ("wrwks-",), traeger.wrwks),
-        Part("BIG", ("big-",), traeger.big),
+        Part("BIG", ("big-",), traeger.big, blocked=UMANTIS_403, drop=True),
         Part("SOZIALBAU", ("sozialbau-",), traeger.sozialbau),
         Part("ÖSW", ("oesw-",), traeger.oesw),
         # >>> AGY [2026-12-18] Hausverwaltung & Immobilien-Erweiterung
@@ -122,9 +127,9 @@ SOURCES = [
     RecordGroup("muenze", "manual:Münze Österreich", [Part("Münze Österreich", ("muenze-",), at_leitbetriebe.muenze)]),
     # <<< AGY
     RecordGroup("sozialversicherung", "manual:Sozialversicherung", [
-        Part("ÖGK", ("oegk-",), traeger.oegk),
-        Part("PVA", ("pva-",), traeger.pva),
-        Part("AUVA", ("auva-",), traeger.auva),
+        Part("ÖGK", ("oegk-",), traeger.oegk, blocked=UMANTIS_403, drop=True),
+        Part("PVA", ("pva-",), traeger.pva, blocked=UMANTIS_403, drop=True),
+        Part("AUVA", ("auva-",), traeger.auva, blocked=UMANTIS_403, drop=True),
         Part("BVAEB", ("bvaeb-",), traeger.bvaeb),
         Part("SVS", ("svs-",), traeger.svs),
         Part("ITSV", ("itsv-",), traeger.itsv),
