@@ -1988,16 +1988,11 @@ function maybeLoadMore(){
     }
   }
 }
-// >>> [2026-12-20] Filterwechsel: Ansicht springt an den Anfang der Stellenliste, wenn man schon tiefer gescrollt hat
+// >>> [2026-12-20] Filterwechsel: Seite springt ganz nach oben (Seitenanfang), wenn man gescrollt hat
 function scrollListTop(){
-  const st=$("liste");if(!st)return;
-  const hdr=document.querySelector(".cmd-bar");
-  const hh=hdr?hdr.getBoundingClientRect().height:0;
-  const top=st.getBoundingClientRect().top-hh-8;
-  if(top>=0)return;
-  let y=window.scrollY+top;
-  if(y<40)y=0;
-  window.scrollTo({top:Math.max(0,y),behavior:"instant"});
+  if(window.scrollY<=0)return false;
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+  return true;
 }
 // <<<
 function drawCards(keepRendered){
@@ -2066,13 +2061,14 @@ function drawCards(keepRendered){
   curList=L;
   const target=keepRendered?Math.max(BATCH_SIZE,renderedCount):BATCH_SIZE;
   renderedCount=0;
-  if(!keepRendered)scrollListTop();
+  const jumped=!keepRendered&&scrollListTop();
   cardsEl.innerHTML="";
   if(!curList.length){
     cardsEl.innerHTML=`<div class="empty">Keine Stelle passt zu diesen Filtern.${hasAnyResettable()?'<div style="margin-top:12px"><button type="button" class="sw-btn" id="emptyRst">↺ Alle Filter zurücksetzen</button></div>':""}</div>`;
     updateLoadStatus();
   }else{
     appendBatch(target);
+    if(jumped)window.scrollTo({top:0,left:0,behavior:"instant"});
     requestAnimationFrame(maybeLoadMore);
   }
   // <<< AGY
