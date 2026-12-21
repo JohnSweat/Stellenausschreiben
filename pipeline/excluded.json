@@ -66,6 +66,7 @@
     "0050568463D31FD1BED6E1EF5EEC6000",
     "0050568463D31FD1BEDB70B095622000",
     "0050568463D31FD1BEDBE3D047046000",
+    "0050568463D31FD1BFA23C50DF52C000",
     "00505684AF8F1FE0B1BEA9CB0413EF15",
     "00505684AF8F1FE18E932E0E45E70F22",
     "00505684E5641FD1AB9B8E4F82608000",
@@ -141,6 +142,7 @@
     "00505684ED691FD1BCF866D2003B8000",
     "00505684ED691FD1BD8C427360C84000",
     "00505684ED691FD1BD8CFE906EB9C000",
+    "00505684ED691FD1BDADB651E3710000",
     "00505684ED691FD1BDF6D58D00948000",
     "00505684ED691FD1BDF7316455500000",
     "00505684ED691FD1BE8C4E042D6B8000",
@@ -237,6 +239,7 @@
     "iaea-1310703",
     "iaea-1374178",
     "iaea-1387710",
+    "ofid-1380692457",
     "osce-national-media-legislation-officer-np1-5206",
     "un-289994",
     "un-290416",
@@ -442,7 +445,8 @@
   ],
   "manual:Wohnen & Immobilien": [
     "wrwks-juristin",
-    "wrwks-leiterin-rechtsabteilung"
+    "wrwks-leiterin-rechtsabteilung",
+    "wrwks-unternehmensjuristin"
   ],
   "manual:ÖBB": [
     "oebb-19780903-d2b4-4822-845a-8e1b2cf71b2e",
@@ -583,6 +587,7 @@
     "60387",
     "60392",
     "60395",
+    "60402",
     "60416",
     "60423",
     "60425",
@@ -620,6 +625,13 @@
     "60573",
     "60577",
     "60578",
-    "60580"
+    "60580",
+    "60582",
+    "60588",
+    "60593",
+    "60595",
+    "60597",
+    "60599",
+    "60601"
   ]
 }
