@@ -1,19 +1,17 @@
 # Tageslauf ohne KI: ruft alle Quellen ab, gleicht mit tool.py ab, schreibt jobs.json + jobs-data.js zurück ins Repository.
-# Zeitplan: täglich (Mo–So) 8:00 Wiener Zeit. GitHub-Cron rechnet in UTC, darum zwei Zeilen
-# (Winterzeit/Sommerzeit); der erste Schritt beendet die jeweils falsche Zeile sofort.
+# Zeitplan: täglich (Mo–So) am Vormittag, Wiener Zeit. Der erste Start, der an einem Tag ankommt, macht den Lauf;
+# spätere Starte enden im ersten Schritt, sobald der Commit „Tageslauf <heute>“ da ist.
 # Geplante Läufe startet GitHub nur auf dem Standard-Branch (main).
 name: Tageslauf
 
 on:
-  # >>> AGY [2026-12-17] 3 Off-Peak-Slots (08:17 + 08:47 + 10:23 Wien) mit Idempotenz-Prüfung gegen GitHub-Cron-Ausfälle
+  # Mehrere Slots, weil GitHub geplante Starte oft um Stunden verspätet oder ganz auslässt. Cron rechnet in UTC, die
+  # Wiener Uhrzeit verschiebt sich also mit der Sommerzeit um eine Stunde. Minute 0 meiden (dort ist GitHub überlastet).
   schedule:
-    - cron: "17 7 * * *"   # MEZ (UTC+1): 08:17 Wien
-    - cron: "47 7 * * *"   # MEZ (UTC+1): 08:47 Wien (Backup 1)
-    - cron: "23 9 * * *"   # MEZ (UTC+1): 10:23 Wien (Backup 2)
-    - cron: "17 6 * * *"   # MESZ (UTC+2): 08:17 Wien
-    - cron: "47 6 * * *"   # MESZ (UTC+2): 08:47 Wien (Backup 1)
-    - cron: "23 8 * * *"   # MESZ (UTC+2): 10:23 Wien (Backup 2)
-  # <<< AGY
+    - cron: "17 6 * * *"   # Wien: 07:17 Winter / 08:17 Sommer
+    - cron: "47 6 * * *"   # Wien: 07:47 Winter / 08:47 Sommer
+    - cron: "47 7 * * *"   # Wien: 08:47 Winter / 09:47 Sommer
+    - cron: "23 9 * * *"   # Wien: 10:23 Winter / 11:23 Sommer
   workflow_dispatch:
     inputs:
       quellen:
@@ -38,32 +36,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      - name: Zeitzone & Tagesstatus prüfen (nur geplante Läufe)
+      - name: Tagesstatus prüfen (nur geplante Läufe)
         id: zeit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          off=$(TZ=Europe/Vienna date +%z)
           today=$(TZ=Europe/Vienna date +%F)
           s="${{ github.event.schedule }}"
-          # >>> AGY [2026-12-17] Zeitzonen-Check & Idempotenz-Prüfung (Backup-Slots überspringen, wenn heute bereits gelaufen)
+          # Heute schon gelaufen? Maßgeblich ist der Commit „Tageslauf <heute>“ auf dem Standard-Branch (API ohne sha=).
+          # Teilläufe (Eingabe „quellen“) heißen „Teillauf …“ und zählen nicht. since: ab gestern 00:00 UTC, deckt den Wiener Tag ab.
+          # Antwortet die API nicht, wird gelaufen (lieber doppelt als gar nicht).
           if [ -n "$s" ]; then
-            if [ "$off" = "+0100" ] && ! echo "$s" | grep -qE '^(17 7|47 7|23 9) \* \* \*$'; then
-              echo "Falsche Zeile für die aktuelle Wiener Zeit ($off) – Ende."; echo "los=nein" >> "$GITHUB_OUTPUT"; exit 0
-            fi
-            if [ "$off" = "+0200" ] && ! echo "$s" | grep -qE '^(17 6|47 6|23 8) \* \* \*$'; then
-              echo "Falsche Zeile für die aktuelle Wiener Zeit ($off) – Ende."; echo "los=nein" >> "$GITHUB_OUTPUT"; exit 0
-            fi
-            commits=$(gh api "repos/${{ github.repository }}/commits?per_page=10" --jq '.[].commit.message' 2>/dev/null || true)
+            since=$(date -u -d yesterday +%FT00:00:00Z)
+            commits=$(gh api "repos/${{ github.repository }}/commits?since=$since&per_page=100" --jq '.[].commit.message' 2>/dev/null || true)
             if printf '%s\n' "$commits" | grep -q "^Tageslauf $today"; then
-              echo "Tageslauf für $today bereits abgeschlossen – Backup-Slot übersprungen."; echo "los=nein" >> "$GITHUB_OUTPUT"; exit 0
+              echo "Tageslauf für $today bereits abgeschlossen – Start übersprungen."; echo "los=nein" >> "$GITHUB_OUTPUT"; exit 0
             fi
           fi
           echo "los=ja" >> "$GITHUB_OUTPUT"
-          # <<< AGY
 
       - uses: actions/checkout@v5
         if: steps.zeit.outputs.los == 'ja'
+        with:
+          ref: ${{ github.ref_name }}   # neuester Stand des Branch, auch wenn der Start hinter einem anderen Lauf gewartet hat
 
       - uses: actions/setup-python@v6
         if: steps.zeit.outputs.los == 'ja'
@@ -103,6 +98,8 @@ jobs:
 
       - name: Ergebnis speichern
         if: steps.zeit.outputs.los == 'ja' && steps.lauf.outputs.code != '1' && inputs.probelauf != true
+        env:
+          QUELLEN: ${{ inputs.quellen }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -110,7 +107,10 @@ jobs:
           git add jobs.json jobs-data.js index.html pipeline/history.json pipeline/excluded.json pipeline/last_run.md pipeline/salary_scales.json
           # <<< AGY
           if git diff --cached --quiet; then echo "Keine Änderungen."; exit 0; fi
-          git commit -q -m "Tageslauf $(TZ=Europe/Vienna date +'%F %H:%M')"
+          # Teilläufe anders benennen: „Tageslauf <heute>“ lässt die geplanten Starte des Tages aus (siehe erster Schritt).
+          art="Tageslauf"
+          if [ -n "$QUELLEN" ]; then art="Teillauf"; fi
+          git commit -q -m "$art $(TZ=Europe/Vienna date +'%F %H:%M')"
           git push
 
       - name: Fehler melden (Issue)

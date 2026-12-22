@@ -69,7 +69,7 @@
     ["operations", "betrieb", "sachbearbeiter", "sachbearbeitung", "abwicklung", "prozess", "backoffice"],
     ["business analyst", "grundsatzfragen", "fachreferent", "prozessanalyse", "controlling", "wirtschaftsanalyst"],
     ["data analyst", "datenanalyse", "statistik", "bi", "business intelligence", "reporting", "data science"],
-    ["compliance", "aufsicht", "revision", "geldwäsche", "aml", "risiko", "risk", "governance", "audit"],
+    ["compliance", "aufsicht", "revision", "geldwäsche", "aml", "kyc", "kyb", "financial crime", "fincrime", "risiko", "risk", "governance", "audit"],
     ["hr", "personal", "recruiting", "human resources", "personalentwicklung", "people"],
     ["it", "informatik", "software", "system", "digitalisierung", "developer", "entwickler", "devops"],
     ["assistant", "assistenz", "sekretariat", "office", "kanzlei", "teamassistenz"],
@@ -80,12 +80,24 @@
   ];
   const SYN_MAP = new Map(), SYN_RE = new Map();
   for (const g of SYN_GROUPS) for (const t of g) { if (!SYN_MAP.has(t)) SYN_MAP.set(t, new Set()); g.forEach(x => SYN_MAP.get(t).add(x)); }
+  // Wer nach Geldwäsche sucht, meint nicht jede Audit-/Risk-Stelle: enge Gruppe. "compliance" & Co. finden AML weiterhin mit.
+  const AML = ["geldwäsche", "aml", "kyc", "kyb", "money laundering", "financial crime", "fincrime", "finanzkriminalität"];
+  for (const t of AML) SYN_MAP.set(t, new Set(AML));
   const termFn = (t, raw) => {
     if (t.length > 3 || (raw && !SYN_MAP.has(t))) return h => h.includes(t);
     let re = SYN_RE.get(t);
-    if (!re) { re = new RegExp(`(?:^|[^a-zäöüß0-9])${escRe(t)}(?=$|[^a-zäöüß0-9])`); SYN_RE.set(t, re); }
+    // "aml" findet auch AMLA (Behörde) und AMLO (Officer), aber nicht "Teamleitung"
+    if (!re) { re = new RegExp(`(?:^|[^a-zäöüß0-9])${escRe(t)}${t === "aml" ? "[ao]?" : ""}(?=$|[^a-zäöüß0-9])`); SYN_RE.set(t, re); }
     return h => re.test(h);
   };
+  // Synonyme prüfen nur echten Stellentext – nicht Kategorie/Labels aus j.hay (sonst trifft "aufsicht" ganz "Finanz & Aufsicht")
+  const SYN_NOISE = /(?:bau|schul)aufsicht|vertragsbedienstet|officer|systemic/g; // Fehltreffer für aufsicht, vertrags, office, system
+  const synHays = new WeakMap();
+  function synHay(j) {
+    let h = synHays.get(j);
+    if (h === undefined) synHays.set(j, h = [j.t, j.d, j.g, j.unit, j.b].filter(Boolean).join(" | ").toLowerCase().replace(SYN_NOISE, " "));
+    return h;
+  }
   let qKey = "", qPlan = null;
   function compileQuery(q) {
     if (q === qKey && qPlan) return qPlan;
@@ -95,7 +107,8 @@
       const bi = i + 1 < pos.length ? `${pos[i]} ${pos[i + 1]}` : "";
       const k = bi && SYN_MAP.has(bi) ? (i++, bi) : pos[i];
       const alts = SYN_MAP.has(k) ? [...SYN_MAP.get(k)] : [k];
-      clauses.push([termFn(k, true), ...alts.filter(a => a !== k).map(a => termFn(a, false))]);
+      // raw = getippte Wörter (voller Heuhaufen), syn = ergänzte Synonyme (nur Stellentext)
+      clauses.push({ raw: k.split(" ").map(w => termFn(w, true)), syn: alts.filter(a => a !== k).map(a => termFn(a, false)) });
     }
     return (qKey = q, qPlan = { excludes, clauses });
   }
@@ -236,10 +249,11 @@
     },
     cardActions: () => `<button type="button" class="cb" data-act="jf-prompt" title="Strukturierte Eckdaten als KI-Prompt für ChatGPT/Claude kopieren">📋 KI-Briefing</button>`,
     matchQuery(j, q) {
-      if (!synOn || !q) return null;
+      if (!q) return null;
       const { excludes, clauses } = compileQuery(q), hay = j.hay || "";
       for (const ex of excludes) if (hay.includes(ex)) return false;
-      for (const alts of clauses) if (!alts.some(fn => fn(hay))) return false;
+      // Auch ohne Synonyme hier prüfen: gleiche Wortregel, daher ist "Syn an" immer Obermenge von "Syn aus"
+      for (const { raw, syn } of clauses) if (!raw.every(fn => fn(hay)) && !(synOn && syn.some(fn => fn(synHay(j))))) return false;
       return true;
     },
     onCardClick(act, j) {

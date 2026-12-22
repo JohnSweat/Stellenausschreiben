@@ -1102,6 +1102,13 @@ function setJobState(j,stVal){
   if(!next&&!cur.note){delete U[k]}else{U[k]={...cur,st:next,t:j.t,g:j.g,tr:j.tr,l:url(j),hk:histKey(j)}}
   saveU();
 }
+// Merkliste/Notiz einer zusammengeführten EU-Dublette (Agentur-id in j.dub) auf den bleibenden Portal-Eintrag übertragen
+function moveDubState(j){
+  const ok=`${j.tr}::${j.dub}`,old=U[ok];if(!old)return;
+  const cur=U[j.uk]||{},note=[...new Set([cur.note,old.note].filter(Boolean))].join(" | ");
+  U[j.uk]={...old,...cur,st:cur.st||old.st||"",note,t:j.t,g:j.g,tr:j.tr,l:url(j),hk:histKey(j)};
+  delete U[ok];saveU();
+}
 function setJobNote(j,note){
   const k=jobKey(j),cur=U[k]||{},n=(note||"").trim().slice(0,500);
   if(!n&&!cur.st){delete U[k]}else{U[k]={...cur,note:n,t:j.t,g:j.g,tr:j.tr,l:url(j),hk:histKey(j)}}
@@ -2431,6 +2438,7 @@ function boot(data){
     j.hay=(j.t+" "+j.d+" "+j.o+" "+j.g+" "+j.org+" "+j.empLbl+" "+immoTxt+" "+j.b+" "+j.c+" "+(j.unit||"")+" "+(j.sal||"")+" "+colTxt+" "+j.atRegs.join(" ")).toLowerCase();
     const a=isoD(j.pd),v=isoD(j.pv);j.age=a?Math.round((TODAY-a)/864e5):null;j.ageMin=!a&&v?Math.round((TODAY-v)/864e5):null;j.st=a?j.pd:v?j.pv:"";
     j.uk=jobKey(j);
+    if(j.dub)moveDubState(j);
     j.isFullRemote=isFullRemoteJob(j);
     j.isWienRem=isWienJob(j)||j.isFullRemote;
     j.isSne=j.tr==="EU"&&/\bSNE\b|Seconded|Abgeordnete:r nationale:r/i.test((j.d||"")+" "+(j.t||""));
