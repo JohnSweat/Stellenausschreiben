@@ -634,8 +634,8 @@ def apply_scale_salaries(jobs: list[dict], scales: dict) -> dict[str, int]:
 
     for j in jobs:
         jid = j.get("id", "")
-        # 1. UN Wien / UNODC / IAEA / CTBTO (UN Common System ICSC Wien)
-        if jid.startswith(("un-", "iaea-", "ctbto-")):
+        # 1. UN Wien / UNODC / IAEA (UN Common System ICSC Wien)
+        if jid.startswith(("un-", "iaea-")):
             g = _un_grade_from_job(j)
             if g and _apply_un_scale(j, scales, g):
                 stats["un"] += 1

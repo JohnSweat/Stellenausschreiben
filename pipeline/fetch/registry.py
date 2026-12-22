@@ -55,6 +55,10 @@ def _oebb(ctx):
 # bisherige Stellen entfernen (keine veralteten Links). Zum Wiederaufnehmen blocked/drop entfernen.
 UMANTIS_403 = "Portal sperrt Abrufe aus GitHub Actions (HTTP 403 seit 17.12.2026)"
 
+# robots.txt sperrt den Abruf (CTBTO: career2.successfactors.eu, EPO: jobs.epo.org/services/). Nutzerentscheidung 22.12.2026:
+# entfernen. Die beiden Einträge ohne Abruf entfernen die bisherigen Stellen beim nächsten Lauf.
+ROBOTS_ENTFERNT = "robots.txt sperrt den Abruf, Quelle am 22.12.2026 entfernt"
+
 SOURCES = [
     DiffSource("bund", "bund", portals.bund_list, portals.bund_details),
     DiffSource("wien", "wien", portals.wien_list, portals.wien_details),
@@ -89,12 +93,12 @@ SOURCES = [
         Part("UNIDO", ("unido-",), traeger.unido),
         Part("OPEC Fund", ("ofid-",), traeger.ofid),
         Part("OSZE", ("osce-",), traeger.osce),
-        # >>> AGY [2026-12-17] Paket 1: Internationale Organisationen Wien & EPO
+        # >>> AGY [2026-12-17] Paket 1: Internationale Organisationen Wien
         Part("IAEA", ("iaea-",), intorg_extra.iaea),
-        Part("CTBTO", ("ctbto-",), intorg_extra.ctbto),
+        Part("CTBTO", ("ctbto-",), blocked=ROBOTS_ENTFERNT, drop=True),
         Part("ICMPD", ("icmpd-",), intorg_extra.icmpd),
         Part("OPEC Sekretariat", ("opec-",), intorg_extra.opec, blocked="Cloudflare-WAF (HTTP 403 auf Cloud-IPs)"),
-        Part("EPO", ("epo-",), intorg_extra.epo),
+        Part("EPO", ("epo-",), blocked=ROBOTS_ENTFERNT, drop=True),
         Part("IIASA", ("iiasa-",), intorg_extra.iiasa),
         # <<< AGY
     ]),
