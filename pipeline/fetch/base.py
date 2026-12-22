@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -84,12 +85,15 @@ class Part:
     fetch: ctx -> list[dict] (fertige Datensätze mit id, t, d, f, o, a, m, b, s, u, bef, c, g, l, optional pd, sal …)
     prefixes: id-Präfixe dieser Teil-Quelle (für eingefrorene Datensätze bei Fehler/Sperre)
     blocked: Grund, warum nicht abgerufen wird (z. B. robots.txt). Dann bleiben die Datensätze eingefroren.
+    drop: nur mit blocked: bisherige Datensätze entfernen statt einfrieren (→ history.json), damit keine
+          veralteten Links stehen bleiben. Der Lauf zählt das nicht als Fehler.
     Vertrag für fetch: eine leere Liste nur zurückgeben, wenn die Seite das Fehlen offener Stellen selbst belegt
     (z. B. Text „derzeit keine offenen Stellen“ oder gemeldete Anzahl 0). Sonst SourceError auslösen."""
     name: str
     prefixes: tuple
     fetch: Callable | None = None
     blocked: str = ""
+    drop: bool = False
 
 
 # >>> AGY [2026-12-18] Imperative Shell: Delta-Abgleich + 2-Tage-Bestätigung statt starrem 85-%-Freeze
@@ -132,12 +136,15 @@ class RecordGroup:
             final += [dict(j, _frozen=True) for j in orphan]
         for p in self.parts:
             mine = [j for j in old if self.owner(j) == p.name]
+            if p.blocked and p.drop:
+                msgs.append(f"{p.name}: nicht abgerufen ({p.blocked}); {len(mine)} Einträge entfernt")
+                continue
             if p.blocked:
                 final += [dict(j, _frozen=True) for j in mine]
                 msgs.append(f"{p.name}: nicht abgerufen ({p.blocked}); {len(mine)} Einträge unverändert")
                 continue
             try:
-                recs = p.fetch(ctx)  # Vertrag: [] nur, wenn die Seite selbst „keine Stellen“ sagt; sonst SourceError
+                recs = _fetch_retry(p, ctx)  # Vertrag: [] nur, wenn die Seite selbst „keine Stellen“ sagt; sonst SourceError
                 if not isinstance(recs, list):
                     raise SourceError(f"ungültige Rückgabe von fetch: {type(recs).__name__}")
                 merged, ch = _reconcile_part(mine, recs, self.keep_fields, self.update_fields, today_iso)
@@ -159,6 +166,23 @@ class RecordGroup:
         if failed:
             raise SourceError("Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert):\n" + "\n".join(failed) + "\n---\n" + "\n".join(msgs))
         return "\n".join(msgs)
+
+
+# Feste Antworten der Seite (HTTP 4xx, robots.txt): ein zweiter Versuch ändert nichts.
+NO_RETRY = re.compile(r"HTTP 4\d\d|robots\.txt")
+RETRY_PAUSE_S = 20
+
+
+def _fetch_retry(p, ctx):
+    """Teil-Quelle abrufen; bei vorübergehendem Fehler (Netz, Zeitüberschreitung, unvollständige Seite) einmal wiederholen."""
+    try:
+        return p.fetch(ctx)
+    except Exception as e:
+        if NO_RETRY.search(str(e)):
+            raise
+        print(f"  {p.name}: Fehler, zweiter Versuch in {RETRY_PAUSE_S} s: {str(e)[:200]}", flush=True)
+        time.sleep(RETRY_PAUSE_S)
+        return p.fetch(ctx)
 
 
 def _fname(src):

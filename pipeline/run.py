@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 
 from fetch.common import Browser, Http, SourceError, today  # noqa: E402
 from fetch import registry  # noqa: E402
+from fetch.base import NO_RETRY, RecordGroup  # noqa: E402
 # >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen & Gehaltsergänzung
 from fetch import salary  # noqa: E402
 # <<< AGY
@@ -95,6 +96,19 @@ def main(argv):
             except Exception as e:  # unerwarteter Fehler im Skript: Quelle übersprungen, Lauf geht weiter
                 report.append((s.name, "übersprungen", f"Skriptfehler: {e!r}\n{traceback.format_exc()[-1500:]}", time.time() - t0))
             print(f"[{report[-1][1]:>12}] {s.name} ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
+        # Zweiter Durchgang: vorübergehende Fehler (Netz, unvollständige Liste) einmal wiederholen.
+        # RecordGroups wiederholen ihre Teil-Quellen schon selbst (base._fetch_retry).
+        for i, (name, st, text, sec) in enumerate(report):
+            s = next(x for x in sources if x.name == name)
+            if st == "ok" or isinstance(s, RecordGroup) or NO_RETRY.search(text):
+                continue
+            t0 = time.time()
+            try:
+                msg = s.run(ctx)
+                report[i] = (name, "ok", f"(2. Versuch) {msg}\n1. Versuch: {text[:600]}", sec + time.time() - t0)
+            except Exception as e:
+                report[i] = (name, st, f"{text}\n2. Versuch: {str(e)[:600]}", sec + time.time() - t0)
+            print(f"[{report[i][1]:>12}] {name} 2. Versuch ({report[i][3]:.0f} s)", flush=True)
     finally:
         ctx.browser.close()
     # >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen (UN/ICSC, OneHR Wien, EU-Statut, EZB) & Detail-Gehälter aktualisieren

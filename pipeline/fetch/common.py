@@ -165,6 +165,7 @@ class Browser:
         pg.set_default_timeout(120_000)
         pg.goto(url, wait_until="domcontentloaded", timeout=90_000)
         pg.wait_for_timeout(wait_ms)
+        dismiss_consent(pg)
         return pg
 
     def close(self):
@@ -172,6 +173,37 @@ class Browser:
             self._b.close()
         if self._pw:
             self._pw.stop()
+
+
+# Cookie-Fenster, die Klicks auf der Seite blockieren (z. B. ORF seit 19.12.2026: Didomi).
+# Wir lehnen ab (datensparsam). Kein Fenster -> nichts tun.
+CONSENT_REJECT = ("#didomi-notice-disagree-button", ".didomi-continue-without-agreeing",
+                  "#onetrust-reject-all-handler", "#CybotCookiebotDialogBodyButtonDecline")
+
+
+def dismiss_consent(page, wait_s: float = 4) -> str:
+    """Cookie-Fenster schließen: Ablehnen-Knopf klicken, sonst Didomi-API (setUserDisagreeToAll).
+    Gibt zurück, was getan wurde ('' = kein Fenster). Wirft nie: blockiert ein Fenster trotzdem, scheitert die Quelle
+    später mit ihrer eigenen Meldung."""
+    t0, done = time.time(), ""
+    while not done and time.time() - t0 < wait_s:  # Fenster kann verzögert erscheinen
+        try:
+            for sel in CONSENT_REJECT:
+                b = page.query_selector(sel)
+                if b and b.is_visible():
+                    b.click(timeout=5000)
+                    done = sel
+                    break
+            if not done and page.evaluate("() => !!(window.Didomi && window.Didomi.notice && window.Didomi.notice.isVisible())"):
+                page.evaluate("() => window.Didomi.setUserDisagreeToAll()")
+                done = "Didomi.setUserDisagreeToAll"
+        except Exception:  # Seite lädt gerade neu o. Ä.: nächster Versuch
+            pass
+        if not done:
+            page.wait_for_timeout(1000)
+    if done:
+        page.wait_for_timeout(1500)
+    return done
 
 
 def js(name: str) -> str:
