@@ -23,7 +23,7 @@ import urllib.parse
 
 from bs4 import BeautifulSoup
 
-from .common import SourceError, clean, dmy, parse_date, today
+from .common import SourceError, clean, dmy, parse_date, today, vollstaendig, zahl
 from .traeger import rec, slug
 
 
@@ -137,15 +137,16 @@ def _gestmax(ctx, base: str, agency: str) -> list[dict]:
     """
     url = base.rstrip("/") + "/search"
     seen_pages, out, seen_ids = set(), [], set()
-    has_valid_page = False
+    total = None
 
     while url and url not in seen_pages and len(seen_pages) < 20:
         seen_pages.add(url)
         s = ctx.http.soup(url)
         txt = s.get_text(" ", strip=True)
         items = s.select("a.list-group-item[href]")
-        if items or re.search(r"No jobs match|Vacancy search|Results\s+\d+\s*-\s*\d+\s*of", txt, re.I):
-            has_valid_page = True
+        if len(seen_pages) == 1:
+            n = s.select_one("#pager-total-results")
+            total = zahl(r"(\d+)", n.get_text()) if n else (0 if re.search(r"No jobs match", txt, re.I) else None)
         for a in items:
             href = urllib.parse.urljoin(base, a["href"]).split("?")[0]
             m = re.search(r"/(\d+)/\d+/", href)
@@ -175,8 +176,7 @@ def _gestmax(ctx, base: str, agency: str) -> list[dict]:
         nxt = s.select_one('.pagination a[rel="next"][href], a.next[href]')
         url = urllib.parse.urljoin(base, nxt["href"]) if nxt else None
 
-    if not out and not has_valid_page:
-        raise SourceError(f"{agency}: Gestmax-Suchseite ({base}) ohne Ergebnisse und ohne gültige Suchstruktur")
+    vollstaendig(agency, len(out), total)
     return out
 
 
@@ -193,6 +193,9 @@ def _adequasys_next(ctx, url: str, agency: str) -> list[dict]:
     pp = (data.get("props") or {}).get("pageProps")
     if not isinstance(pp, dict) or not isinstance(pp.get("offers"), list):
         raise SourceError(f"{agency}: pageProps.offers auf {url} fehlt")
+    # Das Portal nennt keine Gesamtzahl. Genau eine volle Seite: nicht erkennbar, ob weitere Stellen folgen.
+    if len(pp["offers"]) == pp.get("nbOfOffersPerPage"):
+        raise SourceError(f"{agency}: genau {len(pp['offers'])} Stellen, so viele wie auf eine Seite passen – weitere Stellen möglich")
     return pp["offers"]
 
 
@@ -300,55 +303,57 @@ def eba(ctx) -> list[dict]:
             seen_refs.add(ref.lower())
         seen_titles.add(title.lower())
 
-    # Ergänzung: offene SNE-/Traineeship-Calls auf der Drupal-Karriereseite (nicht im eRecruitment gelistet)
-    try:
-        s = ctx.http.soup("https://www.eba.europa.eu/about-us/careers?f%5B0%5D=vacancy_status%3Aopen")
-        for art in s.select("article.teaser-vacancy"):
-            txt = art.get_text("\n", strip=True)
-            lines = [clean(x) for x in txt.splitlines() if clean(x)]
-            if not any(x.lower() == "open" for x in lines):
-                continue
-            a = art.select_one('a[href*="/about-us/careers/vacancies/"]')
-            if not a:
-                continue
-            title = clean(a.get_text(" "))
-            href = urllib.parse.urljoin("https://www.eba.europa.eu", a["href"])
-            dl_m = re.search(r"Deadline\s*\n\s*([^\n]+)", txt, re.I)
-            dl = _parse_eu_date(dl_m[1]) if dl_m else None
-            if _is_expired(dl):
-                continue
-            pub_m = re.search(r"Publication date\s*\n\s*([^\n]+)", txt, re.I)
-            pub = _parse_eu_date(pub_m[1]) if pub_m else None
-            typ_m = re.search(r"Type\s*\n\s*([^\n]+)", txt, re.I)
-            ctype = clean(typ_m[1]) if typ_m else ""
-            ref = lines[1] if len(lines) > 1 and lines[1].lower() != "open" else ""
-            if (ref and ref.lower() in seen_refs) or title.lower() in seen_titles:
-                continue
-            grade = _norm_grade(title + " " + ref)
-            if "seconded" in (title + " " + ctype).lower() or "sne" in (ref + " " + ctype).lower():
-                ctype_d = "Seconded National Expert (SNE)"
-            else:
-                ctype_d = ctype
-            r = rec(
-                id="eba-" + slug(href.rstrip("/").rsplit("/", 1)[-1], 60),
-                t=title,
-                d=_join_d("EBA", ctype_d, grade, ref),
-                f=dmy(dl),
-                o="Paris, Frankreich",
-                b=ctype or ctype_d,
-                g="EBA (Paris)",
-                l=href,
-                bef=True,
-                pd=pub.isoformat() if pub else "",
-            )
-            if re.search(r"\btrainee|internship\b", title + " " + ctype, re.I):
-                r["c"] = "Praktikum & Lehre"
-            out.append(r)
-            if ref:
-                seen_refs.add(ref.lower())
-            seen_titles.add(title.lower())
-    except SourceError:
-        pass
+    # Ergänzung: offene SNE-/Traineeship-Calls auf der Drupal-Karriereseite (nicht im eRecruitment gelistet).
+    # Ein Fehler hier lässt die ganze Teil-Quelle scheitern: Sonst fehlten diese Stellen, und der Lauf meldete „ok“.
+    s = ctx.http.soup("https://www.eba.europa.eu/about-us/careers?f%5B0%5D=vacancy_status%3Aopen")
+    arts = s.select("article.teaser-vacancy")
+    n = zahl(r"(\d+)\s+vacanc(?:y|ies)\b", s.get_text(" "))
+    if n != len(arts) and (n is not None or arts):
+        raise SourceError(f"EBA (Karriereseite): {len(arts)} Stellen gelesen, Seite meldet {n}")
+    for art in arts:
+        txt = art.get_text("\n", strip=True)
+        lines = [clean(x) for x in txt.splitlines() if clean(x)]
+        if not any(x.lower() == "open" for x in lines):
+            continue
+        a = art.select_one('a[href*="/about-us/careers/vacancies/"]')
+        if not a:
+            continue
+        title = clean(a.get_text(" "))
+        href = urllib.parse.urljoin("https://www.eba.europa.eu", a["href"])
+        dl_m = re.search(r"Deadline\s*\n\s*([^\n]+)", txt, re.I)
+        dl = _parse_eu_date(dl_m[1]) if dl_m else None
+        if _is_expired(dl):
+            continue
+        pub_m = re.search(r"Publication date\s*\n\s*([^\n]+)", txt, re.I)
+        pub = _parse_eu_date(pub_m[1]) if pub_m else None
+        typ_m = re.search(r"Type\s*\n\s*([^\n]+)", txt, re.I)
+        ctype = clean(typ_m[1]) if typ_m else ""
+        ref = lines[1] if len(lines) > 1 and lines[1].lower() != "open" else ""
+        if (ref and ref.lower() in seen_refs) or title.lower() in seen_titles:
+            continue
+        grade = _norm_grade(title + " " + ref)
+        if "seconded" in (title + " " + ctype).lower() or "sne" in (ref + " " + ctype).lower():
+            ctype_d = "Seconded National Expert (SNE)"
+        else:
+            ctype_d = ctype
+        r = rec(
+            id="eba-" + slug(href.rstrip("/").rsplit("/", 1)[-1], 60),
+            t=title,
+            d=_join_d("EBA", ctype_d, grade, ref),
+            f=dmy(dl),
+            o="Paris, Frankreich",
+            b=ctype or ctype_d,
+            g="EBA (Paris)",
+            l=href,
+            bef=True,
+            pd=pub.isoformat() if pub else "",
+        )
+        if re.search(r"\btrainee|internship\b", title + " " + ctype, re.I):
+            r["c"] = "Praktikum & Lehre"
+        out.append(r)
+        if ref:
+            seen_refs.add(ref.lower())
+        seen_titles.add(title.lower())
 
     return out
 
@@ -410,6 +415,8 @@ def srb(ctx) -> list[dict]:
             raise SourceError("SRB: weder Open-Vacancies-Block noch erwartete Karriereseite gefunden")
         return []
 
+    if blk.select_one('[rel="next"]'):
+        raise SourceError("SRB: Block mit offenen Stellen hat eine weitere Seite")
     out, seen = [], set()
     for art in blk.select("article.srb-vacancy, article"):
         a = art.select_one("h3 a[href], h2 a[href], a[href*='/en/content/']")
@@ -504,8 +511,7 @@ def acer(ctx) -> list[dict]:
         if not batch or offset >= total:
             break
 
-    if total is None or len(reqs) != total:
-        raise SourceError(f"ACER: {len(reqs)} Stellen gelesen, API meldet {total}")
+    vollstaendig("ACER", len({x.get("Id") for x in reqs}), total)
 
     out = []
     for job in reqs:
@@ -580,6 +586,22 @@ def acer(ctx) -> list[dict]:
 
 # ---------- 6. ENISA (Athen / Heraklion / Brüssel) ----------
 
+def _enisa_zeilen(ctx) -> list:
+    """Zeilen der Ausschreibungstabelle, 10 je Seite, nach Frist absteigend. Weiterblättern, bis eine Seite nur abgelaufene Fristen hat."""
+    zeilen = []
+    for page in range(20):
+        neu = (s := ctx.http.soup(f"https://www.enisa.europa.eu/careers?page={page}")).select("table tbody tr")
+        if page == 0 and not neu:
+            raise SourceError("ENISA: Ausschreibungstabelle auf enisa.europa.eu/careers nicht gefunden")
+        if page and [str(tr) for tr in neu] == [str(tr) for tr in zeilen[-len(neu):]]:
+            raise SourceError(f"ENISA: Seite {page + 1} der Ausschreibungstabelle zeigt dieselben Zeilen wie Seite {page}")
+        zeilen += neu
+        fristen = [_parse_eu_date(clean(td[3].get_text(" "))) for tr in neu if len(td := tr.select("td")) >= 5]
+        if not s.select_one('a[rel="next"]') or all(d and _is_expired(d) for d in fristen):
+            return zeilen
+    raise SourceError("ENISA: Ausschreibungstabelle hat mehr als 20 Seiten")
+
+
 def enisa(ctx) -> list[dict]:
     """ENISA – EU Agency for Cybersecurity (Athen / Heraklion / Brüssel).
 
@@ -626,56 +648,52 @@ def enisa(ctx) -> list[dict]:
         seen_titles.add(title.lower())
 
     # Ergänzung: offene Stellen (Status == "Open") aus der Drupal-Tabelle auf enisa.europa.eu/careers
-    try:
-        s = ctx.http.soup("https://www.enisa.europa.eu/careers")
-        for tr in s.select("table tbody tr"):
-            tds = tr.select("td")
-            if len(tds) < 5:
-                continue
-            status = clean(tds[4].get_text(" "))
-            if status.lower() != "open":
-                continue
-            a = tds[0].select_one("a[href]")
-            title = clean(a.get_text(" ")) if a else clean(tds[0].get_text(" "))
-            href = urllib.parse.urljoin("https://www.enisa.europa.eu", a["href"]) if a else "https://www.enisa.europa.eu/careers"
-            ref = clean(tds[1].get_text(" "))
-            ctype_raw = clean(tds[2].get_text(" "))
-            dl = _parse_eu_date(clean(tds[3].get_text(" ")))
-            if _is_expired(dl):
-                continue
-            if (ref and ref.lower() in seen_refs) or title.lower() in seen_titles:
-                continue
-            ctype_map = {
-                "Temp Agent": "Temporary Agent (TA)",
-                "Temp Agents I-A": "Temporary Agent (TA · Inter-Agency)",
-                "Contract Agent": "Contract Agent (CA)",
-                "SNE": "Seconded National Expert (SNE)",
-                "Trainee": "Traineeship",
-            }
-            ctype = ctype_map.get(ctype_raw, ctype_raw)
-            grade = _norm_grade(ref + " " + title)
-            restricted = ctype_raw == "Temp Agents I-A" or bool(re.search(r"\binternal\b|inter-?agency", title, re.I))
-            sl = slug(ref or href.rstrip("/").rsplit("/", 1)[-1], 60)
-            rid = sl if sl.startswith("enisa-") else f"enisa-{sl}"
-            r = rec(
-                id=rid,
-                t=title,
-                d=_join_d("ENISA", ctype, grade, "restricted" if restricted else "", ref),
-                f=dmy(dl),
-                o="Athen / Brüssel",
-                b=ctype,
-                g="ENISA (Athen / Brüssel)",
-                l=href,
-                bef=True,
-            )
-            if re.search(r"\btrainee|internship\b", title + " " + ctype_raw, re.I):
-                r["c"] = "Praktikum & Lehre"
-            out.append(r)
-            if ref:
-                seen_refs.add(ref.lower())
-            seen_titles.add(title.lower())
-    except SourceError:
-        pass
+    for tr in _enisa_zeilen(ctx):
+        tds = tr.select("td")
+        if len(tds) < 5:
+            continue
+        status = clean(tds[4].get_text(" "))
+        if status.lower() != "open":
+            continue
+        a = tds[0].select_one("a[href]")
+        title = clean(a.get_text(" ")) if a else clean(tds[0].get_text(" "))
+        href = urllib.parse.urljoin("https://www.enisa.europa.eu", a["href"]) if a else "https://www.enisa.europa.eu/careers"
+        ref = clean(tds[1].get_text(" "))
+        ctype_raw = clean(tds[2].get_text(" "))
+        dl = _parse_eu_date(clean(tds[3].get_text(" ")))
+        if _is_expired(dl):
+            continue
+        if (ref and ref.lower() in seen_refs) or title.lower() in seen_titles:
+            continue
+        ctype_map = {
+            "Temp Agent": "Temporary Agent (TA)",
+            "Temp Agents I-A": "Temporary Agent (TA · Inter-Agency)",
+            "Contract Agent": "Contract Agent (CA)",
+            "SNE": "Seconded National Expert (SNE)",
+            "Trainee": "Traineeship",
+        }
+        ctype = ctype_map.get(ctype_raw, ctype_raw)
+        grade = _norm_grade(ref + " " + title)
+        restricted = ctype_raw == "Temp Agents I-A" or bool(re.search(r"\binternal\b|inter-?agency", title, re.I))
+        sl = slug(ref or href.rstrip("/").rsplit("/", 1)[-1], 60)
+        rid = sl if sl.startswith("enisa-") else f"enisa-{sl}"
+        r = rec(
+            id=rid,
+            t=title,
+            d=_join_d("ENISA", ctype, grade, "restricted" if restricted else "", ref),
+            f=dmy(dl),
+            o="Athen / Brüssel",
+            b=ctype,
+            g="ENISA (Athen / Brüssel)",
+            l=href,
+            bef=True,
+        )
+        if re.search(r"\btrainee|internship\b", title + " " + ctype_raw, re.I):
+            r["c"] = "Praktikum & Lehre"
+        out.append(r)
+        if ref:
+            seen_refs.add(ref.lower())
+        seen_titles.add(title.lower())
 
     return out
 

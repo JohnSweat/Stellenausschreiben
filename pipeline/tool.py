@@ -46,7 +46,7 @@ if _TOOL_DIR not in sys.path:
     sys.path.insert(0, _TOOL_DIR)
 from fetch.dubletten import finde_dubletten
 from fetch.ortsregel import apply_ort, bericht as ort_bericht
-from fetch.reconcile import clear_miss_flag, reconcile_missing
+from fetch.reconcile import UNBELEGT, clear_miss_flag, reconcile_missing
 # <<< AGY
 J = os.environ.get("JOBS", "jobs.json")
 H = os.environ.get("INDEX", "index.html")
@@ -591,10 +591,10 @@ def main(a):
         if force:
             held, gone, note = (), tuple(clear_miss_flag(j) for j in gone_cands), ""
         else:
-            res = reconcile_missing(gone_cands, len(known), len(have), today)
+            res = reconcile_missing(gone_cands, len(known), len(have), today, belegt=total is not None)  # ohne #total (Firmen-APIs): 2 Tage
             held = tuple({k: v for k, v in j.items() if k != "_frozen"} for j in res.kept)
             gone = res.removed
-            note = f", vorgemerkt {len(held)} ({res.decision.reason})" if held else ""
+            note = "" if not held else f", {len(held)} fehlen heute und bleiben bis zur Bestätigung morgen" if res.decision.reason == UNBELEGT else f", vorgemerkt {len(held)} ({res.decision.reason})"
         held_by_key = {key(src, j): j for j in held}
         gone_keys = {key(src, j) for j in gone}
         keep = []

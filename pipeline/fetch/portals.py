@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from .common import SourceError, js, poll
+from .common import SourceError, js, poll, vollstaendig, zahl
 
 BUND_URL = "https://bund.jobboerse.gv.at/sap/bc/jobs/#/"
 WIEN_URL = "https://jobs.wien.gv.at/stellenangebote/"
@@ -84,7 +84,9 @@ def eu_details(ctx, new):
 
 # ---------- EZB (RUNBOOK 4) und EIB (RUNBOOK 5) ----------
 def ecb(ctx):
-    return _page(ctx, ECB_URL, 3000).evaluate(js("ecb_list"), None)
+    kopf, tsv = _page(ctx, ECB_URL, 3000).evaluate(js("ecb_list"), None).split("\n", 1)
+    vollstaendig("EZB", _count_rows(tsv), zahl(r"#total\t(\d+)", kopf))
+    return tsv
 
 
 def eib(ctx):
@@ -93,4 +95,6 @@ def eib(ctx):
         pg.wait_for_function("document.body.innerText.includes('jobs found')", timeout=60_000)
     except Exception:
         raise SourceError("EIB: Text 'jobs found' erscheint nicht – Seite geändert oder gesperrt")
-    return pg.evaluate(js("eib_list"), None)
+    tsv = pg.evaluate(js("eib_list"), None)
+    vollstaendig("EIB", _count_rows(tsv), zahl(r"(\d+)\s+jobs found", pg.inner_text("body")))
+    return tsv

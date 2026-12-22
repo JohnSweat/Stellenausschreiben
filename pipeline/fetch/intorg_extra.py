@@ -24,13 +24,14 @@ from __future__ import annotations
 
 import datetime
 import json
+import math
 import re
 import urllib.parse
 
 from bs4 import BeautifulSoup
 
-from .common import VIE, SourceError, clean, dmy, parse_date
-from .traeger import INITIATIV, rec, slug
+from .common import VIE, SourceError, clean, dmy, parse_date, vollstaendig, warte_auf, zahl
+from .traeger import INITIATIV, onlyfy_zahl, rec, slug
 
 IAEA_DEFAULT_PORTAL = "8105100373"
 IAEA_SEARCH_URL = "https://iaea.taleo.net/careersection/ex/jobsearch.ftl"
@@ -160,53 +161,45 @@ def iaea(ctx):
         "Content-Type": "application/json",
         "Accept": "application/json",
     }
-    seen: dict[str, dict] = {}
-    total: int | None = None
 
-    for page_no in range(1, 30):
+    def seite(nr: int, sortierung: str = "3") -> tuple[dict[str, dict], int, int]:
+        """-> (Stellen je jobId, gemeldete Gesamtzahl, Seitengröße)"""
         body = {
             "multilineEnabled": False,
-            "sortingSelection": {"sortBySelectionParam": "3", "ascendingSortingOrder": "false"},
+            "sortingSelection": {"sortBySelectionParam": sortierung, "ascendingSortingOrder": "false"},
             "fieldData": {"fields": {"KEYWORD": "", "LOCATION": ""}, "valid": True},
             "filterSelectionParam": {
                 "searchFilterSelections": [
-                    {"id": "POSTING_DATE", "selectedValues": []},
-                    {"id": "LOCATION", "selectedValues": []},
-                    {"id": "JOB_FIELD", "selectedValues": []},
-                    {"id": "JOB_TYPE", "selectedValues": []},
-                    {"id": "JOB_SCHEDULE", "selectedValues": []},
-                    {"id": "JOB_LEVEL", "selectedValues": []},
+                    {"id": i, "selectedValues": []}
+                    for i in ("POSTING_DATE", "LOCATION", "JOB_FIELD", "JOB_TYPE", "JOB_SCHEDULE", "JOB_LEVEL")
                 ]
             },
             "advancedSearchFiltersSelectionParam": {"searchFilterSelections": []},
-            "pageNo": page_no,
+            "pageNo": nr,
         }
-        r = ctx.http.post(
-            f"{IAEA_API_URL}?lang=en&portal={portal}",
-            json=body,
-            headers=headers,
-        )
-        j = r.json()
+        j = ctx.http.post(f"{IAEA_API_URL}?lang=en&portal={portal}", json=body, headers=headers).json()
         if not isinstance(j, dict) or j.get("careerSectionUnAvailable"):
             raise SourceError(f"IAEA: Taleo Career Section nicht verfügbar (portal={portal})")
         paging = j.get("pagingData") or {}
-        if "totalCount" not in paging:
-            raise SourceError("IAEA: pagingData.totalCount fehlt in Taleo-Antwort")
-        total = int(paging["totalCount"])
-        page_size = int(paging.get("pageSize") or 25)
-        batch = j.get("requisitionList") or []
-        if total == 0:
-            return []
-        before = len(seen)
-        for item in batch:
-            jid = str(item.get("jobId") or "").strip()
-            if jid:
-                seen[jid] = item
-        if not batch or len(seen) == before or page_no * page_size >= total:
-            break
+        if "totalCount" not in paging or "pageSize" not in paging:
+            raise SourceError("IAEA: pagingData.totalCount/pageSize fehlt in Taleo-Antwort")
+        stellen = {str(x["jobId"]): x for x in j.get("requisitionList") or []}
+        return stellen, int(paging["totalCount"]), int(paging["pageSize"])
 
-    if total is None or (total > 0 and not seen):
-        raise SourceError(f"IAEA: keine Stellen gelesen (Portal meldet {total})")
+    seen, total, groesse = seite(1)
+    for page_no in range(2, 30):
+        if page_no > math.ceil(total / groesse):
+            break
+        weitere, total, _ = seite(page_no)
+        seen.update(weitere)
+    # Der Server zählt mehr Stellen, als er liefert (22.12.2026: 19 gemeldet, 18 geliefert, in jeder Sortierung, auf einer Seite
+    # mit Platz für 25). Welche Stelle er meint, sagt er nicht. Nur dieser eine Fall gilt nicht als Abbruch: alles passt auf eine
+    # Seite, mindestens eine Stelle ist da, und eine andere Sortierung liefert dieselben Stellen. Er zählt aber nicht als Beleg:
+    # Fehlende Stellen verschwinden dann erst nach zwei Tagen.
+    if 0 < len(seen) < total <= groesse and seite(1, "2")[0].keys() == seen.keys():
+        print(f"  IAEA: Server meldet {total} Stellen, liefert aber in zwei Sortierungen nur {len(seen)}", flush=True)
+    else:
+        vollstaendig("IAEA", len(seen), total)
 
     out = []
     for jid, item in seen.items():
@@ -279,12 +272,14 @@ def _ctbto_detail(ctx, req_id: str) -> dict:
 
 def ctbto(ctx):
     """CTBTO (UNO-City Wien) via SAP SuccessFactors RCM (career2.successfactors.eu, company=ctbtoprepa)."""
-    pg = ctx.browser.page(CTBTO_LIST_URL, 5000)
+    zaehler = r"() => /\d+\s+Jobs?\s+match|no jobs?\s+found|no openings/i.test(document.body.innerText)"
+    pg = ctx.browser.page(CTBTO_LIST_URL, 1000)
     try:
+        warte_auf(pg, "() => /Search Jobs/.test(document.body.innerText) || document.querySelector(\"input[value='Search Jobs']\")")
         btn = pg.locator("button:has-text('Search Jobs'), input[value='Search Jobs']").first
         if btn.count() > 0:
             btn.click()
-            pg.wait_for_timeout(5000)
+            warte_auf(pg, zaehler)
 
         body_txt = pg.inner_text("body")
         m_tot = re.search(r"(\d+)\s+Jobs?\s+matched your search", body_txt, re.I)
@@ -324,13 +319,14 @@ def ctbto(ctx):
             nxt = pg.locator("a[title*='Next Page']:not([aria-disabled='true']), button[title*='Next Page']:not([disabled])").first
             if nxt.count() == 0:
                 break
-            nxt.click()
-            pg.wait_for_timeout(3500)
+            alt = [rw["href"] for rw in rows]
+            nxt.click()  # warten, bis die Liste andere Stellen zeigt
+            warte_auf(pg, "() => { const h = [...document.querySelectorAll('a.jobTitle')].map(a => a.href);"
+                          f" return h.length && h.join() !== {json.dumps(alt)}.join() }}")
     finally:
         pg.close()
 
-    if len(found) != total:
-        raise SourceError(f"CTBTO: {len(found)} Stellen gelesen, Portal meldet {total}")
+    vollstaendig("CTBTO", len(found), total)
 
     out = []
     for rid, rw in found.items():
@@ -400,8 +396,9 @@ def _icmpd_parse_salary(raw: str, grade: str) -> tuple[str, str]:
 
 def icmpd(ctx):
     """ICMPD (Wien / HQ) via https://careers.icmpd.org/ (Playwright; HTTP-requests läuft in Read-Timeout)."""
-    pg = ctx.browser.page(ICMPD_BASE + "/", 6000)
+    pg = ctx.browser.page(ICMPD_BASE + "/", 1000)
     try:
+        warte_auf(pg, "() => document.querySelector('a[href*=\"JobOpeningDetails\"]')")
         body_txt = pg.inner_text("body")
         cards = pg.evaluate(
             r"""() => {
@@ -422,6 +419,9 @@ def icmpd(ctx):
                 return out;
             }"""
         )
+        # Am 22.12.2026 standen alle Stellen auf einer Seite; das Portal nennt keine Gesamtzahl, hat aber eine Seitenleiste.
+        if pg.query_selector(".paginationjs-next:not(.disabled)"):
+            raise SourceError(f"ICMPD: {len(cards)} Stellen gelesen, das Portal hat eine weitere Seite")
         if not cards:
             if re.search(r"no (?:current |open )?vacanc|no job openings|currently no", body_txt, re.I):
                 return []
@@ -666,8 +666,7 @@ def epo(ctx):
         if not batch or len(seen) >= total or len(seen) == before:
             break
 
-    if total is None or len(seen) != total:
-        raise SourceError(f"EPO: {len(seen)} Stellen gelesen, Portal meldet {total}")
+    vollstaendig("EPO", len(seen), total)
 
     out = []
     for jid, resp in seen.items():
@@ -710,15 +709,15 @@ def iiasa(ctx):
     """IIASA (Laxenburg bei Wien) über die offiziellen onlyfy-Karriereportale
     (iiasa.onlyfy.jobs & iiasa-capacity-development.onlyfy.jobs; robots.txt erlaubt Crawling explizit)."""
     out: dict[str, dict] = {}
-    verified_portals = 0
+    gelesen = gemeldet = 0
 
     for base, label in IIASA_PORTALS:
         s = ctx.http.soup(base + "/en")
-        page_txt = s.get_text(" ")
-        m_cnt = re.search(r"\b(\d+)\s+jobs?\b", page_txt, re.I)
         links = s.select('a[href*="/job/"]')
-        if m_cnt is not None or links or re.search(r"no (?:open )?(?:jobs|positions|vacancies)|currently no", page_txt, re.I):
-            verified_portals += 1
+        n = onlyfy_zahl(s)
+        if n is None:
+            raise SourceError(f"IIASA: {base} nennt keine Gesamtzahl")
+        gelesen, gemeldet = gelesen + len({a["href"] for a in links}), gemeldet + n
 
         for a in links:
             parts = [clean(x) for x in a.get_text("|", strip=True).split("|") if clean(x) and clean(x) != "Details"]
@@ -752,7 +751,6 @@ def iiasa(ctx):
                     r["u"] = "befristet"
             out[jid] = r
 
-    if not out and verified_portals == 0:
-        raise SourceError("IIASA: onlyfy-Portale ohne Stellenliste und ohne Leer-Hinweis")
+    vollstaendig("IIASA", gelesen, gemeldet)
     return list(out.values())
 # <<< AGY

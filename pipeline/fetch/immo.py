@@ -20,8 +20,8 @@ import urllib.parse
 
 from bs4 import BeautifulSoup
 
-from .common import SourceError, clean, iso_vienna, parse_date
-from .traeger import INITIATIV, _ort, rec, slug
+from .common import SourceError, clean, iso_vienna, parse_date, vollstaendig
+from .traeger import INITIATIV, _ort, onlyfy_zahl, rec, slug
 
 _NO_JOBS_RE = re.compile(
     r"derzeit keine offenen|aktuell keine offenen|keine offenen stellen|keine aktuellen stellen|no open positions|0 jobs found",
@@ -128,7 +128,9 @@ def parse_imv_detail(jid: str, url: str, page_html: str) -> dict | None:
     soup = BeautifulSoup(page_html, "lxml")
     h1 = soup.find("h1")
     title = _ld_str(ld, "title") or clean(h1.get_text(" ")) if h1 else _ld_str(ld, "title")
-    if not title or INITIATIV.search(title):
+    if not title:
+        raise SourceError(f"IMV: Detailseite ohne Titel – {url}")
+    if INITIATIV.search(title):
         return None
     ort_raw = _ld_str(ld, "addressLocality")
     plz = _ld_str(ld, "postalCode")
@@ -229,10 +231,10 @@ def parse_bwsg_detail(url: str, page_html: str) -> dict | None:
     """Parst eine BWSG-Detailseite in einen standardisierten Datensatz."""
     soup = BeautifulSoup(page_html, "lxml")
     h1_el = soup.find("h1")
-    if not h1_el:
-        return None
-    title, art, ort = _split_bwsg_heading(h1_el.get_text(" "))
-    if not title or INITIATIV.search(title):
+    title, art, ort = _split_bwsg_heading(h1_el.get_text(" ") if h1_el else "")
+    if not title:
+        raise SourceError(f"BWSG: Detailseite ohne Titel – {url}")
+    if INITIATIV.search(title):
         return None
     job_slug = url.rstrip("/").rsplit("/", 1)[-1]
     pd_m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', page_html)
@@ -410,5 +412,7 @@ def caimmo(ctx) -> list[dict]:
     rows = list(parse_caimmo_list(list_html))
     if not rows and not _has_empty_notice(list_html):
         raise SourceError("CA Immo: keine Stellen-Links und kein Hinweis auf leere Liste")
+    soup = BeautifulSoup(list_html, "lxml")
+    vollstaendig("CA Immo", len({x["href"].rstrip("/") for x in soup.select('a[href*="/job/"]')}), onlyfy_zahl(soup))
     return rows
 # <<< AGY

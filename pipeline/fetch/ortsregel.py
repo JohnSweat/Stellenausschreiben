@@ -55,7 +55,9 @@ LAND = (r"deutschland|germany|belgien|belgium|frankreich|france|niederlande|neth
         r"norwegen|norway")
 ORT_AUSLAND = (r"frankfurt|berlin|münchen|munich|hamburg|\bbonn\b|freiburg|leonberg|brüssel|brussels|paris|straßburg|strasbourg|amsterdam|den haag|"
                r"the hague|petten|london|cardiff|edinburgh|dublin|madrid|barcelona|budapest|warschau|warsaw|tallinn|ljubljana|stockholm|ispra|parma|"
-               r"\bprag\b|prague|florence|florenz|valletta|sliema|athen|\bkabul\b|havana|\bturin\b|zürich|zurich|bukarest|bucharest|vilnius|töging")
+               r"\bprag\b|prague|florence|florenz|valletta|sliema|athen|\bkabul\b|havana|\bturin\b|zürich|zurich|bukarest|bucharest|vilnius|töging|"
+               # OSZE-Büros vor Ort und ODIHR (Warschau); das Sekretariat nennt „Vienna“
+               r"osce (?:mission|programme office|presence|project co|centre)|\bodihr\b")
 IM_AUSLAND = re.compile(f"{LAND}|{ORT_AUSLAND}", re.I)
 ANDERSWO = re.compile(f"{BUNDESLAND}|{ORT_AT}|{PLZ_AT}|{LAND}|{ORT_AUSLAND}", re.I)
 # Im Titel nur eindeutige Namen: Wörter wie „Horn“, „Stein“ oder „Ried“ können dort auch Personen oder Sachen meinen.

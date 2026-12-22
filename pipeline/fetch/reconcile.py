@@ -35,6 +35,7 @@ class ReconcileResult:
 
 
 DEFAULT_POLICY = DropPolicy()
+UNBELEGT = "Quelle nennt keine Gesamtzahl"
 
 
 def parse_iso_date(raw: str) -> date:
@@ -120,10 +121,15 @@ def reconcile_missing(
     live_count: int,
     today_iso: str,
     policy: DropPolicy = DEFAULT_POLICY,
+    belegt: bool = True,
 ) -> ReconcileResult:
-    """Entscheidet immutabel für alle aktuell fehlenden Stellen: behalten (Karenz) vs. entfernen."""
+    """Entscheidet immutabel für alle aktuell fehlenden Stellen: behalten (Karenz) vs. entfernen.
+    belegt=False: Die Quelle nennt keine Gesamtzahl. Dann ist nicht erkennbar, ob eine Stelle weg ist oder nur nicht
+    gelesen wurde; jede fehlende Stelle muss an zwei Tagen fehlen."""
     today = parse_iso_date(today_iso)
     decision = classify_drop(known_count, live_count, policy)
+    if not belegt and decision.mode == "apply":
+        decision = DropDecision("confirm", UNBELEGT)
 
     if not missing:
         return ReconcileResult((), (), decision)
