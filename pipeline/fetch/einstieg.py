@@ -1,6 +1,6 @@
 """Einstiegsart je Stelle. Einzige Stelle für diese Regel (finalize in tool.py schreibt das Ergebnis in `ea` und `erw`).
 
-  ea   Quereinstieg | Ausbildung | Lehre | Trainee | Praktikum, fehlt = reguläre Stelle
+  ea   Quereinstieg | Ausbildung | Lehre | Trainee | Praktikum, "" = reguläre Stelle
   erw  true nur, wenn die Quelle selbst eine Lehre für Erwachsene oder den zweiten Bildungsweg nennt
 
 Keine Vermutung: Es zählt nur, was die Ausschreibung nennt. Zwei Belege sind möglich:
@@ -54,14 +54,13 @@ def einstieg(j: Mapping[str, Any]) -> tuple[str, bool]:
 
 
 def apply_einstieg(d: Sequence[dict[str, Any]]) -> None:
-    """Felder `ea` und `erw` für alle Stellen neu setzen. Ohne Beleg fehlt das Feld."""
+    """Felder `ea` und `erw` für alle Stellen neu setzen. `ea` hat jede Stelle: Die Seite erkennt daran, dass "" regulär heißt."""
     for j in d:
-        art, erw = einstieg(j)
-        for f, v in (("ea", art), ("erw", erw)):
-            if v:
-                j[f] = v
-            else:
-                j.pop(f, None)
+        j["ea"], erw = einstieg(j)
+        if erw:
+            j["erw"] = True
+        else:
+            j.pop("erw", None)
 
 
 def bericht(d: Sequence[Mapping[str, Any]]) -> str:

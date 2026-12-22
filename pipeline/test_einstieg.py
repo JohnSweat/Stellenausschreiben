@@ -47,7 +47,7 @@ class Titel(unittest.TestCase):
         self.assertRaises(ValueError, einstieg, {"t": "x", "eaq": "Kurs"})
         d = [{"t": "Koch/Köchin", "ea": "Lehre", "erw": True}, {"t": "Ausbildung Koch", "eaq": "Ausbildung", "erwq": True}]
         apply_einstieg(d)
-        self.assertEqual(d[0], {"t": "Koch/Köchin"})
+        self.assertEqual(d[0], {"t": "Koch/Köchin", "ea": ""})
         self.assertEqual((d[1]["ea"], d[1]["erw"]), ("Ausbildung", True))
 
 

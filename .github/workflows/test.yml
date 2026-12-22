@@ -5,9 +5,6 @@ name: Probelauf (Pipeline-Änderung)
 on:
   pull_request:
     paths: ["pipeline/**", ".github/workflows/**"]
-  push:
-    branches: ["claude/**"]
-    paths: ["pipeline/**", ".github/workflows/**"]
 
 permissions:
   contents: read
