@@ -45,6 +45,23 @@ class Stand(unittest.TestCase):
         self.assertEqual((e["wohnen"]["fehler"], e["eu"]["fehler"]), ("", "kaputt"))
 
 
+class Nachholen(unittest.TestCase):
+    def test_nur_voruebergehende_ausfaelle_je_quelle(self):
+        def e(verlauf, grund=""):
+            return {"verlauf": verlauf, "grund": grund}
+        stand = {"wohnen/BWSG": e("oF", "Netzfehler: ConnectTimeout"), "wohnen/GESIBA": e("o"), "asfinag/ASFINAG": e("F", "Page.goto: Timeout"),
+                 "x/Y": e("F", "HTTP 403 bei https://x"), "z": e("F", "robots.txt sperrt https://z"), "gehaelter": e("F", "Netzfehler"), "eu": e("Fo")}
+        self.assertEqual(melden.nachzuholen(stand), ["asfinag", "wohnen"])
+
+    def test_zweiter_abruf_ersetzt_ergebnis_des_tages(self):
+        tag = "2026-12-22"
+        alt = melden.neuer_stand({}, {"a/x": AUS, "a/y": OK, "b": AUS}, tag, True)
+        neu = melden.neuer_stand(alt, {"a/x": OK, "a/y": AUS, "b": AUS}, tag, False, nachholen=True)
+        self.assertEqual({k: v["verlauf"] for k, v in neu.items()}, {"a/x": "o", "a/y": "o", "b": "F"})
+        self.assertEqual((neu["a/x"]["letzter_erfolg"], neu["a/x"]["fehler_in_folge"], neu["b"]["fehler_in_folge"]), (tag, 0, 1))
+        self.assertEqual(melden.nachzuholen(neu), ["b"])
+
+
 class Erfassung(unittest.TestCase):
     def test_firmen_api_fehler(self):
         ctx = mock.Mock(teile={}, http=None)

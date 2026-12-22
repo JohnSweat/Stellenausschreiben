@@ -1,6 +1,7 @@
 # Tageslauf ohne KI: ruft alle Quellen ab, gleicht mit tool.py ab, schreibt jobs.json + jobs-data.js zurück ins Repository.
 # Zeitplan: täglich (Mo–So), Cron-Zeilen ab nachts: Vom 18. bis 21.12.2026 kamen die Starte 5:39 bis 9:49 Stunden zu spät an. Der erste Start, der an einem Tag ankommt, macht den Lauf;
-# spätere Starte enden im ersten Schritt, sobald der Commit „Tageslauf <heute>“ da ist.
+# spätere Starte holen nur die Quellen nach, die dabei ausfielen (z. B. Server nicht erreichbar), oder enden sofort.
+# Quellen, die den Abruf ablehnen (HTTP 4xx, robots.txt), holen sie nicht nach.
 # Geplante Läufe startet GitHub nur auf dem Standard-Branch (main).
 name: Tageslauf
 
@@ -36,6 +37,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # neuester Stand des Branch, auch wenn der Start hinter einem anderen Lauf gewartet hat
+
       - name: Tagesstatus prüfen (nur geplante Läufe)
         id: zeit
         env:
@@ -50,15 +55,14 @@ jobs:
             since=$(date -u -d yesterday +%FT00:00:00Z)
             commits=$(gh api "repos/${{ github.repository }}/commits?since=$since&per_page=100" --jq '.[].commit.message' 2>/dev/null || true)
             if printf '%s\n' "$commits" | grep -q "^Tageslauf $today"; then
-              echo "Tageslauf für $today bereits abgeschlossen – Start übersprungen."; echo "los=nein" >> "$GITHUB_OUTPUT"; exit 0
+              offen=$(python3 pipeline/melden.py --offen) || offen=""
+              if [ -z "$offen" ]; then
+                echo "Tageslauf für $today bereits abgeschlossen – Start übersprungen."; echo "los=nein" >> "$GITHUB_OUTPUT"; exit 0
+              fi
+              echo "Tageslauf für $today fertig, ausgefallene Quellen werden nachgeholt: $offen"; echo "nachholen=$offen" >> "$GITHUB_OUTPUT"
             fi
           fi
           echo "los=ja" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/checkout@v5
-        if: steps.zeit.outputs.los == 'ja'
-        with:
-          ref: ${{ github.ref_name }}   # neuester Stand des Branch, auch wenn der Start hinter einem anderen Lauf gewartet hat
 
       - uses: actions/setup-python@v6
         if: steps.zeit.outputs.los == 'ja'
@@ -86,10 +90,12 @@ jobs:
         env:
           QUELLEN: ${{ inputs.quellen }}
           PROBE: ${{ inputs.probelauf }}
+          NACHHOLEN: ${{ steps.zeit.outputs.nachholen }}
         run: |
           set +e
           rm -f pipeline/last_run.md   # bricht run.py ab, soll kein alter Bericht als neuer erscheinen
           args="$QUELLEN"
+          [ -n "$NACHHOLEN" ] && args="--nachholen $NACHHOLEN"
           [ "$PROBE" = "true" ] && args="--dry-run $args"
           python pipeline/run.py $args
           code=$?
@@ -100,7 +106,7 @@ jobs:
       - name: Ergebnis speichern
         if: steps.zeit.outputs.los == 'ja' && (steps.lauf.outputs.code == '0' || steps.lauf.outputs.code == '2') && inputs.probelauf != true
         env:
-          QUELLEN: ${{ inputs.quellen }}
+          QUELLEN: ${{ inputs.quellen || steps.zeit.outputs.nachholen }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -119,7 +125,7 @@ jobs:
         if: steps.zeit.outputs.los == 'ja' && (steps.lauf.outputs.code == '0' || steps.lauf.outputs.code == '2') && inputs.probelauf != true
         env:
           GH_TOKEN: ${{ github.token }}
-          QUELLEN: ${{ inputs.quellen }}
+          QUELLEN: ${{ inputs.quellen || steps.zeit.outputs.nachholen }}
           LAUF_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python pipeline/melden.py ${QUELLEN:+--teillauf}
 
