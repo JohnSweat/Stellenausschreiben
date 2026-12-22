@@ -92,3 +92,10 @@ button.jf-b:hover{border-color:var(--ink);background:var(--surface)}
   .brand h1{font-size:18px}
 }
 /* <<< AGY */
+
+/* Warnung bei alten Daten oder ausgefallenen Quellen (datenstand.js) */
+.datenstand{padding:12px 16px;background:var(--red-soft);border:1px solid var(--red);border-radius:var(--r-md);color:var(--ink);font-size:13.5px;line-height:1.45}
+.datenstand p{margin:0}
+.datenstand p+details{margin-top:8px}
+.datenstand summary{cursor:pointer;font-weight:600}
+.datenstand ul{margin:8px 0 0;padding-left:20px}
