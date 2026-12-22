@@ -148,6 +148,16 @@ def _lot_ort(loc: str, grp: str) -> str:
 
 # ---------- 1. Flughafen Wien (VIE) ----------
 
+# Ausdrücklich genannter Arbeitsort einer Detailseite („Dienstort: 1010 Wien“), bis zum Zeilenende
+_ARBEITSORT = re.compile(r"\b(?:dienst|arbeits|einsatz)ort\s*:\s*([^\n]{2,80})", re.I)
+
+
+def _vie_ort(det) -> str:
+    """Arbeitsort laut Detailseite. Das Portal hat kein Ortsfeld und nennt die Firmen „am Flughafen Wien“."""
+    m = _ARBEITSORT.search(det.get_text("\n", strip=True))
+    return clean(m[1]) if m else "Flughafen Wien / Schwechat"
+
+
 def vie(ctx):
     """Flughafen Wien Gruppe (FWAG & Tochtergesellschaften) über karriere.viennaairport.com/jobboerse."""
     base = "https://karriere.viennaairport.com/jart/prj3/karriere/"
@@ -194,9 +204,11 @@ def vie(ctx):
                 meta[key] = val
 
         link = urllib.parse.urljoin(base, a["href"])
-        sal, frist = "", ""
+        sal, frist, ort = "", "", ""  # Detailseite nicht lesbar: Ort bleibt leer („Ort unklar“)
         try:
-            det_txt = clean(ctx.http.soup(link).get_text(" "))
+            det = ctx.http.soup(link)
+            ort = _vie_ort(det)
+            det_txt = clean(det.get_text(" "))
             sal = _extract_sal(det_txt)
             mf = re.search(r"(?:Bewerbungsfrist|Frist|bis\s+zum)\s*:?\s*(\d{1,2}\.\s*\d{1,2}\.\s*\d{4})", det_txt, re.I)
             if mf:
@@ -209,7 +221,7 @@ def vie(ctx):
             t=t,
             d=firma,
             f=frist,
-            o="Flughafen Wien / Schwechat",
+            o=ort,
             a=meta.get("anstellungsart", ""),
             b=meta.get("kategorie", ""),
             g="Flughafen Wien (VIE)",
@@ -408,7 +420,7 @@ def evn(ctx):
             m_occ = re.search(r"\b(Vollzeit|Teilzeit|Lehre|Praktikum|Geringfügig)\b", sub, re.I)
             occ = m_occ[1] if m_occ else ""
         start_txt = "ab sofort" if re.search(r"ab\s+sofort", sub, re.I) else ""
-        loc = clean(x.get("location") or "") or "Maria Enzersdorf"
+        loc = clean(x.get("location") or "")  # fehlt der Ort, bleibt er leer („Ort unklar“)
         sal = _extract_sal((x.get("additionalText") or "") + " " + (x.get("content") or ""))
         raw_url = clean(x.get("url") or "")
         link = re.sub(r"\?referrer=XML$", "", raw_url) if raw_url else f"https://evn.bewerberportal.at/job/{jid}"
