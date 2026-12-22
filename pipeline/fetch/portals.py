@@ -41,7 +41,7 @@ def wien_list(ctx):
     pg = _page(ctx, WIEN_URL, 4000)
     for attempt in range(2):
         pg.evaluate(js("wien_list"), None)
-        st = poll(pg, "({done:window.SWdone,n:Object.keys(window.SW||{}).length,total:window.SWtotal})", timeout_s=420)
+        st = poll(pg, "({done:window.SWdone,n:Object.keys(window.SW||{}).length,total:window.SWtotal,log:(window.SWlog||[]).filter(x=>/kein|ende/.test(x))})", timeout_s=900)
         if st["n"] and str(st["n"]) == str(st.get("total")):
             break
         if attempt == 0:  # RUNBOOK: Seite neu laden und erneut starten
