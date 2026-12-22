@@ -232,8 +232,8 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 - Quellen mit fertigen Datensätzen (`RecordGroup` in `pipeline/fetch/base.py`): weniger als 85 % der bekannten Stellen → Teil-Quelle wird übersprungen.
   Eine leere Liste gilt nur, wenn die Seite selbst „keine Stellen“ belegt. Portale mit Gesamtzahl (SuccessFactors, eRecruiter, VERBUND, UN, Wien) werden gegen diese Zahl geprüft.
 - Scheitert eine Quelle oder Teil-Quelle, bleiben ihre Datensätze **unverändert** (auch `ls`), die anderen Quellen laufen weiter.
-  Der Lauf speichert den Rest (Exit-Code 2) und bleibt grün, mit einer Warnung. Fällt dieselbe Quelle zweimal nacheinander aus,
-  meldet `pipeline/melden.py` das einmal im Issue „Tageslauf: Quellen übersprungen oder Fehler“. Ein voller Lauf ohne Ausfall schließt das Issue.
+  Der Lauf speichert den Rest (Exit-Code 2) und bleibt grün, mit einer Warnung. `pipeline/status.json` zählt je Teil-Quelle und je Firma
+  die letzten 5 Läufe und das Datum des letzten Erfolgs. Ab 2 Ausfällen meldet `pipeline/melden.py` das einmal im Issue „Tageslauf: Quellen übersprungen oder Fehler“. Ein voller Lauf ohne Ausfall schließt das Issue.
 - Schlägt `finalize` fehl (Exit-Code 1), wird **nichts** gespeichert.
 
 ### Abgleich bei Quellen mit fertigen Datensätzen

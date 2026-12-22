@@ -88,13 +88,13 @@ jobs:
           PROBE: ${{ inputs.probelauf }}
         run: |
           set +e
-          cp pipeline/last_run.md "$RUNNER_TEMP/last_run_alt.md"   # Bericht des vorigen Laufs, für melden.py
+          rm -f pipeline/last_run.md   # bricht run.py ab, soll kein alter Bericht als neuer erscheinen
           args="$QUELLEN"
           [ "$PROBE" = "true" ] && args="--dry-run $args"
           python pipeline/run.py $args
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          cat pipeline/last_run.md >> "$GITHUB_STEP_SUMMARY"
+          cat pipeline/last_run.md >> "$GITHUB_STEP_SUMMARY" || echo "Lauf ohne Bericht abgebrochen, siehe Protokoll." >> "$GITHUB_STEP_SUMMARY"
           exit 0
 
       - name: Ergebnis speichern
@@ -105,7 +105,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # >>> AGY [2026-12-17] Live-Gehaltsskalen-Cache (salary_scales.json) im Tageslauf mit speichern
-          git add jobs.json jobs-data.js index.html pipeline/history.json pipeline/excluded.json pipeline/last_run.md pipeline/salary_scales.json
+          git add jobs.json jobs-data.js index.html pipeline/history.json pipeline/excluded.json pipeline/last_run.md pipeline/salary_scales.json pipeline/status.json
           # <<< AGY
           if git diff --cached --quiet; then echo "Keine Änderungen."; exit 0; fi
           # Teilläufe anders benennen: „Tageslauf <heute>“ lässt die geplanten Starte des Tages aus (siehe erster Schritt).
@@ -114,14 +114,14 @@ jobs:
           git commit -q -m "$art $(TZ=Europe/Vienna date +'%F %H:%M')"
           git push
 
-      # Ausfall einer Quelle: Warnung am Lauf; Nachricht im Issue erst beim zweiten Mal in Folge (Regeln: pipeline/melden.py).
+      # Ausfall einer Quelle: Warnung am Lauf; Nachricht im Issue erst bei 2 Ausfällen in den letzten 5 Läufen (Regeln: pipeline/melden.py).
       - name: Ausfälle melden (Issue)
         if: steps.zeit.outputs.los == 'ja' && (steps.lauf.outputs.code == '0' || steps.lauf.outputs.code == '2') && inputs.probelauf != true
         env:
           GH_TOKEN: ${{ github.token }}
           QUELLEN: ${{ inputs.quellen }}
           LAUF_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python pipeline/melden.py "$RUNNER_TEMP/last_run_alt.md" pipeline/last_run.md ${QUELLEN:+--teillauf}
+        run: python pipeline/melden.py ${QUELLEN:+--teillauf}
 
       # Rot (und damit eine E-Mail von GitHub) nur, wenn nichts gespeichert wurde. Exit-Code 2 = Quelle(n) übersprungen, Rest gespeichert.
       - name: Lauf als fehlgeschlagen markieren

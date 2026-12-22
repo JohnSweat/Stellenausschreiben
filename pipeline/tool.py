@@ -576,7 +576,7 @@ def main(a):
         print(json.dumps(new)); print(f"# {src}: aktuell {len(have)}, bekannt {len(known)}, ausgeschlossen {len(have & ignored)}, neu {len(new)}, weggefallen {len(gone)}", file=sys.stderr)
         # <<< AGY
     elif cmd == "prune":
-        src = a[1]; keys, _, total = read_list(a[2]); have = set(keys); d = load(); today = rundate()
+        src = a[1]; keys, extra, total = read_list(a[2]); have = set(keys); d = load(); today = rundate()
         if "--total" in a: total = int(a[a.index("--total") + 1])
         known = {key(src, j) for j in d if of(src, j)}
         force = "--force" in a
@@ -608,11 +608,14 @@ def main(a):
             if k in held_by_key:
                 keep.append(held_by_key[k])
                 continue
+            if extra.get(k) == ["#geschützt"]:  # Abruf der Firma scheiterte: Stand (auch ls) unverändert lassen
+                keep.append(j)
+                continue
             live_j = clear_miss_flag(j)
             live_j["ls"] = today
             keep.append(live_j)
         hist = load_hist(); hist.extend(to_hist(j, key(src, j), today) for j in gone); save_hist(hist, today)
-        print(f"{src}: {len(gone)} entfernt (→ history.json){note}, ls={today} für {sum(1 for j in keep if of(src, j) and not j.get('_miss'))}"); save(keep)
+        print(f"{src}: {len(gone)} entfernt (→ history.json){note}, ls={today} für {sum(1 for j in keep if of(src, j) and not j.get('_miss') and extra.get(key(src, j)) != ['#geschützt'])}"); save(keep)
         # <<< AGY
     elif cmd == "update":
         # bestehende Datensätze: Frist (und optional Titel/Ort) aus der aktuellen Liste übernehmen
