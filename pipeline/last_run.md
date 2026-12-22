@@ -1,42 +1,19 @@
 # Tageslauf 2026-12-22
 
-- Quellen: 43, davon übersprungen: 1
+- Quellen: 43, davon übersprungen: 0
 - finalize: ok
-- Dauer der Abrufe: 467 s
-
-## Übersprungene Quellen (Daten unverändert)
-
-### eu-extra
-```
-Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert):
-ENISA: ENISA: Seite 2 der Ausschreibungstabelle zeigt dieselben Zeilen wie Seite 1
----
-ESMA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-Europol: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-ESM: 4 Stellen live, bisher 3; neu 1, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-EPPO: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-FRA: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-AMLA: 2 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 1; Gesamtzahl geprüft
-EBA: 2 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 1; Quelle nennt keine Gesamtzahl
-EIOPA: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-SRB: 1 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 1; Quelle nennt keine Gesamtzahl
-ACER: 6 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 3; Gesamtzahl geprüft
-eu-LISA: 5 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 2; Quelle nennt keine Gesamtzahl
-eu-extra: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-eu-extra: 8 schon im EU-Portal, weggelassen: amla-915 = eu-aml-expert_en, eba-29 = eu-senior-policy-expert_en, srb-administrative-specialist = eu-administrative-specialist_en, acer-2026-13 = eu-human-resources-officer_en, acer-2026-11 = eu-team-leader-3_en, acer-2026-12 = eu-policy-officer-23_en, eulisa-240 = eu-security-officer-1_en, eulisa-238 = eu-security-officer_en
-eu-extra: 18 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 2
-```
+- Dauer der Abrufe: 470 s
 
 ## Quellen
 
 | Quelle | Status | Sekunden | Ergebnis |
 |---|---|---:|---|
-| bund | ok | 13 | Liste: 264 Stellen, #total	264 |
-| wien | ok | 110 | Liste: 198 von 198 Stellen |
-| eu | ok | 10 | Liste: 138 Stellen; #total	139 / #excluded	1 / # gemeldet 142, davon abgelaufen/unsichtbar 3, je Seite 17/20/20/20/20/20/20/2 |
-| ezb | ok | 12 | ecb: 14 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0 |
+| bund | ok | 14 | Liste: 264 Stellen, #total	264 |
+| wien | ok | 101 | Liste: 198 von 198 Stellen |
+| eu | ok | 12 | Liste: 139 Stellen; #total	140 / #excluded	1 / # gemeldet 143, davon abgelaufen/unsichtbar 3, je Seite 17/20/20/20/20/20/20/3 |
+| ezb | ok | 13 | ecb: 14 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0 |
 | eib | ok | 16 | eib: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json) |
-| eu-extra | übersprungen | 60 | Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert): |
+| eu-extra | ok | 43 | ESMA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
 | fma | ok | 2 | FMA: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
 | oenb | ok | 1 | OeNB: 7 Stellen live, bisher 7; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
 | e-control | ok | 1 | E-Control: 3 Stellen live, bisher 2; neu 1, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
@@ -44,36 +21,36 @@ eu-extra: 18 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0,
 | statistik | ok | 1 | Statistik Austria: 4 Stellen live, bisher 4; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
 | oebfa | ok | 1 | OeBFA: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
 | schienen-control | ok | 1 | Schienen-Control: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| int-org | ok | 18 | UN Wien: 17 Stellen live, bisher 16; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| wohnen | ok | 62 | GESIBA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| wiener-stadtwerke | ok | 2 | Wiener Stadtwerke: 62 Stellen live, bisher 61; neu 1, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
+| int-org | ok | 20 | UN Wien: 18 Stellen live, bisher 16; neu 2, weggefallen 0, geändert 0; Gesamtzahl geprüft |
+| wohnen | ok | 69 | GESIBA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
+| wiener-stadtwerke | ok | 3 | Wiener Stadtwerke: 62 Stellen live, bisher 61; neu 1, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
 | wien-holding | ok | 1 | Wien Holding: 14 Stellen live, bisher 14; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| brz | ok | 2 | BRZ: 42 Stellen live, bisher 42; neu 1, weggefallen 1, geändert 0; Gesamtzahl geprüft |
-| oebb | ok | 17 | ÖBB: 345 Stellen live, bisher 338; neu 7, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| asfinag | ok | 8 | ASFINAG: 25 Stellen live, bisher 24; neu 1, weggefallen 0, geändert 12; Gesamtzahl geprüft |
-| post | ok | 6 | Post & bank99: 439 Stellen live, bisher 80; neu 4, weggefallen 0, geändert 0, nicht im Filter 355; Gesamtzahl geprüft |
-| verbund | ok | 1 | VERBUND: 40 Stellen live, bisher 40; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| orf | ok | 8 | ORF: 10 Stellen live, bisher 9; neu 0, weggefallen 0, geändert 3, nicht im Filter 1; Gesamtzahl geprüft |
-| flughafen-wien | ok | 5 | Flughafen Wien (VIE): 25 Stellen live, bisher 25; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| omv | ok | 5 | OMV: 14 Stellen live, bisher 14; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| a1 | ok | 1 | A1 Telekom Austria: 49 Stellen live, bisher 48; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| lotterien | ok | 1 | Österr. Lotterien / Casinos Austria: 73 Stellen live, bisher 73; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
+| brz | ok | 2 | BRZ: 42 Stellen live, bisher 41; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft |
+| oebb | ok | 19 | ÖBB: 346 Stellen live, bisher 339; neu 7, weggefallen 0, geändert 0; Gesamtzahl geprüft |
+| asfinag | ok | 9 | ASFINAG: 25 Stellen live, bisher 24; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft |
+| post | ok | 7 | Post & bank99: 439 Stellen live, bisher 82; neu 2, weggefallen 0, geändert 0, nicht im Filter 355; Gesamtzahl geprüft |
+| verbund | ok | 2 | VERBUND: 40 Stellen live, bisher 40; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
+| orf | ok | 9 | ORF: 10 Stellen live, bisher 9; neu 0, weggefallen 0, geändert 0, nicht im Filter 1; Gesamtzahl geprüft |
+| flughafen-wien | ok | 6 | Flughafen Wien (VIE): 25 Stellen live, bisher 25; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
+| omv | ok | 6 | OMV: 14 Stellen live, bisher 14; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
+| a1 | ok | 2 | A1 Telekom Austria: 49 Stellen live, bisher 48; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft |
+| lotterien | ok | 2 | Österr. Lotterien / Casinos Austria: 73 Stellen live, bisher 73; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
 | evn | ok | 2 | EVN: 30 Stellen live, bisher 30; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
 | oesd | ok | 1 | Österr. Staatsdruckerei (OeSD): 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
 | muenze | ok | 1 | Münze Österreich: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| sozialversicherung | ok | 4 | ÖGK: nicht abgerufen (Portal sperrt Abrufe aus GitHub Actions (HTTP 403 seit 17.12.2026)); 0 Einträge entfernt |
-| ak-wien | ok | 2 | AK Wien: 7 Stellen live, bisher 6; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| at-banken | ok | 3 | Erste Group: 25 Stellen live, bisher 21; neu 0, weggefallen 0, geändert 0, nicht im Filter 4; Gesamtzahl geprüft |
+| sozialversicherung | ok | 6 | ÖGK: nicht abgerufen (Portal sperrt Abrufe aus GitHub Actions (HTTP 403 seit 17.12.2026)); 0 Einträge entfernt |
+| ak-wien | ok | 4 | AK Wien: 7 Stellen live, bisher 6; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft |
+| at-banken | ok | 5 | Erste Group: 25 Stellen live, bisher 21; neu 0, weggefallen 0, geändert 0, nicht im Filter 4; Gesamtzahl geprüft |
 | waff | ok | 2 | waff: 13 Stellen live, bisher 4; neu 0, weggefallen 0, geändert 0, nicht im Filter 9; Gesamtzahl geprüft |
-| ams | ok | 23 | AMS: 23 Stellen live, bisher 16; neu 3, weggefallen 0, geändert 0, nicht im Filter 4; Gesamtzahl geprüft |
-| lidl | ok | 4 | Lidl Wien: 411 Stellen live, bisher 43; neu 0, weggefallen 0, geändert 0, nicht im Filter 368; Gesamtzahl geprüft |
+| ams | ok | 28 | AMS: 23 Stellen live, bisher 17; neu 2, weggefallen 0, geändert 0, nicht im Filter 4; Gesamtzahl geprüft |
+| lidl | ok | 5 | Lidl Wien: 410 Stellen live, bisher 43; neu 0, weggefallen 0, geändert 0, nicht im Filter 367; Gesamtzahl geprüft |
 | wiener-staedtische | ok | 1 | Wiener Städtische: 22 Stellen live, bisher 22; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| big4 | ok | 18 | Deloitte: 109 Stellen live, bisher 105; neu 4, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| ai | ok | 1 | 30 passende Stellen |
-| krypto | ok | 14 | 102 passende Stellen |
+| big4 | ok | 22 | Deloitte: 109 Stellen live, bisher 105; neu 4, weggefallen 0, geändert 0; Gesamtzahl geprüft |
+| ai | ok | 2 | 30 passende Stellen |
+| krypto | ok | 3 | 102 passende Stellen |
 | fintech | ok | 2 | 130 passende Stellen |
 | coinfinity | ok | 0 | Coinfinity: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| gehaelter | ok | 24 | Skalen: fx: ok, un_pd: ok, un_pa: ok, un_gs_vienna: ok, eu: ok, ecb: ok / Skalen-Gehälter: UN=27, UNIDO=10, EU=131, EZB=14, OSZE=29 / Details: 43 geprüft (Intl +41, AT +2) / Gesamt mit Gehalt: 1199/20 |
+| gehaelter | ok | 22 | Skalen: fx: ok, un_pd: ok, un_pa: ok, un_gs_vienna: ok, eu: ok, ecb: ok / Skalen-Gehälter: UN=28, UNIDO=10, EU=132, EZB=14, OSZE=29 / Details: 0 geprüft (Intl +0, AT +0) / Gesamt mit Gehalt: 1201/2030 |
 
 ## Details
 
@@ -93,9 +70,11 @@ wien: 0 aktualisiert
 ```
 ### eu
 ```
-Liste: 138 Stellen; #total	139 | #excluded	1 | # gemeldet 142, davon abgelaufen/unsichtbar 3, je Seite 17/20/20/20/20/20/20/2
-# eu: aktuell 138, bekannt 130, ausgeschlossen 8, neu 0, weggefallen 0
+Liste: 139 Stellen; #total	140 | #excluded	1 | # gemeldet 143, davon abgelaufen/unsichtbar 3, je Seite 17/20/20/20/20/20/20/3
+# eu: aktuell 139, bekannt 130, ausgeschlossen 8, neu 1, weggefallen 0
 eu: 0 entfernt (→ history.json), ls=2026-12-22 für 130
+eu: 1 hinzugefügt, davon neu 1 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
+   + administrative-assistant-27_en | Administrative Assistant | f 25.01.2027 | pd 2026-12-22 | p 0
 eu: 0 aktualisiert
 ```
 ### ezb
@@ -106,6 +85,24 @@ ecb: 14 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daue
 ```
 eib: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
 eib: 23 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
+```
+### eu-extra
+```
+ESMA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
+Europol: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
+ESM: 4 Stellen live, bisher 3; neu 1, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
+EPPO: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
+FRA: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
+AMLA: 2 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 1; Gesamtzahl geprüft
+EBA: 2 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 1; Quelle nennt keine Gesamtzahl
+EIOPA: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
+SRB: 1 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 1; Quelle nennt keine Gesamtzahl
+ACER: 6 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 3; Gesamtzahl geprüft
+ENISA: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
+eu-LISA: 5 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 2; Quelle nennt keine Gesamtzahl
+eu-extra: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
+eu-extra: 8 schon im EU-Portal, weggelassen: amla-915 = eu-aml-expert_en, eba-29 = eu-senior-policy-expert_en, srb-administrative-specialist = eu-administrative-specialist_en, acer-2026-13 = eu-human-resources-officer_en, acer-2026-11 = eu-team-leader-3_en, acer-2026-12 = eu-policy-officer-23_en, eulisa-240 = eu-security-officer-1_en, eulisa-238 = eu-security-officer_en
+eu-extra: 18 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 2
 ```
 ### fma
 ```
@@ -145,10 +142,10 @@ manual:Schienen-Control: 1 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Auss
 ```
 ### int-org
 ```
-UN Wien: 17 Stellen live, bisher 16; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft
+UN Wien: 18 Stellen live, bisher 16; neu 2, weggefallen 0, geändert 0; Gesamtzahl geprüft
 UNIDO: 11 Stellen live, bisher 10; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft
 OPEC Fund: 4 Stellen live, bisher 3; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft
-OSZE: 52 Stellen live, bisher 8; neu 44, weggefallen 0, geändert 7; Gesamtzahl geprüft
+OSZE: 52 Stellen live, bisher 49; neu 3, weggefallen 0, geändert 0; Gesamtzahl geprüft
 IAEA: 17 Stellen live, bisher 11; neu 6, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
 CTBTO: nicht abgerufen (robots.txt sperrt den Abruf, Quelle am 22.12.2026 entfernt); 0 Einträge entfernt
 ICMPD: 5 Stellen live, bisher 5; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
@@ -156,46 +153,8 @@ OPEC Sekretariat: nicht abgerufen (Cloudflare-WAF (HTTP 403 auf Cloud-IPs)); 0 E
 EPO: nicht abgerufen (robots.txt sperrt den Abruf, Quelle am 22.12.2026 entfernt); 0 Einträge entfernt
 IIASA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
 manual:Internationale Org.: 12 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:Internationale Org.: 96 ersetzt, davon neu 41 (wieder aufgetaucht 8), Neu-Ausschreibungen 2, Daueraufrufe 0
-   + osce-internship-–-department-of-human-resources-talent-acquisition-staff-health-and-medical-ser | Internship – Department of Human Resources: Talent Acquisition, Staff  | f – | pd – | p 0  
-   + osce-junior-professional-officer-programme-2027–2029-s-5202 | Junior Professional Officer Programme 2027–2029 (S) | f – | pd – | p 0 | rp 2026-12-14 
-   + osce-national-human-resources-officer-np2-5208 | National Human Resources Officer (NP2) | f – | pd – | p 0  | wieder aufgetaucht (fs 2026-12-15)
-   + osce-human-resources-associate-g6-5207 | Human Resources Associate (G6) | f – | pd – | p 0  | wieder aufgetaucht (fs 2026-12-15)
-   + osce-national-planning-and-coordination-officer-np2-5205 | National Planning and Coordination Officer (NP2) | f – | pd – | p 0  | wieder aufgetaucht (fs 2026-12-15)
-   + osce-national-civil-society-and-gender-officer-np1-5204 | National Civil Society and Gender Officer, NP1 | f – | pd – | p 0  | wieder aufgetaucht (fs 2026-12-14)
-   + osce-programme-co-ordinator-s3-5203 | Programme Co-ordinator (S3) | f – | pd – | p 0  | wieder aufgetaucht (fs 2026-12-14)
-   + osce-records-management-assistant-g4-5201 | Records Management Assistant (G4) | f – | pd – | p 0  | wieder aufgetaucht (fs 2026-12-14)
-   + osce-national-consultants-on-youth-leadership-and-assessment-of-implementation-of-the-national- | National consultants on youth leadership and assessment of implementat | f – | pd – | p 0 | rp 2026-12-14 
-   + osce-deputy-director-democratization-s4-5199 | Deputy Director, Democratization (S4) | f – | pd – | p 0  | wieder aufgetaucht (fs 2026-12-14)
-   + osce-chief-of-public-participation-section-s3-5198 | Chief of Public Participation Section (S3) | f – | pd – | p 0  | wieder aufgetaucht (fs 2026-12-14)
-   + osce-international-consultant-actuary-expert-ssa-5197 | International Consultant - Actuary Expert (SSA) | f – | pd – | p 0  
-   + osce-storekeeper-g4-5196 | Storekeeper (G4) | f – | pd – | p 0  
-   + osce-project-assistant-g5-5195 | Project Assistant (G5) | f – | pd – | p 0  
-   + osce-national-human-resources-officer-np1-5194 | National Human Resources Officer (NP1) | f – | pd – | p 0  
-   + osce-adviser-on-roma-and-sinti-issues-s-5193 | Adviser on Roma and Sinti Issues (S) | f – | pd – | p 0  
-   + osce-national-consultant-for-strengthening-institutional-and-human-capacity-of-the-parliament-s | National consultant for strengthening institutional and human capacity | f – | pd – | p 0  
-   + osce-national-human-resources-officer-5189 | National Human Resources Officer | f – | pd – | p 0  
-   + osce-senior-community-policing-officer-security-s2-5190 | Senior Community Policing Officer, Security (S2) | f – | pd – | p 0  
-   + osce-project-manager-s2-5188 | Project Manager (S2) | f – | pd – | p 0  
-   + osce-finance-officer-p3-5186 | Finance Officer (P3) | f – | pd – | p 0  
-   + osce-auditor-it-and-data-analytics-p3-5184 | Auditor, IT and Data Analytics (P3) | f – | pd – | p 1  
-   + osce-communities-policy-officer-s1-5183 | Communities Policy Officer (S1) | f – | pd – | p 0  
-   + osce-head-of-human-dimension-department-s3-5182 | Head of Human Dimension Department (S3) | f – | pd – | p 0  
-   + osce-countering-security-threats-officer-s2-5180 | Countering Security Threats Officer (S2) | f – | pd – | p 0  
-   + osce-international-agricultural-expert-ssa-5179 | International Agricultural expert (SSA) | f – | pd – | p 0  
-   + osce-associate-communication-officer-s-5178 | Associate Communication Officer (S) | f – | pd – | p 0  
-   + osce-extra-budgetary-contributions-officer-p3-5177 | Extra-budgetary Contributions Officer (P3) | f – | pd – | p 0  
-   + osce-senior-strategic-adviser-s-5176 | Senior Strategic Adviser (S) | f – | pd – | p 0  
-   + osce-senior-community-outreach-officer-s2-5168 | Senior Community Outreach Officer (S2) | f – | pd – | p 0  
-   + osce-environmental-governance-adviser-s-5166 | Environmental Governance Adviser (S) | f – | pd – | p 0  
-   + osce-gender-adviser-for-tolerance-and-non-discrimination-s-5161 | Gender Adviser for Tolerance and Non-Discrimination (S) | f – | pd – | p 0  
-   + osce-adviser-on-combating-anti-semitism-p3-5160 | Adviser on Combating Anti-Semitism (P3) | f – | pd – | p 0  
-   + osce-intern-in-politico-military-department-5154 | Intern in Politico-Military Department | f – | pd – | p 0  
-   + osce-senior-governance-adviser-s2-5148 | Senior Governance Adviser (S2) | f – | pd – | p 0  
-   + osce-law-enforcement-development-officer-s2-5145 | Law Enforcement Development Officer (S2) | f – | pd – | p 0  
-   + osce-internship-–-core-operational-functions-4822 | Internship – Core Operational Functions | f – | pd – | p 0  
-   + osce-internship-–-cross-dimensional-work-areas-4823 | Internship – Cross-Dimensional Work Areas | f – | pd – | p 0  
-  
+manual:Internationale Org.: 97 ersetzt, davon neu 1 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
+   + un-290564 | Director, Division for Management - temporary, D2 | f 04.01.2027 | pd 2026-12-22 | p 0
 ```
 ### wohnen
 ```
@@ -226,30 +185,28 @@ manual:Wien Holding: 14 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschr
 ```
 ### brz
 ```
-BRZ: 42 Stellen live, bisher 42; neu 1, weggefallen 1, geändert 0; Gesamtzahl geprüft
+BRZ: 42 Stellen live, bisher 41; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft
 manual:BRZ: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
 manual:BRZ: 41 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
 ### oebb
 ```
-ÖBB: 345 Stellen live, bisher 338; neu 7, weggefallen 0, geändert 0; Gesamtzahl geprüft
+ÖBB: 346 Stellen live, bisher 339; neu 7, weggefallen 0, geändert 0; Gesamtzahl geprüft
 manual:ÖBB: 6 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:ÖBB: 339 ersetzt, davon neu 1 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-   + oebb-9a3a3c0b-d117-4a59-a508-bb8ad0fe4d66 | Innovationsentwickler:in (Senior Business Analyst:in) | f – | pd – | p 0
+manual:ÖBB: 340 ersetzt, davon neu 1 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
+   + oebb-48a23a11-a016-4cf4-ba49-6a7aadefad64 | Buslenker:in (Einstieg mit C-Schein möglich), Bad Hofgastein (Voll-und | f – | pd – | p 0
 ```
 ### asfinag
 ```
-ASFINAG: 25 Stellen live, bisher 24; neu 1, weggefallen 0, geändert 12; Gesamtzahl geprüft
+ASFINAG: 25 Stellen live, bisher 24; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft
 manual:ASFINAG: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
 manual:ASFINAG: 24 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
 ### post
 ```
-Post & bank99: 439 Stellen live, bisher 80; neu 4, weggefallen 0, geändert 0, nicht im Filter 355; Gesamtzahl geprüft
+Post & bank99: 439 Stellen live, bisher 82; neu 2, weggefallen 0, geändert 0, nicht im Filter 355; Gesamtzahl geprüft
 manual:Österreichische Post: 2 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:Österreichische Post: 82 ersetzt, davon neu 2 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-   + post-1468740733 | Projektmanager*in/ Product Owner mit Schwerpunkt Lieferantenmanagement | f – | pd – | p 0  
-   + post-1468760133 | Senior IT Transformation Manager*in / IT Inhouse Consultant​ (w/m/d) | f – | pd – | p 0
+manual:Österreichische Post: 82 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
 ### verbund
 ```
@@ -258,7 +215,7 @@ manual:VERBUND: 40 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibun
 ```
 ### orf
 ```
-ORF: 10 Stellen live, bisher 9; neu 0, weggefallen 0, geändert 3, nicht im Filter 1; Gesamtzahl geprüft
+ORF: 10 Stellen live, bisher 9; neu 0, weggefallen 0, geändert 0, nicht im Filter 1; Gesamtzahl geprüft
 manual:ORF: 9 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
 ### flughafen-wien
@@ -329,14 +286,13 @@ manual:waff: 4 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 
 ```
 ### ams
 ```
-AMS: 23 Stellen live, bisher 16; neu 3, weggefallen 0, geändert 0, nicht im Filter 4; Gesamtzahl geprüft
+AMS: 23 Stellen live, bisher 17; neu 2, weggefallen 0, geändert 0, nicht im Filter 4; Gesamtzahl geprüft
 manual:AMS: 2 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:AMS: 17 ersetzt, davon neu 1 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-   + ams-p4ixrkxr | Mitarbeiter:in in der Personaladministration | f – | pd 2026-12-22 | p 0
+manual:AMS: 17 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
 ### lidl
 ```
-Lidl Wien: 411 Stellen live, bisher 43; neu 0, weggefallen 0, geändert 0, nicht im Filter 368; Gesamtzahl geprüft
+Lidl Wien: 410 Stellen live, bisher 43; neu 0, weggefallen 0, geändert 0, nicht im Filter 367; Gesamtzahl geprüft
 manual:Lidl: 43 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
 ### wiener-staedtische
@@ -349,10 +305,9 @@ manual:Wiener Städtische: 22 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-A
 Deloitte: 109 Stellen live, bisher 105; neu 4, weggefallen 0, geändert 0; Gesamtzahl geprüft
 EY: 38 Stellen live, bisher 34; neu 1, weggefallen 0, geändert 0, nicht im Filter 3; Gesamtzahl geprüft
 KPMG: 69 Stellen live, bisher 63; neu 2, weggefallen 0, geändert 0, nicht im Filter 4; Gesamtzahl geprüft
-PwC: 52 Stellen live, bisher 49; neu 3, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
+PwC: 52 Stellen live, bisher 50; neu 2, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
 manual:Big 4: 9 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:Big 4: 252 ersetzt, davon neu 1 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-   + pwc-782015WD | HR Business Partner Support (w/m/d) | f – | pd 2026-12-22 | p 0
+manual:Big 4: 252 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
 ### ai
 ```
@@ -379,19 +334,19 @@ krypto-manual: 3 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibunge
 ```
 ### gehaelter
 ```
-Skalen: fx: ok, un_pd: ok, un_pa: ok, un_gs_vienna: ok, eu: ok, ecb: ok | Skalen-Gehälter: UN=27, UNIDO=10, EU=131, EZB=14, OSZE=29 | Details: 43 geprüft (Intl +41, AT +2) | Gesamt mit Gehalt: 1199/2027
+Skalen: fx: ok, un_pd: ok, un_pa: ok, un_gs_vienna: ok, eu: ok, ecb: ok | Skalen-Gehälter: UN=28, UNIDO=10, EU=132, EZB=14, OSZE=29 | Details: 0 geprüft (Intl +0, AT +0) | Gesamt mit Gehalt: 1201/2030
 ```
 
 ## finalize
 ```
-White-/Blue-Collar: White=1656 | Gemischt=70 | Blue=301
-Ortsregel: gezeigt 961 von 2027 (Wien 904, Remote 8, Ort unklar 49), ausgeblendet 1066
-  ÖBB: 215 ausgeblendet, 9 unklar, 124 gezeigt von 339
+White-/Blue-Collar: White=1658 | Gemischt=70 | Blue=302
+Ortsregel: gezeigt 962 von 2030 (Wien 905, Remote 8, Ort unklar 49), ausgeblendet 1068
+  ÖBB: 216 ausgeblendet, 9 unklar, 124 gezeigt von 340
   Big 4: 54 ausgeblendet, 14 unklar, 198 gezeigt von 252
-  EU: 185 ausgeblendet, 0 unklar, 0 gezeigt von 185
+  EU: 186 ausgeblendet, 0 unklar, 0 gezeigt von 186
   Bund: 67 ausgeblendet, 2 unklar, 74 gezeigt von 141
   FinTech & RegTech: 116 ausgeblendet, 0 unklar, 3 gezeigt von 119
-  Internationale Org.: 34 ausgeblendet, 1 unklar, 62 gezeigt von 96
+  Internationale Org.: 34 ausgeblendet, 1 unklar, 63 gezeigt von 97
   Krypto-Firmen: 41 ausgeblendet, 7 unklar, 52 gezeigt von 93
   Österreichische Post: 45 ausgeblendet, 0 unklar, 37 gezeigt von 82
   AT-Banken: 40 ausgeblendet, 0 unklar, 37 gezeigt von 77
