@@ -218,7 +218,7 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 ## 12 Automatischer Tageslauf (GitHub Actions, ohne KI)
 
 ### Ablauf
-- Workflow `.github/workflows/tageslauf.yml`: täglich (Mo–So) am Vormittag (Wunsch des Nutzers 15.12.2026: 8:00 Wiener Zeit). Vier Cron-Zeilen ab 06:17 UTC (Wien: 07:17 Winter / 08:17 Sommer), weil GitHub geplante Starte oft um Stunden verspätet oder auslässt; nur auf dem Standard-Branch `main`.
+- Workflow `.github/workflows/tageslauf.yml`: täglich (Mo–So), Ergebnis soll am Vormittag da sein (Wunsch des Nutzers 15.12.2026: 8:00 Wiener Zeit). Vier Cron-Zeilen ab 00:17 UTC (Wien: 01:17 Winter / 02:17 Sommer), weil GitHub geplante Starte verspätet (18.–21.12.2026: 5:39 bis 9:49 Stunden) oder auslässt; nur auf dem Standard-Branch `main`.
   Der erste Start des Tages macht den Lauf, spätere enden sofort, sobald der Commit „Tageslauf <heute>“ da ist. Läufe mit Exit-Code 1 speichern nichts, der nächste Start versucht es also erneut.
   Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf). Läufe mit ausgewählten Quellen heißen im Commit „Teillauf …“ und ersetzen den Tageslauf nicht.
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
@@ -232,8 +232,8 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 - Quellen mit fertigen Datensätzen (`RecordGroup` in `pipeline/fetch/base.py`): weniger als 85 % der bekannten Stellen → Teil-Quelle wird übersprungen.
   Eine leere Liste gilt nur, wenn die Seite selbst „keine Stellen“ belegt. Portale mit Gesamtzahl (SuccessFactors, eRecruiter, VERBUND, UN, Wien) werden gegen diese Zahl geprüft.
 - Scheitert eine Quelle oder Teil-Quelle, bleiben ihre Datensätze **unverändert** (auch `ls`), die anderen Quellen laufen weiter.
-  Der Lauf speichert den Rest, endet aber mit Fehler (Exit-Code 2) und schreibt in das Issue „Tageslauf: Quellen übersprungen oder Fehler“.
-  GitHub schickt dazu eine E-Mail.
+  Der Lauf speichert den Rest (Exit-Code 2) und bleibt grün, mit einer Warnung. Fällt dieselbe Quelle zweimal nacheinander aus,
+  meldet `pipeline/melden.py` das einmal im Issue „Tageslauf: Quellen übersprungen oder Fehler“. Ein voller Lauf ohne Ausfall schließt das Issue.
 - Schlägt `finalize` fehl (Exit-Code 1), wird **nichts** gespeichert.
 
 ### Abgleich bei Quellen mit fertigen Datensätzen

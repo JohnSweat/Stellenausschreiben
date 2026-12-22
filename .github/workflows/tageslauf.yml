@@ -1,5 +1,5 @@
 # Tageslauf ohne KI: ruft alle Quellen ab, gleicht mit tool.py ab, schreibt jobs.json + jobs-data.js zurück ins Repository.
-# Zeitplan: täglich (Mo–So) am Vormittag, Wiener Zeit. Der erste Start, der an einem Tag ankommt, macht den Lauf;
+# Zeitplan: täglich (Mo–So), Cron-Zeilen ab nachts: Vom 18. bis 21.12.2026 kamen die Starte 5:39 bis 9:49 Stunden zu spät an. Der erste Start, der an einem Tag ankommt, macht den Lauf;
 # spätere Starte enden im ersten Schritt, sobald der Commit „Tageslauf <heute>“ da ist.
 # Geplante Läufe startet GitHub nur auf dem Standard-Branch (main).
 name: Tageslauf
@@ -8,10 +8,10 @@ on:
   # Mehrere Slots, weil GitHub geplante Starte oft um Stunden verspätet oder ganz auslässt. Cron rechnet in UTC, die
   # Wiener Uhrzeit verschiebt sich also mit der Sommerzeit um eine Stunde. Minute 0 meiden (dort ist GitHub überlastet).
   schedule:
+    - cron: "17 0 * * *"   # Wien: 01:17 Winter / 02:17 Sommer
+    - cron: "17 2 * * *"   # Wien: 03:17 Winter / 04:17 Sommer
+    - cron: "17 4 * * *"   # Wien: 05:17 Winter / 06:17 Sommer
     - cron: "17 6 * * *"   # Wien: 07:17 Winter / 08:17 Sommer
-    - cron: "47 6 * * *"   # Wien: 07:47 Winter / 08:47 Sommer
-    - cron: "47 7 * * *"   # Wien: 08:47 Winter / 09:47 Sommer
-    - cron: "23 9 * * *"   # Wien: 10:23 Winter / 11:23 Sommer
   workflow_dispatch:
     inputs:
       quellen:
@@ -88,6 +88,7 @@ jobs:
           PROBE: ${{ inputs.probelauf }}
         run: |
           set +e
+          cp pipeline/last_run.md "$RUNNER_TEMP/last_run_alt.md"   # Bericht des vorigen Laufs, für melden.py
           args="$QUELLEN"
           [ "$PROBE" = "true" ] && args="--dry-run $args"
           python pipeline/run.py $args
@@ -97,7 +98,7 @@ jobs:
           exit 0
 
       - name: Ergebnis speichern
-        if: steps.zeit.outputs.los == 'ja' && steps.lauf.outputs.code != '1' && inputs.probelauf != true
+        if: steps.zeit.outputs.los == 'ja' && (steps.lauf.outputs.code == '0' || steps.lauf.outputs.code == '2') && inputs.probelauf != true
         env:
           QUELLEN: ${{ inputs.quellen }}
         run: |
@@ -113,18 +114,18 @@ jobs:
           git commit -q -m "$art $(TZ=Europe/Vienna date +'%F %H:%M')"
           git push
 
-      - name: Fehler melden (Issue)
-        if: steps.zeit.outputs.los == 'ja' && steps.lauf.outputs.code != '0' && inputs.probelauf != true
+      # Ausfall einer Quelle: Warnung am Lauf; Nachricht im Issue erst beim zweiten Mal in Folge (Regeln: pipeline/melden.py).
+      - name: Ausfälle melden (Issue)
+        if: steps.zeit.outputs.los == 'ja' && (steps.lauf.outputs.code == '0' || steps.lauf.outputs.code == '2') && inputs.probelauf != true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          titel="Tageslauf: Quellen übersprungen oder Fehler"
-          nr=$(gh issue list --state open --search "\"$titel\" in:title" --json number --jq '.[0].number')
-          { echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; echo; head -c 60000 pipeline/last_run.md; } > body.md
-          if [ -n "$nr" ]; then gh issue comment "$nr" --body-file body.md; else gh issue create --title "$titel" --body-file body.md; fi
+          QUELLEN: ${{ inputs.quellen }}
+          LAUF_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python pipeline/melden.py "$RUNNER_TEMP/last_run_alt.md" pipeline/last_run.md ${QUELLEN:+--teillauf}
 
+      # Rot (und damit eine E-Mail von GitHub) nur, wenn nichts gespeichert wurde. Exit-Code 2 = Quelle(n) übersprungen, Rest gespeichert.
       - name: Lauf als fehlgeschlagen markieren
-        if: steps.zeit.outputs.los == 'ja' && steps.lauf.outputs.code != '0'
+        if: steps.zeit.outputs.los == 'ja' && steps.lauf.outputs.code != '0' && steps.lauf.outputs.code != '2'
         run: |
-          echo "Exit-Code ${{ steps.lauf.outputs.code }}: 1 = finalize fehlgeschlagen (nichts gespeichert), 2 = Quelle(n) übersprungen (Rest gespeichert)."
+          echo "Exit-Code ${{ steps.lauf.outputs.code }}: Lauf gescheitert, Ergebnis nicht verlässlich."
           exit 1
