@@ -228,6 +228,8 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 
 ### Ablauf
 - Workflow `.github/workflows/tageslauf.yml`: täglich (Mo–So), Ergebnis soll am Vormittag da sein (Wunsch des Nutzers 15.12.2026: 8:00 Wiener Zeit). Vier Cron-Zeilen ab 00:17 UTC (Wien: 01:17 Winter / 02:17 Sommer), weil GitHub geplante Starte verspätet (18.–21.12.2026: 5:39 bis 9:49 Stunden) oder auslässt; nur auf dem Standard-Branch `main`.
+  Der erste Start des Tages holt alle Quellen. Spätere Starte holen nur Quellen nach, die dabei ausfielen (`melden.py --offen`, Commit „Teillauf …“), sonst enden sie sofort.
+  Lehnt eine Quelle den Abruf ab (HTTP 4xx, robots.txt), holen sie sie nicht nach. In `status.json` ersetzt das Nachholen das Ergebnis des Tages.
   Der erste Start des Tages macht den Lauf, spätere enden sofort, sobald der Commit „Tageslauf <heute>“ da ist. Läufe mit Exit-Code 1 speichern nichts, der nächste Start versucht es also erneut.
   Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf). Läufe mit ausgewählten Quellen heißen im Commit „Teillauf …“ und ersetzen den Tageslauf nicht.
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben

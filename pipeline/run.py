@@ -4,6 +4,7 @@
 Aufruf (im Repository-Wurzelverzeichnis):
     python pipeline/run.py                 # alle Quellen
     python pipeline/run.py bund eu         # nur diese Quellen (Namen siehe pipeline/fetch/registry.py)
+    python pipeline/run.py --nachholen eu  # Quelle am selben Tag noch einmal holen (ersetzt in status.json das Ergebnis des Tages)
     python pipeline/run.py --dry-run ...   # kompletter Lauf auf Kopien der Daten; Repository bleibt unverändert
 
 Ablauf je Quelle wie im RUNBOOK (diff -> Details nur für neue Stellen -> prune -> add -> update, bzw. replace).
@@ -135,7 +136,7 @@ def main(argv):
         if t["fehler"] or t["warnung"]:
             print(melden.warnung(name, t), flush=True)
     if fin_ok and not dry:
-        melden.fortschreiben(ROOT / melden.STATUS, teile, RUNDATE, voll=not want,
+        melden.fortschreiben(ROOT / melden.STATUS, teile, RUNDATE, voll=not want, nachholen="--nachholen" in argv,
                              zeit=datetime.datetime.now(VIE).isoformat(timespec="seconds"))
     if not fin_ok:
         return 1
