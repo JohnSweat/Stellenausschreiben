@@ -34,6 +34,8 @@ Felder zum Veröffentlichungsdatum (alle optional, abwärtskompatibel):
   rp    Neu-Ausschreibung: Datum (pd, sonst fs, sonst ls) der früheren, inzwischen weggefallenen gleichartigen Stelle aus
         history.json (Regel: find_rp) – setzt add/replace
   os    Ortsstatus wien/remote/unklar/aus (fetch/ortsregel.py) – finalize setzt es täglich; die Seite blendet „aus“ aus
+  ea    Einstiegsart Quereinstieg/Ausbildung/Lehre/Trainee/Praktikum, erw = Lehre für Erwachsene (fetch/einstieg.py) – finalize
+        setzt beide täglich aus eaq/erwq (Angabe der Quelle) oder aus dem Titel; ohne Beleg ist ea leer
   orte  Einzelorte von der Detailseite, wenn die Liste nur „N Standorte verfügbar“ nennt (ÖBB)
   p     Profilbezug 0/1/2 (Regel: calc_p) – alle Normalisierer setzen es, finalize ergänzt fehlende Werte
 Weggefallene Stellen landen in history.json (Umgebungsvariable HISTORY, Standard history.json im Arbeitsverzeichnis;
@@ -45,6 +47,7 @@ _TOOL_DIR = os.path.dirname(os.path.abspath(__file__))
 if _TOOL_DIR not in sys.path:
     sys.path.insert(0, _TOOL_DIR)
 from fetch.dubletten import finde_dubletten
+from fetch.einstieg import apply_einstieg, bericht as einstieg_bericht
 from fetch.ortsregel import apply_ort, bericht as ort_bericht
 from fetch.reconcile import UNBELEGT, clear_miss_flag, reconcile_missing
 # <<< AGY
@@ -81,6 +84,10 @@ BASE_FS_TR = {
     "EVN": "2026-12-17",
     "OeSD": "2026-12-17",
     "Münze Österreich": "2026-12-17",
+    "waff": "2026-12-22",
+    "AMS": "2026-12-22",
+    "Lidl": "2026-12-22",
+    "Wiener Städtische": "2026-12-22",
 }
 EXCL_FILE = os.environ.get("EXCLUDED", "excluded.json")
 EXCL_CATS = {"Medizin", "Pflege", "Therapie & Labor", "Bildung & Soziales"}
@@ -576,7 +583,7 @@ def main(a):
         print(json.dumps(new)); print(f"# {src}: aktuell {len(have)}, bekannt {len(known)}, ausgeschlossen {len(have & ignored)}, neu {len(new)}, weggefallen {len(gone)}", file=sys.stderr)
         # <<< AGY
     elif cmd == "prune":
-        src = a[1]; keys, _, total = read_list(a[2]); have = set(keys); d = load(); today = rundate()
+        src = a[1]; keys, extra, total = read_list(a[2]); have = set(keys); d = load(); today = rundate()
         if "--total" in a: total = int(a[a.index("--total") + 1])
         known = {key(src, j) for j in d if of(src, j)}
         force = "--force" in a
@@ -608,11 +615,14 @@ def main(a):
             if k in held_by_key:
                 keep.append(held_by_key[k])
                 continue
+            if extra.get(k) == ["#geschützt"]:  # Abruf der Firma scheiterte: Stand (auch ls) unverändert lassen
+                keep.append(j)
+                continue
             live_j = clear_miss_flag(j)
             live_j["ls"] = today
             keep.append(live_j)
         hist = load_hist(); hist.extend(to_hist(j, key(src, j), today) for j in gone); save_hist(hist, today)
-        print(f"{src}: {len(gone)} entfernt (→ history.json){note}, ls={today} für {sum(1 for j in keep if of(src, j) and not j.get('_miss'))}"); save(keep)
+        print(f"{src}: {len(gone)} entfernt (→ history.json){note}, ls={today} für {sum(1 for j in keep if of(src, j) and not j.get('_miss') and extra.get(key(src, j)) != ['#geschützt'])}"); save(keep)
         # <<< AGY
     elif cmd == "update":
         # bestehende Datensätze: Frist (und optional Titel/Ort) aus der aktuellen Liste übernehmen
@@ -823,6 +833,8 @@ def main(a):
         # <<< AGY
         apply_ort(d)  # Ortsregel (Wien oder Remote): setzt nur das Feld os, entfernt nichts
         print(ort_bericht(d))
+        apply_einstieg(d)  # Einstiegsart: Angabe der Quelle, sonst eindeutige Wörter im Titel
+        print(einstieg_bericht(d))
         hist = load_hist()  # Verlauf der Seite folgt derselben Regel; vorhandene Werte stammen von der offenen Stelle
         apply_ort([h for h in hist if not h.get("os")])
         save_hist(hist, a[1])

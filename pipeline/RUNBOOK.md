@@ -149,6 +149,7 @@ Felder in `jobs.json` (alle optional; ältere Datensätze ohne diese Felder blei
 - `ls` zuletzt gesehen: `prune` setzt es für alle noch vorhandenen Stellen der Quelle, `add`/`replace` für neue bzw. ersetzte, `seen SRC` für geprüfte, unveränderte Quellen.
 - `rp` Neu-Ausschreibung: Datum der früheren gleichartigen Stelle; `add`/`replace` setzen es für neue Stellen (Regel `find_rp`: Kandidaten **nur** aus `history.json` – also inzwischen weggefallene Stellen der letzten 180 Tage; gleichzeitig offene gleichartige Stellen sind Parallelstellen und zählen nie; gleiche Rubrik `tr`, gleiche Gruppe `g`, gleicher normalisierter Titel; bei EU zusätzlich gleiche Einheit `unit` und gleiche Vertragsart + Grad aus `d`; bei Massenausschreibungen – Muster wie DGKP, Lehrling, Maturaabschluss, Praktikum, Pädagog… oder ≥ 3 gleiche Titel in der Gruppe – zusätzlich gleicher Ort `o` und gleiche Dienststelle `d`; gleicher Schlüssel zählt nicht – taucht derselbe Schlüssel wieder auf, übernimmt `add` `fs`/`pd` aus der Historie).
 - `os` Ortsstatus der Ortsregel (`pipeline/fetch/ortsregel.py`, einzige Stelle dieser Regel; Vorgabe von Jake, 22.12.2026: nur Wien oder Remote). `finalize` setzt es täglich für alle Quellen: `wien`, `remote`, `unklar` (Seite zeigt „Ort unklar“) oder `aus` (Seite blendet die Stelle aus). Stellen mit `aus` **bleiben in jobs.json**, damit die Vollständigkeitsprüfung je Quelle alle Stellen zählt und Merkliste und Notizen erhalten bleiben. Quellen filtern deshalb nicht selbst nach Wien. „aus“ braucht einen belegten anderen Ort: Ein unbekannter Ortsname ergibt „unklar“ und steht im Laufbericht; dann den Namen in `ortsregel.py` ergänzen.
+- `ea` Einstiegsart (`Quereinstieg`, `Ausbildung`, `Lehre`, `Trainee`, `Praktikum`; leer = reguläre Stelle) und `erw: true` (Quelle nennt eine Lehre für Erwachsene oder den zweiten Bildungsweg). Einzige Stelle der Regel ist `pipeline/fetch/einstieg.py`; `finalize` setzt beide täglich neu, aus `eaq`/`erwq` (Angabe der Quelle) oder aus eindeutigen Wörtern im Titel. Ohne Beleg bleibt `ea` leer und `erw` fehlt.
 - `orte` Einzelorte von der Detailseite, wenn die ÖBB-Liste nur „N Standorte verfügbar“ nennt. Wird nur gesetzt, wenn genau N Orte gefunden wurden.
 `history.json`: Liste weggefallener Stellen `{key, tr, g, d, t, o, pd, fs, ls, gone, (unit)}`; `prune` und `replace` schreiben hinein (`gone` = RUNDATE), Einträge älter als 180 Tage fallen automatisch heraus. Datei immer mit veröffentlichen (`pipeline/history.json`).
 Fristen nachführen: `python3 tool.py update SRC liste.tsv` (Zeilen `Schlüssel<TAB>Frist[<TAB>Titel[<TAB>Ort]]`, Frist als dd.mm.yyyy, YYYY-MM-DD, /Date(ms)/ oder 9999; leere Frist ändert nur beim Bund etwas). Gibt jede Änderung aus.
@@ -210,6 +211,14 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
    - **KPMG Österreich** (`kpmg-<id>`): SAP SuccessFactors CSB `https://bewerbung.kpmg.at/go/Alle-Stellen/9402055/?pageNumber=N&sortBy=date` (Headless-Chromium, strukturierte Antwort von `/services/recruiting/v1/jobs`, Initiativbewerbungen ausgefiltert).
    - **PwC Österreich** (`pwc-<jobreqid>`): `https://www.pwc.at/de/karriere/jobsuche/suchergebnisse.html` (HTTP, eingebettetes `var jsondata = [...]`, `date` → `pd`, Link `stellenbeschreibung.html?wdjobreqid=…`).
 
+9. **Quereinstieg, Ausbildung, Lehre (Vorgabe von Jake, 22.12.2026; Erst-Erfassung 2026-12-22, Skript `fetch/einstieg_quellen.py`)**. robots.txt erlaubt alle Abrufe (geprüft 22.12.2026). Auf den genannten Seiten stand am 22.12.2026 kein Kopier- oder Datenbankverbot; das ist keine Rechtsberatung. Gespeichert werden nur Fakten und der Link:
+   - **waff** (`waff-<slug>`): `https://www.waff.at/ausbildungen/`, Prüfung gegen „N von N Kurse“, Frist und Geld von der Detailseite. Pflege, Pädagogik und abgelaufene Fristen werden nicht aufgenommen. Bedingungen: `https://www.waff.at/haftungsausschluss/`.
+   - **AMS** (`ams-<shortHandle>`): `https://www.ams.at/organisation/karriere-beim-ams/aktuelle-stellenausschreibungen` nennt die JSON-Listen (`data-ws-url`), Prüfung: alle 9 Länder und die Bundesgeschäftsstelle vorhanden, Zahl gegen `totalResults`.
+   - **Lidl** (`lidl-<postingId>`): JSON-Suche der Seite `https://karriere.lidl.at/jobsuche`. Alle Stellen werden gelesen und gegen `totalCount` geprüft. Aufgenommen werden nur Wiener PLZ und nur Lehrstellen oder Stellen, deren Text Quereinsteiger nennt. Bedingungen: `https://karriere.lidl.at/nutzungsbedingungen`.
+   - **Volksbank** (`volksbank-<Nr>`, Rubrik AT-Banken): `https://jobs.volksbankwien.at/jobs.feed.json`, Prüfung gegen `numberOfItems`. `validThrough` ist immer Veröffentlichung + 2 Jahre und deshalb keine Frist.
+   - **Wiener Städtische** (`wstaedt-<slug>`): Tabelle auf der Seite „Offene Stellen“. Die Seite nennt keine Gesamtzahl; geprüft wird, dass jeder Stellen-Link in einer vollständigen Zeile steht.
+   - **Nicht angebunden** wegen der Bedingungen: SPAR, REWE, Hofer, dm, UNIQA, UniCredit Bank Austria, BAWAG, HYPO NOE, RLB NÖ-Wien, aws, Austro Control, WK Wien, BBG, AGES, OeAD, ÖGB, BFI Wien. VHS Wien sperrt den Abruf (HTTP 403).
+
 ### 11c Optionales Gehalts-/Einstufungsfeld `sal` & `jobs-data.js`
 - `sal` (optional, z. B. `€ 6.004,70 · RIVIT 3`, `€ 4.672,30` oder `€ 56.854,00 /Jahr`): kann beim Bund direkt als 13./14. Feld (`x.Payment`, `x.Rating`) im Detail-Snippet übergeben oder per `python3 tool.py setsal SRC datei.tsv [--force]` nachgetragen werden. In `index.html` normalisiert `parseSalNum` Jahresgehälter (`/Jahr`) durch Division durch 14 für den direkten Sortiervergleich mit Monatsgehältern.
 - `tool.py finalize` schreibt neben `jobs.json` automatisch `jobs-data.js` (`window.__JOBS__` + `window.__HIST__`) für lokalen `file://`-Doppelklick ohne CORS-Fehler.
@@ -218,7 +227,7 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 ## 12 Automatischer Tageslauf (GitHub Actions, ohne KI)
 
 ### Ablauf
-- Workflow `.github/workflows/tageslauf.yml`: täglich (Mo–So) am Vormittag (Wunsch des Nutzers 15.12.2026: 8:00 Wiener Zeit). Vier Cron-Zeilen ab 06:17 UTC (Wien: 07:17 Winter / 08:17 Sommer), weil GitHub geplante Starte oft um Stunden verspätet oder auslässt; nur auf dem Standard-Branch `main`.
+- Workflow `.github/workflows/tageslauf.yml`: täglich (Mo–So), Ergebnis soll am Vormittag da sein (Wunsch des Nutzers 15.12.2026: 8:00 Wiener Zeit). Vier Cron-Zeilen ab 00:17 UTC (Wien: 01:17 Winter / 02:17 Sommer), weil GitHub geplante Starte verspätet (18.–21.12.2026: 5:39 bis 9:49 Stunden) oder auslässt; nur auf dem Standard-Branch `main`.
   Der erste Start des Tages macht den Lauf, spätere enden sofort, sobald der Commit „Tageslauf <heute>“ da ist. Läufe mit Exit-Code 1 speichern nichts, der nächste Start versucht es also erneut.
   Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf). Läufe mit ausgewählten Quellen heißen im Commit „Teillauf …“ und ersetzen den Tageslauf nicht.
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
@@ -232,8 +241,8 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 - Quellen mit fertigen Datensätzen (`RecordGroup` in `pipeline/fetch/base.py`): weniger als 85 % der bekannten Stellen → Teil-Quelle wird übersprungen.
   Eine leere Liste gilt nur, wenn die Seite selbst „keine Stellen“ belegt. Portale mit Gesamtzahl (SuccessFactors, eRecruiter, VERBUND, UN, Wien) werden gegen diese Zahl geprüft.
 - Scheitert eine Quelle oder Teil-Quelle, bleiben ihre Datensätze **unverändert** (auch `ls`), die anderen Quellen laufen weiter.
-  Der Lauf speichert den Rest, endet aber mit Fehler (Exit-Code 2) und schreibt in das Issue „Tageslauf: Quellen übersprungen oder Fehler“.
-  GitHub schickt dazu eine E-Mail.
+  Der Lauf speichert den Rest (Exit-Code 2) und bleibt grün, mit einer Warnung. `pipeline/status.json` zählt je Teil-Quelle und je Firma
+  die letzten 5 Läufe und das Datum des letzten Erfolgs. Ab 2 Ausfällen meldet `pipeline/melden.py` das einmal im Issue „Tageslauf: Quellen übersprungen oder Fehler“. Ein voller Lauf ohne Ausfall schließt das Issue.
 - Schlägt `finalize` fehl (Exit-Code 1), wird **nichts** gespeichert.
 
 ### Vollständigkeit (seit 22.12.2026)
@@ -274,6 +283,7 @@ Geprüft am 15.12.2026 aus GitHub Actions. Alle Abrufe beachten robots.txt (`Htt
 <!-- <<< AGY -->
 
 **Entscheidung des Nutzers am 15.12.2026: diese Quellen trotzdem abrufen (private Nutzung).** Im Code: `check_robots=False` nur an diesen Stellen.
+**Entscheidung des Nutzers am 22.12.2026: CTBTO (career2.successfactors.eu) und EPO (jobs.epo.org) entfernen**, weil robots.txt den Abruf sperrt. Beide werden nicht mehr abgerufen, ihre bisherigen Stellen entfernt der nächste Lauf.
 Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitenabruf selbst funktioniert.
 
 ### Wenn ein Lauf fehlschlägt (hier kommt KI ins Spiel, nur dann)
@@ -293,5 +303,6 @@ Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitena
 <!-- >>> AGY [2026-12-16] Big 4 Österreich -->
 | big4 | manual:Big 4 | `fetch/big4.py`: deloitte, ey, kpmg, pwc | HTTP / Chromium (KPMG) |
 <!-- <<< AGY -->
+| waff, ams, lidl, wiener-staedtische, Volksbank in at-banken | manual:… | `fetch/einstieg_quellen.py` | HTTP |
 | ai, krypto, fintech | ai, krypto, fintech | `fetch/firms.py` (Python-Fassung von Abschnitt 8 + 11b.7, dazu SmartRecruiters) | HTTP (Job-APIs) |
 

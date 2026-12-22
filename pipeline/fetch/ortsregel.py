@@ -34,7 +34,7 @@ OFFEN = re.compile(r"\bweitere\b|standorte\s+verfügbar|\ballen\s+standorten\b|\
                    r"\boffice-wide\b|\bemea\b|\beurope\b|\beuropa\b|österreichweit", re.I)
 
 BUNDESLAND = (r"niederösterreich|\bnö\b|oberösterreich|\boö\b|steiermark|\bstmk\b|\b(?:ost)?tirol\b|kärnten|vorarlberg|\bt/vbg\b|burgenland|\bsalzburg\b")
-ORT_AT = (r"st\.?\s*pölten|w(?:r\.?|iener)\s*neustadt|mödling|\bbaden\b|\bkrems\b|amstetten|klosterneuburg|schwechat|seibersdorf|korneuburg|tulln|"
+ORT_AT = (r"(?:st\.?|sankt)\s*pölten|neunkirchen|w(?:r\.?|iener)\s*neustadt|mödling|\bbaden\b|\bkrems\b|amstetten|klosterneuburg|schwechat|seibersdorf|korneuburg|tulln|"
           r"mistelbach|hollabrunn|zwettl|gmünd|\bhorn\b|\bmelk\b|gloggnitz|seitenstetten|hagenbrunn|wieselburg|altenwörth|greifenstein|"
           r"st\.?\s*valentin|gänserndorf|waidhofen|vösendorf|laxenburg|ybbs|\bstein\b|purkersdorf|maria enzersdorf|gerasdorf|ebergassing|"
           r"\blinz\b|\bwels\b|\bsteyr\b|braunau|vöcklabruck|gmunden|\bried\b|schärding|rohrbach|eferding|marchtrenk|allhaming|ansfelden|freistadt|"

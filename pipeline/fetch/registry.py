@@ -14,9 +14,9 @@ from __future__ import annotations
 import json
 
 # >>> AGY [2026-12-18] Big 4 + Paket 1/2/4 + Hausverwaltung & Immobilien (immo)
-from . import at_leitbetriebe, aufsicht, big4, eu_agencies, firms, immo, intorg_extra, portals, traeger
+from . import at_leitbetriebe, aufsicht, big4, einstieg_quellen, eu_agencies, firms, immo, intorg_extra, portals, traeger
 # <<< AGY
-from .base import DiffSource, Part, RawReplace, RecordGroup
+from .base import DiffSource, Part, RawReplace, RecordGroup, merke
 
 
 def _firms(which, src):
@@ -25,6 +25,9 @@ def _firms(which, src):
     def listing(ctx):
         rows, err = firms.fetch(ctx.http, which)
         cache["rows"] = {r[3]: r for r in rows}
+        grund = dict(err)
+        for co, _, _ in firms.FIRMEN[which]:  # API-Fehler einer Firma: Gruppe bleibt „ok“, die Firma zählt als Ausfall
+            merke(ctx, f"{which}/{co}", fehler=grund.get(co, ""))
         protect = []
         if err:  # RUNBOOK 8: Stellen von Firmen mit API-Fehler nicht löschen
             bad = {co for co, _ in err}
@@ -51,6 +54,10 @@ def _oebb(ctx):
 # im normalen Browser laden sie. Keine Umgehung der Sperre. Nutzerentscheidung 20.12.2026: nicht abrufen,
 # bisherige Stellen entfernen (keine veralteten Links). Zum Wiederaufnehmen blocked/drop entfernen.
 UMANTIS_403 = "Portal sperrt Abrufe aus GitHub Actions (HTTP 403 seit 17.12.2026)"
+
+# robots.txt sperrt den Abruf (CTBTO: career2.successfactors.eu, EPO: jobs.epo.org/services/). Nutzerentscheidung 22.12.2026:
+# entfernen. Die beiden Einträge ohne Abruf entfernen die bisherigen Stellen beim nächsten Lauf.
+ROBOTS_ENTFERNT = "robots.txt sperrt den Abruf, Quelle am 22.12.2026 entfernt"
 
 SOURCES = [
     DiffSource("bund", "bund", portals.bund_list, portals.bund_details),
@@ -86,12 +93,12 @@ SOURCES = [
         Part("UNIDO", ("unido-",), traeger.unido),
         Part("OPEC Fund", ("ofid-",), traeger.ofid),
         Part("OSZE", ("osce-",), traeger.osce),
-        # >>> AGY [2026-12-17] Paket 1: Internationale Organisationen Wien & EPO
+        # >>> AGY [2026-12-17] Paket 1: Internationale Organisationen Wien
         Part("IAEA", ("iaea-",), intorg_extra.iaea),
-        Part("CTBTO", ("ctbto-",), intorg_extra.ctbto),
+        Part("CTBTO", ("ctbto-",), blocked=ROBOTS_ENTFERNT, drop=True),
         Part("ICMPD", ("icmpd-",), intorg_extra.icmpd),
         Part("OPEC Sekretariat", ("opec-",), intorg_extra.opec, blocked="Cloudflare-WAF (HTTP 403 auf Cloud-IPs)"),
-        Part("EPO", ("epo-",), intorg_extra.epo),
+        Part("EPO", ("epo-",), blocked=ROBOTS_ENTFERNT, drop=True),
         Part("IIASA", ("iiasa-",), intorg_extra.iiasa),
         # <<< AGY
     ]),
@@ -119,11 +126,11 @@ SOURCES = [
     RecordGroup("verbund", "manual:VERBUND", [Part("VERBUND", ("verbund-",), traeger.verbund)]),
     RecordGroup("orf", "manual:ORF", [Part("ORF", ("orf-",), traeger.orf)]),
     # >>> AGY [2026-12-17] Paket 4: Staatsnahe & große Wiener Leitbetriebe
-    RecordGroup("flughafen-wien", "manual:Flughafen Wien", [Part("Flughafen Wien (VIE)", ("vie-",), at_leitbetriebe.vie)]),
+    RecordGroup("flughafen-wien", "manual:Flughafen Wien", [Part("Flughafen Wien (VIE)", ("vie-",), at_leitbetriebe.vie)], update_fields=("f", "o")),
     RecordGroup("omv", "manual:OMV", [Part("OMV", ("omv-",), at_leitbetriebe.omv)]),
     RecordGroup("a1", "manual:A1 Telekom Austria", [Part("A1 Telekom Austria", ("a1-",), at_leitbetriebe.a1)]),
     RecordGroup("lotterien", "manual:Lotterien & Casinos", [Part("Österr. Lotterien / Casinos Austria", ("lot-",), at_leitbetriebe.lotterien)]),
-    RecordGroup("evn", "manual:EVN", [Part("EVN", ("evn-",), at_leitbetriebe.evn)]),
+    RecordGroup("evn", "manual:EVN", [Part("EVN", ("evn-",), at_leitbetriebe.evn)], update_fields=("f", "o")),
     RecordGroup("oesd", "manual:OeSD", [Part("Österr. Staatsdruckerei (OeSD)", ("oesd-",), at_leitbetriebe.oesd)]),
     RecordGroup("muenze", "manual:Münze Österreich", [Part("Münze Österreich", ("muenze-",), at_leitbetriebe.muenze)]),
     # <<< AGY
@@ -139,7 +146,13 @@ SOURCES = [
     RecordGroup("at-banken", "manual:AT-Banken", [
         Part("Erste Group", ("erste-",), traeger.erste),
         Part("RBI", ("rbi-",), traeger.rbi),
+        Part("Volksbank", ("volksbank-",), einstieg_quellen.volksbank),
     ]),
+    # Quereinstieg, Ausbildung, Lehre und Wiener Arbeitgeber (Vorgabe von Jake, 22.12.2026)
+    RecordGroup("waff", "manual:waff", [Part("waff", ("waff-",), einstieg_quellen.waff)]),
+    RecordGroup("ams", "manual:AMS", [Part("AMS", ("ams-",), einstieg_quellen.ams)]),
+    RecordGroup("lidl", "manual:Lidl", [Part("Lidl Wien", ("lidl-",), einstieg_quellen.lidl)]),
+    RecordGroup("wiener-staedtische", "manual:Wiener Städtische", [Part("Wiener Städtische", ("wstaedt-",), einstieg_quellen.wstaedtische)]),
     # >>> AGY [2026-12-16] Big 4 Österreich (Deloitte, EY, KPMG, PwC)
     RecordGroup("big4", "manual:Big 4", [
         Part("Deloitte", ("deloitte-",), big4.deloitte),
