@@ -52,6 +52,7 @@
     [/magistrat|stadt wien|^ma\s*\d/i, "U2/U3 Rathaus", "Rathaus, 1010 Wien"]
   ];
   function getTransit(j) {
+    if (j.os && j.os !== "wien") return null; // Wien nicht belegt: keinen Pendelweg behaupten
     const o = j.o || "", meta = `${j.g || ""} ${j.d || ""} ${j.empLbl || ""} ${o}`;
     const inWien = (j.atRegs && j.atRegs.includes("Wien")) || /\b(wien|vienna|1[012]\d0|laxenburg|schwechat|flughafen)\b/i.test(o) || (!o && /wien|uno-city|laxenburg|flughafen/i.test(j.g || ""));
     if (!inWien) return null;
@@ -76,6 +77,9 @@
     ["legal", "recht", "jurist", "vertrags", "vergabe", "beschaffung", "procurement"],
     ["finance", "finanz", "buchhaltung", "rechnungswesen", "accounting", "treasury", "steuer", "tax"],
     ["policy", "politik", "strategie", "strategy", "public affairs", "programm", "förderung"],
+    ["quereinstieg", "quereinsteiger"],
+    ["lehre", "lehrling", "lehrstelle", "lehrberuf", "lehrausbildung"],
+    ["praktikum", "praktikant", "internship", "ferialjob"],
     ["hausverwaltung", "immobilienverwaltung", "objektverwaltung", "property management", "liegenschaftsverwaltung", "immobilienmanager", "immobilienverwalter", "hausverwalter"]
   ];
   const SYN_MAP = new Map(), SYN_RE = new Map();

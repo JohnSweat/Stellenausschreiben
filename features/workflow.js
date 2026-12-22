@@ -46,10 +46,10 @@
       <div class="jf-tr-card" id="jfTrCard">
         <div class="jf-tr-meta">${j.flags || ""}<strong>${esc(j.d)}</strong><span>· ${esc(j.c)}</span>${stBadge}</div>
         <h4 class="jf-tr-title"><a href="${esc(ctx.getUrl(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></h4>
-        <div class="jf-tr-meta"><span class="jf-b">${esc(collarText(j))}</span>${j.sal ? `<span class="sal-b">${esc(j.sal)}</span>` : ""}${JF.cardBadges(j, true).join("")}</div>
+        <div class="jf-tr-meta"><span class="jf-b">${esc(collarText(j))}</span>${j.eaB || ""}${j.sal ? `<span class="sal-b">${esc(j.sal)}</span>` : ""}${JF.cardBadges(j, true).join("")}</div>
         <div class="jf-tr-facts">
           <div><span>Bewerbungsfrist</span>${fmtDeadline(j)}</div>
-          <div><span>Ort</span>${esc(j.o || "k. A.")}</div>
+          <div><span>Ort</span>${esc(j.o || "k. A.")} ${j.ortB || ""}</div>
           <div><span>Gehalt</span>${esc(j.sal || "nicht angegeben")}</div>
           <div><span>Rahmen</span>${esc(summary || j.tr || "k. A.")}</div>
         </div>
@@ -130,8 +130,8 @@
     if (!briefEl || !ctx) return;
     if (briefDismissed) { briefEl.hidden = true; return; }
     const jobs = ctx.getJobs(), u = ctx.getUserMap();
-    const live = new Set(jobs.map(j => j.uk));
-    const newSince = prevVisit ? (prevVisit < todayIso ? jobs.filter(j => j.fs && j.fs >= prevVisit).length : jobs.filter(j => ctx.isFreshNew(j)).length) : 0;
+    const live = new Set(ctx.getAllJobs().map(j => j.uk));
+    const newSince = prevVisit ? (prevVisit < todayIso ? jobs.filter(j => j.os !== "aus" && j.fs && j.fs >= prevVisit).length : jobs.filter(j => j.os !== "aus" && ctx.isFreshNew(j)).length) : 0;
     const urgentSaved = jobs.filter(j => isSaved(u[j.uk]) && j.left !== null && j.left >= 0 && j.left <= 2).length;
     const goneSaved = Object.entries(u).filter(([k, v]) => isSaved(v) && !live.has(k)).length;
     const btns = [];
@@ -223,6 +223,7 @@
       shortlistIds = raw ? new Set(raw.split(",").map(s => s.trim()).filter(Boolean)) : null;
     },
     onHashWrite(params) { if (shortlistIds && shortlistIds.size) params.set("shortlist", [...shortlistIds].join(",")); },
+    forceShow(j) { return !!shortlistIds && (shortlistIds.has(String(j.id)) || shortlistIds.has(j.uk)); },
     extraFilter(j) { return !shortlistIds || shortlistIds.has(String(j.id)) || shortlistIds.has(j.uk); },
     activeChips(chipFn) { return shortlistIds && shortlistIds.size ? chipFn(`Geteilte Shortlist (${shortlistIds.size})`, "shortlist") : ""; },
     clearChip(k) { if (k === "shortlist") { shortlistIds = null; return true; } return false; },

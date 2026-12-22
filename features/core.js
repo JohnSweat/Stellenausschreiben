@@ -121,6 +121,7 @@
     cardBadges: (j, compact) => collect("cardBadges", j, compact),
     cardActions: j => collect("cardActions", j),
     matchQuery: (j, q) => first("matchQuery", null, j, q),
+    forceShow: j => some("forceShow", j),
     extraFilter: j => modules.every(m => typeof m.extraFilter !== "function" || m.extraFilter(j)),
     activeChips: chipFn => collect("activeChips", chipFn),
     clearChip: (k, val) => some("clearChip", k, val),

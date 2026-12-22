@@ -529,6 +529,9 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .col-b.col-bl .col-dot{background:var(--bc-bar);border-color:var(--bc-bar)}
 .col-b.col-mx .col-dot{width:14px;height:6px;border-radius:var(--r-pill);border:0;background:linear-gradient(90deg,var(--wc-bar) var(--wc,50%),var(--bc-bar) var(--wc,50%))}
 .bd{font-size:11px;font-weight:600;border-radius:var(--r-pill);padding:1px 8px;border:1px dashed var(--rule-strong);color:var(--mut);cursor:default}
+.ort-u{border-color:#c47e24;border-style:solid}
+.ort-a{border-color:var(--rule-strong);border-style:solid}
+.ea-b{border-style:solid;color:var(--ink)}
 .bd.rp{border-style:solid;border-color:var(--red);color:var(--red)}
 .sim-b{font-size:11px;font-weight:600;border-radius:var(--r-pill);padding:2px 9px;background:var(--surface);border:1px dashed var(--ink);color:var(--ink);cursor:pointer;transition:background .13s,color .13s}
 .sim-b:hover{background:var(--ink);color:var(--surface)}
@@ -666,7 +669,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
     </span>
     <div class="brand-txt">
       <h1>Offene Stellen</h1>
-      <span class="meta-stamp" title="Öffentlicher Dienst AT, EU-Institutionen, Staatsnahe Betriebe, Big 4, FinTech &amp; Krypto (ohne Pflege, Medizin, Lehramt &amp; Anwalt)"><b>EU·AT</b> · Stand 22. Dezember 2026</span>
+      <span class="meta-stamp" title="Arbeitsort Wien oder volles Remote: Öffentlicher Dienst, Internationale Organisationen, Staatsnahe Betriebe, Big 4, FinTech &amp; Krypto (ohne Pflege, Medizin, Lehramt &amp; Anwalt)"><b>Wien·Remote</b> · Stand 22. Dezember 2026</span>
     </div>
   </div>
   <div class="cmd-search">
@@ -724,6 +727,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
       <div class="qbar" id="quickBar" role="group" aria-label="Schnellfilter"></div>
 
       <div class="rail-hd">
+        <span class="rail-lbl">Einstieg</span>
+        <button type="button" class="mini-pill" id="btnEaClr" hidden>Alle</button>
+      </div>
+      <div class="catbar" id="eaBar" role="group" aria-label="Einstiegsart"></div>
+
+      <div class="rail-hd">
         <span class="rail-lbl">Berufsgruppen</span>
         <button type="button" class="mini-pill" id="btnCatClr" hidden>Alle</button>
       </div>
@@ -779,7 +788,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
             <div class="ctl-row ctl-more" id="ctlMore" hidden>
               <label id="nwl">Zeitraum<select id="nwsel"></select></label>
               <label>Sprache<select id="lang"><option value="">Alle</option><option value="DE">Deutsch</option><option value="EN">Englisch</option></select></label>
-              <label>Befristung<select id="bef"><option value="">Alle</option><option value="bef">Befristet</option><option value="unbef">Unbefristet</option></select></label>
+              <label>Befristung<select id="bef"><option value="">Alle</option><option value="bef">Befristet</option><option value="unbef">Unbefristet / k. A.</option></select></label>
               <label>Online seit<select id="on"><option value="">Alle</option><option value="30">&gt; 30 Tage</option><option value="60">&gt; 60 Tage</option><option value="90">&gt; 90 Tage</option></select></label>
               <label class="col-wide">Mein Status<select id="st"><option value="">Standard (ohne Ausgeblendete)</option><option value="sb">Gemerkt &amp; Beworben</option><option value="saved">Nur Gemerkt</option><option value="applied">Nur Beworben</option><option value="hidden">Nur Ausgeblendete</option><option value="all">Alle inkl. Ausgeblendete</option></select></label>
             </div>
@@ -871,12 +880,29 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const pd=s=>{const m=/(\d\d)\.(\d\d)\.(\d{4})/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]):null};
 const url=j=>j.l?j.l:j.tr==="Bund"?"https://bund.jobboerse.gv.at/sap/bc/jobs/#/details/"+encodeURIComponent(j.id):j.tr==="FMA"?"https://karriere.fma.gv.at/de/?yid="+encodeURIComponent(j.id):j.tr==="OeNB"?"https://karriere.oenb.at/Job/"+encodeURIComponent(j.id):"https://jobs.wien.gv.at/stellenangebote/details.html?jobId="+encodeURIComponent(j.id);
 // >>> AGY [2026-12-14] Items 1-10 (ohne 8): Zustand, Level/Sprache/Modus/Gehalt/Ähnlich-Erkennung, Presets, Vergleich, Kompakt-Ansicht, History & Theme
-const S={land:"",reg:"",ort:"",nw:"",tr:"Alle",collar:"",g:"",q:"",emps:new Set(),cats:new Set(),bef:"",on:"",fr:"",st:"",lvl:"",lang:"",mode:"",sim:"",showPrak:true,wienRem:false,noDauer:false,noSne:false,sort:"f",show:48};
+const S={land:"",reg:"",ort:"",nw:"",tr:"Alle",collar:"",g:"",q:"",emps:new Set(),cats:new Set(),bef:"",on:"",fr:"",st:"",lvl:"",lang:"",mode:"",sim:"",eas:new Set(),showPrak:true,noLehre:false,wienRem:false,noDauer:false,noSne:false,sort:"f",show:48};
 const COLLAR_LBL={white:"White Collar (Büro · IT)",mixed:"Gemischt (Büro & Praxis)",blue:"Blue Collar (Handwerk · Betrieb)",w50:"Mind. 50 % Büro"};
 const WIEN_TR_ALL=new Set(["Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","BRZ","ORF","AK Wien","Wohnen & Immobilien","AT-Banken","Schienen-Control","FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","OeSD","Münze Österreich"]);
 const DE_TR=new Set(["Bund","BRZ","FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","Schienen-Control","Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","ÖBB","ASFINAG","Österreichische Post","VERBUND","ORF","Flughafen Wien","A1 Telekom Austria","Lotterien & Casinos","EVN","OeSD","Münze Österreich","Sozialversicherung","AK Wien","Wohnen & Immobilien"]);
-const LVL_LBL={entry:"Einstieg / Praktikum",junior:"Junior / Regular",senior:"Senior",lead:"Lead / Leitung"};
+// Einstiegsart: Feld ea aus der Pipeline. Eine Stelle ohne ea ist eine reguläre Stelle. „Erwachsenenlehre“ steht im Zusatzfeld erw.
+const EA_REG="Reguläre Stelle",EA_ERW="Erwachsenenlehre";
+const EA=[["Quereinstieg","Ausschreibung nennt Quereinstieg"],["Ausbildung","Bezahlte Ausbildung oder Grundausbildung beim Dienstgeber"],["Lehre","Lehrstellen und Lehrlinge"],[EA_ERW,"Lehre, die die Quelle ausdrücklich für Erwachsene oder den zweiten Bildungsweg nennt"],["Trainee","Trainee-Programme"],["Praktikum","Praktika und Ferialjobs"],[EA_REG,"Stellen ohne besondere Einstiegsart"]];
+const EA_LBL=new Set(EA.map(x=>x[0]));
+let eaInData=false;
+// Daten von vor Einführung des Feldes ea: nur eindeutige Wörter im Titel zählen
+const eaFromTitle=t=>/quereinst/i.test(t)?"Quereinstieg":/praktik|\bintern(?:ship)?\b|ferialjob/i.test(t)?"Praktikum":/\btrainee(?:ship)?s?\b/i.test(t)?"Trainee":/\blehrling|\blehrberuf |\blehrstelle|^lehre\b|\blehrausbildung/i.test(t)?"Lehre":"";
+const isPrak=j=>j.ea==="Praktikum"||j.ea==="Trainee";
+const isLehre=j=>j.ea==="Lehre"&&!j.erw;
+const matchEa=j=>!S.eas.size||S.eas.has(j.ea||EA_REG)||(!!j.erw&&S.eas.has(EA_ERW));
+// Einstiegsart oder Berufsgruppe gewählt: einen Schnellfilter, der genau diese Stellen ausblendet, abschalten
+function unhideFor(v){
+  if(v==="Praktikum"||v==="Trainee"||v==="Praktikum & Lehre")S.showPrak=true;
+  if(v==="Lehre"||v==="Praktikum & Lehre")S.noLehre=false;
+}
+const LVL_LBL={entry:"Einstieg",junior:"Junior / Regular",senior:"Senior",lead:"Lead / Leitung"};
 const AT_MULTI_LBL="Österreichweit / mehrere Orte";
+// Ortsstatus os kommt aus pipeline/fetch/ortsregel.py (einzige Stelle der Ortsregel): wien, remote, unklar oder aus
+const UNKLAR_LBL="Ort unklar";
 const AT_BL=[
   ["Wien",/\bwien\b|\bvienna\b|\b1[012]\d0\b|\b1051\b/i],
   ["Niederösterreich",/niederösterreich|\bnö\b|st\.?\s*pölten|w(?:r\.?|iener)\s*neustadt|mödling|\bbaden\b|\bkrems\b|amstetten|klosterneuburg|schwechat|seibersdorf|korneuburg|tulln|mistelbach|hollabrunn|stockerau|zwettl|\bhorn\b|\bmelk\b|bruck\s*a\.?\s*d\.?\s*leitha|neunkirchen|gloggnitz|seitenstetten|pernitz|hagenbrunn|wieselburg|altenwörth|greifenstein|st\.?\s*valentin|wolkersdorf|gänserndorf|lilienfeld|scheibbs|waidhofen|gmünd|vösendorf|laxenburg|perchtoldsdorf|brunn\s*am\s*gebirge|traiskirchen|ternitz|langenlebarn|ybbs|\bstein\b|purkersdorf|ebreichsdorf|himberg|hainburg|laa\s*an\s*der\s*thaya|\bhaag\b|\b[23]\d{3}\b/i],
@@ -948,7 +974,7 @@ const isFullRemoteJob=j=>{
 };
 const getLevel=j=>{
   const t=j.t||"",d=j.d||"";
-  if(j.c==="Praktikum & Lehre"||/\b(intern|internship|trainee|traineeship|praktik|lehrling|lehre|ferial|student\s?job|studentenjob|werkstudent|graduate programme)\b/i.test(t))return "entry";
+  if(j.ea||(!eaInData&&j.c==="Praktikum & Lehre")||/\b(intern|internship|trainee|traineeship|praktik|lehrling|ferial|student\s?job|studentenjob|werkstudent|graduate programme)\b/i.test(t))return "entry";
   if(/\b(head of|director|vp\b|vice president|chief|abteilungsleit|geschäftsführ|bereichsleit|referatsleit|team\s?lead|teamleit|gruppenleit|fachbereichsleit|stellvertreter|leiter\*?in|leiter:in|leiterin|leitung|principal|staff\+?|lead\b)\b/i.test(t))return "lead";
   if(/\b(senior|sr\.?|ad\s?(?:8|9|10|11|12|13|14)|p-?[45]|expert)\b/i.test(t+" "+d))return "senior";
   if(/\b(junior|jr\.?|entry|associate|assistant|assistent|sachbearbeit|regular|berufseinstieg|fg\s?(?:i|ii)\b|ad\s?5\b|ast\s?[123]\b|p-?[12])\b/i.test(t+" "+d))return "junior";
@@ -1152,12 +1178,13 @@ function countActiveFilters(includeSwitches){
   if(includeSwitches){
     if(S.emps.size)n+=S.emps.size;
     if(S.cats.size)n+=S.cats.size;
-    if(!S.showPrak)n++;if(S.wienRem)n++;if(S.noDauer)n++;if(S.noSne)n++;
+    n+=S.eas.size;
+    if(!S.showPrak)n++;if(S.noLehre)n++;if(S.wienRem)n++;if(S.noDauer)n++;if(S.noSne)n++;
   }
   return n;
 }
 function hasAnyResettable(){
-  return !!(S.tr==="Neu"||S.tr==="Immo"||S.emps.size||S.cats.size||S.land||S.reg||S.ort||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||!S.showPrak||S.wienRem||S.noDauer||S.noSne||S.sort!=="f"||(JF&&JF.hasResettable()));
+  return !!(S.tr==="Neu"||S.tr==="Immo"||S.emps.size||S.cats.size||S.land||S.reg||S.ort||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||S.eas.size||!S.showPrak||S.noLehre||S.wienRem||S.noDauer||S.noSne||S.sort!=="f"||(JF&&JF.hasResettable()));
 }
 function applyFiltVis(){
   const mob=isMob();
@@ -1183,7 +1210,22 @@ function applyFiltVis(){
   if(sr)sr.disabled=!canRst;
 }
 // <<< AGY
-let D=[];
+let D=[],ALLE=[]; // ALLE: alle Stellen der Daten; D: Stellen der Seite nach der Ortsregel
+// Stellen außerhalb der Ortsregel (os "aus") nur laden, wenn sie markiert sind, eine Notiz haben oder im geteilten Shortlist-Link stehen
+function applyScope(){
+  const ids=new Set((new URLSearchParams((location.hash||"").slice(1)).get("shortlist")||"").split(",").map(s=>s.trim()).filter(Boolean));
+  D=ALLE.filter(j=>j.os!=="aus"||U[j.uk]||ids.has(String(j.id))||ids.has(j.uk));
+  EMP_BY_CAT=new Map(EMP_CATS.map(c=>[c.id,[]]));
+  EMP_LBL_MAP=new Map();
+  D.forEach(j=>{
+    if(EMP_LBL_MAP.has(j.empId))return;
+    EMP_LBL_MAP.set(j.empId,j.empLbl);
+    if(EMP_BY_CAT.has(j.catId))EMP_BY_CAT.get(j.catId).push({id:j.empId,lbl:j.empLbl});
+  });
+}
+// Außerhalb der Ortsregel: nur in den Status-Ansichten (Merkliste usw.) und in der geteilten Shortlist zeigen
+const ortOk=j=>j.os!=="aus"||(S.st!==""&&!!U[j.uk])||!!(JF&&JF.forceShow(j));
+const histShown=()=>HIST.filter(h=>h.os!=="aus");
 const $=id=>document.getElementById(id);
 // >>> AGY [2026-12-17] 2045 Theme, Inline-Akkordeon, Shortcut (/), Mobile Filter-Sheet, Reset-Button & Standort-Drilldown
 try{applyTheme(localStorage.getItem(THEME_KEY)||"light")}catch(e){applyTheme("light")}
@@ -1276,8 +1318,8 @@ const FLAG_SVG={
   CU:`<rect width="24" height="16" fill="#002A8F"/><rect y="3.2" width="24" height="3.2" fill="#FFFFFF"/><rect y="9.6" width="24" height="3.2" fill="#FFFFFF"/><polygon points="0,0 11,8 0,16" fill="#CF142B"/><circle cx="3.8" cy="8" r="1.5" fill="#FFFFFF"/>`
 };
 function flagListFor(j){
-  const landCs=(j.cs||[]).filter(c=>c!=="Remote"&&FLAG_CODE[c]);
-  const onlyRem=j.cs&&j.cs.length===1&&j.cs[0]==="Remote";
+  const landCs=(j.landCs||[]).filter(c=>c!=="Remote"&&FLAG_CODE[c]);
+  const onlyRem=j.landCs&&j.landCs.length===1&&j.landCs[0]==="Remote";
   if(j.isFullRemote||onlyRem)return [["EU","Full Remote · EU"]];
   if(j.wmode==="Remote"){
     const nonEuOnly=landCs.length>0&&landCs.every(c=>c==="Vereinigtes Königreich"||c==="Schweiz"||c==="Norwegen");
@@ -1314,7 +1356,7 @@ function buildLocStats(){
     });
   });
   const rest=[...cc.keys()].filter(c=>c!=="Österreich"&&c!=="Remote").sort((a,b)=>a.localeCompare(b,"de"));
-  const cOrder=["Österreich","Remote",...rest].filter(c=>cc.has(c));
+  const cOrder=["Österreich","Remote",...rest.filter(c=>c!==UNKLAR_LBL),UNKLAR_LBL].filter(c=>cc.has(c));
   const atBlOrder=[...AT_BL.map(([n])=>n),AT_MULTI_LBL].filter(r=>atRegC.has(r));
   const singleCountry=cOrder.length===1&&cc.get(cOrder[0])===total?cOrder[0]:"";
   const narrowCitiesForBl=bl=>{
@@ -1513,14 +1555,17 @@ const inWin=(j,w)=>!w||(fsIn(j,w)&&fresh(j));
 const isNew=j=>inWin(j,S.nw||"last");
 // >>> AGY [2026-12-18] Multi-Select Arbeitgeber- & Berufsgruppen-Pool + Neu Immo Scope + exaktes Facetten-Kreuzfiltern
 const scopeRaw=t=>t==="Neu"?D.filter(isNew):t==="Immo"?D.filter(j=>IMMO_CATS.has(j.catId)):D;
-const swOk=j=>(S.showPrak||j.c!=="Praktikum & Lehre")&&(!S.wienRem||j.isWienRem)&&(!S.noDauer||!j.dauer)&&(!S.noSne||!(j.isSne||j.isRestr));
+const swOk=j=>(S.showPrak||!isPrak(j))&&(!S.noLehre||!isLehre(j))&&matchEa(j)&&(!S.wienRem||j.isWienRem)&&(!S.noDauer||!j.dauer)&&(!S.noSne||!(j.isSne||j.isRestr));
 function matchFacet(j,o){
   o=o||{};
+  if(!ortOk(j))return false;
   const sc=o.scope??S.tr;
   if(sc==="Neu"){if(!isNew(j))return false}
   else if(sc==="Immo"){if(!IMMO_CATS.has(j.catId)||!inWin(j,S.nw))return false}
   else if(!inWin(j,S.nw))return false;
-  if(!o.skipPrak&&!S.showPrak&&j.c==="Praktikum & Lehre")return false;
+  if(!o.skipPrak&&!S.showPrak&&isPrak(j))return false;
+  if(!o.skipLehre&&S.noLehre&&isLehre(j))return false;
+  if(!o.skipEa&&!matchEa(j))return false;
   if(!o.skipWienRem&&S.wienRem&&!j.isWienRem)return false;
   if(!o.skipDauer&&S.noDauer&&j.dauer)return false;
   if(!o.skipSne&&S.noSne&&(j.isSne||j.isRestr))return false;
@@ -1597,11 +1642,11 @@ function drawRadar(L){
 }
 // <<< AGY
 function drawNote(){
-  const has=new Set(D.filter(j=>j.tr==="Krypto-Firmen").map(j=>j.g));
+  const has=new Set(ALLE.filter(j=>j.tr==="Krypto-Firmen").map(j=>j.g));
   const w=CR_EU.filter(f=>has.has(f)),wo=CR_EU.filter(f=>!has.has(f));
   const L=a=>a.length>1?a.slice(0,-1).join(", ")+" und "+a[a.length-1]:a.join("");
   $("crfirms").textContent=(w.length?" bei "+L(w):"")+(wo.length?". Geprüft ohne passende Europa-Stelle: "+wo.join(", "):"");
-  const ai=[...new Set(D.filter(j=>j.tr==="AI-Unternehmen"&&countries(j).includes("Österreich")).map(j=>j.g))];
+  const ai=[...new Set(ALLE.filter(j=>j.tr==="AI-Unternehmen"&&countries(j).includes("Österreich")).map(j=>j.g))];
   $("aiat").textContent=ai.length?`. In Österreich schreibt derzeit ${L(ai)} aus`:". Keine dieser Firmen schreibt derzeit in Österreich aus";
 }
 // >>> AGY [2026-12-18] Kombinierter 1-Klick-Hub: Alle / Neu / Neu Immo Rocker + Schnellfilter + Berufsgruppen + 15 Arbeitgeber-Kategorien
@@ -1614,13 +1659,15 @@ function drawTabs(){
 
   // 2. Schnellfilter (1-Klick rein / raus) — exakt kreuzgefiltert nach allen anderen aktiven Filtern
   const nWienRem=D.filter(j=>matchFacet(j,{skipWienRem:true})&&j.isWienRem).length;
-  const nPrak=D.filter(j=>matchFacet(j,{skipPrak:true})&&j.c==="Praktikum & Lehre").length;
+  const nPrak=D.filter(j=>matchFacet(j,{skipPrak:true})&&isPrak(j)).length;
+  const nLehre=D.filter(j=>matchFacet(j,{skipLehre:true})&&isLehre(j)).length;
   const nDauer=D.filter(j=>matchFacet(j,{skipDauer:true})&&j.dauer).length;
   const nSne=D.filter(j=>matchFacet(j,{skipSne:true})&&(j.isSne||j.isRestr)).length;
   const nFr7=D.filter(j=>matchFacet(j,{skipFr:true})&&j.left!==null&&j.left>=0&&j.left<=7).length;
   const qItems=[
-    ["wienrem","Wien & Remote",nWienRem,S.wienRem,"q-mint","Nur Wien oder echtes Full Remote"],
-    ["noprak","Ohne Praktika",nPrak,!S.showPrak,"","Lehren & Praktika ausblenden"],
+    ["wienrem","Ort gesichert",nWienRem,S.wienRem,"q-mint","Nur Stellen, bei denen Wien oder volles Remote belegt ist (ohne „Ort unklar“)"],
+    ["noprak","Ohne Praktika",nPrak,!S.showPrak,"","Praktika, Ferialjobs & Trainee-Programme ausblenden (Lehre und Ausbildung bleiben)"],
+    ["nolehre","Ohne Lehre",nLehre,S.noLehre,"","Lehrstellen ausblenden (Erwachsenenlehre und Quereinstieg bleiben)"],
     ["nodauer","Ohne Dauer",nDauer,S.noDauer,"","Laufende Aufrufe & Talentpools ausblenden"],
     ["nosne","Ohne EU-SNE",nSne,S.noSne,"","EU-Entsendungen (SNE) & interne Stellen ausblenden"],
     ["fr7","Frist ≤ 7 Tage",nFr7,S.fr==="7","","Nur Stellen mit Frist in den nächsten 7 Tagen"]
@@ -1628,6 +1675,16 @@ function drawTabs(){
   if($("quickBar")){
     $("quickBar").innerHTML=qItems.map(([k,lbl,n,on,cls,tip])=>`<button type="button" class="qpill${cls?" "+cls:""}" data-qf="${k}" aria-pressed="${!!on}" title="${esc(tip)}"><span>${esc(lbl)}</span><b>${n}</b></button>`).join("");
   }
+
+  // 2b. Einstiegsart (Mehrfachauswahl) — kreuzgefiltert; auch Arten mit 0 Stellen bleiben sichtbar
+  if($("eaBar")){
+    const eaBase=D.filter(j=>matchFacet(j,{skipEa:true}));
+    $("eaBar").innerHTML=EA.map(([v,tip])=>{
+      const n=eaBase.filter(j=>v===EA_ERW?j.erw:(j.ea||EA_REG)===v).length,on=S.eas.has(v);
+      return `<button type="button" class="catpill${!n&&!on?" is-zero":""}" data-ea="${esc(v)}" aria-pressed="${on}" title="${esc(tip)}"><span>${esc(v)}</span><b>${n}</b></button>`;
+    }).join("");
+  }
+  if($("btnEaClr"))$("btnEaClr").hidden=S.eas.size===0;
 
   // 3. Berufsgruppen (1-Klick Multi-Select) — exakt kreuzgefiltert nach allen anderen Filtern
   const catBase=D.filter(j=>matchFacet(j,{skipCat:true}));
@@ -1698,7 +1755,7 @@ function drawSwitches(){
   const nSaved=Object.values(U).filter(v=>v&&(v.st==="saved"||v.st==="applied")).length;
   $("savedCnt").textContent=nSaved;
   $("btnSaved").setAttribute("aria-pressed",String(S.st==="sb"));
-  $("histCnt").textContent=HIST.length;
+  $("histCnt").textContent=histShown().length;
 }
 function buildHashParams(){
   const p=new URLSearchParams();
@@ -1721,7 +1778,9 @@ function buildHashParams(){
   if(S.sort&&S.sort!=="f")p.set("sort",S.sort);
   if(S.q)p.set("q",S.q);
   if(S.cats.size)p.set("cats",[...S.cats].join("|"));
-  if(!S.showPrak)p.set("prak","0");
+  if(S.eas.size)p.set("ea",[...S.eas].join("|"));
+  if(!S.showPrak)p.set("oprak","1");
+  if(S.noLehre)p.set("olehre","1");
   if(S.wienRem)p.set("wienrem","1");
   if(S.noDauer)p.set("nodauer","1");
   if(S.noSne)p.set("nosne","1");
@@ -1822,7 +1881,7 @@ function list(ignoreStatus){
 // <<< AGY
 // >>> AGY [2026-12-14] Item 1, 2 & 10: Weggefallene gemerkte Stellen, Vergleichsleiste, Vergleichs-Dialog & History-Dialog
 function drawGoneSaved(){
-  const live=new Set(D.map(j=>j.uk));
+  const live=new Set(ALLE.map(j=>j.uk));
   const hMap=new Map(HIST.map(h=>[`${h.tr}::${h.key}`,h]));
   const gone=Object.entries(U).filter(([k,v])=>v&&(v.st==="saved"||v.st==="applied")&&!live.has(k));
   if(!gone.length){$("goneWrap").innerHTML="";return}
@@ -1851,8 +1910,9 @@ function openCompare(){
     /* >>> AGY [2026-12-17] White-/Blue-Collar-Anteil im Vergleichsmodal anzeigen <<< AGY */
     ["Arbeitsart",j=>collarBadge(j)+(j.wcInfo?`<br><small style="color:var(--mut)">${esc(j.wcInfo)}</small>`:""),j=>String(j.wc??100)],
     ["Level",j=>j.lvl?esc(LVL_LBL[j.lvl]):'<span class="na">k. A.</span>',j=>j.lvl||""],
+    ["Einstiegsart",j=>esc(j.erw?EA_ERW:j.ea||EA_REG),j=>j.erw?EA_ERW:j.ea||EA_REG],
     ["Bewerbungsfrist",j=>fmtF(j),j=>j.f||""],
-    ["Ort",j=>j.o?esc(j.o):'<span class="na">–</span>',j=>j.o||""],
+    ["Ort",j=>(j.o?esc(j.o):'<span class="na">–</span>')+(j.ortB?" "+j.ortB:""),j=>j.o||""],
     ["Arbeitsmodus & Sprache",j=>`${j.wmode?esc(j.wmode):'<span class="na">k. A.</span>'} · ${esc(j.lang)}`,j=>`${j.wmode}|${j.lang}`],
     ["Dauer / Ausmaß",j=>`${j.u?esc(j.u):'<span class="na">k. A.</span>'}${j.a?" · "+esc(j.a):""}`,j=>`${j.u}|${j.a}`],
     ["Veröffentlichung",j=>onTxt(j),j=>j.pd||j.pv||j.fs||""],
@@ -1866,7 +1926,7 @@ function openCompare(){
   $("cmpDlg").showModal();
 }
 function openHistory(){
-  const sorted=[...HIST].sort((a,b)=>(b.gone||"").localeCompare(a.gone||"")||(a.t||"").localeCompare(b.t||"","de"));
+  const sorted=histShown().sort((a,b)=>(b.gone||"").localeCompare(a.gone||"")||(a.t||"").localeCompare(b.t||"","de"));
   $("histBody").innerHTML=sorted.length
     ?`<p class="ort" style="margin-bottom:10px">${sorted.length} weggefallene Stellen der letzten 180 Tage aus <code>pipeline/history.json</code>.</p><div class="tbl-wrap"><table class="histtbl"><thead><tr><th>Weggefallen</th><th>Stelle</th><th>Arbeitgeber</th><th>Ort</th><th>Online-Zeitraum</th></tr></thead><tbody>${sorted.map(h=>{
       const dur=h.pd&&h.gone?Math.max(0,Math.round((isoD(h.gone)-isoD(h.pd))/864e5)):null;
@@ -1906,7 +1966,7 @@ function renderCrowHtml(j){
   return `<article class="crow${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
     <div class="crow-main">
       <div class="crow-t"><a href="${esc(url(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></div>
-      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${immoBadge(j)}${collarBadge(j)}${JF?JF.cardBadges(j,true).join(""):""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(empCardName(j))}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
+      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${j.ortB}${j.eaB}${immoBadge(j)}${collarBadge(j)}${JF?JF.cardBadges(j,true).join(""):""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(empCardName(j))}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
     </div>
     <div class="crow-meta">${fmtF(j)}</div>
     <div class="crow-meta" style="color:var(--mut)">${esc(ageShort)}</div>
@@ -1923,6 +1983,7 @@ function renderCardHtml(j){
   const isEd=editNoteKey===j.uk,inCmp=CMP.includes(j.uk),ca=collarAttrs(j);
   const neuB=fsIn(j,"last")?(fresh(j)?`<span class="nb">neu ${esc(fsTxt(j.fs))}</span>`:`<span class="bd" title="Erstmals am ${esc(dmy(j.fs))} erfasst, aber schon länger veröffentlicht">neu erfasst ${esc(fsTxt(j.fs))}</span>`):"";
   const sigs=[
+    j.ortB,j.eaB,
     collarBadge(j),
     j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:"",
     j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:"",
@@ -2043,8 +2104,10 @@ function drawCards(keepRendered){
   if(S.on)act.push(chip(`Online > ${S.on} Tage`,"on"));
   if(S.st){const stL={sb:"Gemerkt & Beworben",saved:"Nur Gemerkt",applied:"Nur Beworben",hidden:"Nur Ausgeblendete",all:"Inkl. Ausgeblendete"}[S.st];act.push(chip(stL,"st"))}
   if(S.sim)act.push(chip("Ähnliche Stellen","sim"));
-  if(!S.showPrak)act.push(chip("Ohne Lehren & Praktika","prak"));
-  if(S.wienRem)act.push(chip("Nur Wien & Full Remote","wienrem"));
+  for(const v of S.eas)act.push(chip(v,"ea",v));
+  if(!S.showPrak)act.push(chip("Ohne Praktika & Trainee","prak"));
+  if(S.noLehre)act.push(chip("Ohne Lehre","lehre"));
+  if(S.wienRem)act.push(chip("Ort gesichert","wienrem"));
   if(S.noDauer)act.push(chip("Ohne Daueraufrufe","dauer"));
   if(S.noSne)act.push(chip("Ohne EU SNE/intern","sne"));
   if(S.q)act.push(chip(`Suche: „${S.q}“`,"q"));
@@ -2115,7 +2178,10 @@ function applyQueryString(raw){
   immoAutoSort=!p.get("sort")&&S.tr==="Immo";
   S.q=p.get("q")||"";
   S.cats=new Set((p.get("cats")||"").split("|").filter(c=>COL[c]));
-  S.showPrak=p.get("prak")!=="0";
+  S.eas=new Set((p.get("ea")||"").split("|").filter(v=>EA_LBL.has(v)));
+  // alte Links: prak=0 blendete Praktika und Lehre gemeinsam aus
+  S.showPrak=p.get("oprak")!=="1"&&p.get("prak")!=="0";
+  S.noLehre=p.get("olehre")==="1"||p.get("prak")==="0";
   S.wienRem=p.get("wienrem")==="1";
   S.noDauer=p.get("nodauer")==="1";
   S.noSne=p.get("nosne")==="1";
@@ -2130,9 +2196,9 @@ function readHash(){
   return true;
 }
 function resetFilters(){
-  S.tr="Alle";immoAutoSort=false;S.emps.clear();S.cats.clear();
+  S.tr="Alle";immoAutoSort=false;S.emps.clear();S.cats.clear();S.eas.clear();
   S.g="";S.nw="";S.land="";S.reg="";S.ort="";S.collar="";S.lvl="";S.fr="";S.lang="";S.mode="";S.bef="";S.on="";S.st="";S.sim="";S.q="";S.sort="f";
-  S.showPrak=true;S.wienRem=false;S.noDauer=false;S.noSne=false;S.show=BATCH_SIZE;
+  S.showPrak=true;S.noLehre=false;S.wienRem=false;S.noDauer=false;S.noSne=false;S.show=BATCH_SIZE;
   locOpen=false;locQuery="";if($("locSearch"))$("locSearch").value="";
   if(JF)JF.onReset();
 }
@@ -2160,7 +2226,8 @@ $("quickBar").addEventListener("click",e=>{
   if(!b)return;
   const k=b.dataset.qf;
   if(k==="wienrem")S.wienRem=!S.wienRem;
-  else if(k==="noprak"){S.showPrak=!S.showPrak;if(!S.showPrak)S.cats.delete("Praktikum & Lehre")}
+  else if(k==="noprak"){S.showPrak=!S.showPrak;if(!S.showPrak){S.eas.delete("Praktikum");S.eas.delete("Trainee")}}
+  else if(k==="nolehre"){S.noLehre=!S.noLehre;if(S.noLehre)S.eas.delete("Lehre")}
   else if(k==="nodauer")S.noDauer=!S.noDauer;
   else if(k==="nosne")S.noSne=!S.noSne;
   else if(k==="fr7")S.fr=S.fr==="7"?"":"7";
@@ -2170,10 +2237,18 @@ $("catBar").addEventListener("click",e=>{
   const b=e.target.closest("button[data-cat]");
   if(!b)return;
   const c=b.dataset.cat;
-  if(c==="Praktikum & Lehre"&&!S.showPrak)S.showPrak=true;
+  if(!S.cats.has(c))unhideFor(c);
   if(S.cats.has(c))S.cats.delete(c);else S.cats.add(c);
   S.g="";S.show=BATCH_SIZE;render();
 });
+$("eaBar").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-ea]");
+  if(!b)return;
+  const v=b.dataset.ea;
+  if(S.eas.has(v))S.eas.delete(v);else{S.eas.add(v);unhideFor(v)}
+  S.g="";S.show=BATCH_SIZE;render();
+});
+$("btnEaClr").addEventListener("click",()=>{S.eas.clear();S.show=BATCH_SIZE;render()});
 $("btnCatClr").addEventListener("click",()=>{S.cats.clear();S.show=BATCH_SIZE;render()});
 $("btnEmpClr").addEventListener("click",()=>{S.emps.clear();S.g="";S.show=BATCH_SIZE;render()});
 $("empList").addEventListener("click",e=>{
@@ -2291,7 +2366,7 @@ $("locTree").addEventListener("click",e=>{
   }
   S.show=BATCH_SIZE;drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash();
 });
-$("legend").addEventListener("click",e=>{const b=e.target.closest(".lg");if(!b)return;const c=b.dataset.c;if(!c)S.cats.clear();else{if(c==="Praktikum & Lehre"&&!S.showPrak)S.showPrak=true;if(S.cats.has(c))S.cats.delete(c);else S.cats.add(c)}S.g="";S.show=BATCH_SIZE;render()});
+$("legend").addEventListener("click",e=>{const b=e.target.closest(".lg");if(!b)return;const c=b.dataset.c;if(!c)S.cats.clear();else{if(!S.cats.has(c))unhideFor(c);if(S.cats.has(c))S.cats.delete(c);else S.cats.add(c)}S.g="";S.show=BATCH_SIZE;render()});
 $("btnSaved").addEventListener("click",()=>{
   if(S.st==="sb"){S.st=""}else{S.tr="Alle";S.emps.clear();S.nw="";S.g="";S.sim="";S.st="sb"}
   S.show=BATCH_SIZE;render();$("liste").scrollIntoView({behavior:"smooth"});
@@ -2341,7 +2416,7 @@ $("impFile").addEventListener("change",e=>{
       PRESETS=parsed.presets.filter(p=>p&&typeof p.name==="string"&&typeof p.q==="string").map(p=>({name:p.name.slice(0,40),q:p.q.slice(0,400)}));
       /* savePresets(); */
     }
-    saveU();render();alert(`${n} Einträge importiert.`);
+    saveU();applyScope();render();alert(`${n} Einträge importiert.`);
   }catch(err){alert("Backup-Datei konnte nicht gelesen werden.")}};
   r.readAsText(f);e.target.value="";
 });
@@ -2358,7 +2433,9 @@ $("act").addEventListener("click",e=>{
   else if(k==="ecat")(EMP_BY_CAT.get(b.dataset.val)||[]).forEach(x=>S.emps.delete(x.id));
   else if(k==="emps")S.emps.clear();
   else if(k==="cat")S.cats.delete(b.dataset.val);
+  else if(k==="ea")S.eas.delete(b.dataset.val);
   else if(k==="prak")S.showPrak=true;
+  else if(k==="lehre")S.noLehre=false;
   else if(k==="wienrem")S.wienRem=false;
   else if(k==="dauer")S.noDauer=false;
   else if(k==="sne")S.noSne=false;
@@ -2400,7 +2477,7 @@ $("goneWrap").addEventListener("click",e=>{
   const b=e.target.closest("button[data-rmgone]");if(!b)return;
   delete U[b.dataset.rmgone];saveU();drawSwitches();drawCards(true);
 });
-window.addEventListener("hashchange",()=>{if(D.length&&readHash())render()});
+window.addEventListener("hashchange",()=>{if(!ALLE.length)return;applyScope();if(readHash())render()});
 // <<< AGY
 $("nwsel").addEventListener("change",e=>{S.nw=e.target.value;S.g="";S.show=BATCH_SIZE;render()});
 // >>> AGY [2026-12-17] 75-%-Infinite-Scroll (passive + rAF-gedrosselt) & Fallback-Button „Alle laden“
@@ -2414,33 +2491,35 @@ window.addEventListener("scroll",()=>{
 // <<< AGY
 // >>> AGY [2026-12-17] Boot: Vorberechnung der 13 Arbeitgeber-Kategorien, Standorte, Flaggen, Gehalt & ähnliche Stellen
 function boot(data){
-  D=data;
-  EMP_BY_CAT=new Map(EMP_CATS.map(c=>[c.id,[]]));
-  EMP_LBL_MAP=new Map();
-  const seenEmp=new Set();
+  ALLE=data;
+  eaInData=ALLE.some(j=>"ea" in j);
   const simCounts=new Map();
-  D.forEach(j=>{
+  ALLE.forEach(j=>{
+    if(j.orte&&/standorte verfügbar/i.test(j.o||""))j.o=j.orte;
+    j.ea=eaInData?(j.ea||""):eaFromTitle(j.t||"");
     j.org=canonOrg(j);
     const ce=classifyEmp(j);
     j.catId=ce.catId;j.empLbl=ce.empLbl;j.empId=`${ce.catId}:${ce.empLbl}`;
-    if(!seenEmp.has(j.empId)){
-      seenEmp.add(j.empId);
-      EMP_LBL_MAP.set(j.empId,j.empLbl);
-      if(EMP_BY_CAT.has(j.catId))EMP_BY_CAT.get(j.catId).push({id:j.empId,lbl:j.empLbl});
+    j.fd=pd(j.f);j.left=j.fd?Math.round((j.fd-TODAY)/864e5):null;j.landCs=j.cs=countries(j);
+    if(j.os&&j.os!=="aus"){ // Standortfilter folgt der Ortsregel: Wien, Remote oder „Ort unklar“
+      j.cs=[j.os==="wien"?"Österreich":j.os==="remote"?"Remote":UNKLAR_LBL];
+      j.atRegs=j.os==="wien"?["Wien"]:[];j.atCities=[];j.frCities=[];
+    }else{
+      j.atRegs=getAtRegs(j);
+      const jc=getJobCities(j);j.atCities=jc.at;j.frCities=jc.fr;
     }
-    j.fd=pd(j.f);j.left=j.fd?Math.round((j.fd-TODAY)/864e5):null;j.cs=countries(j);
-    j.atRegs=getAtRegs(j);
-    const jc=getJobCities(j);j.atCities=jc.at;j.frCities=jc.fr;
+    j.ortB=j.os==="unklar"?`<span class="bd ort-u" title="Die Quelle belegt weder Wien noch volles Remote. Bitte im Inserat prüfen.">Ort unklar</span>`:j.os==="aus"?`<span class="bd ort-a" title="Arbeitsort nicht in Wien und nicht voll remote. Sichtbar, weil du die Stelle markiert hast oder der Link sie nennt.">nicht in Wien</span>`:"";
+    j.eaB=j.ea||j.erw?`<span class="bd ea-b">${esc(j.erw?EA_ERW:j.ea)}</span>`:"";
     j.locHay=((j.o||"")+" "+j.cs.join(" ")+" "+j.atRegs.join(" ")+" "+j.atCities.map(x=>x.city).join(" ")+" "+j.frCities.map(x=>x.city).join(" ")+(/standorte verfügbar/i.test(j.o||"")?" "+(j.t||""):"")).toLowerCase();
     if(typeof j.wc!=="number")j.wc=j.c==="Handwerk & Service"?0:100;
     const colTxt=j.wc>=80?"white collar büro":j.wc<=20?"blue collar handwerk praxis":"gemischt white blue collar";
     const immoTxt=IMMO_TYPE_META[j.catId]?IMMO_TYPE_META[j.catId].short:"";
-    j.hay=(j.t+" "+j.d+" "+j.o+" "+j.g+" "+j.org+" "+j.empLbl+" "+immoTxt+" "+j.b+" "+j.c+" "+(j.unit||"")+" "+(j.sal||"")+" "+colTxt+" "+j.atRegs.join(" ")).toLowerCase();
+    j.hay=(j.t+" "+j.d+" "+j.o+" "+j.g+" "+j.org+" "+j.empLbl+" "+immoTxt+" "+j.b+" "+j.c+" "+(j.unit||"")+" "+(j.sal||"")+" "+colTxt+" "+j.atRegs.join(" ")+" "+j.ea+(j.erw?" erwachsenenlehre zweiter bildungsweg":"")+(j.os==="unklar"?" ort unklar":"")).toLowerCase();
     const a=isoD(j.pd),v=isoD(j.pv);j.age=a?Math.round((TODAY-a)/864e5):null;j.ageMin=!a&&v?Math.round((TODAY-v)/864e5):null;j.st=a?j.pd:v?j.pv:"";
     j.uk=jobKey(j);
     if(j.dub)moveDubState(j);
-    j.isFullRemote=isFullRemoteJob(j);
-    j.isWienRem=isWienJob(j)||j.isFullRemote;
+    j.isFullRemote=j.os?j.os==="remote":isFullRemoteJob(j);
+    j.isWienRem=j.os?j.os==="wien"||j.os==="remote":isWienJob(j)||j.isFullRemote;
     j.isSne=j.tr==="EU"&&/\bSNE\b|Seconded|Abgeordnete:r nationale:r/i.test((j.d||"")+" "+(j.t||""));
     j.isRestr=j.tr==="EU"&&/\brestricted\b|nur für bereits/i.test((j.d||"")+" "+(j.t||"")+" "+(j.u||""));
     j.lvl=getLevel(j);
@@ -2450,13 +2529,15 @@ function boot(data){
     j.salNum=parseSalNum(j.sal);
     const bt=simBaseTitle(j.t);
     j.simKey=bt.length>=8?`${j.tr}::${j.g}::${bt}`:"";
-    if(j.simKey)simCounts.set(j.simKey,(simCounts.get(j.simKey)||0)+1);
+    if(j.simKey&&j.os!=="aus")simCounts.set(j.simKey,(simCounts.get(j.simKey)||0)+1);
   });
+  applyScope();
   D.forEach(j=>{j.simCnt=j.simKey?(simCounts.get(j.simKey)||1):1});
-  LAST=D.reduce((m,j)=>j.fs&&j.fs>m?j.fs:m,"");
+  LAST=ALLE.reduce((m,j)=>j.fs&&j.fs>m?j.fs:m,"");
   if(JF)JF.init({
     S,
     getJobs:()=>D,
+    getAllJobs:()=>ALLE,
     getFiltered:()=>list(),
     getState:()=>S,
     getUserMap:()=>U,
