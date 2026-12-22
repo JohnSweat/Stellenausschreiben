@@ -309,6 +309,6 @@ Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitena
 | ai, krypto, fintech | ai, krypto, fintech | `fetch/firms.py` (Python-Fassung von Abschnitt 8 + 11b.7, dazu SmartRecruiters) | HTTP (Job-APIs) |
 
 ## Hintergrundbild (Colour Cycling)
-- `features/hintergrund.js` zeichnet das Bild und steuert das Menü „Bild“. `hintergrund/strand.js` und `hintergrund/bergsee.js` enthalten Palette und Pixelnummern. Die Seite lädt nur das gewählte Bild.
-- Bild ändern: Skript in `hintergrund/quelle/` anpassen und den Befehl oben im Skript ausführen (`strand.py` oder `bergsee.py`; braucht `numpy` und `pillow`, der Bergsee auch `g++`). Die `.js`-Dateien nicht von Hand ändern.
-- Beim Veröffentlichen des Artifacts gehören `features/hintergrund.js`, `hintergrund/strand.js` und `hintergrund/bergsee.js` dazu.
+- `features/hintergrund.js` zeichnet das Bild und steuert das Menü „Bild“. `hintergrund/qualle.js` (Rippenqualle, hell und dunkel) und `hintergrund/strand.js` (Pixelart) enthalten die Bilddaten. Die Seite lädt nur das gewählte Bild.
+- Bild ändern: Skript in `hintergrund/quelle/` anpassen und den Befehl oben im Skript ausführen (`qualle.py` oder `strand.py`; braucht `numpy` und `pillow`, die Rippenqualle auch `g++`). Die `.js`-Dateien nicht von Hand ändern.
+- Beim Veröffentlichen des Artifacts gehören `features/hintergrund.js`, `hintergrund/qualle.js` und `hintergrund/strand.js` dazu.

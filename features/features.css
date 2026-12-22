@@ -100,7 +100,7 @@ button.jf-b:hover{border-color:var(--ink);background:var(--surface)}
 .datenstand summary{cursor:pointer;font-weight:600}
 .datenstand ul{margin:8px 0 0;padding-left:20px}
 
-/* Pixelart-Hintergrund (features/hintergrund.js) */
+/* Animierter Hintergrund (features/hintergrund.js) */
 .cc-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;image-rendering:pixelated;pointer-events:none}
 .cc-an .load-st{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-pill)}
 .cc-nur .cmd-bar,.cc-nur .cockpit{visibility:hidden}
