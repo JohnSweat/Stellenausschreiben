@@ -265,6 +265,7 @@ Geprüft am 15.12.2026 aus GitHub Actions. Alle Abrufe beachten robots.txt (`Htt
 <!-- <<< AGY -->
 
 **Entscheidung des Nutzers am 15.12.2026: diese Quellen trotzdem abrufen (private Nutzung).** Im Code: `check_robots=False` nur an diesen Stellen.
+**Entscheidung des Nutzers am 22.12.2026: CTBTO (career2.successfactors.eu) und EPO (jobs.epo.org) entfernen**, weil robots.txt den Abruf sperrt. Beide werden nicht mehr abgerufen, ihre bisherigen Stellen entfernt der nächste Lauf.
 Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitenabruf selbst funktioniert.
 
 ### Wenn ein Lauf fehlschlägt (hier kommt KI ins Spiel, nur dann)

@@ -1,5 +1,5 @@
-# >>> AGY [2026-12-17] Paket 1: Internationale Organisationen Wien & EPO (IAEA, CTBTO, ICMPD, OPEC Sekretariat, EPO, IIASA)
-"""Zusätzliche internationale Organisationen mit Standort Wien/Umgebung sowie EPO
+# >>> AGY [2026-12-17] Paket 1: Internationale Organisationen Wien (IAEA, ICMPD, OPEC Sekretariat, IIASA)
+"""Zusätzliche internationale Organisationen mit Standort Wien/Umgebung
 für RecordGroup("int-org", "manual:Internationale Org.", [...]).
 
 Jede Funktion bekommt ctx (ctx.http, ctx.browser) und liefert eine Liste von Datensätzen via traeger.rec(...).
@@ -7,15 +7,10 @@ Vertrag: eine leere Liste nur zurückgeben, wenn das Portal selbst 0 offene Stel
 
 Quellen & Hinweise zu robots.txt / WAF:
   - iaea:  Taleo REST POST API (iaea.taleo.net, robots.txt -> 404 / erlaubt); Filter auf Österreich (Wien/Seibersdorf) & Homebased.
-  - ctbto: SAP SuccessFactors RCM (career2.successfactors.eu, company=ctbtoprepa). Liste über Playwright (JS/JUIC),
-           Detailseiten (Frist, Division, Ref.) per HTTP mit check_robots=False (career2.successfactors.eu/robots.txt sperrt /,
-           private Nutzung wie esma/oegk/deloitte).
   - icmpd: careers.icmpd.org über Playwright (reines HTTP/requests läuft in Read-Timeout); Filter auf Wien/Österreich/HQ,
            inkl. Detailabruf für Frist, Einheit, Dauer und offizielles Monats-Nettogehalt.
   - opec:  www.opec.org (vacancies-all-nationalities.html & vacancies-opec-nationals.html). Derzeit auf Cloud-/GitHub-Actions-IPs
            durch Cloudflare-WAF (HTTP 403) blockiert -> bricht sauber mit SourceError ab (kein WAF-/CAPTCHA-Bypass).
-  - epo:   jobs.epo.org (SAP SuccessFactors CSB) über die JSON-API /services/recruiting/v1/jobs mit check_robots=False
-           (robots.txt sperrt /services/, private Nutzung wie esma/oegk/deloitte). Behält Wien + alle europäischen Standorte.
   - iiasa: Offizielle onlyfy-Karriereportale (iiasa.onlyfy.jobs & iiasa-capacity-development.onlyfy.jobs, robots.txt erlaubt
            Crawling explizit). iiasa.ac.at/employment/job-openings selbst liegt hinter Cloudflare Turnstile und bindet genau
            diese onlyfy-Feeds ein.
@@ -36,24 +31,12 @@ IAEA_DEFAULT_PORTAL = "8105100373"
 IAEA_SEARCH_URL = "https://iaea.taleo.net/careersection/ex/jobsearch.ftl"
 IAEA_API_URL = "https://iaea.taleo.net/careersection/rest/jobboard/searchjobs"
 
-CTBTO_LIST_URL = (
-    "https://career2.successfactors.eu/career"
-    "?company=ctbtoprepa&career_ns=job_listing_summary&navBarLevel=JOB_SEARCH"
-)
-CTBTO_DETAIL_BASE = (
-    "https://career2.successfactors.eu/career"
-    "?career_ns=job_listing&company=ctbtoprepa&navBarLevel=JOB_SEARCH"
-    "&rcm_site_locale=en_GB&career_job_req_id="
-)
-
 ICMPD_BASE = "https://careers.icmpd.org"
 
 OPEC_URLS = (
     "https://www.opec.org/vacancies-all-nationalities.html",
     "https://www.opec.org/vacancies-opec-nationals.html",
 )
-
-EPO_API_URL = "https://jobs.epo.org/services/recruiting/v1/jobs"
 
 IIASA_PORTALS = (
     ("https://iiasa.onlyfy.jobs", "IIASA"),
@@ -250,138 +233,7 @@ def iaea(ctx):
     return out
 
 
-# ---------- 2. CTBTO (SAP SuccessFactors RCM) ----------
-
-def _ctbto_detail(ctx, req_id: str) -> dict:
-    """Liest Frist, Grade, Division und Vacancy Reference von der CTBTO-Detailseite (check_robots=False, s. Modul-Docstring)."""
-    url = CTBTO_DETAIL_BASE + req_id
-    try:
-        r = ctx.http.get(url, check_robots=False, tries=2, timeout=25)
-    except SourceError:
-        return {}
-    soup = BeautifulSoup(r.content, "lxml")
-    meta = {}
-    for tr in soup.select("tr"):
-        cells = [clean(c.get_text(" ")) for c in tr.find_all(["th", "td"], recursive=False)]
-        if len(cells) >= 2:
-            k = cells[0].rstrip(":").strip().lower()
-            v = cells[1].strip()
-            if k and v and k not in meta:
-                meta[k] = v
-    if "deadline for applications" not in meta:
-        txt = soup.get_text("\n", strip=True)
-        for label in ("Deadline for Applications", "Grade Level", "Division", "Vacancy Reference", "Date of Issuance"):
-            m = re.search(rf"{re.escape(label)}\s*:?\s*\n?\s*([^\n]+)", txt)
-            if m and label.lower() not in meta:
-                meta[label.lower()] = clean(m.group(1))
-    return meta
-
-
-def ctbto(ctx):
-    """CTBTO (UNO-City Wien) via SAP SuccessFactors RCM (career2.successfactors.eu, company=ctbtoprepa)."""
-    pg = ctx.browser.page(CTBTO_LIST_URL, 5000)
-    try:
-        btn = pg.locator("button:has-text('Search Jobs'), input[value='Search Jobs']").first
-        if btn.count() > 0:
-            btn.click()
-            pg.wait_for_timeout(5000)
-
-        body_txt = pg.inner_text("body")
-        m_tot = re.search(r"(\d+)\s+Jobs?\s+matched your search", body_txt, re.I)
-        if not m_tot:
-            if re.search(r"0\s+Jobs?\s+match|no jobs?\s+found|no openings", body_txt, re.I):
-                return []
-            raise SourceError("CTBTO: Suchergebnis-Zähler nicht gefunden (Portal ggf. geändert)")
-        total = int(m_tot.group(1))
-        if total == 0:
-            return []
-
-        found: dict[str, dict] = {}
-        for _ in range(25):
-            rows = pg.evaluate(
-                r"""() => {
-                    const out = [];
-                    for (const a of document.querySelectorAll('a.jobTitle')) {
-                        const tr = a.closest('tr') || a.parentElement;
-                        out.push({
-                            title: (a.innerText || '').trim(),
-                            href: a.href || '',
-                            rowText: tr ? (tr.innerText || '').trim() : '',
-                        });
-                    }
-                    return out;
-                }"""
-            )
-            before = len(found)
-            for rw in rows:
-                m_id = re.search(r"career_job_req_id=(\d+)", rw["href"]) or re.search(r"Requisition ID:\s*(\d+)", rw["rowText"])
-                if not m_id:
-                    continue
-                rid = m_id.group(1)
-                found[rid] = rw
-            if len(found) >= total or len(found) == before:
-                break
-            nxt = pg.locator("a[title*='Next Page']:not([aria-disabled='true']), button[title*='Next Page']:not([disabled])").first
-            if nxt.count() == 0:
-                break
-            nxt.click()
-            pg.wait_for_timeout(3500)
-    finally:
-        pg.close()
-
-    if len(found) != total:
-        raise SourceError(f"CTBTO: {len(found)} Stellen gelesen, Portal meldet {total}")
-
-    out = []
-    for rid, rw in found.items():
-        title = clean(rw["title"])
-        row_txt = clean(rw["rowText"])
-        m_pd = re.search(r"Posted on\s+(\d{1,2}/\d{1,2}/\d{4})", row_txt)
-        pd_date = _parse_slash_date(m_pd.group(1)) if m_pd else None
-        m_emp = re.search(r"Posted on\s+\d{1,2}/\d{1,2}/\d{4}\s*-\s*([^\n]+?)(?:\s+Select Action|$)", row_txt)
-        emp = clean(m_emp.group(1)) if m_emp else ""
-
-        det = _ctbto_detail(ctx, rid)
-        grade = _norm_grade(det.get("grade level") or title)
-        if not grade and (det.get("grade level", "").upper() == "INT" or re.search(r"\bIntern(?:ship)?\b", title + " " + emp, re.I)):
-            grade = "I-1"
-        div = clean(det.get("division") or "")
-        if div.startswith("(") and div.endswith(")"):
-            div = ""
-        va_ref = clean(det.get("vacancy reference") or "")
-        dl_date = _parse_slash_date(det.get("deadline for applications") or "")
-        if not pd_date and det.get("date of issuance"):
-            pd_date = _parse_slash_date(det["date of issuance"])
-
-        d_parts = ["CTBTO"]
-        if grade:
-            d_parts.append(grade)
-        if div:
-            d_parts.append(div)
-        if va_ref:
-            d_parts.append(va_ref)
-
-        r = rec(
-            id=f"ctbto-{rid}",
-            t=title,
-            d=" · ".join(d_parts),
-            f=dmy(dl_date),
-            o="Wien",
-            b=div or "CTBTO",
-            u=emp or "befristet",
-            bef=True,
-            g="CTBTO (UNO-City Wien)",
-            l=CTBTO_DETAIL_BASE + rid,
-        )
-        if pd_date:
-            r["pd"] = pd_date.isoformat()
-        if grade == "I-1" or re.search(r"\bIntern(?:ship)?\b", title + " " + emp, re.I):
-            r["c"] = "Praktikum & Lehre"
-        out.append(r)
-    return out
-
-
-# ---------- 3. ICMPD (careers.icmpd.org, Playwright) ----------
+# ---------- 2. ICMPD (careers.icmpd.org, Playwright) ----------
 
 def _icmpd_parse_salary(raw: str, grade: str) -> tuple[str, str]:
     m = re.search(r"([\d,]+(?:\.\d{1,2})?)\s*EUR", raw or "", re.I)
@@ -535,7 +387,7 @@ def icmpd(ctx):
         pg.close()
 
 
-# ---------- 4. OPEC Sekretariat (www.opec.org) ----------
+# ---------- 3. OPEC Sekretariat (www.opec.org) ----------
 
 def opec(ctx):
     """OPEC Sekretariat (Helferstorferstraße 17, Wien; separat vom OPEC Fund/OFID).
@@ -596,108 +448,7 @@ def opec(ctx):
     return list(out.values())
 
 
-# ---------- 5. EPO – Europäisches Patentamt (SuccessFactors CSB API) ----------
-
-EPO_CITY_MAP = {
-    "vienna": "Wien",
-    "wien": "Wien",
-    "munich": "München, DE",
-    "münchen": "München, DE",
-    "the hague": "Den Haag, NL",
-    "den haag": "Den Haag, NL",
-    "rijswijk": "Den Haag, NL",
-    "berlin": "Berlin, DE",
-    "brussels": "Brüssel, BE",
-    "brüssel": "Brüssel, BE",
-}
-
-
-def _epo_ort(locs: list[str]) -> str:
-    seen, out = set(), []
-    for raw in locs or []:
-        s = clean(raw).strip(" ,")
-        if not s:
-            continue
-        city = s.split(",", 1)[0].strip()
-        mapped = EPO_CITY_MAP.get(city.lower(), s)
-        if mapped not in seen:
-            seen.add(mapped)
-            out.append(mapped)
-    return ", ".join(out) or "Europa"
-
-
-def epo(ctx):
-    """EPO – Europäisches Patentamt (jobs.epo.org) über die SuccessFactors-CSB-JSON-API.
-
-    Hinweis: jobs.epo.org/robots.txt sperrt /services/ (private Nutzung -> check_robots=False).
-    Behält Wien sowie alle europäischen EPO-Standorte (München, Den Haag, Berlin, Brüssel).
-    """
-    seen: dict[str, dict] = {}
-    total: int | None = None
-
-    for page_num in range(0, 30):
-        body = {
-            "locale": "en_GB",
-            "pageNumber": page_num,
-            "sortBy": "",
-            "keywords": "",
-            "location": "",
-            "facetFilters": {},
-            "brand": "",
-            "skills": [],
-            "categoryId": 0,
-            "alertId": "",
-            "rcmCandidateId": "",
-        }
-        r = ctx.http.post(EPO_API_URL, json=body, check_robots=False)
-        j = r.json()
-        if not isinstance(j, dict) or "totalJobs" not in j:
-            raise SourceError("EPO: unerwartete Antwort von /services/recruiting/v1/jobs")
-        total = int(j["totalJobs"])
-        if total == 0:
-            return []
-        batch = j.get("jobSearchResult") or []
-        before = len(seen)
-        for item in batch:
-            resp = item.get("response") or {}
-            jid = str(resp.get("id") or "").strip()
-            if jid:
-                seen[jid] = resp
-        if not batch or len(seen) >= total or len(seen) == before:
-            break
-
-    if total is None or len(seen) != total:
-        raise SourceError(f"EPO: {len(seen)} Stellen gelesen, Portal meldet {total}")
-
-    out = []
-    for jid, resp in seen.items():
-        title = clean(resp.get("unifiedStandardTitle") or resp.get("title") or "")
-        if not title:
-            continue
-        url_title = resp.get("unifiedUrlTitle") or resp.get("urlTitle") or slug(title)
-        locales = resp.get("supportedLocales") or ["en_GB"]
-        loc_code = "en_GB" if "en_GB" in locales else locales[0]
-        ort = _epo_ort(resp.get("jobLocationShort") or [])
-        pd_date = _parse_slash_date(resp.get("unifiedStandardStart") or "")
-
-        r = rec(
-            id=f"epo-{jid}",
-            t=title,
-            d="EPO – Europäisches Patentamt",
-            o=ort,
-            b="EPO",
-            g="EPO – Europäisches Patentamt",
-            l=f"https://jobs.epo.org/job/{url_title}/{jid}-{loc_code}",
-        )
-        if pd_date:
-            r["pd"] = pd_date.isoformat()
-        if INITIATIV.search(title):
-            r["_neu_ausfiltern"] = True
-        out.append(r)
-    return out
-
-
-# ---------- 6. IIASA (Laxenburg bei Wien, onlyfy.jobs) ----------
+# ---------- 4. IIASA (Laxenburg bei Wien, onlyfy.jobs) ----------
 
 def _iiasa_ort(raw: str) -> str:
     s = clean(raw)
