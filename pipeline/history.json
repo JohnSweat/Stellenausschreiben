@@ -618,32 +618,6 @@
 "os": "unklar"
 },
 {
-"key": "osce-deputy-director-democratization-s4-5199",
-"tr": "Internationale Org.",
-"g": "OSZE / OSCE (Wien & Missionen)",
-"d": "OSZE / OSCE",
-"t": "Deputy Director, Democratization (S4)",
-"o": "KOS - OSCE Mission in Kosovo, Prishtine / Pristina Issue Dat",
-"pd": "",
-"fs": "2026-12-14",
-"ls": "2026-12-14",
-"gone": "2026-12-15",
-"os": "unklar"
-},
-{
-"key": "osce-chief-of-public-participation-section-s3-5198",
-"tr": "Internationale Org.",
-"g": "OSZE / OSCE (Wien & Missionen)",
-"d": "OSZE / OSCE",
-"t": "Chief of Public Participation Section (S3)",
-"o": "KOS - OSCE Mission in Kosovo, Prishtine / Pristina Issue Dat",
-"pd": "",
-"fs": "2026-12-14",
-"ls": "2026-12-14",
-"gone": "2026-12-15",
-"os": "unklar"
-},
-{
 "key": "wrwks-technikerin-rechnungspruefung",
 "tr": "Wohnen & Immobilien",
 "g": "Wiener Wohnen Kundenservice GmbH – WrWKS (Wien)",
@@ -3745,32 +3719,6 @@
 "os": "aus"
 },
 {
-"key": "osce-programme-co-ordinator-s3-5203",
-"tr": "Internationale Org.",
-"g": "OSZE / OSCE (Wien & Missionen)",
-"d": "OSZE / OSCE",
-"t": "Programme Co-ordinator (S3)",
-"o": "BAH - OSCE Mission to Bosnia and Herzegovina, Sarajevo Issue",
-"pd": "",
-"fs": "2026-12-14",
-"ls": "2026-12-18",
-"gone": "2026-12-19",
-"os": "unklar"
-},
-{
-"key": "osce-records-management-assistant-g4-5201",
-"tr": "Internationale Org.",
-"g": "OSZE / OSCE (Wien & Missionen)",
-"d": "OSZE / OSCE",
-"t": "Records Management Assistant (G4)",
-"o": "",
-"pd": "",
-"fs": "2026-12-14",
-"ls": "2026-12-18",
-"gone": "2026-12-19",
-"os": "unklar"
-},
-{
 "key": "wstw-28542",
 "tr": "Wiener Stadtwerke",
 "g": "Wiener Lokalbahnen",
@@ -4406,32 +4354,6 @@
 "ls": "2026-12-20",
 "gone": "2026-12-21",
 "os": "wien"
-},
-{
-"key": "osce-national-planning-and-coordination-officer-np2-5205",
-"tr": "Internationale Org.",
-"g": "OSZE / OSCE (Wien & Missionen)",
-"d": "OSZE / OSCE",
-"t": "National Planning and Coordination Officer (NP2)",
-"o": "",
-"pd": "",
-"fs": "2026-12-15",
-"ls": "2026-12-20",
-"gone": "2026-12-21",
-"os": "unklar"
-},
-{
-"key": "osce-national-civil-society-and-gender-officer-np1-5204",
-"tr": "Internationale Org.",
-"g": "OSZE / OSCE (Wien & Missionen)",
-"d": "OSZE / OSCE",
-"t": "National Civil Society and Gender Officer, NP1",
-"o": "ALB - OSCE Presence in Albania, Tirana Issue Date: Dec 10, 2",
-"pd": "",
-"fs": "2026-12-14",
-"ls": "2026-12-20",
-"gone": "2026-12-21",
-"os": "unklar"
 },
 {
 "key": "gesiba-efc08dc9",
@@ -5602,19 +5524,6 @@
 "ls": "2026-12-22",
 "gone": "2026-12-22",
 "os": "wien"
-},
-{
-"key": "osce-human-resources-associate-g6-5207",
-"tr": "Internationale Org.",
-"g": "OSZE / OSCE (Wien & Missionen)",
-"d": "OSZE / OSCE",
-"t": "Human Resources Associate (G6)",
-"o": "",
-"pd": "",
-"fs": "2026-12-15",
-"ls": "2026-12-22",
-"gone": "2026-12-22",
-"os": "unklar"
 },
 {
 "key": "wrwks-technikerin-rechnungspruefung-2",
@@ -6943,19 +6852,6 @@
 "os": "wien"
 },
 {
-"key": "osce-national-human-resources-officer-np2-5208",
-"tr": "Internationale Org.",
-"g": "OSZE / OSCE (Wien & Missionen)",
-"d": "OSZE / OSCE",
-"t": "National Human Resources Officer (NP2)",
-"o": "",
-"pd": "",
-"fs": "2026-12-15",
-"ls": "2026-12-22",
-"gone": "2026-12-22",
-"os": "unklar"
-},
-{
 "key": "ctbto-2496",
 "tr": "Internationale Org.",
 "g": "CTBTO (UNO-City Wien)",
@@ -7188,5 +7084,18 @@
 "ls": "2026-12-22",
 "gone": "2026-12-22",
 "os": "aus"
+},
+{
+"key": "brz-3344",
+"tr": "BRZ",
+"g": "BRZ – Bundesrechenzentrum",
+"d": "BRZ – Bundesrechenzentrum",
+"t": "Technical Consultant (w/m/d) Access Management",
+"o": "Wien",
+"pd": "2026-12-06",
+"fs": "2026-12-14",
+"ls": "2026-12-22",
+"gone": "2026-12-22",
+"os": "wien"
 }
 ]
