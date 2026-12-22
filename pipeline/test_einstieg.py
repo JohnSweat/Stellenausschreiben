@@ -10,6 +10,7 @@ sys.path.insert(0, str(HERE))
 from fetch import einstieg_quellen as q, registry  # noqa: E402
 from fetch.common import SourceError  # noqa: E402
 from fetch.einstieg import apply_einstieg, einstieg, titel_art  # noqa: E402
+from fetch.ortsregel import ort_status  # noqa: E402
 
 
 class Titel(unittest.TestCase):
@@ -185,6 +186,10 @@ class WienerStaedtische(unittest.TestCase):
 
 
 class Verdrahtung(unittest.TestCase):
+    def test_orte_der_neuen_quellen(self):
+        for o, soll in (("Sankt Pölten", "aus"), ("Neunkirchen", "aus"), ("Niederösterreich", "aus"), ("1030 Wien, Wien", "wien"), ("1230 Wien, Teststraße 1", "wien")):
+            self.assertEqual(ort_status({"o": o, "t": "Berater:in"})[0], soll, o)
+
     def test_rubriken_auf_der_seite(self):
         html = (HERE.parent / "index.html").read_text(encoding="utf-8")
         gruppen = next(z for z in html.splitlines() if z.startswith("const GROUPS="))
