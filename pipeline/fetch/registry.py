@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 
 # >>> AGY [2026-12-18] Big 4 + Paket 1/2/4 + Hausverwaltung & Immobilien (immo)
-from . import at_leitbetriebe, aufsicht, big4, eu_agencies, firms, immo, intorg_extra, portals, traeger
+from . import at_leitbetriebe, aufsicht, big4, einstieg_quellen, eu_agencies, firms, immo, intorg_extra, portals, traeger
 # <<< AGY
 from .base import DiffSource, Part, RawReplace, RecordGroup
 
@@ -139,7 +139,13 @@ SOURCES = [
     RecordGroup("at-banken", "manual:AT-Banken", [
         Part("Erste Group", ("erste-",), traeger.erste),
         Part("RBI", ("rbi-",), traeger.rbi),
+        Part("Volksbank", ("volksbank-",), einstieg_quellen.volksbank),
     ]),
+    # Quereinstieg, Ausbildung, Lehre und Wiener Arbeitgeber (Vorgabe von Jake, 22.12.2026)
+    RecordGroup("waff", "manual:waff", [Part("waff", ("waff-",), einstieg_quellen.waff)]),
+    RecordGroup("ams", "manual:AMS", [Part("AMS", ("ams-",), einstieg_quellen.ams)]),
+    RecordGroup("lidl", "manual:Lidl", [Part("Lidl Wien", ("lidl-",), einstieg_quellen.lidl)]),
+    RecordGroup("wiener-staedtische", "manual:Wiener Städtische", [Part("Wiener Städtische", ("wstaedt-",), einstieg_quellen.wstaedtische)]),
     # >>> AGY [2026-12-16] Big 4 Österreich (Deloitte, EY, KPMG, PwC)
     RecordGroup("big4", "manual:Big 4", [
         Part("Deloitte", ("deloitte-",), big4.deloitte),
