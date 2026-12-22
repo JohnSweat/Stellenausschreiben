@@ -368,6 +368,24 @@ def oebb_details(ctx, recs):
     return recs
 
 
+def oebb_orte(ctx, recs):
+    """Bei „N Standorte verfügbar“ die Einzelorte von der Detailseite holen (Feld orte, liest die Ortsregel).
+    Nur bei genau N gefundenen Orten übernehmen; sonst bleibt der Ort ungenau und die Ortsregel meldet „unklar“."""
+    for r in recs:
+        m = re.match(r"(\d+)\s+Standorte\s+verfügbar", r["o"])
+        if not m:
+            continue
+        try:
+            html = ctx.http.get(r["l"]).text
+        except SourceError:
+            continue
+        zeilen = BeautifulSoup(html, "lxml").get_text("\n", strip=True).splitlines()
+        orte = list(dict.fromkeys(x[1] for z in zeilen if (x := re.fullmatch(r"([^,]{2,60}, [^,]{2,40}), Österreich", z.strip()))))
+        if len(orte) == int(m[1]):
+            r["orte"] = "; ".join(orte)
+    return recs
+
+
 def verbund(ctx):
     out, page, pages = [], 1, 1
     while page <= pages and page <= 20:

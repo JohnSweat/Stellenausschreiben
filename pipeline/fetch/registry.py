@@ -43,6 +43,7 @@ def _oebb(ctx):
     recs = traeger.oebb(ctx)
     known = {j["id"] for j in ctx.jobs() if j["tr"] == "ÖBB"}
     traeger.oebb_details(ctx, [r for r in recs if r["id"] not in known])
+    traeger.oebb_orte(ctx, recs)
     return recs
 
 
@@ -112,7 +113,7 @@ SOURCES = [
     RecordGroup("wiener-stadtwerke", "manual:Wiener Stadtwerke", [Part("Wiener Stadtwerke", ("wstw-",), traeger.wstw)]),
     RecordGroup("wien-holding", "manual:Wien Holding", [Part("Wien Holding", ("wh-",), traeger.wienholding)]),
     RecordGroup("brz", "manual:BRZ", [Part("BRZ", ("brz-",), traeger.brz)]),
-    RecordGroup("oebb", "manual:ÖBB", [Part("ÖBB", ("oebb-",), _oebb)]),
+    RecordGroup("oebb", "manual:ÖBB", [Part("ÖBB", ("oebb-",), _oebb)], update_fields=("f", "o", "orte")),
     RecordGroup("asfinag", "manual:ASFINAG", [Part("ASFINAG", ("asfinag-",), traeger.asfinag)]),
     RecordGroup("post", "manual:Österreichische Post", [Part("Post & bank99", ("post-",), traeger.post)]),
     RecordGroup("verbund", "manual:VERBUND", [Part("VERBUND", ("verbund-",), traeger.verbund)]),

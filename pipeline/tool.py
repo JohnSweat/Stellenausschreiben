@@ -33,6 +33,8 @@ Felder zum Veröffentlichungsdatum (alle optional, abwärtskompatibel):
   ls    zuletzt gesehen (YYYY-MM-DD) – prune/replace/add/seen setzen es
   rp    Neu-Ausschreibung: Datum (pd, sonst fs, sonst ls) der früheren, inzwischen weggefallenen gleichartigen Stelle aus
         history.json (Regel: find_rp) – setzt add/replace
+  os    Ortsstatus wien/remote/unklar/aus (fetch/ortsregel.py) – finalize setzt es täglich; die Seite blendet „aus“ aus
+  orte  Einzelorte von der Detailseite, wenn die Liste nur „N Standorte verfügbar“ nennt (ÖBB)
   p     Profilbezug 0/1/2 (Regel: calc_p) – alle Normalisierer setzen es, finalize ergänzt fehlende Werte
 Weggefallene Stellen landen in history.json (Umgebungsvariable HISTORY, Standard history.json im Arbeitsverzeichnis;
 im Artifact pipeline/history.json): Liste {key, tr, g, d, t, o, pd, fs, ls, gone, (unit)}; Einträge älter als 180 Tage werden entfernt.
@@ -43,6 +45,7 @@ _TOOL_DIR = os.path.dirname(os.path.abspath(__file__))
 if _TOOL_DIR not in sys.path:
     sys.path.insert(0, _TOOL_DIR)
 from fetch.dubletten import finde_dubletten
+from fetch.ortsregel import apply_ort, bericht as ort_bericht
 from fetch.reconcile import clear_miss_flag, reconcile_missing
 # <<< AGY
 J = os.environ.get("JOBS", "jobs.json")
@@ -273,7 +276,7 @@ def find_rp(x, k, cur, hist, today):
     return best
 def to_hist(j, k, today):
     return {"key": k, "tr": j.get("tr", ""), "g": j.get("g", ""), "d": j.get("d", ""), "t": j.get("t", ""), "o": j.get("o", ""),
-            "pd": j.get("pd", ""), "fs": j.get("fs", ""), "ls": j.get("ls", ""), "gone": today, **{f: j[f] for f in ("unit", "dub") if j.get(f)}}
+            "pd": j.get("pd", ""), "fs": j.get("fs", ""), "ls": j.get("ls", ""), "gone": today, **{f: j[f] for f in ("unit", "dub", "os") if j.get(f)}}
 def rows(fn):
     if fn.endswith(".tsv"):
         return [l.rstrip("\n").split("\t") for l in open(fn, encoding="utf-8") if l.strip()]
@@ -818,6 +821,11 @@ def main(a):
         _cst = _collar.apply_collar(d)
         print(f"White-/Blue-Collar: White={_cst['white']} | Gemischt={_cst['mixed']} | Blue={_cst['blue']}")
         # <<< AGY
+        apply_ort(d)  # Ortsregel (Wien oder Remote): setzt nur das Feld os, entfernt nichts
+        print(ort_bericht(d))
+        hist = load_hist()  # Verlauf der Seite folgt derselben Regel; vorhandene Werte stammen von der offenen Stelle
+        apply_ort([h for h in hist if not h.get("os")])
+        save_hist(hist, a[1])
         save(d)
         # >>> AGY [2026-12-14] Lokaler file://-Fallback: jobs-data.js (inkl. history) neben jobs.json mitaktualisieren
         js_path = os.path.join(os.path.dirname(J) or ".", "jobs-data.js")
