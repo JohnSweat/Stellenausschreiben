@@ -119,11 +119,11 @@ SOURCES = [
     RecordGroup("verbund", "manual:VERBUND", [Part("VERBUND", ("verbund-",), traeger.verbund)]),
     RecordGroup("orf", "manual:ORF", [Part("ORF", ("orf-",), traeger.orf)]),
     # >>> AGY [2026-12-17] Paket 4: Staatsnahe & große Wiener Leitbetriebe
-    RecordGroup("flughafen-wien", "manual:Flughafen Wien", [Part("Flughafen Wien (VIE)", ("vie-",), at_leitbetriebe.vie)]),
+    RecordGroup("flughafen-wien", "manual:Flughafen Wien", [Part("Flughafen Wien (VIE)", ("vie-",), at_leitbetriebe.vie)], update_fields=("f", "o")),
     RecordGroup("omv", "manual:OMV", [Part("OMV", ("omv-",), at_leitbetriebe.omv)]),
     RecordGroup("a1", "manual:A1 Telekom Austria", [Part("A1 Telekom Austria", ("a1-",), at_leitbetriebe.a1)]),
     RecordGroup("lotterien", "manual:Lotterien & Casinos", [Part("Österr. Lotterien / Casinos Austria", ("lot-",), at_leitbetriebe.lotterien)]),
-    RecordGroup("evn", "manual:EVN", [Part("EVN", ("evn-",), at_leitbetriebe.evn)]),
+    RecordGroup("evn", "manual:EVN", [Part("EVN", ("evn-",), at_leitbetriebe.evn)], update_fields=("f", "o")),
     RecordGroup("oesd", "manual:OeSD", [Part("Österr. Staatsdruckerei (OeSD)", ("oesd-",), at_leitbetriebe.oesd)]),
     RecordGroup("muenze", "manual:Münze Österreich", [Part("Münze Österreich", ("muenze-",), at_leitbetriebe.muenze)]),
     # <<< AGY
