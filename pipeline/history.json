@@ -6305,5 +6305,29 @@
 "fs": "2026-12-18",
 "ls": "2026-12-22",
 "gone": "2026-12-22"
+},
+{
+"key": "wstw-28395",
+"tr": "Wiener Stadtwerke",
+"g": "Wien Energie",
+"d": "Wien Energie",
+"t": "Mitarbeiter*in Chemielabor",
+"o": "Simmeringer Haide, 11. Haidequerstraße 6, 1110 Wien",
+"pd": "2026-10-22",
+"fs": "2026-12-14",
+"ls": "2026-12-22",
+"gone": "2026-12-22"
+},
+{
+"key": "brz-3350",
+"tr": "BRZ",
+"g": "BRZ – Bundesrechenzentrum",
+"d": "BRZ – Bundesrechenzentrum",
+"t": "Operations Manager (w/m/d) Justizanwendungen",
+"o": "Wien",
+"pd": "2026-09-23",
+"fs": "2026-12-14",
+"ls": "2026-12-22",
+"gone": "2026-12-22"
 }
 ]
