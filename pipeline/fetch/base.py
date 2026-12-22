@@ -25,6 +25,13 @@ def ntitle(t):
     return re.sub(r"[^a-z0-9äöüß]+", " ", s).strip()
 
 
+def merke(ctx, name: str, fehler: str = "", warnung: str = "") -> None:
+    """Ergebnis einer Teil-Quelle oder Firma für pipeline/melden.py festhalten („Gruppe/Name“)."""
+    teile = getattr(ctx, "teile", None)
+    if teile is not None:
+        teile[name] = {"fehler": fehler, "warnung": warnung}
+
+
 def _rundate(ctx) -> str:
     env = getattr(ctx, "env", None) or {}
     return env.get("RUNDATE") or vienna_today()
@@ -53,9 +60,13 @@ class DiffSource:
             if got != len(new):
                 raise SourceError(f"Details: {got} von {len(new)} neuen Stellen geholt")
             jl = ctx.write(f"new_{self.src}.jsonl", text + "\n")
-        if protect:  # Stellen von Firmen, deren API scheiterte: nicht als weggefallen behandeln
-            cur = ctx.write(f"cur_{self.src}_prune.tsv", tsv.rstrip("\n") + "\n" + "\n".join(protect) + "\n")
-        msgs.append(ctx.tool("prune", self.src, cur).strip())
+        if protect:  # Stellen von Firmen, deren API scheiterte: weder weggefallen noch heute gesehen (prune lässt sie unverändert)
+            live = {l.split("\t")[0] for l in tsv.splitlines()}
+            cur = ctx.write(f"cur_{self.src}_prune.tsv", tsv.rstrip("\n") + "\n" + "".join(f"{k}\t#geschützt\n" for k in protect if k not in live))
+        pr = ctx.tool("prune", self.src, cur).strip()
+        msgs.append(pr)
+        if "vorgemerkt" in pr:
+            merke(ctx, self.name, warnung=pr.splitlines()[0])
         if jl:
             msgs.append(ctx.tool("add", self.src, jl).strip())
         if self.update:
@@ -160,11 +171,14 @@ class RecordGroup:
                                              {i for i in dub_ids if self.owner({"id": i}) == p.name})
                 final += merged
                 msgs.append(f"{p.name}: {len(recs)} Stellen live, bisher {len(mine)}; {ch}")
+                merke(ctx, f"{self.name}/{p.name}", warnung=ch if "vorgemerkt" in ch else "")
             except SourceError as e:
                 failed.append(f"{p.name}: {e}")
+                merke(ctx, f"{self.name}/{p.name}", fehler=str(e))
                 final += [dict(j, _frozen=True) for j in mine]
             except Exception as e:
                 failed.append(f"{p.name}: Skriptfehler {e!r}")
+                merke(ctx, f"{self.name}/{p.name}", fehler=f"Skriptfehler {e!r}")
                 final += [dict(j, _frozen=True) for j in mine]
         dup = sorted({x["id"] for x in final if sum(1 for y in final if y["id"] == x["id"]) > 1})
         if dup:  # würde finalize scheitern lassen -> lieber nur diese Gruppe überspringen

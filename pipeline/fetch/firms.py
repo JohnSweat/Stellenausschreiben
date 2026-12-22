@@ -83,13 +83,16 @@ FT = [("ComplyAdvantage", GH, "complyadvantage"), ("Veriff", GH, "veriff"), ("N2
       ("Wise", SR, "Wise"), ("Scalable Capital", SR, "ScalableGmbH")]
 
 
+FIRMEN = {"ai": AI, "krypto": CR, "fintech": FT}
+
+
 def _loc(l):
     return "; ".join([x for x in re.split(r";\s*", l) if EUUK.search(x)][:6])
 
 
 def fetch(http: Http, which: str):
     """-> (rows, errors). rows: [firma, titel, orte, link, veröffentlicht] wie im Snippet; errors: [(Firma, Grund)] für Firmen, deren API scheiterte."""
-    firms = {"ai": AI, "krypto": CR, "fintech": FT}[which]
+    firms = FIRMEN[which]
     rows, err = [], []
     for co, f, b in firms:
         try:

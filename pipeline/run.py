@@ -13,6 +13,7 @@ Ergebnis: pipeline/last_run.md (Bericht) und Exit-Code 0 (alles gut), 1 (finaliz
 """
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import pathlib
@@ -26,12 +27,13 @@ import traceback
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
-from fetch.common import Browser, Http, SourceError, today  # noqa: E402
+from fetch.common import VIE, Browser, Http, SourceError, today  # noqa: E402
 from fetch import registry  # noqa: E402
 from fetch.base import NO_RETRY, RecordGroup  # noqa: E402
 # >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen & Gehaltsergänzung
 from fetch import salary  # noqa: E402
 # <<< AGY
+import melden  # noqa: E402
 
 RUNDATE = os.environ.get("RUNDATE") or today()
 DATA = {"JOBS": "jobs.json", "INDEX": "index.html", "HISTORY": "pipeline/history.json", "EXCLUDED": "pipeline/excluded.json"}
@@ -57,6 +59,7 @@ class Ctx:
         self.work = work
         self.dry = dry
         self.log: list[str] = []
+        self.teile: dict[str, dict] = {}  # Ergebnis je Teil-Quelle/Firma, siehe fetch.base.merke
 
     def tool(self, *args) -> str:
         """tool.py aufrufen; bei Fehler SourceError mit der Meldung von tool.py."""
@@ -127,6 +130,13 @@ def main(argv):
         fin_ok, fin_out = False, str(e)
     print(fin_out)
     write_report(report, fin_ok, fin_out, dry)
+    teile = melden.ergebnisse(report, ctx.teile)
+    for name, t in sorted(teile.items()):
+        if t["fehler"] or t["warnung"]:
+            print(melden.warnung(name, t), flush=True)
+    if fin_ok and not dry:
+        melden.fortschreiben(ROOT / melden.STATUS, teile, RUNDATE, voll=not want,
+                             zeit=datetime.datetime.now(VIE).isoformat(timespec="seconds"))
     if not fin_ok:
         return 1
     return 2 if any(r[1] != "ok" for r in report) else 0

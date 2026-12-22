@@ -16,7 +16,7 @@ import json
 # >>> AGY [2026-12-18] Big 4 + Paket 1/2/4 + Hausverwaltung & Immobilien (immo)
 from . import at_leitbetriebe, aufsicht, big4, eu_agencies, firms, immo, intorg_extra, portals, traeger
 # <<< AGY
-from .base import DiffSource, Part, RawReplace, RecordGroup
+from .base import DiffSource, Part, RawReplace, RecordGroup, merke
 
 
 def _firms(which, src):
@@ -25,6 +25,9 @@ def _firms(which, src):
     def listing(ctx):
         rows, err = firms.fetch(ctx.http, which)
         cache["rows"] = {r[3]: r for r in rows}
+        grund = dict(err)
+        for co, _, _ in firms.FIRMEN[which]:  # API-Fehler einer Firma: Gruppe bleibt „ok“, die Firma zählt als Ausfall
+            merke(ctx, f"{which}/{co}", fehler=grund.get(co, ""))
         protect = []
         if err:  # RUNBOOK 8: Stellen von Firmen mit API-Fehler nicht löschen
             bad = {co for co, _ in err}
