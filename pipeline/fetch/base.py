@@ -97,12 +97,19 @@ class Part:
 
 
 # >>> AGY [2026-12-18] Imperative Shell: Delta-Abgleich + 2-Tage-Bestätigung statt starrem 85-%-Freeze
-def _reconcile_part(mine, recs, keep_fields, update_fields, today_iso):
-    """Kombiniert merge (neue Stellen immer sofort) mit rein funktionalem reconcile_missing."""
-    merged, ch = merge(mine, recs, keep_fields, update_fields)
+def _reconcile_part(mine, recs, keep_fields, update_fields, today_iso, dub_ids=frozenset()):
+    """Kombiniert merge (neue Stellen immer sofort) mit rein funktionalem reconcile_missing.
+    dub_ids: Stellen dieses Teils, die als Dublette eines EU-Portal-Eintrags nicht in jobs.json stehen. Sie zählen als
+    bekannt (Rückgangs-Prüfung), gelten nicht als neu und werden nicht über Link/Titel anderen Stellen zugeordnet."""
+    dub_ids = set(dub_ids) - {j["id"] for j in mine}
+    dubs = [x for x in recs if x["id"] in dub_ids]
+    merged, ch = merge(mine, [x for x in recs if x["id"] not in dub_ids], keep_fields, update_fields)
+    merged += [clear_miss_flag(x) for x in dubs]
+    if dubs:
+        ch += f", bisher über das EU-Portal geführt {len(dubs)}"
     live_ids = {x["id"] for x in merged}
     missing = [j for j in mine if j["id"] not in live_ids]
-    res = reconcile_missing(missing, len(mine), len(recs), today_iso)
+    res = reconcile_missing(missing, len(mine) + len(dub_ids), len(recs), today_iso)
     combined = merged + list(res.kept)
     if not res.kept:
         return combined, ch
@@ -127,7 +134,9 @@ class RecordGroup:
 
     def run(self, ctx) -> str:
         src_tr = self.src.split(":", 1)[1] if self.src.startswith("manual:") else None
-        old = [j for j in ctx.jobs() if _of(self.src, j, src_tr)]
+        jobs = ctx.jobs()
+        old = [j for j in jobs if _of(self.src, j, src_tr)]
+        dub_ids = [j["dub"] for j in jobs if j.get("dub")] if self.src == "eu-extra" else []
         today_iso = _rundate(ctx)
         final, msgs, failed = [], [], []
         orphan = [j for j in old if self.owner(j) is None]
@@ -147,7 +156,8 @@ class RecordGroup:
                 recs = _fetch_retry(p, ctx)  # Vertrag: [] nur, wenn die Seite selbst „keine Stellen“ sagt; sonst SourceError
                 if not isinstance(recs, list):
                     raise SourceError(f"ungültige Rückgabe von fetch: {type(recs).__name__}")
-                merged, ch = _reconcile_part(mine, recs, self.keep_fields, self.update_fields, today_iso)
+                merged, ch = _reconcile_part(mine, recs, self.keep_fields, self.update_fields, today_iso,
+                                             {i for i in dub_ids if self.owner({"id": i}) == p.name})
                 final += merged
                 msgs.append(f"{p.name}: {len(recs)} Stellen live, bisher {len(mine)}; {ch}")
             except SourceError as e:

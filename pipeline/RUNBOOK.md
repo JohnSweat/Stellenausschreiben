@@ -91,6 +91,7 @@ Tab auf `https://erecruitment.eib.org/psc/hr/EIBJOBS/CAREERS/c/HRS_HRAM_FL.HRS_C
 - EPPO: `https://www.eppo.europa.eu/careers/vacancies_en` · FRA (Wien): `https://fra.gestmax.eu/search`
 Bei Änderungen auch die Frist bestehender Zeilen anpassen (Fristverlängerung). Veröffentlichungsdatum: Europol-Detailseite (Link „…/open-vacancies/vacancy/<Nr>“) hat im JSON-LD `datePosted` → bei neuen Europol-Zeilen als `pd` (YYYY-MM-DD, Wiener Tag) eintragen; ESMA, EPPO, FRA: kein Datum (leer lassen). Ohne Änderung: `python3 tool.py seen eu-extra`.
 Bei Änderungen die JSONL-Zeilen anpassen (Felder wie im Export; `id` z. B. `esma-<id>`, `europol-<ref>`, `eppo-…`, `fra-…`; `tr:"EU"`, `g` z. B. „ESMA – Wertpapieraufsicht (Paris)“, „Europol (Den Haag)“, „EPPO – Europäische Staatsanwaltschaft (Luxemburg)“, „FRA – Grundrechteagentur (Wien)“; `p` 2 bei AML/Finanzkriminalität, 1 bei Finanzaufsicht/Risiko) und `python3 tool.py replace eu-extra extra.jsonl`.
+Dubletten zum EU-Portal (`pipeline/fetch/dubletten.py`, läuft in `replace eu-extra`): Steht dieselbe Stelle schon unter `eu-…` (gleiche Agentur, gleicher Titel, gleiche nicht leere Frist, passender Grad, beidseitig eindeutig), bleibt nur der Portal-Eintrag; er merkt sich die Agentur-id in `dub` und bekommt den Direktlink `l2`, falls er leer war. Der weggelassene Datensatz kommt weder in `history.json` noch gilt er täglich als neu. Fällt der Portal-Eintrag weg, erscheint die Agentur-Stelle beim nächsten eu-extra-Lauf wieder, mit dem `fs` des Portal-Eintrags. Im Zweifel bleiben beide stehen.
 
 ## 7 Österreichische Aufsicht & Agenturen – prüfen, nur bei Änderung ersetzen
 Je Träger `python3 tool.py list manual:<Träger>` mit der Website vergleichen:
@@ -215,8 +216,9 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 ## 12 Automatischer Tageslauf (GitHub Actions, ohne KI)
 
 ### Ablauf
-- Workflow `.github/workflows/tageslauf.yml`: täglich (Mo–So) 8:00 Wiener Zeit (Wunsch des Nutzers 15.12.2026; zwei Cron-Zeilen für Winter-/Sommerzeit, die jeweils falsche endet sofort; GitHub startet geplante Läufe nur auf dem Standard-Branch `main` und oft einige Minuten später).
-  Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf).
+- Workflow `.github/workflows/tageslauf.yml`: täglich (Mo–So) am Vormittag (Wunsch des Nutzers 15.12.2026: 8:00 Wiener Zeit). Vier Cron-Zeilen ab 06:17 UTC (Wien: 07:17 Winter / 08:17 Sommer), weil GitHub geplante Starte oft um Stunden verspätet oder auslässt; nur auf dem Standard-Branch `main`.
+  Der erste Start des Tages macht den Lauf, spätere enden sofort, sobald der Commit „Tageslauf <heute>“ da ist. Läufe mit Exit-Code 1 speichern nichts, der nächste Start versucht es also erneut.
+  Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf). Läufe mit ausgewählten Quellen heißen im Commit „Teillauf …“ und ersetzen den Tageslauf nicht.
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
   (diff → Details nur für neue Stellen → prune → add → update, bzw. replace), danach `finalize`.
 - Der Workflow schreibt `jobs.json`, `jobs-data.js`, `index.html`, `pipeline/history.json`, `pipeline/excluded.json` und den Bericht `pipeline/last_run.md` als Commit zurück.

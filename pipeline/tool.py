@@ -29,6 +29,7 @@ Felder zum Veröffentlichungsdatum (alle optional, abwärtskompatibel):
   pb    nur EU-Portal: Altersstufe w (≤ 7 Tage), m (≤ 30 Tage), y (≤ 365 Tage), o (älter) – wird von finalize täglich aus pd berechnet
         (bei nur pv: Stufe des Mindestalters, die Seite zeigt dann „mind. X Tage“)
   dauer true bei Dauer-/Daueraufrufen (Regel: is_dauer) – wird von add/replace/finalize gesetzt
+  dub   nur EU-Portal: id des weggelassenen Agentur-Datensatzes derselben Stelle (fetch/dubletten.py) – setzt replace eu-extra
   ls    zuletzt gesehen (YYYY-MM-DD) – prune/replace/add/seen setzen es
   rp    Neu-Ausschreibung: Datum (pd, sonst fs, sonst ls) der früheren, inzwischen weggefallenen gleichartigen Stelle aus
         history.json (Regel: find_rp) – setzt add/replace
@@ -41,6 +42,7 @@ import html, json, re, sys, collections, os, datetime, email.utils
 _TOOL_DIR = os.path.dirname(os.path.abspath(__file__))
 if _TOOL_DIR not in sys.path:
     sys.path.insert(0, _TOOL_DIR)
+from fetch.dubletten import finde_dubletten
 from fetch.reconcile import clear_miss_flag, reconcile_missing
 # <<< AGY
 J = os.environ.get("JOBS", "jobs.json")
@@ -271,7 +273,7 @@ def find_rp(x, k, cur, hist, today):
     return best
 def to_hist(j, k, today):
     return {"key": k, "tr": j.get("tr", ""), "g": j.get("g", ""), "d": j.get("d", ""), "t": j.get("t", ""), "o": j.get("o", ""),
-            "pd": j.get("pd", ""), "fs": j.get("fs", ""), "ls": j.get("ls", ""), "gone": today, **({"unit": j["unit"]} if j.get("unit") else {})}
+            "pd": j.get("pd", ""), "fs": j.get("fs", ""), "ls": j.get("ls", ""), "gone": today, **{f: j[f] for f in ("unit", "dub") if j.get(f)}}
 def rows(fn):
     if fn.endswith(".tsv"):
         return [l.rstrip("\n").split("\t") for l in open(fn, encoding="utf-8") if l.strip()]
@@ -714,6 +716,15 @@ def main(a):
             # <<< AGY
             newkeys = {key(src, x) for x in new}
             hist.extend(to_hist(o, k, today) for k, o in old.items() if k not in newkeys)
+            if src == "eu-extra":  # schon im EU-Portal geführt: Agentur-Datensatz weglassen (weder weggefallen noch neu)
+                portal = {j["id"]: j for j in d if of("eu", j)}
+                paare = finde_dubletten(list(portal.values()), new)
+                for x in new:
+                    if x["id"] in paare:
+                        p = portal[paare[x["id"]]]; p["dub"] = x["id"]
+                        if not p.get("l2"): p["l2"] = x.get("l", "")  # Direktlink nur ergänzen, nie ersetzen
+                new = [x for x in new if x["id"] not in paare]
+                if paare: print(f"eu-extra: {len(paare)} schon im EU-Portal, weggelassen: " + ", ".join(f"{a} = {b}" for a, b in paare.items()))
             for x in new:
                 if key(src, x) in old:
                     o = old[key(src, x)]
@@ -730,6 +741,8 @@ def main(a):
         else:
             new = [x for x in new if key(src, x) not in old]
             for x in new: x["fs"] = today; fresh.append(x)
+        # Agentur-Datensatz, der bisher als Dublette eines Portal-Eintrags weggelassen war: fs des Portal-Eintrags gilt weiter
+        als_dub = {p["dub"]: p for p in [*hist, *(j for j in d if of("eu", j))] if p.get("dub")} if src == "eu-extra" else {}
         for x in fresh:  # Wiederauftauchen (gleicher Schlüssel in history.json): fs aus der Historie, sonst deren pd bzw. ls – nicht den Lauftag
             h = hk.get(key(src, x))
             if h:
@@ -737,6 +750,8 @@ def main(a):
                 if h.get("pd") and not x.get("pd"): x["pd"] = h["pd"]
                 back.add(id(x))
                 hist = [e for e in hist if e is not h]
+            elif x["id"] in als_dub:
+                x["fs"] = als_dub[x["id"]].get("fs") or x["fs"]; back.add(id(x))
         cur_all = d + new
         for x in new:
             # >>> run.py: eingefrorene Datensätze (Teil-Quelle gesperrt, gescheitert oder in 2-Tage-Karenz) behalten altes ls & _miss
