@@ -181,7 +181,8 @@ class WeitereQuellenTest(unittest.TestCase):
                 return BeautifulSoup(f'<table><tbody>{zeilen}</tbody></table><a rel="next" href="?page=9">Next</a>', "lxml")
             return mock.Mock(http=mock.Mock(soup=mock.Mock(side_effect=soup)))
         neu, alt = ["31 Dec 2099"] * 2, ["2 Mar 2020"] * 2
-        self.assertEqual(len(eu_agencies._enisa_zeilen(ctx(neu, neu[:1] + alt[:1], alt))), 6)
+        self.assertEqual(len(eu_agencies._enisa_zeilen(ctx(neu, ["31 Dec 2098"] + alt[:1], alt))), 4)  # danach nur ältere
+        self.assertEqual(len(eu_agencies._enisa_zeilen(ctx(alt[:1] + neu[:1], neu[:1] + ["laufend"], alt))), 6)  # nicht sortiert, Datum fehlt
         with self.assertRaisesRegex(SourceError, "Seite 2 .* dieselben Zeilen"):
             eu_agencies._enisa_zeilen(ctx(neu, neu))
 

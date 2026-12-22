@@ -587,17 +587,21 @@ def acer(ctx) -> list[dict]:
 # ---------- 6. ENISA (Athen / Heraklion / Brüssel) ----------
 
 def _enisa_zeilen(ctx) -> list:
-    """Zeilen der Ausschreibungstabelle, 10 je Seite, nach Frist absteigend. Weiterblättern, bis eine Seite nur abgelaufene Fristen hat."""
+    """Zeilen der Ausschreibungstabelle, 10 je Seite, nach Frist absteigend. Weiterblättern, bis eine Frist abgelaufen ist.
+    Danach folgen nur ältere. Stimmt die Reihenfolge nicht oder fehlt ein Datum: weiter, bis eine ganze Seite abgelaufen ist.
+    So kommt das Skript meist mit Seite 1 aus; Seite 2 zeigte in manchen Läufen (22.12.2026) noch einmal Seite 1."""
     zeilen = []
     for page in range(20):
         neu = (s := ctx.http.soup(f"https://www.enisa.europa.eu/careers?page={page}")).select("table tbody tr")
-        if page == 0 and not neu:
-            raise SourceError("ENISA: Ausschreibungstabelle auf enisa.europa.eu/careers nicht gefunden")
+        if not neu:
+            raise SourceError(f"ENISA: Seite {page + 1} der Ausschreibungstabelle auf enisa.europa.eu/careers ist leer oder fehlt")
         if page and [str(tr) for tr in neu] == [str(tr) for tr in zeilen[-len(neu):]]:
             raise SourceError(f"ENISA: Seite {page + 1} der Ausschreibungstabelle zeigt dieselben Zeilen wie Seite {page}")
         zeilen += neu
         fristen = [_parse_eu_date(clean(td[3].get_text(" "))) for tr in neu if len(td := tr.select("td")) >= 5]
         if not s.select_one('a[rel="next"]') or all(d and _is_expired(d) for d in fristen):
+            return zeilen
+        if all(fristen) and fristen == sorted(fristen, reverse=True) and _is_expired(fristen[-1]):
             return zeilen
     raise SourceError("ENISA: Ausschreibungstabelle hat mehr als 20 Seiten")
 
