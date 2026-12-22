@@ -1,13 +1,13 @@
 // Warnung über der Stellenliste, wenn die Daten zu alt sind oder eine Quelle wiederholt ausfällt.
 // Läuft im Browser, meldet sich also auch, wenn GitHub den Tageslauf gar nicht startet oder diese Kopie nicht erneuert wurde.
-// Daten: jobs.json (Feld ls) und, falls vorhanden, pipeline/status.json:
-//   {"lauf": "2026-12-22T13:47:00+01:00", "quellen": {"ASFINAG": {"letzter_erfolg": "2026-12-22", "fehler_in_folge": 0}}}
-//   lauf = letzter gespeicherter voller Lauf; Teilläufe ändern es nicht.
+// Daten: jobs.json (Feld ls) und, falls vorhanden, pipeline/status.json (schreibt pipeline/melden.py):
+//   {"lauf": "2026-12-22T13:47:00+01:00", "quellen": {"asfinag/ASFINAG": {"letzter_erfolg": "2026-12-22", "verlauf": "ooFoo"}}}
+//   lauf = letzter gespeicherter voller Lauf (kann leer sein); verlauf = letzte Läufe, ältester zuerst (o = ok, F = Ausfall).
 (function () {
   "use strict";
 
   const MAX_ALTER_TAGE = 1;   // gestern ist normal, weil der Lauf erst im Laufe des Tages kommt
-  const MIN_AUSFAELLE = 2;    // gleiche Schwelle wie die Meldung im GitHub-Issue
+  const MIN_AUSFAELLE = 2;    // in den letzten Läufen, wie bei der Meldung im GitHub-Issue
   const ISO = /^\d{4}-\d\d-\d\d/;
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -15,13 +15,19 @@
   const dmy = iso => iso.split("-").reverse().join(".");
   const tage = (von, bis) => Math.round((Date.parse(bis) - Date.parse(von)) / 864e5);
 
+  // Lief die Quelle zuletzt wieder, sind ihre Stellen aktuell: dann keine Warnung.
+  const faelltAus = q => {
+    const v = String((q && q.verlauf) || "");
+    return v.endsWith("F") && v.split("F").length > MIN_AUSFAELLE;
+  };
+
   // Rein: Stellen, Status (oder null), heutiger Wiener Tag -> { stand, alter, zuAlt, ausfaelle }
   function pruefe(jobs, status, heute) {
     const stand = tag(status && status.lauf) || jobs.reduce((m, j) => (tag(j.ls) > m ? tag(j.ls) : m), "");
     const alter = stand ? tage(stand, heute) : null;
     const ausfaelle = Object.entries((status && status.quellen) || {})
-      .filter(([, q]) => q && q.fehler_in_folge >= MIN_AUSFAELLE)
-      .map(([name, q]) => ({ name, erfolg: tag(q.letzter_erfolg) }))
+      .filter(([, q]) => faelltAus(q))
+      .map(([key, q]) => ({ name: key.slice(key.indexOf("/") + 1), erfolg: tag(q.letzter_erfolg) }))
       .sort((a, b) => a.name.localeCompare(b.name, "de"));
     return { stand, alter, zuAlt: alter === null || alter > MAX_ALTER_TAGE, ausfaelle };
   }
