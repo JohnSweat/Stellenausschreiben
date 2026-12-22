@@ -21,6 +21,8 @@ WIEN_NAME = re.compile(r"Bitpanda|Bybit|Scalable")
 
 def _gh(http, b):
     j = http.json(f"https://boards-api.greenhouse.io/v1/boards/{b}/jobs")
+    if j["meta"]["total"] != len(j["jobs"]):
+        raise SourceError(f"Greenhouse {b}: {len(j['jobs'])} gelesen, API meldet {j['meta']['total']}")
     return [dict(t=clean(x["title"]), l=(x.get("location") or {}).get("name") or "", u=x["absolute_url"], p=iso_vienna(x.get("first_published"))) for x in j["jobs"]]
 
 

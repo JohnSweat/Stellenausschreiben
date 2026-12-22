@@ -13,8 +13,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable
 
-from .common import SourceError, today as vienna_today
-from .reconcile import clear_miss_flag, reconcile_missing
+from .common import BELEGE, SourceError, today as vienna_today
+from .reconcile import UNBELEGT, clear_miss_flag, reconcile_missing
 
 REF = re.compile(r"\b[A-Za-z]+/\d{4}/[A-Za-z0-9]+(?:/[A-Za-z0-9]+)*")
 
@@ -108,7 +108,7 @@ class Part:
 
 
 # >>> AGY [2026-12-18] Imperative Shell: Delta-Abgleich + 2-Tage-Bestätigung statt starrem 85-%-Freeze
-def _reconcile_part(mine, recs, keep_fields, update_fields, today_iso, dub_ids=frozenset()):
+def _reconcile_part(mine, recs, keep_fields, update_fields, today_iso, dub_ids=frozenset(), belegt=True):
     """Kombiniert merge (neue Stellen immer sofort) mit rein funktionalem reconcile_missing.
     dub_ids: Stellen dieses Teils, die als Dublette eines EU-Portal-Eintrags nicht in jobs.json stehen. Sie zählen als
     bekannt (Rückgangs-Prüfung), gelten nicht als neu und werden nicht über Link/Titel anderen Stellen zugeordnet."""
@@ -120,10 +120,12 @@ def _reconcile_part(mine, recs, keep_fields, update_fields, today_iso, dub_ids=f
         ch += f", bisher über das EU-Portal geführt {len(dubs)}"
     live_ids = {x["id"] for x in merged}
     missing = [j for j in mine if j["id"] not in live_ids]
-    res = reconcile_missing(missing, len(mine) + len(dub_ids), len(recs), today_iso)
+    res = reconcile_missing(missing, len(mine) + len(dub_ids), len(recs), today_iso, belegt=belegt)
     combined = merged + list(res.kept)
     if not res.kept:
         return combined, ch
+    if res.decision.reason == UNBELEGT:  # üblicher Wechsel, kein Verdacht: eigene Wörter, damit niemand einen Ausfall vermutet
+        return combined, f"{ch}, {len(res.kept)} fehlen heute und bleiben bis zur Bestätigung morgen"
     return combined, f"{ch}, vorgemerkt {len(res.kept)} ({res.decision.reason})"
 # <<< AGY
 
@@ -168,7 +170,8 @@ class RecordGroup:
                 if not isinstance(recs, list):
                     raise SourceError(f"ungültige Rückgabe von fetch: {type(recs).__name__}")
                 merged, ch = _reconcile_part(mine, recs, self.keep_fields, self.update_fields, today_iso,
-                                             {i for i in dub_ids if self.owner({"id": i}) == p.name})
+                                             {i for i in dub_ids if self.owner({"id": i}) == p.name}, belegt=bool(BELEGE))
+                ch += "; Gesamtzahl geprüft" if BELEGE else f"; {UNBELEGT}"
                 final += merged
                 msgs.append(f"{p.name}: {len(recs)} Stellen live, bisher {len(mine)}; {ch}")
                 merke(ctx, f"{self.name}/{p.name}", warnung=ch if "vorgemerkt" in ch else "")
@@ -199,6 +202,7 @@ RETRY_PAUSE_S = 20
 
 def _fetch_retry(p, ctx):
     """Teil-Quelle abrufen; bei vorübergehendem Fehler (Netz, Zeitüberschreitung, unvollständige Seite) einmal wiederholen."""
+    BELEGE.clear()
     try:
         return p.fetch(ctx)
     except Exception as e:
@@ -206,6 +210,7 @@ def _fetch_retry(p, ctx):
             raise
         print(f"  {p.name}: Fehler, zweiter Versuch in {RETRY_PAUSE_S} s: {str(e)[:200]}", flush=True)
         time.sleep(RETRY_PAUSE_S)
+        BELEGE.clear()  # nur Belege des zweiten Versuchs zählen
         return p.fetch(ctx)
 
 
@@ -275,7 +280,7 @@ def merge(old, new, keep_fields, update_fields):
             if clean_x.get(f) and clean_x[f] != y.get(f, ""):  # leerer neuer Wert löscht nichts
                 y[f] = clean_x[f]; changed = True
         for f, v in clean_x.items():
-            if v not in ("", None, False) and not y.get(f) and f not in keep_fields:
+            if v not in ("", None, False) and not y.get(f) and (f not in keep_fields or f == "o"):  # fehlenden Ort immer ergänzen
                 y[f] = v; changed = True
         n_upd += changed
         out.append(y)

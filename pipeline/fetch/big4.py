@@ -13,7 +13,7 @@ import html
 import json
 import re
 
-from .common import SourceError, clean, iso_vienna, parse_date, successfactors, today
+from .common import SourceError, clean, csb_jobs, iso_vienna, parse_date, successfactors, today, vollstaendig
 from .traeger import INITIATIV, rec
 
 
@@ -85,10 +85,7 @@ def deloitte(ctx):
             break
         raw.extend(batch)
         off += len(batch)
-    if total is None:
-        raise SourceError("Deloitte: totalFound fehlt")
-    if len(raw) != total:
-        raise SourceError(f"Deloitte: {len(raw)} gelesen, API meldet {total}")
+    vollstaendig("Deloitte", len({str(x.get("id")) for x in raw}), total)
     out = []
     for x in raw:
         jid = str(x.get("id") or "").strip()
@@ -147,55 +144,11 @@ def ey(ctx):
 
 
 def kpmg(ctx):
-    """KPMG Österreich über SuccessFactors CSB im Browser (Antworten von /services/recruiting/v1/jobs mitschneiden)."""
+    """KPMG Österreich über SuccessFactors CSB im Browser (common.csb_jobs)."""
     base = "https://bewerbung.kpmg.at/go/Alle-Stellen/9402055/"
-    pg = ctx.browser.page("about:blank", 100)
-    pages = []
-
-    def on_resp(resp):
-        if "/services/recruiting/v1/jobs" in resp.url and resp.status == 200:
-            try:
-                pages.append(resp.json())
-            except Exception:
-                pass
-
-    pg.on("response", on_resp)
-    by_id, total, page_size = {}, None, None
-    try:
-        for pn in range(40):
-            before = len(pages)
-            pg.goto(f"{base}?pageNumber={pn}&sortBy=date", wait_until="domcontentloaded", timeout=90_000)
-            for _ in range(40):
-                if len(pages) > before:
-                    break
-                pg.wait_for_timeout(400)
-            if len(pages) == before:
-                raise SourceError(f"KPMG: Seite {pn} lieferte keine Job-Antwort")
-            j = pages[-1]
-            if not isinstance(j, dict) or j.get("totalJobs") is None:
-                raise SourceError(f"KPMG: totalJobs fehlt auf Seite {pn}")
-            total = int(j["totalJobs"])
-            if total == 0:
-                return []
-            batch = j.get("jobSearchResult") or []
-            if not batch:
-                break
-            if page_size is None:
-                page_size = len(batch)
-            for item in batch:
-                row = item.get("response") if isinstance(item, dict) else None
-                if isinstance(row, dict) and row.get("id") is not None:
-                    by_id[str(row["id"])] = row
-            if (pn + 1) * page_size >= total or len(by_id) >= total:
-                break
-    finally:
-        pg.close()
-    if total is None:
-        raise SourceError("KPMG: Gesamtzahl nicht lesbar")
-    if len(by_id) != total:
-        raise SourceError(f"KPMG: {len(by_id)} Stellen gelesen, Portal meldet {total}")
     out = []
-    for jid, row in by_id.items():
+    for row in csb_jobs(ctx, base):
+        jid = str(row["id"])
         t = html.unescape(clean(row.get("unifiedStandardTitle") or ""))
         if not t:
             continue

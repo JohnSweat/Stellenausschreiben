@@ -15,21 +15,13 @@ import urllib.parse
 from bs4 import BeautifulSoup
 
 from . import cat
-from .common import SourceError, clean, dmy, iso_vienna, parse_date
+from .common import SourceError, clean, dmy, iso_vienna, parse_date, vollstaendig
 from .traeger import INITIATIV, rec, slug
 
 
 def _text(s) -> str:
     """Sichtbarer Text ohne weiche Trennzeichen."""
     return clean(str(s or "").replace("\xad", ""))
-
-
-def _vollstaendig(name: str, gelesen: int, gemeldet) -> None:
-    """Die Quelle nennt ihre Gesamtzahl selbst; jede Abweichung bricht den Abruf ab."""
-    if not isinstance(gemeldet, int) or isinstance(gemeldet, bool):
-        raise SourceError(f"{name}: Gesamtzahl fehlt (gelesen {gelesen})")
-    if gelesen != gemeldet:
-        raise SourceError(f"{name}: Liste unvollständig ({gelesen} gelesen, Seite meldet {gemeldet})")
 
 
 # ---------- waff – Jobs PLUS Ausbildung ----------
@@ -44,7 +36,7 @@ def waff_liste(html: str) -> list[dict]:
         if h:
             out[urllib.parse.urljoin(WAFF, a["href"])] = dict(t=_text(h.get_text(" ")), zu="Bewerbungsfrist abgelaufen" in _text(a.get_text(" ")))
     m = re.search(r"(\d+)\s+von\s+(\d+)\s+Kurse", _text(s.get_text(" ")))
-    _vollstaendig("waff", len(out), int(m[2]) if m else None)
+    vollstaendig("waff", len(out), int(m[2]) if m else None)
     return [dict(v, l=k) for k, v in out.items()]
 
 
@@ -103,7 +95,7 @@ def ams_listen(html: str) -> list[str]:
 def ams_stellen(j: dict) -> list[dict]:
     jobs = j.get("jobs") or []
     name = _text(j.get("company")).replace("Arbeitsmarktservice", "AMS")
-    _vollstaendig(name or "AMS", len(jobs), j.get("totalResults"))
+    vollstaendig(name or "AMS", len(jobs), j.get("totalResults"))
     out = []
     for x in jobs:
         t, city = _text(x.get("title")), x.get("city") or {}
@@ -159,7 +151,7 @@ def lidl(ctx):
         if not jobs or not isinstance(total, int) or len(out) >= total:
             break
         page += 1
-    _vollstaendig("Lidl", len(out), total)
+    vollstaendig("Lidl", len(out), total)
     return list(out.values())
 
 
@@ -170,7 +162,7 @@ ZEIT = {"FULL_TIME": "Vollzeit", "PART_TIME": "Teilzeit"}
 
 def volksbank_stellen(j: dict) -> list[dict]:
     items = j.get("dataFeedElement") or []
-    _vollstaendig("Volksbank", len(items), j.get("numberOfItems"))
+    vollstaendig("Volksbank", len(items), j.get("numberOfItems"))
     out = []
     for e in items:
         x = e.get("item") or e

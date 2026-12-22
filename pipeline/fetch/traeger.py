@@ -8,13 +8,14 @@ Feld _neu_ausfiltern=True: Stelle passt nicht zum Filter der Quelle. Bekannte St
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import urllib.parse
 
 from bs4 import BeautifulSoup
 
-from .common import SourceError, clean, dmy, iso_vienna, jsonld_jobposting, parse_date, successfactors
+from .common import SourceError, clean, csb_jobs, dmy, iso_vienna, jsonld_jobposting, parse_date, successfactors, vollstaendig, warte_auf, zahl
 from . import cat
 
 INITIATIV = re.compile(r"Initiativ|Inititiativ|Unsolicited|Open Application|Spontaneous Application", re.I)
@@ -61,8 +62,7 @@ def un(ctx):
     body = {"filterConfig": {"ds": ["VIENNA"]}, "pagination": {"page": 0, "itemPerPage": 50, "sortBy": "startDate", "sortDirection": -1}}
     j = ctx.http.post("https://careers.un.org/api/public/opening/jo/list/filteredV2/en", json=body).json()
     lst, cnt = j["data"]["list"], j["data"]["count"]
-    if len(lst) != cnt:
-        raise SourceError(f"UN: {len(lst)} gelesen, API meldet {cnt}")
+    vollstaendig("UN", len(lst), cnt)
     out = []
     for x in lst:
         dept = clean(x.get("dept", {}).get("name") if isinstance(x.get("dept"), dict) else x.get("deptName") or x.get("dept") or "")
@@ -85,25 +85,39 @@ def ofid(ctx):
 
 
 def osce(ctx):
-    s = ctx.http.soup("https://vacancies.osce.org/jobs/search/")
-    out, seen = [], set()
-    for a in s.select('a[href*="/jobs/"]'):
-        h = urllib.parse.urljoin("https://vacancies.osce.org/", a["href"])
-        m = re.search(r"/jobs/([a-z0-9%\-]+-\d+)$", h)
-        if not m or h in seen:
-            continue
-        seen.add(h)
-        out.append(rec(id="osce-" + urllib.parse.unquote(m[1])[:90], t=a.get_text(" "), d="OSZE / OSCE", b="OSCE", g="OSZE / OSCE (Wien & Missionen)",
-                       l=h, u="befristet", bef=True))
-    if not out:
-        raise SourceError("OSZE: keine Stellen-Links gefunden")
-    return out
+    """OSZE: 10 Stellen je Seite. Die Suche bekommt beim ersten Aufruf eine Nummer (/jobs/search/<nr>), weitere Seiten: …/page2."""
+    r = ctx.http.get("https://vacancies.osce.org/jobs/search/")
+    out, total = {}, None
+    for page in range(1, 40):
+        if page > 1:
+            r = ctx.http.get(f"{such_url}/page{page}")
+        s = BeautifulSoup(r.content, "lxml")
+        if page == 1:
+            such_url = r.url.rstrip("/")
+            n = s.select_one(".total_results")
+            total = zahl(r"(\d+)", n.get_text()) if n else None
+        rows = s.select('[id^="job_list_"]')
+        before = len(out)
+        for row in rows:
+            a = row.select_one("a.job_link[href]")
+            if not a:
+                raise SourceError("OSZE: Zeile ohne Stellen-Link – Seite geändert")
+            h = urllib.parse.urljoin("https://vacancies.osce.org/", a["href"])
+            loc = row.select_one(".location")
+            o = clean(loc.get_text(" ")) if loc else ""
+            out[row["id"]] = rec(id="osce-" + urllib.parse.unquote(h.rsplit("/", 1)[-1])[:90], t=a.get_text(" "), d="OSZE / OSCE", b="OSCE",
+                                 g="OSZE / OSCE (Wien & Missionen)", o=re.sub(r"\bVienna\b", "Wien", o), l=h, u="befristet", bef=True)
+        if total is None or len(out) >= total or len(out) == before:
+            break
+    vollstaendig("OSZE", len(out), total)
+    return list(out.values())
 
 
 # ---------- EU-Einzelquellen (RUNBOOK 6, 11b.1) ----------
 def europol(ctx):
-    pg = ctx.browser.page("https://www.europol.europa.eu/work-with-us/careers/open-vacancies", 6000)
+    pg = ctx.browser.page("https://www.europol.europa.eu/work-with-us/careers/open-vacancies", 1000)
     try:
+        warte_auf(pg, "() => document.querySelector('a[href*=\"open-vacancies/vacancy/\"]')")
         s = BeautifulSoup(pg.content(), "lxml")
     finally:
         pg.close()
@@ -140,14 +154,18 @@ def esm(ctx):
                        l=urllib.parse.urljoin("https://www.esm.europa.eu/", a["href"])))
         if typ == "TRAINEE":
             out[-1]["c"] = "Praktikum & Lehre"
+    knopf = s.select_one(".load-more-elements[data-items-per-page]")  # „Show more vacancies“ steht auch bei 3 Stellen auf der Seite
+    if knopf and len(out) >= int(knopf["data-items-per-page"]):
+        raise SourceError(f"ESM: {len(out)} Stellen gelesen, die erste Seite ist voll – weitere Stellen möglich")
     if not out and not re.search(r"no (open )?vacanc|currently no", s.get_text(" "), re.I):
         raise SourceError("ESM: keine Stellen und kein Hinweis „no vacancies“")
     return out
 
 
 def eppo(ctx):
-    pg = ctx.browser.page("https://www.eppo.europa.eu/careers/vacancies_en", 5000)
+    pg = ctx.browser.page("https://www.eppo.europa.eu/careers/vacancies_en", 1000)
     try:
+        warte_auf(pg, "() => /Consultations \\(\\d+\\)|No results have been found/.test(document.body.innerText)")
         html, txt = pg.content(), pg.inner_text("body")
     finally:
         pg.close()
@@ -160,14 +178,14 @@ def eppo(ctx):
         if re.search(r"vacanc|selection|/jobs?/", h):
             out.append(rec(id="eppo-" + slug(h.rsplit("/", 1)[-1]), t=a.get_text(" "), d="EPPO", o="Luxemburg",
                            g="EPPO – Europäische Staatsanwaltschaft (Luxemburg)", l=urllib.parse.urljoin("https://www.eppo.europa.eu/", h), bef=True))
-    if not out and "No results have been found" not in txt:
-        raise SourceError("EPPO: weder Stellen noch „No results have been found“")
+    vollstaendig("EPPO", len({x["id"] for x in out}), 0 if "No results have been found" in txt else zahl(r"Consultations \((\d+)\)", txt))
     return out
 
 
 def fra(ctx):
-    pg = ctx.browser.page("https://fra.gestmax.eu/search", 5000)
+    pg = ctx.browser.page("https://fra.gestmax.eu/search", 1000)
     try:
+        warte_auf(pg, "() => document.querySelector('#pager-total-results') || /No jobs match/.test(document.body.innerText)")
         html, txt = pg.content(), pg.inner_text("body")
     finally:
         pg.close()
@@ -179,8 +197,8 @@ def fra(ctx):
             continue
         out.append(rec(id="fra-" + slug(h.rsplit("/", 2)[-2] + "-" + h.rsplit("/", 1)[-1], 50), t=a.get_text(" "), d="FRA", o="Wien",
                        g="FRA – Grundrechteagentur (Wien)", l=h, bef=True))
-    if not out and "No jobs match" not in txt:
-        raise SourceError("FRA: weder Stellen noch „No jobs match“")
+    n = s.select_one("#pager-total-results")
+    vollstaendig("FRA", len({x["id"] for x in out}), 0 if "No jobs match" in txt else zahl(r"(\d+)", n.get_text()) if n else None)
     return out
 
 
@@ -201,7 +219,9 @@ WRWKS_DROP = re.compile(r"Software|DevOps|Product Owner|Digitalisier|Digital Off
 
 
 def wrwks(ctx):
-    arr = ctx.http.json("https://www.wrwks.at/wp-json/wp/v2/job?per_page=100")
+    r = ctx.http.get("https://www.wrwks.at/wp-json/wp/v2/job?per_page=100")
+    arr = r.json()
+    vollstaendig("WrWKS", len(arr), zahl(r"(\d+)", r.headers.get("X-WP-Total")))
     out = []
     for x in arr:
         t = BeautifulSoup(x["title"]["rendered"], "lxml").get_text()
@@ -258,8 +278,16 @@ def sozialbau(ctx):
     return out
 
 
+def onlyfy_zahl(s) -> int | None:
+    """„5 Stellen gefunden“ / „2 jobs found“; 0, wenn das Portal selbst „keine Stellen“ sagt."""
+    txt = s.get_text(" ")
+    n = zahl(r"(\d+)\s+(?:Stellen?\s+gefunden|jobs?\s+found)", txt)
+    return 0 if n is None and re.search(r"keine offene|keine Stellen|no open", txt, re.I) else n
+
+
 def onlyfy(ctx, base, pre, **fields):
     s = ctx.http.soup(base + "/de")
+    vollstaendig(base, len({a["href"] for a in s.select('a[href*="/job/"]')}), onlyfy_zahl(s))
     out = []
     for a in s.select('a[href*="/job/"]'):
         parts = [clean(x) for x in a.get_text("|", strip=True).split("|") if clean(x) and clean(x) != "Details"]
@@ -268,8 +296,6 @@ def onlyfy(ctx, base, pre, **fields):
         jid = a["href"].rstrip("/").rsplit("/", 1)[-1]
         out.append(rec(id=f"{pre}-{jid[:10]}", t=parts[0], o=parts[1] if len(parts) > 1 else "", a=parts[2] if len(parts) > 2 else "",
                        l=f"{base}/en/job/{jid}", **fields))
-    if not out and not re.search(r"keine offene|keine Stellen|no open", s.get_text(" "), re.I):
-        raise SourceError(f"{base}: keine Stellen-Links und kein Hinweis „keine Stellen“")
     return out
 
 
@@ -346,8 +372,7 @@ def oebb(ctx):
         t = p.select_one(".posting-title")
         out.append(rec(id=f"oebb-{uid}", t=t.get_text(" ") if t else a.get_text(" "), d="ÖBB", o=clean((p.select_one("span.me-2") or a).get_text(" ")),
                        g="ÖBB", l=h))
-    if len(out) < 50:
-        raise SourceError(f"ÖBB: nur {len(out)} Stellen im Jobfeed")
+    vollstaendig("ÖBB", len({x["id"] for x in out}), zahl(r"(\d[\d.]*)\s+Stellen\b", s.get_text(" ")))
     return out
 
 
@@ -396,42 +421,20 @@ def verbund(ctx):
             out.append(rec(id="verbund-" + sl[:60], t=x["title"], d="VERBUND", o=", ".join(x.get("locations") or []), b=x.get("type") or "",
                            g="VERBUND", l=x["link"]))
         page += 1
-    if len(out) != total:
-        raise SourceError(f"VERBUND: {len(out)} gelesen, API meldet {total}")
+    vollstaendig("VERBUND", len({x["l"] for x in out}), total)
     return out
 
 
 def csb(ctx, url, pre, **fields):
-    """SAP SuccessFactors Career Site Builder (React-Seite): im Browser alle Seiten durchblättern."""
-    pg = ctx.browser.page(url, 6000)
-    try:
-        txt = pg.inner_text("body")
-        m = re.search(r"(\d+) Ergebnisse", txt)
-        if not m:
-            raise SourceError(f"{url}: Anzahl „N Ergebnisse“ nicht gefunden")
-        total, links = int(m[1]), {}
-        for _ in range(40):
-            cards = pg.query_selector_all('[class*="jobCard"] a[href*="/job/"], [class*="JobsList"] a[href*="/job/"]')
-            for a in cards or pg.query_selector_all('a[href*="/job/"]'):
-                h = a.get_attribute("href").split("?")[0]
-                t = clean(a.inner_text())
-                if t and h not in links:
-                    card = a.evaluate("e => (e.closest('li,article,[class*=jobCard]')||e.parentElement).innerText")
-                    links[h] = (t, card)
-            nxt = pg.query_selector('button[aria-label="Zur nächsten Seite wechseln"]:not([disabled])')
-            if not nxt or len(links) >= total:
-                break
-            nxt.click()
-            pg.wait_for_timeout(2500)
-    finally:
-        pg.close()
-    if len(links) != total:
-        raise SourceError(f"{url}: {len(links)} Stellen gelesen, Seite meldet {total}")
+    """SAP SuccessFactors Career Site Builder -> Datensätze."""
     out = []
-    for h, (t, card) in links.items():
-        jid = re.search(r"/(\d+)-[a-z]{2}_[A-Z]{2}", h)
-        lines = [clean(l) for l in card.split("\n") if clean(l) and clean(l) != t]
-        r = rec(id=f"{pre}-{jid[1] if jid else slug(h)}", t=t, o=lines[0] if lines else "", l=urllib.parse.urljoin(url, h), **fields)
+    for x in csb_jobs(ctx, url):
+        t = html.unescape(clean(x.get("unifiedStandardTitle")))
+        if not t:
+            raise SourceError(f"{url}: Stelle {x['id']} ohne Titel")
+        pfad = html.unescape(x.get("urlTitle") or x.get("unifiedUrlTitle") or slug(t)).strip("/")
+        r = rec(id=f"{pre}-{x['id']}", t=t, o="; ".join(clean(o).strip(" ,") for o in x.get("jobLocationShort") or []),
+                l=urllib.parse.urljoin(url, f"/job/{pfad}/{x['id']}-{(x.get('supportedLocales') or ['de_DE'])[0]}"), **fields)
         if INITIATIV.search(t):
             r["_neu_ausfiltern"] = True
         out.append(r)
@@ -578,7 +581,7 @@ def gesiba(ctx):
     pg = ctx.browser.page(url, 4000)
     try:
         txt = ""
-        for _ in range(10):  # RUNBOOK: anfangs steht kurz „Keine Stellen vorhanden“
+        for _ in range(45):  # RUNBOOK: anfangs steht kurz „Keine Stellen vorhanden“
             txt = pg.inner_text("body")
             if re.search(r"\d{4}/\d{1,2}/\d{1,2}", txt):
                 break

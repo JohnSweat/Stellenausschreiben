@@ -171,7 +171,7 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
    - **UN Wien / UNODC** (`un-<jobId>`): POST JSON `https://careers.un.org/api/public/opening/jo/list/filteredV2/en` mit `{"filterConfig":{"ds":["VIENNA"]},"pagination":{"page":0,"itemPerPage":50,"sortBy":"startDate","sortDirection":-1}}` (liefert `startDate` → `pd` und `endDate` → `f`).
    - **UNIDO Wien** (`unido-<id>`): `https://careers.unido.org/search/?q=&locationsearch=Vienna` (SuccessFactors `a.jobTitle-link`).
    - **OPEC Fund / OFID Wien** (`ofid-<id>`): `https://careers.opecfund.org/go/VACANCIES/818602/` (SuccessFactors `a.jobTitle-link`).
-   - **OSZE / OSCE** (`osce-<slug>`): `https://vacancies.osce.org/jobs/search/` → Detailseite („Closing Date“, „Location“).
+   - **OSZE / OSCE** (`osce-<slug>`): `https://vacancies.osce.org/jobs/search/` → 10 Stellen je Seite, weitere Seiten `/jobs/search/<nr>/page2` …; Ort und Gesamtzahl aus der Liste.
 3. **Österreich · weitere Aufsicht & Förderstellen**:
    - **Schienen-Control** (`manual:Schienen-Control`): `https://www.schienencontrol.gv.at/jobs`.
    - Geprüft ohne offene Stelle (Stand 14.12.2026): **APAB** (`https://www.apab.gv.at/ueberuns/karriere`), **aws** (`https://aws.jobbase.io/`).
@@ -245,9 +245,27 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
   die letzten 5 Läufe und das Datum des letzten Erfolgs. Ab 2 Ausfällen meldet `pipeline/melden.py` das einmal im Issue „Tageslauf: Quellen übersprungen oder Fehler“. Ein voller Lauf ohne Ausfall schließt das Issue.
 - Schlägt `finalize` fehl (Exit-Code 1), wird **nichts** gespeichert.
 
+### Vollständigkeit (seit 22.12.2026)
+Anlass: ASFINAG lieferte 11 von 25 Stellen. Ursache: Das Skript wartete nach dem Blättern fest 2,5 s. Während die Seite lud, war der
+Weiter-Knopf nicht da; das Skript hielt das für das Ende der Liste. Der 11. Eintrag war der Menü-Link „Initiativbewerbung“.
+- **Eine Prüfung für alle:** `common.vollstaendig(name, gelesen, gemeldet)`. Abweichung oder fehlende Gesamtzahl → Abbruch, Daten bleiben unverändert.
+- **Nie fest warten.** `common.warte_auf` wartet auf eine Bedingung, `common.csb_jobs` auf die Antwort der Seite, je höchstens `SEITE_MAX_S` = 90 s
+  (gemessen: ASFINAG bis 30,0 s). Eine fehlende Seite ist ein Fehler, nie das Ende der Liste.
+- **Liste ändert sich beim Blättern** (Post: 431 → 432, eine Stelle doppelt, zwei fehlen): `common.successfactors` beginnt von vorn, höchstens 3-mal.
+- **Quellen ohne Gesamtzahl:** Eine fehlende Stelle ist dort nicht von einer nicht gelesenen zu unterscheiden. Sie verschwindet erst, wenn sie an
+  zwei Tagen fehlt. Eine *neue* Stelle, die eine solche Quelle nicht liefert, kann das Skript **nicht** erkennen.
+  Der Bericht nennt je Teil-Quelle „Gesamtzahl geprüft“ oder „Quelle nennt keine Gesamtzahl“.
+- **IAEA:** Der Server meldet eine Stelle mehr, als er liefert (22.12.2026: 19 gemeldet, 18 geliefert, in jeder Sortierung). Welche fehlt, sagt er nicht.
+  Das Skript übernimmt die Liste nur, wenn zwei Sortierungen dieselben Stellen liefern, und zählt sie als „ohne Gesamtzahl“.
+- **Server nicht erreichbar (Verbindungsaufbau scheitert):** GitHub vergibt die Rechner für den Lauf zufällig, in Azure oder in AWS (Log, Schritt
+  „Set up job“, Zeile `Cloud`/`Region`). Ausgewertet am 22.12.2026: In allen 5 Läufen auf AWS antworteten einzelne Server nicht (BWSG, Wien Holding,
+  ASFINAG, EPO, EY, OMV, Erste Group), in den 19 ausgewerteten Läufen auf Azure trat das nie auf. Die Daten bleiben dann unverändert.
+- Neue Quelle: Gesamtzahl der Seite suchen und `vollstaendig` aufrufen. Schutz nie lockern, damit ein Lauf grün wird.
+- Tests: `pipeline/test_vollstaendig.py`.
+
 ### Abgleich bei Quellen mit fertigen Datensätzen
 - Bekannte Stellen behalten ihre gepflegten Felder (`t`, `g`, `d`, `b`, `c`, `a`, `m`, `s`, `u`, `o`, `bef`, `p`, `l`, `l2`) und ihre `id`.
-  Übernommen werden die Frist `f` (wenn die Quelle eine nennt) und Felder, die bisher leer waren (z. B. `sal`). `pd` wird nur bei neuen Stellen gesetzt
+  Übernommen werden die Frist `f` (wenn die Quelle eine nennt) und Felder, die bisher leer waren (z. B. `sal`, `o`). `pd` wird nur bei neuen Stellen gesetzt
   (SuccessFactors-Portale zeigen ein Datum, das bei Neu-Veröffentlichung springt; Test 15.12.2026: BVAEB).
 - Zuordnung neu ↔ bekannt: gleiche `id`, sonst gleicher Link, sonst gleicher normalisierter Titel, sonst gleiches Aktenzeichen (z. B. `Europol/2026/TA/AD7/786`), jeweils nur bei eindeutigem Treffer.
 - Filter (Post-Hilfsjobs, AT-Banken-Fachbereiche, BIG/WrWKS-Bereiche, Initiativbewerbungen) gelten nur für **neue** Stellen. Bekannte Stellen bleiben, solange sie online sind.
@@ -277,7 +295,7 @@ Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitena
 ### Quellen und Skripte
 | Name in run.py | tool.py-Quelle | Skript | Art |
 |---|---|---|---|
-| bund, wien, eu | bund, wien, eu | `fetch/portals.py` + `fetch/js/*.js` (Snippets aus Abschnitt 1–3, unverändert; Bund-Detail zusätzlich `Payment`/`Rating` für `sal`) | Headless-Chromium |
+| bund, wien, eu | bund, wien, eu | `fetch/portals.py` + `fetch/js/*.js` (Snippets aus Abschnitt 1–5, seit 22.12.2026 mit strengerer Vollständigkeitsprüfung, maßgeblich ist `fetch/js`; Bund-Detail zusätzlich `Payment`/`Rating` für `sal`) | Headless-Chromium |
 | ezb, eib | ecb, eib | `fetch/portals.py` + Snippets Abschnitt 4–5 | Headless-Chromium |
 | eu-extra | eu-extra | `fetch/traeger.py`: esma, europol, esm, eppo, fra | HTTP / Chromium (Europol, EPPO, FRA) |
 | fma, oenb, e-control, rtr, statistik, oebfa, schienen-control | manual:… | `fetch/aufsicht.py` | HTTP |

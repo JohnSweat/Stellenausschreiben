@@ -26,6 +26,26 @@ class SourceError(RuntimeError):
     """Eine Quelle hat nicht das erwartete Ergebnis geliefert. Der Lauf überspringt die Quelle und ändert ihre Daten nicht."""
 
 
+# Quellen, deren Gesamtzahl im laufenden Abruf geprüft wurde (gefüllt von vollstaendig, gelesen von base.RecordGroup)
+BELEGE: list[str] = []
+
+
+def vollstaendig(name: str, gelesen: int, gemeldet: int | None) -> None:
+    """Einzige Prüfung auf Vollständigkeit: gelesene Stellen gegen die Gesamtzahl, die die Quelle selbst nennt.
+    Jede Abweichung und jede fehlende Zahl bricht den Abruf ab; die bisherigen Daten bleiben dann unverändert."""
+    if gemeldet is None:
+        raise SourceError(f"{name}: Gesamtzahl nicht lesbar (gelesen: {gelesen})")
+    if gelesen != gemeldet:
+        raise SourceError(f"{name}: {gelesen} Stellen gelesen, Seite meldet {gemeldet}")
+    BELEGE.append(name)
+
+
+def zahl(muster: str, text: str) -> int | None:
+    """Erste Gruppe des Musters als Zahl („1.234“ -> 1234); None, wenn das Muster fehlt."""
+    m = re.search(muster, text or "", re.I)
+    return int(re.sub(r"\D", "", m[1])) if m else None
+
+
 def today() -> str:
     return datetime.datetime.now(VIE).date().isoformat()
 
@@ -123,7 +143,7 @@ class Http:
     def _req(self, meth, url, check_robots, tries, **kw):
         if check_robots and not self.allowed(url):
             raise SourceError(f"robots.txt sperrt {url}")
-        kw.setdefault("timeout", 45)
+        kw.setdefault("timeout", (15, 45))  # Verbindung, Antwort
         last = None
         for i in range(tries):
             try:
@@ -206,6 +226,16 @@ def dismiss_consent(page, wait_s: float = 4) -> str:
     return done
 
 
+def warte_auf(pg, bedingung: str, max_s: int = 0) -> bool:
+    """Warten, bis die Bedingung (JavaScript-Funktion) auf der Seite gilt, statt eine feste Zeit. False = Zeit abgelaufen:
+    Die Quelle prüft danach selbst, was auf der Seite steht."""
+    try:
+        pg.wait_for_function(bedingung, timeout=(max_s or SEITE_MAX_S) * 1000)
+        return True
+    except Exception:
+        return False
+
+
 def js(name: str) -> str:
     """Snippet aus pipeline/fetch/js als Funktionsausdruck mit dem Argument __NEW__."""
     body = (JS_DIR / f"{name}.js").read_text(encoding="utf-8")
@@ -226,45 +256,119 @@ def poll(page, expr: str, done_key: str = "done", timeout_s: int = 600, every_s:
 
 # ---------- Parser für verbreitete Karriereportale ----------
 
-def successfactors(http: Http, base: str, query: str = "/search/?q=", page_size_hint: int = 25, max_pages: int = 60):
+def _sf_seite(s: BeautifulSoup, base: str):
+    """Eine Seite der SuccessFactors-Liste -> (Zeilen, gemeldete Gesamtzahl oder None)."""
+    lab = s.select_one(".paginationLabel")
+    total = zahl(r"(?:von|of)\s+([\d.,]+)", lab.get_text(" ", strip=True)) if lab else \
+        zahl(r"Es werden \d+ bis \d+ von ([\d.,]+) Stellen angezeigt", s.get_text(" "))
+    rows = s.select("tr.data-row")
+    if not rows:  # andere Vorlage (Kacheln): je Stelle ein eigener Block um den Titel-Link
+        seen = set()
+        for a in s.select("a.jobTitle-link[href]"):
+            if a["href"] not in seen:
+                seen.add(a["href"]); rows.append(a.find_parent(["li", "tr", "article"]) or a.parent)
+    out = []
+    for r in rows:
+        a = r.select_one("a.jobTitle-link[href]") or (r if r.name == "a" else None)
+        if not a:
+            raise SourceError(f"{base}: Zeile ohne Titel-Link – Seite geändert")
+        href = urllib.parse.urljoin(base, a["href"])
+        m = re.search(r"/(\d{6,})/?$", href) or re.search(r"/(\d+)(?:-[a-z]{2}_[A-Z]{2})?/?$", href)
+        g = lambda c: clean(r.select_one(f"td .{c}, span.{c}").get_text(" ", strip=True)) if r.select_one(f"td .{c}, span.{c}") else ""
+        out.append(dict(id=m[1] if m else href, t=clean(a.get_text()), l=href, o=g("jobLocation"), dept=g("jobDepartment"),
+                        fac=g("jobFacility"), date=g("jobDate"), shift=g("jobShifttype")))
+    return out, total
+
+
+SF_DURCHGAENGE = 3
+
+
+def successfactors(http: Http, base: str, query: str = "/search/?q=", max_pages: int = 60):
     """SAP SuccessFactors Career Site (tr.data-row). Liefert Dicts {id, t, l, o, dept, fac, date, shift}.
-    Bricht ab, wenn die gemeldete Gesamtzahl („Ergebnisse 1 – 25 von N“) nicht erreicht wird."""
-    out, total, start = {}, None, 0
+    Neue Stellen verschieben die Liste während des Blätterns: Eine Stelle steht dann auf zwei Seiten, eine andere auf keiner
+    (Post, 22.12.2026: Gesamtzahl stieg von 431 auf 432, gelesen 430). Nur ein Durchgang ohne Lücke und mit gleicher
+    Gesamtzahl auf jeder Seite zählt; sonst beginnt das Skript von vorn, höchstens SF_DURCHGAENGE-mal."""
     sep = "&" if "?" in query else "?"
-    for _ in range(max_pages):
-        url = base + query + (f"{sep}startrow={start}" if start else "")
-        s = http.soup(url)
-        lab = s.select_one(".paginationLabel")
-        m = re.search(r"(?:von|of)\s+([\d.,]+)", lab.get_text(" ", strip=True)) if lab else \
-            re.search(r"Es werden \d+ bis \d+ von ([\d.,]+) Stellen angezeigt", s.get_text(" "))
-        if m:
-            total = int(re.sub(r"[.,]", "", m[1]))
-        rows = s.select("tr.data-row")
-        if not rows:  # andere Vorlage (Kacheln): je Stelle ein eigener Block um den Titel-Link
-            seen = set()
-            for a in s.select("a.jobTitle-link[href]"):
-                if a["href"] not in seen:
-                    seen.add(a["href"]); rows.append(a.find_parent(["li", "tr", "article"]) or a.parent)
-        if not rows:
+    for _ in range(SF_DURCHGAENGE):
+        out, total, start, geaendert = {}, None, 0, False
+        for _ in range(max_pages):
+            rows, n = _sf_seite(http.soup(base + query + (f"{sep}startrow={start}" if start else "")), base)
+            geaendert = total is not None and n != total
+            total = n
+            out.update((x["id"], x) for x in rows)
+            start += len(rows)
+            if geaendert or not rows or total is None or start >= total:
+                break
+        if not geaendert and len(out) == total:
             break
-        for r in rows:
-            a = r.select_one("a.jobTitle-link[href]") or (r if r.name == "a" else None)
-            if not a:
-                continue
-            href = urllib.parse.urljoin(base, a["href"])
-            m = re.search(r"/(\d{6,})/?$", href) or re.search(r"/(\d+)(?:-[a-z]{2}_[A-Z]{2})?/?$", href)
-            jid = m[1] if m else href
-            g = lambda c: clean(r.select_one(f"td .{c}, span.{c}").get_text(" ", strip=True)) if r.select_one(f"td .{c}, span.{c}") else ""
-            out[jid] = dict(id=jid, t=clean(a.get_text()), l=href, o=g("jobLocation"), dept=g("jobDepartment"),
-                            fac=g("jobFacility"), date=g("jobDate"), shift=g("jobShifttype"))
-        start += len(rows)
-        if total is not None and start >= total:
+    if geaendert:
+        raise SourceError(f"{base}: Gesamtzahl änderte sich beim Blättern in jedem von {SF_DURCHGAENGE} Durchgängen")
+    vollstaendig(base, len(out), total)
+    return list(out.values())
+
+
+# ---------- SuccessFactors Career Site Builder (React-Seite) ----------
+# Gemessen am 22.12.2026 in GitHub Actions: ASFINAG brauchte bis zu 30,0 s, bis die Stellen in der Seite standen.
+SEITE_MAX_S = 90
+
+
+def csb_jobs(ctx, url: str) -> list[dict]:
+    """Alle Stellen einer Career-Site-Builder-Seite. Die Seite holt ihre Stellen selbst als JSON; wir lesen diese
+    Antworten mit, statt nach einer festen Zeit die Anzeige zu lesen. Je Antwort sind Seitennummer und Gesamtzahl bekannt.
+    Ohne feste Sortierung überschneiden sich die Seiten (KPMG, 22.12.2026: 56 von 68), darum sortBy=date.
+    Verschiebt sich die Liste trotzdem, beginnt das Skript von vorn (höchstens SF_DURCHGAENGE-mal).
+    -> Liste der Felder je Stelle (id, unifiedStandardTitle, jobLocationShort, urlTitle, supportedLocales, …)"""
+    for _ in range(SF_DURCHGAENGE):
+        jobs, total = _csb_durchgang(ctx, url)
+        if len(jobs) == total:
             break
     if total is None:
-        raise SourceError(f"{base}: Gesamtzahl nicht lesbar")
-    if len(out) != total:
-        raise SourceError(f"{base}: {len(out)} Stellen gelesen, Portal meldet {total}")
-    return list(out.values())
+        raise SourceError(f"{url}: Gesamtzahl änderte sich beim Blättern in jedem Durchgang")
+    vollstaendig(url, len(jobs), total)
+    return list(jobs.values())
+
+
+def _csb_durchgang(ctx, url: str) -> tuple[dict, int | None]:
+    """Einmal alle Seiten lesen -> (Stellen je id, gemeldete Gesamtzahl); ({}, None), wenn sich die Gesamtzahl beim Blättern ändert."""
+    pg = ctx.browser.page("about:blank", 0)
+    seiten, fehler = {}, []
+
+    def antwort(r):
+        if "/services/recruiting/v1/jobs" not in r.url:
+            return
+        try:
+            nr = json.loads(r.request.post_data or "{}").get("pageNumber")
+            if r.status != 200:
+                fehler.append(f"HTTP {r.status} auf Seite {nr}")
+            elif nr is not None:
+                seiten[int(nr)] = r.json()
+        except Exception as e:  # Antwort beim Seitenwechsel abgebrochen: zählt als nicht gelesen
+            fehler.append(repr(e)[:120])
+
+    pg.on("response", antwort)
+    jobs, total = {}, None
+    try:
+        for nr in range(60):
+            if nr not in seiten:  # die Seite lädt weitere Seiten oft schon vor
+                pg.goto(f"{url}{'&' if '?' in url else '?'}pageNumber={nr}&sortBy=date", wait_until="domcontentloaded", timeout=SEITE_MAX_S * 1000)
+                t0 = time.time()
+                while nr not in seiten and time.time() - t0 < SEITE_MAX_S:
+                    pg.wait_for_timeout(300)
+            if nr not in seiten:
+                raise SourceError(f"{url}: Seite {nr + 1} ohne Stellen-Antwort nach {SEITE_MAX_S} s {fehler[-2:] or ''}".rstrip())
+            j = seiten[nr]
+            if not isinstance(j, dict) or not isinstance(j.get("totalJobs"), int):
+                raise SourceError(f"{url}: Gesamtzahl fehlt auf Seite {nr + 1}")
+            if total not in (None, j["totalJobs"]):
+                return {}, None  # Liste hat sich geändert: nichts davon verwenden
+            total = j["totalJobs"]
+            batch = [x["response"] for x in j.get("jobSearchResult") or []]
+            jobs.update((str(x["id"]), x) for x in batch)
+            if not batch or len(jobs) >= total:
+                break
+    finally:
+        pg.close()
+    return jobs, total
 
 
 def jsonld_jobposting(html: str) -> dict:

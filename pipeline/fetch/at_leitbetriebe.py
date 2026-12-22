@@ -14,7 +14,7 @@ import urllib.parse
 
 from bs4 import BeautifulSoup
 
-from .common import SourceError, clean, dmy, iso_vienna, parse_date, successfactors
+from .common import SourceError, clean, dmy, iso_vienna, parse_date, successfactors, vollstaendig
 from .traeger import INITIATIV, rec, slug
 
 
@@ -174,6 +174,7 @@ def vie(ctx):
     blocks = s.select("div.bg-odd, div.bg-even")
     if not blocks:
         raise SourceError("VIE: keine Stellenblöcke (.bg-odd/.bg-even) gefunden")
+    vollstaendig("VIE", len(blocks), total_all)
 
     out, seen = [], set()
     for b in blocks:
@@ -330,8 +331,7 @@ def a1(ctx):
             r["_neu_ausfiltern"] = True
         out.append(r)
 
-    if len(out) != total:
-        raise SourceError(f"A1: {len(out)} Stellen gelesen, API meldet {total}")
+    vollstaendig("A1", len(out), total)
     return out
 
 

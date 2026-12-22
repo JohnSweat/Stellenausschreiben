@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 import urllib.parse
 
-from .common import Http, SourceError, clean, dmy, iso_vienna, jsonld_jobposting, parse_date
+from .common import Http, SourceError, clean, dmy, iso_vienna, jsonld_jobposting, parse_date, vollstaendig, zahl
 from . import cat
 
 
@@ -50,9 +50,7 @@ def erecruiter_list(http: Http, url: str):
     if not m:
         raise SourceError(f"{url}: eingebettete Stellenliste nicht gefunden")
     arr = json.loads(m[1])
-    n = re.search(r"Derzeit gibt es (\d+) offene", t)
-    if n and int(n[1]) != len(arr):
-        raise SourceError(f"{url}: {len(arr)} Stellen gelesen, Seite meldet {n[1]}")
+    vollstaendig(url, len({x["Id"] for x in arr}), zahl(r"Derzeit gibt es (\d+) offene", t))
     return arr
 
 
@@ -124,9 +122,9 @@ def statistik(ctx):
         t = clean(row.select_one(".col-md-6, .col-lg-7").get_text()) if row.select_one(".col-md-6, .col-lg-7") else ""
         out.append(rec(id=nr, t=t, d="Statistik Austria", b="Statistik", g="Statistik Austria",
                        l=urllib.parse.urljoin("https://www.statistik.at/", a["href"])))
-    n = re.search(r"Derzeit gibt es (\d+) offene Stellen", s.get_text(" "))
-    if n and int(n[1]) != len(out):
-        raise SourceError(f"Statistik Austria: {len(out)} gelesen, Seite meldet {n[1]}")
+    txt = s.get_text(" ")
+    keine = re.search(r"derzeit (?:gibt es )?keine offene", txt, re.I)
+    vollstaendig("Statistik Austria", len(out), 0 if keine else zahl(r"Derzeit gibt es (\d+) offene Stelle", txt))
     return out
 
 
