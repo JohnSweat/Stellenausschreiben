@@ -827,6 +827,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
         </button>
       </div>
     </div>
+    <!-- Warnung bei alten Daten oder ausgefallenen Quellen (features/datenstand.js) -->
+    <div class="datenstand" id="datenstand" role="status" hidden></div>
     <div class="radar-bar" id="radar" role="region" aria-label="Live-Auswahl-Radar"></div>
     <div id="chartBody" class="chart-card" hidden>
       <div class="legend" id="legend"></div>
@@ -860,6 +862,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
 <script src="features/card-intel.js"></script>
 <script src="features/workflow.js"></script>
 <script src="features/matcher.js"></script>
+<script src="features/datenstand.js"></script>
 <!-- <<< AGY -->
 <script>
 {
@@ -2555,6 +2558,7 @@ function boot(data){
   readHash();
   hashReady=true;
   drawNote();render();
+  if(window.Datenstand)window.Datenstand.start(ALLE);
   if(Array.isArray(window.__HIST__)){HIST=window.__HIST__;drawSwitches();drawGoneSaved();if(JF)JF.onRender(list())}
   else fetch("pipeline/history.json").then(r=>r.ok?r.json():[]).then(h=>{if(Array.isArray(h)){HIST=h;drawSwitches();drawGoneSaved();if(JF)JF.onRender(list())}}).catch(()=>{});
 }
