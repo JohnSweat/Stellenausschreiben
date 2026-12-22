@@ -1,5 +1,6 @@
 {
   "ai": [
+    "https://job-boards.greenhouse.io/anthropic/jobs/5515865008",
     "https://jobs.ashbyhq.com/mistral.ai/354402a4-0a87-4bae-96af-a0bd4f5f26b2",
     "https://jobs.ashbyhq.com/openai/6b8c6731-9bf0-4a0a-8e2f-46662f5a5073",
     "https://jobs.ashbyhq.com/openai/c551e10f-08b1-4f49-9a7b-cf45f14488ca"
@@ -66,6 +67,9 @@
     "0050568463D31FD1BED6E1EF5EEC6000",
     "0050568463D31FD1BEDB70B095622000",
     "0050568463D31FD1BEDBE3D047046000",
+    "0050568463D31FD1BFA23C50DF52C000",
+    "0050568463D31FD1BFA2EB3EAD200000",
+    "0050568463D31FD1BFA5AE1D1DBC0000",
     "00505684AF8F1FE0B1BEA9CB0413EF15",
     "00505684AF8F1FE18E932E0E45E70F22",
     "00505684E5641FD1AB9B8E4F82608000",
@@ -100,6 +104,7 @@
     "00505684E5641FD1BD8B7452D99BE000",
     "00505684E5641FD1BD8BBE7745054000",
     "00505684E5641FD1BD92341614150000",
+    "00505684E5641FD1BEA4706F886D8000",
     "00505684E5641FD1BEBCE6736BEF0000",
     "00505684E5641FD1BEC1CBC88C162000",
     "00505684E5641FD1BEC26868DF6C4000",
@@ -107,6 +112,11 @@
     "00505684E5641FD1BED6669008C48000",
     "00505684E5641FD1BED6BC23F888E000",
     "00505684E5641FD1BEDADAB790554000",
+    "00505684E5641FD1BFA4AC4D0895E000",
+    "00505684E5641FD1BFA4D6AECEA9E000",
+    "00505684E5641FD1BFA5199B3D8B0000",
+    "00505684E5641FD1BFA52D5748CE8000",
+    "00505684E5641FD1BFA79A465F888000",
     "00505684ED691FD1B4D741201B19C000",
     "00505684ED691FD1B79A5F78C1D8A000",
     "00505684ED691FD1B8AF618C331B6000",
@@ -141,6 +151,7 @@
     "00505684ED691FD1BCF866D2003B8000",
     "00505684ED691FD1BD8C427360C84000",
     "00505684ED691FD1BD8CFE906EB9C000",
+    "00505684ED691FD1BDADB651E3710000",
     "00505684ED691FD1BDF6D58D00948000",
     "00505684ED691FD1BDF7316455500000",
     "00505684ED691FD1BE8C4E042D6B8000",
@@ -148,6 +159,8 @@
     "00505684ED691FD1BEA430CE3630E000",
     "00505684ED691FD1BED37089D7CB0000",
     "00505684ED691FD1BED570E9AC7B0000",
+    "00505684ED691FD1BFA2E96B2EABA000",
+    "00505684ED691FD1BFA609B00DE5C000",
     "00505684EFE71EDFACDEFA3A743FE108",
     "00505684EFE71FD09B8F41C64435A108"
   ],
@@ -191,16 +204,21 @@
   "krypto": [
     "https://job-boards.eu.greenhouse.io/bybit/jobs/5073256101",
     "https://job-boards.eu.greenhouse.io/bybit/jobs/5073257101",
+    "https://job-boards.eu.greenhouse.io/bybit/jobs/5085938101",
     "https://job-boards.greenhouse.io/okx/jobs/8042769003",
     "https://job-boards.greenhouse.io/okx/jobs/8042785003",
     "https://job-boards.greenhouse.io/okx/jobs/8044329003",
     "https://job-boards.greenhouse.io/okx/jobs/8105382003",
     "https://jobs.ashbyhq.com/chainalysis-careers/ad4f276c-3569-403a-87e5-cd2a61a9e320",
+    "https://jobs.ashbyhq.com/ledger/387e4c6d-1697-4073-a18d-929dee252505",
     "https://jobs.lever.co/moonpay/2719469d-a6c5-40f7-a7ed-2b3ba1fd729e",
     "https://ripple.com/careers/all-jobs/job/8020278?gh_jid=8020278"
   ],
   "manual:A1 Telekom Austria": [
     "a1-8541"
+  ],
+  "manual:AK Wien": [
+    "akwien-1381979755"
   ],
   "manual:ASFINAG": [
     "asfinag-5912",
@@ -236,7 +254,9 @@
     "iaea-1307163",
     "iaea-1310703",
     "iaea-1374178",
+    "iaea-1385015",
     "iaea-1387710",
+    "ofid-1380692457",
     "osce-national-media-legislation-officer-np1-5206",
     "un-289994",
     "un-290416",
@@ -442,13 +462,15 @@
   ],
   "manual:Wohnen & Immobilien": [
     "wrwks-juristin",
-    "wrwks-leiterin-rechtsabteilung"
+    "wrwks-leiterin-rechtsabteilung",
+    "wrwks-unternehmensjuristin"
   ],
   "manual:ÖBB": [
     "oebb-19780903-d2b4-4822-845a-8e1b2cf71b2e",
     "oebb-899ceacd-0439-4766-9bf2-7a9e688af671",
     "oebb-b741bd27-c52a-4792-8011-fc5d92bf19b3",
     "oebb-b8cea31d-3a86-43cc-b765-dc14ba03ed33",
+    "oebb-f6e55521-7511-420f-9020-2d562707f34a",
     "oebb-f755d98e-07c0-4fe2-b611-f09f3f309754"
   ],
   "manual:Österreichische Post": [
@@ -583,6 +605,7 @@
     "60387",
     "60392",
     "60395",
+    "60402",
     "60416",
     "60423",
     "60425",
@@ -620,6 +643,20 @@
     "60573",
     "60577",
     "60578",
-    "60580"
+    "60580",
+    "60582",
+    "60584",
+    "60588",
+    "60593",
+    "60595",
+    "60597",
+    "60599",
+    "60601",
+    "60605",
+    "60607",
+    "60610",
+    "60613",
+    "60617",
+    "60623"
   ]
 }
