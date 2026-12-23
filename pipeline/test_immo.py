@@ -128,6 +128,12 @@ class ImmoCoreTests(unittest.TestCase):
         self.assertEqual(rows[0]["a"], "Vollzeit")
         self.assertIn("Immobilien-Konzern", rows[0]["d"])
 
+    def test_only_austria_drops_foreign_locations(self):
+        rows = ({"o": "Wien"}, {"o": "Frankfurt am Main"}, {"o": "Graz"}, {"o": "Praha"}, {"o": ""})
+        self.assertEqual(immo.only_austria(rows), ({"o": "Wien"}, {"o": "Graz"}))
+        self.assertTrue(immo.is_at_ort("1030 Wien, Österreich"))
+        self.assertFalse(immo.is_at_ort("Berlin"))
+
     def test_shell_fails_fast_on_unexpected_empty_page(self):
         fake_ctx = SimpleNamespace(http=SimpleNamespace(get=lambda url: SimpleNamespace(text="<html><body>Wartung</body></html>")))
         with self.assertRaises(SourceError):
