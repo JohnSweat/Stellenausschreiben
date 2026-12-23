@@ -983,10 +983,10 @@
   },
   "wien": {
    "letzter_erfolg": "2026-12-23",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-23",
-   "verlauf": "ooooF",
-   "grund": "Wien-Liste unvollständig: {'done': True, 'n': 189, 'total': '199', 'log': ['20: kein Zuwachs nach Klick 1', '20: kein Zuwachs nach Klick 2', '20: kein Zuwachs nach Klick 3', 'ende 21']} 2. Versuch: Wien-Liste unvollständig: {'done': True, 'n': 189, 'total': '199', 'log': ['20: kein Zuwachs nach Klic"
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "wien-holding": {
    "letzter_erfolg": "2026-12-23",
@@ -1074,10 +1074,10 @@
   },
   "wohnen/Rustler Gruppe": {
    "letzter_erfolg": "2026-12-23",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-23",
-   "verlauf": "ooooF",
-   "grund": "Netzfehler bei https://rustler.eu/karriere/offene-stellen/: HTTPSConnectionPool(host='rustler.eu', port=443): Max retries exceeded with url: /karriere/offene-stellen/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='rustler.eu', port=443) at 0x7fc7d945a7e0>, 'Connection to rustler.eu timed out."
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "wohnen/SOZIALBAU": {
    "letzter_erfolg": "2026-12-23",
