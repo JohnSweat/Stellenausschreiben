@@ -345,6 +345,25 @@ def parse_caimmo_list(page_html: str, base_url: str = "https://caimmo.onlyfy.job
     return tuple(rows)
 
 
+# >>> AGY [2026-12-23] CA Immo nur Österreich (der Konzern listet auch Stellen in DE/CZ/PL)
+_AT_ORT_RE = re.compile(
+    r"\b(Wien|Vienna|Österreich|Austria|Graz|Linz|Salzburg|Innsbruck|Klagenfurt|"
+    r"St\.?\s*Pölten|Bregenz|Eisenstadt|Wels|Villach|Dornbirn|Leoben|Krems)\b",
+    re.I,
+)
+
+
+def is_at_ort(ort: str) -> bool:
+    """True, wenn der Standort in Österreich liegt (Whitelist österreichischer Orte)."""
+    return bool(_AT_ORT_RE.search(ort or ""))
+
+
+def only_austria(rows: tuple[dict, ...]) -> tuple[dict, ...]:
+    """Behält nur Stellen mit österreichischem Standort (pure, immutable)."""
+    return tuple(r for r in rows if is_at_ort(r["o"]))
+# <<< AGY
+
+
 def _has_empty_notice(page_html: str) -> bool:
     return bool(_NO_JOBS_RE.search(BeautifulSoup(page_html, "lxml").get_text(" ")))
 
@@ -409,10 +428,12 @@ def heimat_oe(ctx) -> list[dict]:
 def caimmo(ctx) -> list[dict]:
     """CA Immo (Onlyfy, caimmo.onlyfy.jobs/de)."""
     list_html = ctx.http.get("https://caimmo.onlyfy.jobs/de").text
-    rows = list(parse_caimmo_list(list_html))
+    rows = parse_caimmo_list(list_html)
     if not rows and not _has_empty_notice(list_html):
         raise SourceError("CA Immo: keine Stellen-Links und kein Hinweis auf leere Liste")
     soup = BeautifulSoup(list_html, "lxml")
     vollstaendig("CA Immo", len({x["href"].rstrip("/") for x in soup.select('a[href*="/job/"]')}), onlyfy_zahl(soup))
-    return rows
+    at_rows = only_austria(rows)
+    print(f"CA Immo: {len(rows)} Stellen gesamt, davon {len(at_rows)} in Österreich (Rest ausgefiltert)")
+    return list(at_rows)
 # <<< AGY
