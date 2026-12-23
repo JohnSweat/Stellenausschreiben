@@ -4,6 +4,7 @@
    Zwei Arten von Bilddaten in window.CC_BILDER:
    - Pixelbild (strand.js): eine Farbnummer je Pixel, 2D-Canvas.
    - glattes Bild (qualle.js): Grundfarbe plus Stelle in zwei Farblaeufen, WebGL.
+     Mit "licht" (tiefsee.js) faerbt der Farblauf das Licht der Tiere ueber dem Grundbild.
    Ein Bild kann mehrere Stimmungen haben (hell, dunkel). */
 (function(){
   'use strict';
@@ -43,18 +44,25 @@
   /* Glattes Bild (WebGL). Jeder Bildpunkt hat eine feste Grundfarbe und eine feste
      Stelle in zwei Farblaeufen. Pro Bild dreht sich nur die Farbtabelle (256 x 2). */
   const VS='attribute vec2 p;uniform vec4 s;varying vec2 u;void main(){u=s.xy+(p*vec2(.5,-.5)+.5)*s.zw;gl_Position=vec4(p,0.,1.);}';
-  const FS=`precision highp float;varying vec2 u;uniform sampler2D ga,gb,lf,fa;uniform float m;
+  const FS=`precision highp float;varying vec2 u;uniform sampler2D ga,gb,lf,fa,la,lb;uniform float m;uniform vec3 ma,mb;
     vec2 v(vec2 o){vec2 q=clamp(u,.001,.999)*.5;return vec2(texture2D(lf,q+vec2(0.,o.y)).r,texture2D(lf,q+vec2(.5,o.y)).r)*2.-1.;}
     vec4 f(vec2 a,float z){float l=min(length(a),1.);return vec4(texture2D(fa,vec2(atan(a.y,a.x+1e-5)/6.2831853,z)).rgb,pow(l,1.6667));}
+    vec3 h(vec3 c,sampler2D l,vec2 a,float z,vec3 mi){float k=min(length(a),1.);
+      vec3 p=texture2D(fa,vec2(atan(a.y,a.x+1e-5)/6.2831853,z)).rgb;return 1.-(1.-c)*(1.-texture2D(l,u).rgb*mix(mi,p,k));}
     void main(){vec3 c=mix(texture2D(ga,u).rgb,texture2D(gb,u).rgb,m);
+    #ifdef LICHT
+      c=h(c,la,v(vec2(0.)),.25,ma);c=h(c,lb,v(vec2(0.,.5)),.75,mb);
+    #else
       vec4 a=f(v(vec2(0.)),.25),b=f(v(vec2(0.,.5)),.75);
-      c=c*(1.-.3*a.a)+a.rgb*a.a;c=c*(1.-.24*b.a)+b.rgb*b.a*.9;gl_FragColor=vec4(c,1.);}`;
+      c=c*(1.-.3*a.a)+a.rgb*a.a;c=c*(1.-.24*b.a)+b.rgb*b.a*.9;
+    #endif
+      gl_FragColor=vec4(c,1.);}`;
   const ladeBild=url=>new Promise((ok,fehler)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=fehler;i.src=url;});
   async function glatt(canvas,bild,opt){
     const namen=bild.stimmungen,grund={};
     let jetzt=namen.includes(opt.stimmung)?opt.stimmung:namen[0],vor=jetzt,misch=1,guete=1,ruf=0,gl=null,ort={},tex={};
-    const lauf=await ladeBild(bild.lauf);
-    grund[jetzt]=await ladeBild(bild[jetzt]);
+    const [lauf,erstes,...licht]=await Promise.all([bild.lauf,bild[jetzt],...(bild.licht||[])].map(ladeBild));
+    grund[jetzt]=erstes;
     canvas.style.imageRendering='auto';
     const tab=new Uint8Array(256*2*4).fill(255);
     function tabelle(t){
@@ -76,15 +84,16 @@
     }
     function aufbau(){
       const g=gl.createProgram();
-      for(const [art,text] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(art);gl.shaderSource(s,text);gl.compileShader(s);gl.attachShader(g,s);}
+      for(const [art,text] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(art);gl.shaderSource(s,(licht.length?'#define LICHT\n':'')+text);gl.compileShader(s);gl.attachShader(g,s);}
       gl.linkProgram(g);
       if(!gl.getProgramParameter(g,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(g)||'WebGL');
       gl.useProgram(g);
       gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0);gl.vertexAttribPointer(gl.getAttribLocation(g,'p'),2,gl.FLOAT,false,0,0);
-      ort={};for(const n of ['s','m','ga','gb','lf','fa']) ort[n]=gl.getUniformLocation(g,n);
-      ['ga','gb','lf','fa'].forEach((n,i)=>gl.uniform1i(ort[n],i));
-      tex={lauf:textur(lauf),farben:textur(null)};
+      ort={};for(const n of ['s','m','ga','gb','lf','fa','la','lb','ma','mb']) ort[n]=gl.getUniformLocation(g,n);
+      ['ga','gb','lf','fa','la','lb'].forEach((n,i)=>gl.uniform1i(ort[n],i));
+      if(licht.length) ['ma','mb'].forEach((n,z)=>{const f=bild.laeufe[z].farben;gl.uniform3fv(ort[n],[0,1,2].map(c=>f.reduce((a,x)=>a+x[c],0)/f.length/255));});
+      tex={lauf:textur(lauf),farben:textur(null),licht:licht.map(textur)};
       for(const n in grund) tex[n]=textur(grund[n]);
     }
     // Wie object-fit:cover, aber nur der sichtbare Ausschnitt wird gerechnet.
@@ -101,11 +110,13 @@
       zeigeFarben(opt,tab,256);
       if(!gl){   // ohne WebGL: stehendes Bild
         const c=canvas.getContext('2d'),[x,y,b,h]=schnitt;
-        if(c) c.drawImage(grund[jetzt],x*bild.w,y*bild.h,b*bild.w,h*bild.h,0,0,canvas.width,canvas.height);
+        if(!c) return;
+        const male=i=>c.drawImage(i,x*bild.w,y*bild.h,b*bild.w,h*bild.h,0,0,canvas.width,canvas.height);
+        c.globalCompositeOperation='source-over';male(grund[jetzt]);c.globalCompositeOperation='screen';licht.forEach(male);
         return;
       }
       if(gl.isContextLost()) return;
-      an(0,tex[vor]);an(1,tex[jetzt]);an(2,tex.lauf);an(3,tex.farben);
+      an(0,tex[vor]);an(1,tex[jetzt]);an(2,tex.lauf);tex.licht.forEach((t,i)=>an(4+i,t));an(3,tex.farben);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,2,0,gl.RGBA,gl.UNSIGNED_BYTE,tab);
       gl.viewport(0,0,canvas.width,canvas.height);gl.uniform4fv(ort.s,schnitt);gl.uniform1f(ort.m,misch);
       gl.drawArrays(gl.TRIANGLES,0,3);
@@ -195,10 +206,10 @@
   'use strict';
   const menue=document.getElementById('bgMenu');
   if(!menue) return;
-  const KEY='jf-hintergrund',BILDER=['qualle-hell','qualle-dunkel','strand'],root=document.documentElement;
+  const KEY='jf-hintergrund',BILDER=['tiefsee','qualle-hell','qualle-dunkel','strand'],root=document.documentElement;
   let wahl='auto',lauf=null,aktiv='',nr=0;
   try{wahl=localStorage.getItem(KEY)||'auto';}catch(e){}
-  const ziel=()=>wahl==='auto'?(root.dataset.theme==='dark'?'qualle-dunkel':'qualle-hell'):BILDER.includes(wahl)?wahl:'';
+  const ziel=()=>wahl==='auto'?(root.dataset.theme==='dark'?'tiefsee':'qualle-hell'):BILDER.includes(wahl)?wahl:'';
   // Als <script> laden: fetch geht bei file:// nicht.
   const lade=name=>window.CC_BILDER&&CC_BILDER[name]?Promise.resolve():new Promise((ok,fehler)=>{
     const s=document.createElement('script');s.src='hintergrund/'+name+'.js';s.onload=ok;s.onerror=fehler;document.head.append(s);
