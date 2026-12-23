@@ -4,7 +4,7 @@
    Zwei Arten von Bilddaten in window.CC_BILDER:
    - Pixelbild (strand.js): eine Farbnummer je Pixel, 2D-Canvas.
    - glattes Bild (qualle.js): Grundfarbe plus Stelle in zwei Farblaeufen, WebGL.
-     Mit "licht" (tiefsee.js) faerbt der Farblauf das Licht der Tiere ueber dem Grundbild.
+     Mit "licht" (rifftag.js, riffnacht.js) faerbt der Farblauf das Licht ueber dem Grundbild.
    Ein Bild kann mehrere Stimmungen haben (hell, dunkel). */
 (function(){
   'use strict';
@@ -206,10 +206,10 @@
   'use strict';
   const menue=document.getElementById('bgMenu');
   if(!menue) return;
-  const KEY='jf-hintergrund',BILDER=['tiefsee','qualle-hell','qualle-dunkel','strand'],root=document.documentElement;
+  const KEY='jf-hintergrund',BILDER=['rifftag','riffnacht','qualle-hell','qualle-dunkel','strand'],root=document.documentElement;
   let wahl='auto',lauf=null,aktiv='',nr=0;
   try{wahl=localStorage.getItem(KEY)||'auto';}catch(e){}
-  const ziel=()=>wahl==='auto'?(root.dataset.theme==='dark'?'tiefsee':'qualle-hell'):BILDER.includes(wahl)?wahl:'';
+  const ziel=()=>wahl==='auto'?(root.dataset.theme==='dark'?'riffnacht':'rifftag'):BILDER.includes(wahl)?wahl:'';
   // Als <script> laden: fetch geht bei file:// nicht.
   const lade=name=>window.CC_BILDER&&CC_BILDER[name]?Promise.resolve():new Promise((ok,fehler)=>{
     const s=document.createElement('script');s.src='hintergrund/'+name+'.js';s.onload=ok;s.onerror=fehler;document.head.append(s);
