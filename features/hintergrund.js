@@ -5,6 +5,7 @@
    - Pixelbild (strand.js): eine Farbnummer je Pixel, 2D-Canvas.
    - glattes Bild (qualle.js): Grundfarbe plus Stelle in zwei Farblaeufen, WebGL.
      Mit "licht" (rifftag.js, riffnacht.js) faerbt der Farblauf das Licht ueber dem Grundbild.
+     Mit "film" (seifenhaut.js) ist die ganze Farbe Farblauf: Stelle = Dicke der Haut.
    Ein Bild kann mehrere Stimmungen haben (hell, dunkel). */
 (function(){
   'use strict';
@@ -50,7 +51,10 @@
     vec3 h(vec3 c,sampler2D l,vec2 a,float z,vec3 mi){float k=min(length(a),1.);
       vec3 p=texture2D(fa,vec2(atan(a.y,a.x+1e-5)/6.2831853,z)).rgb;return 1.-(1.-c)*(1.-texture2D(l,u).rgb*mix(mi,p,k));}
     void main(){vec3 c=mix(texture2D(ga,u).rgb,texture2D(gb,u).rgb,m);
-    #ifdef LICHT
+    #ifdef FILM
+      vec2 a=v(vec2(0.)),b=v(vec2(0.,.5));vec2 g=c.rg;   // rot: Helligkeit, gruen: Glanz
+      c=mix(ma,texture2D(fa,vec2(atan(a.y,a.x+1e-5)/6.2831853,.25)).rgb,min(length(a),1.))*texture2D(fa,vec2(atan(b.y,b.x+1e-5)/6.2831853,.75)).rgb*g.r+g.g;
+    #elif defined(LICHT)
       c=h(c,la,v(vec2(0.)),.25,ma);c=h(c,lb,v(vec2(0.,.5)),.75,mb);
     #else
       vec4 a=f(v(vec2(0.)),.25),b=f(v(vec2(0.,.5)),.75);
@@ -60,18 +64,22 @@
   const ladeBild=url=>new Promise((ok,fehler)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=fehler;i.src=url;});
   async function glatt(canvas,bild,opt){
     const namen=bild.stimmungen,grund={};
-    let jetzt=namen.includes(opt.stimmung)?opt.stimmung:namen[0],vor=jetzt,misch=1,guete=1,ruf=0,gl=null,ort={},tex={};
+    let jetzt=namen.includes(opt.stimmung)?opt.stimmung:namen[0],vor=jetzt,misch=1,guete=1,ruf=0,still=null,gl=null,ort={},tex={};
     const [lauf,erstes,...licht]=await Promise.all([bild.lauf,bild[jetzt],...(bild.licht||[])].map(ladeBild));
     grund[jetzt]=erstes;
     canvas.style.imageRendering='auto';
-    const tab=new Uint8Array(256*2*4).fill(255);
+    const tab=new Uint8Array(256*2*4).fill(255),mittel=[];
     function tabelle(t){
       bild.laeufe.forEach(({sek,farben},z)=>{
-        const n=farben.length;
+        const alt=farben[vor]||farben,neu=farben[jetzt]||farben,n=neu.length,summe=[0,0,0];   // je Stimmung eine eigene Tabelle moeglich
         for(let i=0;i<256;i++){
-          const x=(((i+.5)/256-t/sek)%1+1)%1*n,k=x|0,g=x-k,a=farben[k%n],b=farben[(k+1)%n],o=(z*256+i)*4;
-          for(let c=0;c<3;c++) tab[o+c]=a[c]*(1-g)+b[c]*g+.5;
+          const x=(((i+.5)/256-t/sek)%1+1)%1*n,k=x|0,g=x-k,k1=(k+1)%n,o=(z*256+i)*4;
+          for(let c=0;c<3;c++){
+            const w=(alt[k%n][c]*(1-g)+alt[k1][c]*g)*(1-misch)+(neu[k%n][c]*(1-g)+neu[k1][c]*g)*misch;
+            tab[o+c]=w+.5;summe[c]+=w/65280;
+          }
         }
+        mittel[z]=summe;
       });
     }
     function textur(quelle){
@@ -84,7 +92,7 @@
     }
     function aufbau(){
       const g=gl.createProgram();
-      for(const [art,text] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(art);gl.shaderSource(s,(licht.length?'#define LICHT\n':'')+text);gl.compileShader(s);gl.attachShader(g,s);}
+      for(const [art,text] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(art);gl.shaderSource(s,(bild.film?'#define FILM\n':licht.length?'#define LICHT\n':'')+text);gl.compileShader(s);gl.attachShader(g,s);}
       gl.linkProgram(g);
       if(!gl.getProgramParameter(g,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(g)||'WebGL');
       gl.useProgram(g);
@@ -92,7 +100,6 @@
       gl.enableVertexAttribArray(0);gl.vertexAttribPointer(gl.getAttribLocation(g,'p'),2,gl.FLOAT,false,0,0);
       ort={};for(const n of ['s','m','ga','gb','lf','fa','la','lb','ma','mb']) ort[n]=gl.getUniformLocation(g,n);
       ['ga','gb','lf','fa','la','lb'].forEach((n,i)=>gl.uniform1i(ort[n],i));
-      if(licht.length) ['ma','mb'].forEach((n,z)=>{const f=bild.laeufe[z].farben;gl.uniform3fv(ort[n],[0,1,2].map(c=>f.reduce((a,x)=>a+x[c],0)/f.length/255));});
       tex={lauf:textur(lauf),farben:textur(null),licht:licht.map(textur)};
       for(const n in grund) tex[n]=textur(grund[n]);
     }
@@ -111,20 +118,20 @@
       if(!gl){   // ohne WebGL: stehendes Bild
         const c=canvas.getContext('2d'),[x,y,b,h]=schnitt;
         if(!c) return;
-        const male=i=>c.drawImage(i,x*bild.w,y*bild.h,b*bild.w,h*bild.h,0,0,canvas.width,canvas.height);
-        c.globalCompositeOperation='source-over';male(grund[jetzt]);c.globalCompositeOperation='screen';licht.forEach(male);
+        const male=i=>c.drawImage(i,x*i.width,y*i.height,b*i.width,h*i.height,0,0,canvas.width,canvas.height);
+        c.globalCompositeOperation='source-over';male(still||grund[jetzt]);c.globalCompositeOperation='screen';licht.forEach(male);
         return;
       }
       if(gl.isContextLost()) return;
       an(0,tex[vor]);an(1,tex[jetzt]);an(2,tex.lauf);tex.licht.forEach((t,i)=>an(4+i,t));an(3,tex.farben);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,2,0,gl.RGBA,gl.UNSIGNED_BYTE,tab);
-      gl.viewport(0,0,canvas.width,canvas.height);gl.uniform4fv(ort.s,schnitt);gl.uniform1f(ort.m,misch);
+      gl.viewport(0,0,canvas.width,canvas.height);gl.uniform4fv(ort.s,schnitt);gl.uniform1f(ort.m,misch);gl.uniform3fv(ort.ma,mittel[0]);gl.uniform3fv(ort.mb,mittel[1]);
       gl.drawArrays(gl.TRIANGLES,0,3);
     }
     const weg=e=>e.preventDefault(),da=()=>{aufbau();zeichne(uhr.zeit());};
     canvas.addEventListener('webglcontextlost',weg);canvas.addEventListener('webglcontextrestored',da);
     gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});
-    if(gl) aufbau();
+    if(gl) aufbau();else if(bild.still) still=await ladeBild(bild.still[jetzt]);
     // Schafft das Geraet den Takt nicht, sinkt die Aufloesung in Stufen bis auf die Haelfte.
     let summe=0,anzahl=0;
     const uhr=taktgeber(Object.assign(opt,{fps:opt.fps||30}),(t,dt)=>{
@@ -142,7 +149,9 @@
         if(name===jetzt||!namen.includes(name)) return;
         const m=++ruf;
         if(!grund[name]) grund[name]=await ladeBild(bild[name]);
+        const s=!gl&&bild.still?await ladeBild(bild.still[name]):null;
         if(m!==ruf) return;
+        still=s;
         if(gl&&!tex[name]) tex[name]=textur(grund[name]);
         vor=jetzt;jetzt=name;misch=uhr.laeuft()?0:1;zeichne(uhr.zeit());
       },
@@ -206,10 +215,10 @@
   'use strict';
   const menue=document.getElementById('bgMenu');
   if(!menue) return;
-  const KEY='jf-hintergrund',BILDER=['rifftag','riffnacht','qualle-hell','qualle-dunkel','strand'],root=document.documentElement;
+  const KEY='jf-hintergrund',BILDER=['seifenhaut-hell','seifenhaut-dunkel','rifftag','riffnacht','qualle-hell','qualle-dunkel','strand'],root=document.documentElement;
   let wahl='auto',lauf=null,aktiv='',nr=0;
   try{wahl=localStorage.getItem(KEY)||'auto';}catch(e){}
-  const ziel=()=>wahl==='auto'?(root.dataset.theme==='dark'?'riffnacht':'rifftag'):BILDER.includes(wahl)?wahl:'';
+  const ziel=()=>wahl==='auto'?(root.dataset.theme==='dark'?'seifenhaut-dunkel':'seifenhaut-hell'):BILDER.includes(wahl)?wahl:'';
   // Als <script> laden: fetch geht bei file:// nicht.
   const lade=name=>window.CC_BILDER&&CC_BILDER[name]?Promise.resolve():new Promise((ok,fehler)=>{
     const s=document.createElement('script');s.src='hintergrund/'+name+'.js';s.onload=ok;s.onerror=fehler;document.head.append(s);
