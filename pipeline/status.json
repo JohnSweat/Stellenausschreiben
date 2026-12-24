@@ -149,11 +149,11 @@
    "grund": ""
   },
   "asfinag/ASFINAG": {
-   "letzter_erfolg": "2026-12-23",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-24",
-   "verlauf": "ooooF",
-   "grund": "Skriptfehler Error('Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://karriere.asfinag.at/go/Alle-Stellenangebote/5055101/?pageNumber=0&sortBy=date\\nCall log:\\n - navigating to \"https://karriere.asfinag.at/go/Alle-Stellenangebote/5055101/?pageNumber=0&sortBy=date\", waiting until \"domcontentloaded\""
+   "letzter_erfolg": "2026-12-24",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "at-banken": {
    "letzter_erfolg": "2026-12-24",
@@ -163,11 +163,11 @@
    "grund": ""
   },
   "at-banken/Erste Group": {
-   "letzter_erfolg": "2026-12-23",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-24",
-   "verlauf": "ooooF",
-   "grund": "Netzfehler bei https://erstegroup-careers.com/erste-group-austria/search/?q=&locationsearch=Wien: HTTPSConnectionPool(host='erstegroup-careers.com', port=443): Max retries exceeded with url: /erste-group-austria/search/?q=&locationsearch=Wien (Caused by ConnectTimeoutError(<HTTPSConnection(host='ers"
+   "letzter_erfolg": "2026-12-24",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "at-banken/RBI": {
    "letzter_erfolg": "2026-12-24",
@@ -198,11 +198,11 @@
    "grund": ""
   },
   "big4/EY": {
-   "letzter_erfolg": "2026-12-23",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-24",
-   "verlauf": "ooooF",
-   "grund": "Netzfehler bei https://careers.ey.com/ey/search/?q=&optionsFacetsDD_country=AT: HTTPSConnectionPool(host='careers.ey.com', port=443): Max retries exceeded with url: /ey/search/?q=&optionsFacetsDD_country=AT (Caused by ConnectTimeoutError(<HTTPSConnection(host='careers.ey.com', port=443) at 0x7f103a2"
+   "letzter_erfolg": "2026-12-24",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "big4/KPMG": {
    "letzter_erfolg": "2026-12-24",
@@ -849,11 +849,11 @@
    "grund": ""
   },
   "omv/OMV": {
-   "letzter_erfolg": "2026-12-23",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-24",
-   "verlauf": "ooooF",
-   "grund": "Netzfehler bei https://careers.omv.com/search/?q=&locale=de_DE&optionsFacetsDD_country=AT: HTTPSConnectionPool(host='careers.omv.com', port=443): Max retries exceeded with url: /search/?q=&locale=de_DE&optionsFacetsDD_country=AT (Caused by ConnectTimeoutError(<HTTPSConnection(host='careers.omv.com',"
+   "letzter_erfolg": "2026-12-24",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "orf": {
    "letzter_erfolg": "2026-12-24",
@@ -891,11 +891,11 @@
    "grund": ""
   },
   "rtr/RTR": {
-   "letzter_erfolg": "2026-12-23",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-24",
-   "verlauf": "ooooF",
-   "grund": "Netzfehler bei https://www.rtr.at/rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Karriere.de.html: HTTPSConnectionPool(host='www.rtr.at', port=443): Max retries exceeded with url: /rtr/was_wir_tun/Arbeiten_in_der_RTR/karriere_3/Karriere.de.html (Caused by NewConnectionError(\"HTTPSConnection(host='ww"
+   "letzter_erfolg": "2026-12-24",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "schienen-control": {
    "letzter_erfolg": "2026-12-24",
@@ -996,11 +996,11 @@
    "grund": ""
   },
   "wien-holding/Wien Holding": {
-   "letzter_erfolg": "2026-12-23",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-24",
-   "verlauf": "ooooF",
-   "grund": "Netzfehler bei https://who-rexx.wienholding.at/de/: HTTPSConnectionPool(host='who-rexx.wienholding.at', port=443): Max retries exceeded with url: /de/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='who-rexx.wienholding.at', port=443) at 0x7f103b853980>, 'Connection to who-rexx.wienholding.at "
+   "letzter_erfolg": "2026-12-24",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "wiener-stadtwerke": {
    "letzter_erfolg": "2026-12-24",
@@ -1038,11 +1038,11 @@
    "grund": ""
   },
   "wohnen/BWSG": {
-   "letzter_erfolg": "2026-12-23",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-24",
-   "verlauf": "ooooF",
-   "grund": "Netzfehler bei https://www.bwsg.at/unternehmen/offene-stellen/: HTTPSConnectionPool(host='www.bwsg.at', port=443): Max retries exceeded with url: /unternehmen/offene-stellen/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.bwsg.at', port=443) at 0x7f103be6bb30>, 'Connection to www.bwsg.at "
+   "letzter_erfolg": "2026-12-24",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "wohnen/CA Immo": {
    "letzter_erfolg": "2026-12-24",
@@ -1073,11 +1073,11 @@
    "grund": ""
   },
   "wohnen/Rustler Gruppe": {
-   "letzter_erfolg": "2026-12-23",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-24",
-   "verlauf": "ooooF",
-   "grund": "Netzfehler bei https://rustler.eu/karriere/offene-stellen/: HTTPSConnectionPool(host='rustler.eu', port=443): Max retries exceeded with url: /karriere/offene-stellen/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='rustler.eu', port=443) at 0x7f103be694f0>, 'Connection to rustler.eu timed out."
+   "letzter_erfolg": "2026-12-24",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "wohnen/SOZIALBAU": {
    "letzter_erfolg": "2026-12-24",
