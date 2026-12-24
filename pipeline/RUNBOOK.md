@@ -308,3 +308,7 @@ Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitena
 | waff, ams, lidl, wiener-staedtische, Volksbank in at-banken | manual:… | `fetch/einstieg_quellen.py` | HTTP |
 | ai, krypto, fintech | ai, krypto, fintech | `fetch/firms.py` (Python-Fassung von Abschnitt 8 + 11b.7, dazu SmartRecruiters) | HTTP (Job-APIs) |
 
+## Hintergrundbild (Colour Cycling)
+- `features/hintergrund.js` zeichnet das Bild und steuert das Menü „Bild“. `hintergrund/seifenhaut.js` (hell und dunkel), `hintergrund/rifftag.js` und `hintergrund/riffnacht.js` (Riff bei Tag und Nacht), `hintergrund/qualle.js` (Rippenqualle, hell und dunkel) und `hintergrund/strand.js` (Pixelart) enthalten die Bilddaten. Die Seite lädt nur das gewählte Bild.
+- Bild ändern: Skript in `hintergrund/quelle/` anpassen und den Befehl oben im Skript ausführen (`seifenhaut.py`, `riff.py`, `qualle.py` oder `strand.py`; braucht `numpy` und `pillow`, alle außer dem Strand auch `g++`). Die `.js`-Dateien nicht von Hand ändern.
+- Beim Veröffentlichen des Artifacts gehören `features/hintergrund.js`, `hintergrund/seifenhaut.js`, `hintergrund/rifftag.js`, `hintergrund/riffnacht.js`, `hintergrund/qualle.js` und `hintergrund/strand.js` dazu.
