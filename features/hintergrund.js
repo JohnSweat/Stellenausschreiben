@@ -1,12 +1,12 @@
 /* Animierter Hintergrund mit reinem Colour Cycling. Laeuft auch per file://.
    Jeder Bildpunkt behaelt seinen Platz und seine feste Stelle in der Farbtabelle.
    Pro Bild dreht sich nur die Farbtabelle. Nichts wandert, nichts wird neu gemalt.
+   Ausnahme: Die Fraktal-Fluege (goldspirale.js, nordlicht.js, glut.js, amethyst.js) bewegen sich wirklich, siehe fraktalflug.js.
    Zwei Arten von Bilddaten in window.CC_BILDER:
    - Pixelbild (strand.js): eine Farbnummer je Pixel, 2D-Canvas.
    - glattes Bild (qualle.js): Grundfarbe plus Stelle in zwei Farblaeufen, WebGL.
      Mit "licht" (rifftag.js, riffnacht.js) faerbt der Farblauf das Licht ueber dem Grundbild.
-     Mit "film" ist die ganze Farbe Farblauf: Stelle = Dicke der Haut (seifenhaut.js)
-     oder Zahl der Schritte bis zur Flucht (Fraktale: spirale.js, auge.js, elefant.js, julia.js).
+     Mit "film" ist die ganze Farbe Farblauf: Stelle = Dicke der Haut (seifenhaut.js).
    Ein Bild kann mehrere Stimmungen haben (hell, dunkel). */
 (function(){
   'use strict';
@@ -165,6 +165,7 @@
   /* Startet ein Bild auf einer Canvas. Rueckgabe: {pause(), weiter(), stopp(), stimmung(name), zeichne(t)} */
   window.ccStart=async function(canvas,bild,opt){
     opt=opt||{};
+    if(bild.flug) return window.ccFlug.start(canvas,bild,opt,{taktgeber,zeigeFarben,ladeBild});
     if(bild.lauf) return glatt(canvas,bild,opt);
     opt.fps=opt.fps||20;
     const {w,h,n,rows}=bild,roh=await entpacken(bild.data),namen=bild.stimmungen||['tag'];
@@ -217,8 +218,8 @@
   const menue=document.getElementById('bgMenu');
   if(!menue) return;
   const KEY='jf-hintergrund',BILDER=['seifenhaut-hell','seifenhaut-dunkel','rifftag','riffnacht','qualle-hell','qualle-dunkel','strand'],
-    FRAKTALE=['spirale','auge','elefant','julia'],root=document.documentElement;
-  let wahl='auto',lauf=null,aktiv='',nr=0;
+    FRAKTALE=['goldspirale','nordlicht','glut','amethyst'],root=document.documentElement;
+  let wahl='auto',lauf=null,laufDatei='',aktiv='',nr=0;
   try{wahl=localStorage.getItem(KEY)||'auto';}catch(e){}
   // Seifenhaut (automatisch) und Fraktale folgen dem Farbschema der Seite.
   const ziel=()=>{
@@ -234,7 +235,7 @@
     menue.querySelectorAll('[data-bg]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bg===wahl)));
     if(name===aktiv) return;
     const [datei,stimmung]=name.split('-');
-    if(lauf&&stimmung&&aktiv.split('-')[0]===datei){aktiv=name;lauf.stimmung(stimmung);return;}
+    if(lauf&&stimmung&&laufDatei===datei&&aktiv.split('-')[0]===datei){aktiv=name;lauf.stimmung(stimmung);return;}   // Ein Bild, das noch laedt, startet neu
     const meins=++nr;aktiv=name;
     if(!name){ende();return;}
     try{
@@ -242,13 +243,16 @@
       const c=document.createElement('canvas');c.className='cc-bg';c.setAttribute('aria-hidden','true');
       const b=CC_BILDER[datei],st=await window.ccStart(c,b,{stimmung});
       if(meins!==nr){st.stopp();return;}
-      ende();lauf=st;c.style.objectPosition=b.pos.map(p=>p*100+'%').join(' ');
+      ende();lauf=st;laufDatei=datei;c.style.objectPosition=b.pos.map(p=>p*100+'%').join(' ');
       document.body.prepend(c);root.classList.add('cc-an');
-    }catch(e){if(meins===nr){aktiv='';ende();}}   // alter Browser: Seite bleibt ohne Bild
+    }catch(e){   // alter Browser: Seite bleibt ohne Bild
+      console.error('Hintergrundbild',name,e);
+      if(meins===nr){aktiv='';ende();}
+    }
   }
   function ende(){
     if(lauf) lauf.stopp();
-    lauf=null;document.querySelectorAll('.cc-bg').forEach(c=>c.remove());root.classList.remove('cc-an','cc-nur');
+    lauf=null;laufDatei='';document.querySelectorAll('.cc-bg').forEach(c=>c.remove());root.classList.remove('cc-an','cc-nur');
   }
   menue.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b) return;
