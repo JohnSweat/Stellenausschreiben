@@ -1,0 +1,137 @@
+"""Browser-Tests der Seite (index.html, features/): Chromium lädt die Dateien des Repos, ohne Netz.
+
+Start: python -m unittest discover -s tests
+Ein anderes Chromium wählt die Umgebungsvariable CHROMIUM_PATH.
+"""
+from __future__ import annotations
+
+import json
+import mimetypes
+import os
+import unittest
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
+
+from playwright.sync_api import Page, Route, sync_playwright
+
+REPO = Path(__file__).resolve().parent.parent
+SEITE = "http://seite.test/"
+KI = "AI-Unternehmen"
+WARTEN_MS = 10_000  # fehlt ein Element, schlägt der Test schnell fehl
+
+
+def stelle(id_: str, **felder: object) -> dict[str, object]:
+    return {"id": id_, "t": f"Stelle {id_}", "d": "Arbeitgeber", "f": "", "o": "Wien", "a": "Vollzeit", "m": "", "b": "", "s": "", "u": "",
+            "bef": False, "c": "Verwaltung", "g": "Arbeitgeber", "l": f"https://example.org/{id_}", "pd": "", "tr": "Bund", "p": 0,
+            "fs": "2026-12-11", "ls": "2026-12-25", "os": "wien", **felder}
+
+
+class SeitenTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        pw = sync_playwright().start()
+        cls.addClassCleanup(pw.stop)
+        cls.browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
+        cls.addClassCleanup(cls.browser.close)
+
+    def lade(self, jobs: list[dict[str, object]] | None = None, hash_: str = "") -> Page:
+        """Seite in einem neuen Browserprofil öffnen; jobs ersetzt die Daten des Repos."""
+        context = self.browser.new_context()
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.set_default_timeout(WARTEN_MS)
+        self.fehler: list[str] = []
+        page.on("pageerror", lambda e: self.fehler.append(str(e)))
+        page.on("console", lambda m: self.fehler.append(m.text) if m.type == "error" else None)
+
+        def antwort(route: Route) -> None:
+            url = urlsplit(route.request.url)
+            if url.netloc != urlsplit(SEITE).netloc:  # Schriften: im Test leer
+                return route.fulfill(status=200, content_type="text/css", body="")
+            pfad = unquote(url.path).lstrip("/") or "index.html"
+            if jobs is not None and pfad == "jobs.json":
+                return route.fulfill(json=jobs)
+            datei = REPO / pfad
+            if not datei.is_file():
+                return route.fulfill(status=404)
+            route.fulfill(body=datei.read_bytes(), content_type=mimetypes.guess_type(pfad)[0] or "application/octet-stream")
+
+        context.route("**/*", antwort)
+        page.goto(SEITE + hash_)
+        page.wait_for_selector("#cards article, #cards .empty")
+        return page
+
+    def karten(self, page: Page) -> list[str]:
+        return page.locator("#cards article").evaluate_all("a => a.map(x => x.dataset.uk)")
+
+    def test_seite_zeigt_die_daten_des_repos_ohne_fehler(self) -> None:
+        page = self.lade()
+        self.assertGreater(len(self.karten(page)), 0)
+        self.assertEqual(self.fehler, [])
+
+    def test_kein_geschaetzter_bewerbungsaufwand(self) -> None:
+        page = self.lade([stelle("b1"), stelle("ai0", tr=KI), stelle("eu-1", tr="EU")])
+        self.assertEqual(len(self.karten(page)), 3)
+        text = page.locator("#cards").inner_text()
+        self.assertNotIn("Min.", text)
+        self.assertNotIn("Std.", text)
+
+    def oeffi(self, **felder: object) -> list[str]:
+        return self.lade([stelle("x", **felder)]).locator("#cards .jf-transit").all_inner_texts()
+
+    def oeffi_ziel(self, **felder: object) -> tuple[str, str]:
+        """Ziel im Google-Maps-Link und Text des Dialogs."""
+        page = self.lade([stelle("x", **felder)])
+        page.click("#cards .jf-transit")
+        ziel = parse_qs(urlsplit(page.get_attribute("#jfGmaps", "href") or "").query)["destination"][0]
+        return ziel, page.locator("#jfInfoDlg").inner_text()
+
+    def test_oeffi_hinweis_mit_postleitzahl_oder_wien_im_ort(self) -> None:
+        self.assertEqual(self.oeffi(o="1230 Wien, Halban-Kurz-Straße 11"), ["🚇 1230 Wien"])
+        self.assertEqual(self.oeffi(o="Wien"), ["🚇 Wien"])
+        self.assertEqual(self.oeffi(o="Vienna, Austria"), ["🚇 Wien"])
+        self.assertEqual(self.oeffi(o="Linz, Wien"), ["🚇 Wien"])
+        self.assertEqual(self.oeffi(o="Gasse 6, 1210 Wien, Straße 2, 1100 Wien"), ["🚇 Wien"])
+
+    def test_oeffi_hinweis_fehlt_ohne_wien_im_ort(self) -> None:
+        self.assertEqual(self.oeffi(d="Stadt Wien", g="Wien Energie", o="3 Standorte verfügbar"), [])
+        self.assertEqual(self.oeffi(d="Stadt Wien", g="Wien Energie", o="", os="unklar"), [])
+
+    def test_oeffi_hinweis_nennt_nie_die_zentrale(self) -> None:
+        self.assertEqual(self.oeffi(d="ÖBB-Infrastruktur AG", o="Wien-Leopoldstadt, Wien, Österreich"), ["🚇 Wien"])
+        self.assertEqual(self.oeffi_ziel(d="FMA", g="Finanzmarktaufsicht", o="Wien")[0], "Wien")
+
+    def test_oeffi_ziel_ist_der_ort_aus_dem_inserat(self) -> None:
+        for ort in ("1230 Wien, Halban-Kurz-Straße 11", "Wien-Leopoldstadt, Wien, Österreich", "Wien (Spittelauer Lände 45)"):
+            self.assertEqual(self.oeffi_ziel(o=ort)[0], ort)
+
+    def test_oeffi_ziel_ist_wien_bei_mehreren_orten(self) -> None:
+        for ort in ("Linz, Wien", "Wien (+4 weitere)", "1030 Wien, 5020 Salzburg"):
+            self.assertEqual(self.oeffi_ziel(o=ort)[0], "Wien, Österreich")
+
+    def test_oeffi_dialog_sagt_wenn_die_adresse_fehlt(self) -> None:
+        self.assertIn("nennt keine genaue Adresse", self.oeffi_ziel(o="Wien")[1])
+        self.assertNotIn("nennt keine genaue Adresse", self.oeffi_ziel(o="1230 Wien, Halban-Kurz-Straße 11")[1])
+
+    def test_shortlist_link_gilt_auch_nach_neuer_nummerierung(self) -> None:
+        a, b = "https://example.org/a?gh_jid=1&x=2", "https://example.org/b"
+        page = self.lade([stelle("ai0", tr=KI, l=a), stelle("ai1", tr=KI, l=b), stelle("b1")])
+        page.evaluate("navigator.clipboard.writeText = t => { window.kopiert = t; return Promise.resolve(); }"
+                      if page.evaluate("!!navigator.clipboard") else
+                      "document.execCommand = () => { window.kopiert = document.activeElement.value; return true; }")
+        for uk in (a, "Bund::b1"):
+            page.locator(f'article[data-uk="{uk}"] [data-act="saved"]').click()
+        page.click("#btnShareShortlist")
+        link = page.evaluate("window.kopiert")
+        # Am nächsten Tag steht eine neue Stelle vorn, die Nummern rücken weiter.
+        neu = [stelle("ai0", tr=KI, l="https://example.org/neu"), stelle("ai1", tr=KI, l=a, os="aus"), stelle("ai2", tr=KI, l=b), stelle("b1")]
+        page2 = self.lade(neu, "#" + link.split("#", 1)[1])
+        self.assertEqual(sorted(self.karten(page2)), sorted([a, "Bund::b1"]))
+
+    def test_alter_shortlist_link_zeigt_keine_falsche_stelle(self) -> None:
+        page = self.lade([stelle("ai0", tr=KI), stelle("b1"), stelle("b2")], "#shortlist=ai0,b1")
+        self.assertEqual(self.karten(page), ["Bund::b1"])
+
+
+if __name__ == "__main__":
+    unittest.main()

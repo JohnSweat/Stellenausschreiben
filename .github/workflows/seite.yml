@@ -1,0 +1,23 @@
+# Browser-Tests der Seite bei jeder Änderung an index.html oder features/. Ohne Netz: Die Daten kommen aus dem Repo.
+name: Seitentest
+
+on:
+  pull_request:
+    paths: ["index.html", "features/**", "hintergrund/**", "tests/**", ".github/workflows/seite.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  seite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install "$(grep '^playwright==' pipeline/requirements.txt)"
+          python -m playwright install --with-deps chromium
+      - run: python -m unittest discover -s tests -v

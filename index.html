@@ -1138,6 +1138,8 @@ const DEF_PRESETS=[
 <<< AGY */
 const API_TR=new Set(["AI-Unternehmen","Krypto-Firmen","FinTech & RegTech"]);
 const jobKey=j=>API_TR.has(j.tr)&&j.l?j.l:`${j.tr}::${j.id}`;
+// Shortlist-Links enthalten uk, ältere Links die id. Die id der API_TR-Stellen vergibt jeder Lauf neu, sie zählt daher nicht.
+const inShortlist=(j,ids)=>ids.has(j.uk)||(!API_TR.has(j.tr)&&ids.has(String(j.id)));
 const histKey=j=>j.id.startsWith("eu-")?j.id.slice(3):API_TR.has(j.tr)&&j.l?j.l:j.id;
 let U={},HIST=[],PRESETS=[],CMP=[],editNoteKey="",addingPreset=false,hashReady=false,viewMode="cards",chartHidden=true,empPanelOpen=false,openCats=new Set(),filtOpen=false,mobMoreOpen=false,locOpen=false,locQuery="",locExpanded=new Set();
 try{U=JSON.parse(localStorage.getItem(USER_KEY)||"{}")||{}}catch(e){U={}}
@@ -1241,7 +1243,7 @@ let D=[],ALLE=[]; // ALLE: alle Stellen der Daten; D: Stellen der Seite nach der
 // Stellen außerhalb der Ortsregel (os "aus") nur laden, wenn sie markiert sind, eine Notiz haben oder im geteilten Shortlist-Link stehen
 function applyScope(){
   const ids=new Set((new URLSearchParams((location.hash||"").slice(1)).get("shortlist")||"").split(",").map(s=>s.trim()).filter(Boolean));
-  D=ALLE.filter(j=>j.os!=="aus"||U[j.uk]||ids.has(String(j.id))||ids.has(j.uk));
+  D=ALLE.filter(j=>j.os!=="aus"||U[j.uk]||inShortlist(j,ids));
   EMP_BY_CAT=new Map(EMP_CATS.map(c=>[c.id,[]]));
   EMP_LBL_MAP=new Map();
   D.forEach(j=>{
@@ -2570,6 +2572,7 @@ function boot(data){
     getUserMap:()=>U,
     getHistory:()=>HIST,
     getUrl:url,
+    inShortlist,
     setJobState,
     render,
     drawCards,

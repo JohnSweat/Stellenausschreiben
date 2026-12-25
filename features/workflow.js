@@ -167,7 +167,7 @@
 
   function shareShortlist() {
     const u = ctx.getUserMap();
-    const ids = [...new Set(ctx.getJobs().filter(j => isSaved(u[j.uk])).map(j => String(j.id || j.uk)))];
+    const ids = [...new Set(ctx.getJobs().filter(j => isSaved(u[j.uk])).map(j => j.uk))];
     if (!ids.length) { toast("Erst mindestens 1 Stelle merken"); return; }
     const base = location.origin && location.origin !== "null" ? location.origin + location.pathname : location.href.split("#")[0];
     copyText(`${base}#shortlist=${ids.map(encodeURIComponent).join(",")}`, `Shortlist-Link (${ids.length} ${ids.length === 1 ? "Stelle" : "Stellen"}) kopiert`);
@@ -223,8 +223,8 @@
       shortlistIds = raw ? new Set(raw.split(",").map(s => s.trim()).filter(Boolean)) : null;
     },
     onHashWrite(params) { if (shortlistIds && shortlistIds.size) params.set("shortlist", [...shortlistIds].join(",")); },
-    forceShow(j) { return !!shortlistIds && (shortlistIds.has(String(j.id)) || shortlistIds.has(j.uk)); },
-    extraFilter(j) { return !shortlistIds || shortlistIds.has(String(j.id)) || shortlistIds.has(j.uk); },
+    forceShow(j) { return !!shortlistIds && ctx.inShortlist(j, shortlistIds); },
+    extraFilter(j) { return !shortlistIds || ctx.inShortlist(j, shortlistIds); },
     activeChips(chipFn) { return shortlistIds && shortlistIds.size ? chipFn(`Geteilte Shortlist (${shortlistIds.size})`, "shortlist") : ""; },
     clearChip(k) { if (k === "shortlist") { shortlistIds = null; return true; } return false; },
     onReset() { shortlistIds = null; },

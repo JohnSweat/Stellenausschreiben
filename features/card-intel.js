@@ -1,4 +1,4 @@
-// >>> AGY [2026-12-18] Features #2 Effort-Badge, #3 KI-Briefing, #4 Öffi-Pendel-Check, #5 Such-Synonyme, #6 ÖD/EU/UN-Decoder
+// >>> AGY [2026-12-18] Features #3 KI-Briefing, #4 Öffi-Pendel-Check, #5 Such-Synonyme, #6 ÖD/EU/UN-Decoder
 (function () {
   "use strict";
   const JF = window.JOB_FEATS;
@@ -7,60 +7,15 @@
   const HOME_KEY = "jobs_home_v1", SYN_KEY = "jobs_syn_v1";
   let ctx = null, synOn = loadJson(SYN_KEY, true) !== false;
 
-  // #2 Bewerbungs-Aufwand-Badge
-  const FAST_TR = new Set(["AI-Unternehmen", "Krypto-Firmen", "FinTech & RegTech"]);
-  const DOSSIER_TR = new Set(["EU", "Internationale Org."]);
-  const FAST_URL = /greenhouse\.io|lever\.co|ashbyhq\.com|smartrecruiters\.com/i;
-  const DOSSIER_URL = /careers\.un\.org|eu-careers|europa\.eu|eib\.org|iaea\.taleo|osce\.org|unido\.org|ctbto|icmpd|opecfund/i;
-  function getEffort(j) {
-    const u = ctx.getUrl(j);
-    if (DOSSIER_TR.has(j.tr) || DOSSIER_URL.test(u)) return { lbl: "🏛️ ~1–2 Std.", tip: "Ausführliches EU-/UN-Dossier (Kompetenzprofil, Motivation, ggf. Auswahlverfahren)" };
-    if (FAST_TR.has(j.tr) || FAST_URL.test(u)) return { lbl: "⚡ ~5 Min.", tip: "Schnelles ATS-Formular (CV-Upload, minimaler Aufwand)" };
-    return { lbl: "📝 ~20 Min.", tip: "Standard-Bewerbungsportal (Formular/Profil + Lebenslauf & Anschreiben)" };
-  }
-
-  // #4 Öffi- & Pendel-Check (Wien)
-  const WIEN_HUBS = [
-    [/uno-city|\bun\s*wien|unodc|iaea|unido|ctbto/i, "U1 Kaisermühlen · VIC", "Vienna International Centre, 1220 Wien"],
-    [/erste group|erste bank/i, "U1/S Hauptbahnhof", "Erste Campus, Am Belvedere 1, 1100 Wien"],
-    [/öbb|rail cargo|öv ticketshop/i, "Hauptbahnhof", "ÖBB Am Hauptbahnhof 2, 1100 Wien"],
-    [/wien energie/i, "U4/U6 Spittelau", "Spittelauer Lände 45, 1090 Wien"],
-    [/wiener linien|wiener wohnen|wienit|wiener stadtwerke/i, "U3 Erdberg", "Erdbergstraße 202, 1030 Wien"],
-    [/\bakh\b|allgemeines krankenhaus/i, "U6 Michelbeuern", "AKH Wien, Währinger Gürtel 18-20, 1090 Wien"],
-    [/flughafen wien|\bvie\b|vienna airport/i, "S7/CAT Flughafen", "Flughafen Wien, 1300 Schwechat"],
-    [/\boenb\b|nationalbank/i, "U2 Schottentor", "Oesterreichische Nationalbank, Otto-Wagner-Platz 3, 1090 Wien"],
-    [/\bfma\b|finanzmarktaufsicht/i, "U1/U2 Praterstern", "Finanzmarktaufsicht FMA, Wien"],
-    [/\bbrz\b|bundesrechenzentrum/i, "U3/U4 Landstraße", "BRZ, Hintere Zollamtsstraße 4, 1030 Wien"],
-    [/\brbi\b|raiffeisen bank international/i, "U3/U4 Stadtpark", "Raiffeisen Bank International, Am Stadtpark 9, 1030 Wien"],
-    [/\bpva\b|pensionsversicherung/i, "U2/S Handelskai", "PVA, Friedrich-Hillegeist-Straße 1, 1021 Wien"],
-    [/ögk|gesundheitskasse/i, "U6/S Meidling", "ÖGK Wien, Wienerbergstraße 15-19, 1100 Wien"],
-    [/\biiasa\b/i, "Laxenburg · Bus 200", "IIASA, Schlossplatz 1, 2361 Laxenburg"],
-    [/\bbig\b|bundesimmobiliengesellschaft/i, "U3/U4 Landstraße", "BIG Bundesimmobiliengesellschaft, Wien"],
-    [/\bimv\b|imv immobilien/i, "U1 Taubstummengasse", "IMV Immobilien Management, Paulanergasse, 1040 Wien"],
-    [/\brustler\b/i, "U4/U6 Längenfeldgasse", "Rustler Gruppe, 1150 Wien"],
-    [/\bbwsg\b|bws-gruppe/i, "U3/U4 Landstraße", "BWSG, 1030 Wien"],
-    [/\bgesiba\b/i, "U2/U4 Schottenring", "GESIBA, Eßlinggasse 8-10, 1010 Wien"],
-    [/\bösw\b|siedlungswerk/i, "U6 Alser Straße", "ÖSW, Feldgasse 6-8, 1080 Wien"],
-    [/\bsozialbau\b/i, "U3 Neubaugasse", "SOZIALBAU AG, Lindengasse 55, 1070 Wien"],
-    [/\bca immo\b/i, "U3/U4 Landstraße", "CA Immo, Mechelgasse 1, 1030 Wien"],
-    [/\bimmoh\b/i, "U3 Erdberg", "immOH! Wiener Stadtwerke, 1030 Wien"],
-    [/\borf\b|rundfunk/i, "Küniglberg · 60/56A", "ORF-Zentrum, Würzburggasse 30, 1136 Wien"],
-    [/\bverbund\b/i, "U3 Herrengasse", "VERBUND, Am Hof 6a, 1010 Wien"],
-    [/\bomv\b/i, "U2 Stadion", "OMV, Trabrennstraße 6-8, 1020 Wien"],
-    [/österreichische post|\bpost\b|bank99/i, "U3 Rochusgasse", "Post am Rochus, Rochusplatz 1, 1030 Wien"],
-    [/\ba1\b|a1 telekom/i, "U6/S Handelskai", "A1 Telekom Austria, Lassallestraße 9, 1020 Wien"],
-    [/magistrat|stadt wien|^ma\s*\d/i, "U2/U3 Rathaus", "Rathaus, 1010 Wien"]
-  ];
+  // #4 Öffi- & Pendel-Check (Wien): nur der Ort aus dem Inserat, nie die Zentrale des Arbeitgebers
+  const PLZ_RE = /\b[1-9]\d{3}\b/g, WIEN_PLZ_RE = /^1(?:0[1-9]|1\d|2[0-3])\d$/;
+  const EIN_ORT_WIEN_RE = /^(?:Wien|Vienna)(?:[-\s][^,+]*)?(?:, (?:Wien|Vienna|Österreich|Austria|AT))*$/;
   function getTransit(j) {
-    if (j.os && j.os !== "wien") return null; // Wien nicht belegt: keinen Pendelweg behaupten
-    const o = j.o || "", meta = `${j.g || ""} ${j.d || ""} ${j.empLbl || ""} ${o}`;
-    const inWien = (j.atRegs && j.atRegs.includes("Wien")) || /\b(wien|vienna|1[012]\d0|laxenburg|schwechat|flughafen)\b/i.test(o) || (!o && /wien|uno-city|laxenburg|flughafen/i.test(j.g || ""));
-    if (!inWien) return null;
-    const plz = /\b(1[012]\d0)\b/.exec(o)?.[1] || "";
-    for (const [re, lbl, dest] of WIEN_HUBS) {
-      if (re.test(meta)) return lbl === "U2/U3 Rathaus" && plz && plz !== "1010" ? { lbl: `${plz} Wien`, dest: o } : { lbl, dest: plz && o.length > 14 ? o : dest };
-    }
-    return plz ? { lbl: `${plz} Wien`, dest: o } : { lbl: "Wien · Öffi", dest: `${j.d || j.g || "Wien"}, Wien` };
+    if (j.os && j.os !== "wien") return null;
+    const ort = j.o || "", plzs = new Set(ort.match(PLZ_RE)), [plz] = plzs;
+    if (plzs.size === 1 && WIEN_PLZ_RE.test(plz)) return { lbl: `${plz} Wien`, dest: ort };
+    if (!/wien|vienna/i.test(ort)) return null;
+    return { lbl: "Wien", dest: EIN_ORT_WIEN_RE.test(ort) ? ort : "Wien, Österreich" }; // mehrere Orte: Ziel ist nur die Stadt
   }
 
   // #5 Bürokratie ↔ Privatwirtschaft-Synonyme
@@ -184,6 +139,7 @@
     const saved = String(loadJson(HOME_KEY, "") || "");
     const body = openDlg(`🚇 Öffi-Check · ${tr.lbl}`,
       `<p class="jf-dlg-p"><strong>Ziel:</strong> ${esc(j.d || j.g)}<br><small>${esc(tr.dest)}</small></p>` +
+      (/\d/.test(tr.dest) ? "" : `<p class="jf-dlg-note">Das Inserat nennt keine genaue Adresse. Die Route führt nur ungefähr zum Arbeitsort.</p>`) +
       `<form id="jfHomeForm" class="jf-home-row"><input id="jfHomeInp" type="text" maxlength="80" placeholder="Wohn-PLZ oder Adresse (z. B. 1070)" value="${esc(saved)}"><button type="submit" class="sw-btn">Speichern</button></form>` +
       `<div class="jf-links"><a id="jfGmaps" class="jf-link-btn" target="_blank" rel="noopener">🗺️ Google Maps Öffi ↗</a><a id="jfVor" class="jf-link-btn is-sec" target="_blank" rel="noopener">🚆 VOR AnachB ↗</a></div>` +
       `<p class="jf-dlg-note">Wird nur lokal gespeichert (<code>${HOME_KEY}</code>).</p>`);
@@ -243,8 +199,7 @@
     cardBadges(j, compact) {
       const out = [];
       if (!compact) {
-        const ef = getEffort(j), tr = getTransit(j);
-        out.push(`<span class="jf-b jf-eff" title="${esc(ef.tip)}">${esc(ef.lbl)}</span>`);
+        const tr = getTransit(j);
         if (tr) out.push(`<button type="button" class="jf-b jf-transit" data-act="jf-transit" title="Pendelzeit ab deiner Wohn-PLZ prüfen">🚇 ${esc(tr.lbl)}</button>`);
       }
       const dec = decodeGrade(j);
