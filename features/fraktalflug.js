@@ -1,9 +1,10 @@
-/* Endloser Flug in die Mandelbrot-Menge (WebGL 2). Laeuft auch per file://.
-   Das Ziel liegt in einer winzigen Kopie der ganzen Menge. Nach bild.stufen Verdopplungen steht dort
+/* Endloser Flug in ein Fraktal (WebGL 2). Laeuft auch per file://.
+   Hier stehen der Flug und die Mandelbrot-Menge, weitere Formen in fraktalformen.js.
+   Mandelbrot-Menge: Das Ziel liegt in einer winzigen Kopie der ganzen Menge. Nach bild.stufen Verdopplungen steht dort
    dasselbe Bild wie am Anfang. Darum laeuft der Flug ohne Ende weiter.
    Eine "Stufe" ist ein fertig gerechnetes Bild bei einer festen Vergroesserung. Gezeigt werden immer zwei
    Stufen, passend skaliert. Die Farbe kommt erst beim Zeigen aus der laufenden Farbtabelle.
-   Die Bilddaten baut hintergrund/quelle/flug.py. Aufruf ueber ccStart (features/hintergrund.js). */
+   Die Bilddaten bauen hintergrund/quelle/flug.py und formen.py. Aufruf ueber ccStart (features/hintergrund.js). */
 (function(){
   'use strict';
   const TEMPO=.42;               // Stufen je Sekunde
@@ -133,26 +134,39 @@
   }
   function binde(gl,einheit,t){gl.activeTexture(gl.TEXTURE0+einheit);gl.bindTexture(gl.TEXTURE_2D,t);}
 
-  /* Rechnet Stufen in schmalen Streifen auf der Grafikkarte. */
-  function rechner(gl,bild,umlauf){
-    const {p,orte}=programm(gl,FS_RECHNE,['umlauf','periode','schritte','abstand','drehung','halb','mengenDrehung','mengenLage','pixel','dichte']);
-    const puffer=gl.createFramebuffer(),periode=umlauf.length/2,zeilen=Math.ceil(periode/BAHNBREITE),daten=new Float32Array(BAHNBREITE*2*zeilen);
-    let streifen=8;                // Zeilen je Rechenschritt, passt sich dem Geraet an
-    daten.set(umlauf);
-    const bahn=textur(gl,gl.NEAREST,gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,BAHNBREITE,zeilen,0,gl.RG,gl.FLOAT,daten);
-    gl.useProgram(p);
-    gl.uniform1i(orte.umlauf,3);gl.uniform1i(orte.periode,periode);gl.uniform2fv(orte.abstand,bild.abstand);gl.uniform1f(orte.dichte,bild.dichte);
+  /* Eine "Art" beschreibt, wie eine Stufe entsteht: Shader, feste Werte und Werte je Schicht. */
+  function mandelbrot(bild){
+    const umlauf=new Float32Array(Uint8Array.from(atob(bild.umlauf),c=>c.charCodeAt(0)).buffer),periode=umlauf.length/2;
+    const winkel=tiefe=>drehvektor(bild.drehung*(tiefe+.5)/bild.stufen);
+    let bahn;
+    return {
+      fragment:FS_RECHNE,
+      namen:['umlauf','periode','schritte','abstand','drehung','halb','mengenDrehung','mengenLage','pixel','dichte'],
+      schichten:stufe=>schichten(stufe,bild.stufen),
+      richteEin(gl,orte){
+        const zeilen=Math.ceil(periode/BAHNBREITE),daten=new Float32Array(BAHNBREITE*2*zeilen);
+        daten.set(umlauf);bahn=textur(gl,gl.NEAREST,gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,BAHNBREITE,zeilen,0,gl.RG,gl.FLOAT,daten);
+        gl.uniform1i(orte.umlauf,3);gl.uniform1i(orte.periode,periode);gl.uniform2fv(orte.abstand,bild.abstand);gl.uniform1f(orte.dichte,bild.dichte);
+      },
+      setzeSchicht(gl,orte,a,{tiefe}){
+        const m=bild.faktor**tiefe,zurMenge=tiefeZurMenge(tiefe,bild.stufen),f=zurMenge===null?0:bild.faktor**zurMenge;
+        binde(gl,3,bahn);
+        gl.uniform1i(orte.schritte,bild.schritte[tiefe]);gl.uniform1f(orte.pixel,2*a.halb[0]*m/a.breite);
+        gl.uniform2fv(orte.drehung,winkel(tiefe));gl.uniform2f(orte.halb,a.halb[0]*m,a.halb[1]*m);
+        gl.uniform2fv(orte.mengenDrehung,winkel(zurMenge||0));gl.uniform4f(orte.mengenLage,umlauf[2],umlauf[3],a.halb[0]*f,a.halb[1]*f);   // Punkt 1 des Umlaufs ist c selbst
+      }
+    };
+  }
 
-    function setzeSchicht(a,{tiefe}){
-      const m=bild.faktor**tiefe,zurMenge=tiefeZurMenge(tiefe,bild.stufen),winkel=t=>drehvektor(bild.drehung*(t+.5)/bild.stufen);
-      gl.uniform1i(orte.schritte,bild.schritte[tiefe]);gl.uniform1f(orte.pixel,2*a.halb[0]*m/a.breite);
-      gl.uniform2fv(orte.drehung,winkel(tiefe));gl.uniform2f(orte.halb,a.halb[0]*m,a.halb[1]*m);
-      const f=zurMenge===null?0:bild.faktor**zurMenge;
-      gl.uniform2fv(orte.mengenDrehung,winkel(zurMenge||0));gl.uniform4f(orte.mengenLage,umlauf[2],umlauf[3],a.halb[0]*f,a.halb[1]*f);   // Punkt 1 des Umlaufs ist c selbst
-    }
+  /* Rechnet Stufen in schmalen Streifen auf der Grafikkarte. */
+  function rechner(gl,art){
+    const {p,orte}=programm(gl,art.fragment,art.namen),puffer=gl.createFramebuffer();
+    let streifen=8;                // Zeilen je Rechenschritt, passt sich dem Geraet an
+    gl.useProgram(p);art.richteEin(gl,orte);
+
     function zeichneStreifen(a,schicht,zeile,hoehe){
-      gl.useProgram(p);binde(gl,3,bahn);setzeSchicht(a,schicht);
+      gl.useProgram(p);art.setzeSchicht(gl,orte,a,schicht);
       gl.bindFramebuffer(gl.FRAMEBUFFER,puffer);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,a.t,0);
       gl.viewport(0,0,a.breite,a.hoehe);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,zeile,a.breite,hoehe);
       if(schicht.anteil<1){gl.enable(gl.BLEND);gl.blendColor(0,0,0,schicht.anteil);gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);}
@@ -170,7 +184,7 @@
     return async function rechneStufe(stufe,halb,breite,hoehe,abbruch){
       const a={halb,breite,hoehe,t:textur(gl,gl.LINEAR_MIPMAP_LINEAR,gl.CLAMP_TO_EDGE)};
       gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(Math.max(breite,hoehe)))+1,gl.RGBA8,breite,hoehe);
-      for(const schicht of schichten(stufe,bild.stufen)) for(let zeile=0;zeile<hoehe;){
+      for(const schicht of art.schichten(stufe)) for(let zeile=0;zeile<hoehe;){
         const h=Math.min(Math.floor(streifen),hoehe-zeile);
         zeichneStreifen(a,schicht,zeile,h);zeile+=h;
         const ms=await warteAufKarte();
@@ -214,7 +228,6 @@
 
   /* Startet den Flug. opt.start: Stufe am Anfang (fuer Tests). Rueckgabe wie ccStart. */
   async function start(canvas,bild,opt,{taktgeber,zeigeFarben,ladeBild}){
-    const umlauf=new Float32Array(Uint8Array.from(atob(bild.umlauf),c=>c.charCodeAt(0)).buffer);
     const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,stufen=new Map();
     let stimmung=bild.stimmungen.includes(opt.stimmung)?opt.stimmung:bild.stimmungen[0],hell=stimmung==='hell'?1:0;
     let ort=opt.start??(ruhig?bild.szene:0),tempo=TEMPO,rechendauer=0,guete=1,beendet=false,rechnetGerade=false,still=null,rechneStufe,zeige;
@@ -228,7 +241,7 @@
       stufen.clear();
       gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-      rechneStufe=rechner(gl,bild,umlauf);zeige=zeiger(gl,bild);
+      rechneStufe=rechner(gl,bild.form?window.ccFormen.art(bild):mandelbrot(bild));zeige=zeiger(gl,bild);
     }
     function naechsteStufe(){
       const k=Math.floor(ort),gebraucht=uhr.laeuft()?[k,k+1,k+2]:[k,k+1];

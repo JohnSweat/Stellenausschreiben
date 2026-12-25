@@ -1,7 +1,7 @@
 /* Animierter Hintergrund mit reinem Colour Cycling. Laeuft auch per file://.
    Jeder Bildpunkt behaelt seinen Platz und seine feste Stelle in der Farbtabelle.
    Pro Bild dreht sich nur die Farbtabelle. Nichts wandert, nichts wird neu gemalt.
-   Ausnahme: Die Fraktal-Fluege (goldspirale.js, nordlicht.js, glut.js, amethyst.js) bewegen sich wirklich, siehe fraktalflug.js.
+   Ausnahme: Die Fraktal-Fluege (goldspirale.js bis kristalle.js, Liste FRAKTALE) bewegen sich wirklich, siehe fraktalflug.js und fraktalformen.js.
    Zwei Arten von Bilddaten in window.CC_BILDER:
    - Pixelbild (strand.js): eine Farbnummer je Pixel, 2D-Canvas.
    - glattes Bild (qualle.js): Grundfarbe plus Stelle in zwei Farblaeufen, WebGL.
@@ -218,7 +218,7 @@
   const menue=document.getElementById('bgMenu');
   if(!menue) return;
   const KEY='jf-hintergrund',BILDER=['seifenhaut-hell','seifenhaut-dunkel','rifftag','riffnacht','qualle-hell','qualle-dunkel','strand'],
-    FRAKTALE=['goldspirale','nordlicht','glut','amethyst'],root=document.documentElement;
+    FRAKTALE=['goldspirale','nordlicht','glut','amethyst','kugeln','faecher','perlen','ketten','kristalle'],root=document.documentElement;
   let wahl='auto',lauf=null,laufDatei='',aktiv='',nr=0;
   try{wahl=localStorage.getItem(KEY)||'auto';}catch(e){}
   // Seifenhaut (automatisch) und Fraktale folgen dem Farbschema der Seite.

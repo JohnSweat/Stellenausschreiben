@@ -1,9 +1,10 @@
-// Prueft die reinen Rechnungen aus features/fraktalflug.js. Aufruf: node --test hintergrund/quelle/test_fraktalflug.mjs
+// Prueft die reinen Rechnungen aus features/fraktalflug.js und fraktalformen.js. Aufruf: node --test hintergrund/quelle/test_fraktalflug.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 globalThis.window=globalThis;
 await import('../../features/fraktalflug.js');
-const {schichten,tiefeZurMenge,farbreihe,sichtfeld,solltempo}=window.ccFlug;
+await import('../../features/fraktalformen.js');
+const {schichten,tiefeZurMenge,farbreihe,sichtfeld,solltempo}=window.ccFlug,{normiere,art}=window.ccFormen;
 
 test('schichten: erste Runde zeigt nur die ganze Menge',()=>{
   assert.deepEqual(schichten(0,50),[{tiefe:0,anteil:1}]);
@@ -37,3 +38,17 @@ test('solltempo: bremst ohne fertige Stufe bis zum Stillstand',()=>{
   assert.ok(solltempo(4.8,0,false)<voll);
   assert.ok(solltempo(4.2,10,true)<voll);
 });
+test('normiere: Massstab bleibt in jeder Tiefe im selben Bereich',()=>{
+  const lupe={faktor:[0,8],phase:.3,von:.1};
+  for(const tiefe of [0,1,7,50,1000]){
+    const {skala,versatz}=normiere(tiefe,lupe),r=Math.hypot(...skala);
+    assert.ok(r>=.1-1e-9&&r<.8+1e-9,`Tiefe ${tiefe}: ${r}`);
+    assert.ok(Math.abs(versatz)<1);
+  }
+});
+test('normiere: eine Verdopplung halbiert, ein Umlauf dreht um den Faktor',()=>{
+  const lupe={faktor:[0,8],phase:.3,von:.1},a=normiere(4,lupe),b=normiere(7,lupe);
+  assert.ok(Math.abs(b.skala[0]+a.skala[1])<1e-9&&Math.abs(b.skala[1]-a.skala[0])<1e-9);
+  assert.ok(Math.abs(b.versatz-a.versatz-.3)<1e-9);
+});
+test('art: unbekannte Form ist ein Fehler',()=>assert.throws(()=>art({form:'quadrat'}),/Unbekannte Form/));
