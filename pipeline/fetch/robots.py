@@ -9,12 +9,14 @@ import re
 import urllib.parse
 from dataclasses import dataclass
 
-# Hosts, die trotz Sperre abgerufen werden (private Nutzung). Entscheidung des Nutzers am 15.12.2026; neue Ausnahmen entscheidet nur er.
+# Hosts, die ohne Prüfung abgerufen werden (private Nutzung). Entscheidung des Nutzers am 15.12.2026 (gesperrt) und
+# am 25.12.2026 (ENISA); neue Ausnahmen entscheidet nur er.
 AUSNAHMEN = frozenset({
     "esmacareers.adequasys.com",         # ESMA
     "gesiba.pi-asp.de",                  # GESIBA
     "recruitingapp-5692.de.umantis.com",  # ÖGK
     "api.smartrecruiters.com",           # Wise, Scalable Capital, Deloitte
+    "opportunities.enisa.europa.eu",     # ENISA: keine Sperre bekannt, robots.txt antwortet mit HTTP 500
 })
 
 

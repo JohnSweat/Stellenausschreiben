@@ -82,6 +82,7 @@ class Abruf(unittest.TestCase):
     def test_entschiedene_ausnahme(self):
         self.get.return_value = antwort(text="User-agent: *\nDisallow: /")
         self.assertTrue(Robots().erlaubt("https://api.smartrecruiters.com/v1/companies/X/postings"))
+        self.assertTrue(Robots().erlaubt("https://opportunities.enisa.europa.eu/"))
         self.assertFalse(Robots().erlaubt("https://jobs.smartrecruiters.com/X"))
 
 

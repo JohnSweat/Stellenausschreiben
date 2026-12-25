@@ -288,6 +288,7 @@ Ausnahmen (geprüft am 15.12.2026 aus GitHub Actions):
 <!-- >>> AGY [2026-12-16] Big 4: Deloitte nutzt ebenfalls api.smartrecruiters.com -->
 | Wise, Scalable Capital, Deloitte | api.smartrecruiters.com | `Disallow: /` (nur LinkedInBot erlaubt) |
 <!-- <<< AGY -->
+| ENISA | opportunities.enisa.europa.eu | nicht lesbar (HTTP 500, 25.12.2026), keine Sperre bekannt; Entscheidung des Nutzers am 25.12.2026 |
 
 **Entscheidung des Nutzers am 15.12.2026: diese Quellen trotzdem abrufen (private Nutzung).** Im Code: `robots.AUSNAHMEN`.
 **Entscheidung des Nutzers am 22.12.2026: CTBTO (career2.successfactors.eu) und EPO (jobs.epo.org) entfernen**, weil robots.txt den Abruf sperrt. Beide werden nicht mehr abgerufen, ihre bisherigen Stellen entfernt der nächste Lauf.
