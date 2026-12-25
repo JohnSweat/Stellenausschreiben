@@ -176,6 +176,27 @@ class TestReconcileShell(unittest.TestCase):
         self.assertFalse({"fs", "ls", "sal"} & set(merged[0]), "Angaben der alten Ausschreibung gelten nicht weiter")
         self.assertIn("neu 1, weggefallen 1", msg)
 
+    def test_viele_stellen_mit_gleichem_titel_sind_keine_nachfolger(self):  # Lidl 25.12.2026: 119 „Nachfolger“ einer Stelle
+        alt = _job("lidl-1", t="Lehrling", l="https://example.org/1", o="Wien", g="Gepflegte Gruppe")
+        neu = [_job(f"lidl-{i}", t="Lehrling", l=f"https://example.org/{i}", o=o, g="Lidl", **filt)
+               for i, o, filt in ((2, "Wien", {}), (3, "Graz", {"_neu_ausfiltern": True}), (4, "Wien", {}))]
+        merged, msg = merge([alt], neu, ("t", "l", "o", "g"), ("f",))
+        self.assertEqual([(j["id"], j["g"]) for j in merged], [("lidl-2", "Lidl"), ("lidl-4", "Lidl")])
+        self.assertIn("neu 2, weggefallen 1, geändert 0, nicht im Filter 1", msg)
+
+    def test_filter_gilt_auch_fuer_neu_ausschreibung(self):
+        merged, msg = merge([_job("x-1", t="Lehrling", l="https://example.org/1", o="Wien")],
+                            [_job("x-2", t="Lehrling", l="https://example.org/2", o="Graz", _neu_ausfiltern=True)], ("t", "l"), ("f",))
+        self.assertEqual(merged, [])
+        self.assertIn("nicht im Filter 1", msg)
+
+    def test_gleiches_aktenzeichen_bleibt_dieselbe_stelle(self):  # Europol: Titel und Link von Hand gepflegt
+        alt = _job("europol-efippp", t="EFIPPP Manager", d="Europol/2026/TA/AD7/786", l="https://example.org/liste")
+        neu = _job("europol-1102", t="Senior Specialist", d="Europol/2026/TA/AD7/786", l="https://example.org/1102")
+        merged, msg = merge([alt], [neu], ("t", "l", "d"), ("f",))
+        self.assertEqual([(j["id"], j["t"]) for j in merged], [("europol-efippp", "EFIPPP Manager")])
+        self.assertIn("neu 0, weggefallen 0", msg)
+
     def test_andere_stelle_auf_gemeinsamer_seite_ist_neu(self):  # E-Control, OeBFA: ein Link für alle Stellen
         alt = _job("ec-1", t="Jurist:in", l="https://example.org/stellen")
         merged, _ = merge([alt], [_job("ec-2", t="Controller:in", l="https://example.org/stellen")], ("t", "l"), ("f",))
