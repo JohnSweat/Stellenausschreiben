@@ -125,14 +125,6 @@ class ImBrowser(unittest.TestCase):
         self.assertIsNone(base.NO_RETRY.search(text))
         self.assertEqual(base.mit_sperren(SourceError("Seite ohne Stellen"), []), "Seite ohne Stellen")
 
-    def test_gesperrte_stellen_schnittstelle_stoppt_vor_dem_oeffnen(self):
-        regeln = mock.Mock(pruefe=mock.Mock(side_effect=SourceError("robots.txt sperrt x")))
-        ctx = SimpleNamespace(http=SimpleNamespace(robots=regeln), browser=mock.Mock())
-        with self.assertRaisesRegex(SourceError, "robots.txt sperrt"):
-            common.csb_jobs(ctx, HOST + "/search/")
-        regeln.pruefe.assert_called_once_with(HOST + "/services/recruiting/v1/jobs")
-        ctx.browser.page.assert_not_called()
-
 
 class GehaltsDetails(unittest.TestCase):
     def test_gesperrte_detailseite_wird_nicht_gelesen(self):

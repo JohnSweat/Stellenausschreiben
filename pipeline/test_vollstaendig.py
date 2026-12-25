@@ -1,5 +1,6 @@
 """Tests: unvollständige Abrufe werden erkannt und nie übernommen (common.vollstaendig, Blättern, 2-Tage-Bestätigung).
 Die Fälle bilden Fehler vom 22.12.2026 nach: ASFINAG 11 von 25, Post 429 von 431, OSZE 9 von 51."""
+import html
 import json
 import pathlib
 import re
@@ -16,41 +17,22 @@ from fetch.common import SourceError  # noqa: E402
 
 
 # ---------- Hilfen ----------
-class FakePage:
-    """Seite, die ihre Stellen selbst als JSON holt. antworten[nr] = Liste der Antworten je Aufruf; None = keine Antwort."""
-    def __init__(self, antworten):
-        self.antworten, self.closed = antworten, False
+class CsbHttp:
+    """Sitemap und Stellenseiten einer Career-Site-Builder-Seite. seiten[url] = HTML oder Fehler."""
+    def __init__(self, seiten):
+        self.seiten = seiten
 
-    def on(self, _ereignis, f):
-        self.hoerer = f
-
-    def goto(self, url, **_):
-        nr = int(re.search(r"pageNumber=(\d+)", url)[1])
-        a = self.antworten.get(nr)
-        self.wartend = [(nr, a)] if a is not None else []
-
-    def wait_for_timeout(self, _ms):
-        for nr, a in self.wartend:  # Antwort kommt erst nach dem Laden
-            r = mock.Mock(url="https://x/services/recruiting/v1/jobs", status=a.get("status", 200))
-            r.request.post_data = json.dumps({"pageNumber": nr})
-            r.json.return_value = a
-            self.hoerer(r)
-        self.wartend = []
-
-    def close(self):
-        self.closed = True
+    def get(self, url):
+        if url.endswith("/sitemap.xml"):
+            return mock.Mock(text="".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in ["https://x/go/Alle/1/", *self.seiten]))
+        if isinstance(self.seiten[url], Exception):
+            raise self.seiten[url]
+        return mock.Mock(content=self.seiten[url].encode())
 
 
-def csb_seite(ids, total):
-    return {"totalJobs": total, "jobSearchResult": [{"response": {"id": i, "unifiedStandardTitle": f"T{i}"}} for i in ids]}
-
-
-def csb(antworten):
-    ctx, pg = mock.Mock(), FakePage(antworten)
-    ctx.browser.page.return_value = pg
-    ctx.browser.gesperrt = []
-    with mock.patch.object(common, "SEITE_MAX_S", 0.01):
-        return common.csb_jobs(ctx, "https://x/search/")
+def csb_html(nr, titel, rest="", sprache="de_DE", pfad=None):
+    pfad = pfad or re.sub(r"[^\w &-]", "", titel).replace(" ", "-")
+    return (f'<link rel="canonical" href="https://x/job/{html.escape(pfad)}/{nr}-{sprache}/"><h1>Karriere bei X</h1><h1>{html.escape(titel)}</h1>{rest}')
 
 
 def sf_html(ids, total):
@@ -91,26 +73,33 @@ class VollstaendigTest(unittest.TestCase):
 
 
 class CsbTest(unittest.TestCase):
-    """ASFINAG, ORF, KPMG"""
-    def test_alle_seiten(self):
-        jobs = csb({0: csb_seite([1, 2], 3), 1: csb_seite([3], 3)})
-        self.assertEqual([j["id"] for j in jobs], [1, 2, 3])
+    """ASFINAG, ORF, KPMG: Sitemap und Stellenseiten"""
+    def lies(self, seiten):
+        return common.csb_jobs(CsbHttp(seiten), "https://x")
 
-    def test_seite_ohne_antwort_bricht_ab(self):  # Ursache ASFINAG: langsame zweite Seite galt als Ende der Liste
-        with self.assertRaisesRegex(SourceError, "Seite 2 ohne Stellen-Antwort"):
-            csb({0: csb_seite([1, 2], 3)})
+    def test_je_stelle_ein_datensatz_deutsch_hat_vorrang(self):
+        jobs = self.lies({
+            "https://x/job/Wien-Prüfer-&-Co-1090/11/": csb_html(7, "Prüfer:in & Co", "<p>Standort(e): Linz, Wien</p>"),
+            "https://x/job/Wien-Auditor-1090/12/": csb_html(7, "Auditor", "<p>Location for Posting: Linz, Vienna</p>", "en_GB"),
+            "https://x/job/Wien-Lehrling-1090/13/": csb_html(8, "Lehrling", "<div>Dienstort: <b>Wien</b></div>")})
+        self.assertEqual([(j["id"], j["t"], j["o"], j["l"]) for j in jobs],
+                         [("7", "Prüfer:in & Co", "Linz, Wien", "https://x/job/Prüferin-&-Co/7-de_DE"), ("8", "Lehrling", "Wien", "https://x/job/Lehrling/8-de_DE")])
 
-    def test_leere_seite_bricht_ab(self):
-        with self.assertRaisesRegex(SourceError, "2 Stellen gelesen, Seite meldet 3"):
-            csb({0: csb_seite([1, 2], 3), 1: csb_seite([], 3)})
+    def test_orte_ohne_beschriftung(self):
+        rest = "<ul><li>1030 Wien Austro-Tower</li><li>5020 Salzburg</li><li>2027 befristet</li></ul>"
+        self.assertEqual(self.lies({"https://x/job/a/1/": csb_html(1, "A", rest)})[0]["o"], "1030 Wien Austro-Tower; 5020 Salzburg")
+        self.assertEqual(self.lies({"https://x/job/a/1/": csb_html(1, "A")})[0]["o"], "")
 
-    def test_geaenderte_gesamtzahl_bricht_ab(self):
-        with self.assertRaisesRegex(SourceError, "änderte sich"):
-            csb({0: csb_seite([1, 2], 3), 1: csb_seite([3], 4)})
+    def test_offline_seite_wird_ausgelassen_anderer_fehler_bricht_ab(self):
+        gut = {"https://x/job/a/1/": csb_html(1, "A")}
+        self.assertEqual(len(self.lies({**gut, "https://x/job/b/2/": SourceError("HTTP 404 bei https://x/job/b/2/")})), 1)
+        for fehler in (SourceError("HTTP 503 bei x"), SourceError("HTTP 403 bei x"), "<h1>Karriere bei X</h1>", csb_html(2, "Anderer Titel", pfad="B")):
+            with self.assertRaises(SourceError):
+                self.lies({**gut, "https://x/job/b/2/": fehler})
 
-    def test_http_fehler_bricht_ab(self):
-        with self.assertRaisesRegex(SourceError, "HTTP 500"):
-            csb({0: dict(csb_seite([1], 1), status=500)})
+    def test_leere_sitemap_bricht_ab(self):
+        with self.assertRaisesRegex(SourceError, "Sitemap ohne Stellen"):
+            self.lies({})
 
 
 class SuccessFactorsTest(unittest.TestCase):

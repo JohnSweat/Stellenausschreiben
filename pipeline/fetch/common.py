@@ -5,6 +5,7 @@ Alles hier ist deterministisch: keine KI, keine Schätzung. Was eine Quelle nich
 from __future__ import annotations
 
 import datetime
+import html
 import json
 import pathlib
 import re
@@ -349,6 +350,7 @@ def _sf_seite(s: BeautifulSoup, base: str):
 
 
 SF_DURCHGAENGE = 3
+SEITE_MAX_S = 90  # gemessen am 22.12.2026 in GitHub Actions: ASFINAG brauchte bis zu 30,0 s
 
 
 def successfactors(http: Http, base: str, query: str = "/search/?q=", max_pages: int = 60):
@@ -376,71 +378,61 @@ def successfactors(http: Http, base: str, query: str = "/search/?q=", max_pages:
 
 
 # ---------- SuccessFactors Career Site Builder (React-Seite) ----------
-# Gemessen am 22.12.2026 in GitHub Actions: ASFINAG brauchte bis zu 30,0 s, bis die Stellen in der Seite standen.
-SEITE_MAX_S = 90
+# Die Liste holt ihre Stellen aus /services/, das robots.txt sperrt. Sitemap und Stellenseiten sind frei (Nutzer, 25.12.2026).
+CSB_KENNUNG = re.compile(r"/job/([^?#]*)/(\d+)-([a-z]{2}_[A-Z]{2})/?$")  # /job/<Titel>/<Stellennummer>-<Sprache>/
+CSB_ORT = re.compile(r"(?:Standort\(e\)|Dienstort|Location for Posting)\s*:\s*([^\n]+)")
+CSB_PLZ_ORT = re.compile(r"^\d{4} [A-ZÄÖÜ].*$", re.M)  # ASFINAG: je Ort eine Zeile „1030 Wien Austro-Tower“ ohne Beschriftung
 
 
-def csb_jobs(ctx, url: str) -> list[dict]:
-    """Alle Stellen einer Career-Site-Builder-Seite. Die Seite holt ihre Stellen selbst als JSON; wir lesen diese
-    Antworten mit, statt nach einer festen Zeit die Anzeige zu lesen. Je Antwort sind Seitennummer und Gesamtzahl bekannt.
-    Ohne feste Sortierung überschneiden sich die Seiten (KPMG, 22.12.2026: 56 von 68), darum sortBy=date.
-    Verschiebt sich die Liste trotzdem, beginnt das Skript von vorn (höchstens SF_DURCHGAENGE-mal).
-    -> Liste der Felder je Stelle (id, unifiedStandardTitle, jobLocationShort, urlTitle, supportedLocales, …)"""
-    for _ in range(SF_DURCHGAENGE):
-        jobs, total = _csb_durchgang(ctx, url)
-        if len(jobs) == total:
-            break
-    if total is None:
-        raise SourceError(f"{url}: Gesamtzahl änderte sich beim Blättern in jedem Durchgang")
-    vollstaendig(url, len(jobs), total)
-    return list(jobs.values())
+def _nur_buchstaben(text: str) -> str:
+    return re.sub(r"[\W_]", "", text).casefold()
 
 
-CSB_DATEN = "/services/recruiting/v1/jobs"  # Schnittstelle, aus der die Seite ihre Stellen lädt
+def csb_stelle(seite: str, url: str) -> dict:
+    """Stellenseite -> {id, sprache, t, o, l}; o ist leer, wenn die Seite keinen Ort nennt."""
+    s = BeautifulSoup(seite, "lxml")
+    kanonisch = s.select_one('link[rel="canonical"][href]')
+    link = urllib.parse.urljoin(url, kanonisch["href"]) if kanonisch else ""
+    kennung = CSB_KENNUNG.search(link)
+    if not kennung:
+        raise SourceError(f"{url}: Stellennummer nicht lesbar (kanonische Adresse {link!r})")
+    titel_im_link = _nur_buchstaben(urllib.parse.unquote(kennung[1]))
+    koepfe = [clean(h.get_text()) for h in s.select("h1, h2")]
+    titel = next((k for k in koepfe if k and _nur_buchstaben(k).startswith(titel_im_link)), "")  # nicht irgendeine Überschrift nehmen
+    if not titel:
+        raise SourceError(f"{url}: Titel nicht lesbar (Adresse {link!r}, Überschriften {koepfe[:5]})")
+    for x in s(["script", "style"]):
+        x.decompose()
+    for x in s(["br", "p", "div", "li", "h1", "h2", "h3"]):
+        x.append("\n")
+    text = "\n".join(clean(z) for z in s.get_text().split("\n"))
+    beschriftet = CSB_ORT.search(text)
+    return {"id": kennung[2], "sprache": kennung[3], "t": titel, "l": link.rstrip("/"),
+            "o": clean(beschriftet[1]) if beschriftet else "; ".join(dict.fromkeys(CSB_PLZ_ORT.findall(text)))}
 
 
-def _csb_durchgang(ctx, url: str) -> tuple[dict, int | None]:
-    """Einmal alle Seiten lesen -> (Stellen je id, gemeldete Gesamtzahl); ({}, None), wenn sich die Gesamtzahl beim Blättern ändert."""
-    ctx.http.robots.pruefe(urllib.parse.urljoin(url, CSB_DATEN))
-    pg = ctx.browser.page("about:blank", 0)
-    seiten, fehler = {}, []
-
-    def antwort(r):
-        if CSB_DATEN not in r.url:
-            return
+def csb_jobs(http: Http, base: str) -> list[dict]:
+    """Alle Stellen einer Career-Site-Builder-Seite aus der Sitemap. Je Stelle und Sprache steht dort eine Adresse; Deutsch hat Vorrang.
+    Die Sitemap nennt keine Gesamtzahl. Eine Stellenseite mit HTTP 404/410 ist offline, jeder andere Fehler bricht ab."""
+    sitemap = http.get(urllib.parse.urljoin(base, "/sitemap.xml")).text
+    urls = [u for u in map(html.unescape, re.findall(r"<loc>\s*([^<]+?)\s*</loc>", sitemap)) if "/job/" in u]
+    if not urls:
+        raise SourceError(f"{base}: Sitemap ohne Stellen – nichts geändert")
+    stellen = {}
+    for url in dict.fromkeys(urls):
         try:
-            nr = json.loads(r.request.post_data or "{}").get("pageNumber")
-            if r.status != 200:
-                fehler.append(f"HTTP {r.status} auf Seite {nr}")
-            elif nr is not None:
-                seiten[int(nr)] = r.json()
-        except Exception as e:  # Antwort beim Seitenwechsel abgebrochen: zählt als nicht gelesen
-            fehler.append(repr(e)[:120])
-
-    pg.on("response", antwort)
-    jobs, total = {}, None
-    try:
-        for nr in range(60):
-            if nr not in seiten:  # die Seite lädt weitere Seiten oft schon vor
-                pg.goto(f"{url}{'&' if '?' in url else '?'}pageNumber={nr}&sortBy=date", wait_until="domcontentloaded", timeout=SEITE_MAX_S * 1000)
-                t0 = time.time()
-                while nr not in seiten and time.time() - t0 < SEITE_MAX_S:
-                    pg.wait_for_timeout(300)
-            if nr not in seiten:
-                raise SourceError(f"{url}: Seite {nr + 1} ohne Stellen-Antwort nach {SEITE_MAX_S} s {fehler[-2:] or ''}".rstrip())
-            j = seiten[nr]
-            if not isinstance(j, dict) or not isinstance(j.get("totalJobs"), int):
-                raise SourceError(f"{url}: Gesamtzahl fehlt auf Seite {nr + 1}")
-            if total not in (None, j["totalJobs"]):
-                return {}, None  # Liste hat sich geändert: nichts davon verwenden
-            total = j["totalJobs"]
-            batch = [x["response"] for x in j.get("jobSearchResult") or []]
-            jobs.update((str(x["id"]), x) for x in batch)
-            if not batch or len(jobs) >= total:
-                break
-    finally:
-        pg.close()
-    return jobs, total
+            x = csb_stelle(http.get(url).content.decode("utf-8", "replace"), url)
+        except SourceError as e:
+            if not re.search(r"HTTP 4(04|10)\b", str(e)):
+                raise
+            print(f"  Sitemap nennt eine Stelle, die offline ist: {url}", flush=True)
+            continue
+        if x["id"] not in stellen or x["sprache"].startswith("de"):
+            stellen[x["id"]] = x
+    if not stellen:
+        raise SourceError(f"{base}: keine der {len(urls)} Stellenseiten lesbar – nichts geändert")
+    print(f"  {base}: {len(urls)} Adressen in der Sitemap, {len(stellen)} Stellen, ohne Ort: {[x['id'] for x in stellen.values() if not x['o']]}", flush=True)
+    return list(stellen.values())
 
 
 def jsonld_jobposting(html: str) -> dict:

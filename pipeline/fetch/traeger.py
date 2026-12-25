@@ -425,28 +425,23 @@ def verbund(ctx):
     return out
 
 
-def csb(ctx, url, pre, **fields):
+def csb(ctx, base, pre, **fields):
     """SAP SuccessFactors Career Site Builder -> Datensätze."""
     out = []
-    for x in csb_jobs(ctx, url):
-        t = html.unescape(clean(x.get("unifiedStandardTitle")))
-        if not t:
-            raise SourceError(f"{url}: Stelle {x['id']} ohne Titel")
-        pfad = html.unescape(x.get("urlTitle") or x.get("unifiedUrlTitle") or slug(t)).strip("/")
-        r = rec(id=f"{pre}-{x['id']}", t=t, o="; ".join(clean(o).strip(" ,") for o in x.get("jobLocationShort") or []),
-                l=urllib.parse.urljoin(url, f"/job/{pfad}/{x['id']}-{(x.get('supportedLocales') or ['de_DE'])[0]}"), **fields)
-        if INITIATIV.search(t):
+    for x in csb_jobs(ctx.http, base):
+        r = rec(id=f"{pre}-{x['id']}", t=x["t"], o=x["o"], l=x["l"], **fields)
+        if INITIATIV.search(x["t"]):
             r["_neu_ausfiltern"] = True
         out.append(r)
     return out
 
 
 def asfinag(ctx):
-    return csb(ctx, "https://karriere.asfinag.at/go/Alle-Stellenangebote/5055101/", "asfinag", d="ASFINAG", g="ASFINAG")
+    return csb(ctx, "https://karriere.asfinag.at", "asfinag", d="ASFINAG", g="ASFINAG")
 
 
 def orf(ctx):
-    return csb(ctx, "https://jobs.orf.at/search/?q=&searchResultView=LIST", "orf", d="ORF", g="ORF")
+    return csb(ctx, "https://jobs.orf.at", "orf", d="ORF", g="ORF")
 
 
 # Post: reine Zustell-, Sortier-, Lager- und Filial-Hilfsjobs nicht neu aufnehmen (RUNBOOK 11b.4)
