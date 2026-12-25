@@ -886,7 +886,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
     <!-- <<< AGY -->
     <!-- >>> AGY [2026-12-16] Footer ausgeblendet (DOM-Anker für drawNote & tool.py Stand-Regex bleiben erhalten) -->
     <div class="foot-notes" hidden>
-    <p class="note"><strong>Quellen:</strong> EU &amp; International: eu-careers.europa.eu, EZB, EIB-Gruppe, ESM, ESMA, Europol, EPPO, FRA, AMLA, EBA, EIOPA, SRB, ACER, ENISA, eu-LISA sowie Internationale Organisationen in Wien &amp; Europa (UN/UNODC, UNIDO, IAEA, ICMPD, OPEC Fund/OFID, OSZE, IIASA). Österreich · Öffentlicher Dienst &amp; staatsnahe Betriebe: Bund (bund.jobboerse.gv.at, inkl. Gehalt/Einstufung), BRZ (brz-jobs.at), AMS, waff (Jobs PLUS Ausbildung), FMA, OeNB, E-Control, RTR, Schienen-Control, Statistik Austria, OeBFA, Stadt Wien (jobs.wien.gv.at), Wiener Stadtwerke (aufgeteilt nach WienIT, Wien Energie, Wiener Linien, Wiener Netze, immOH! u. a. inkl. KV-Gehalt), Wien Holding, AK Wien, ÖBB (14 Gesellschaften inkl. KV-Gehalt), ASFINAG, Österreichische Post &amp; bank99, VERBUND, ORF, Flughafen Wien (VIE), OMV, A1 Telekom Austria, Österreichische Lotterien / Casinos Austria, EVN, Staatsdruckerei (OeSD), Münze Österreich sowie die Sozialversicherungsträger (ITSV, BVAEB, SVS; ÖGK, PVA und AUVA sperren automatische Abrufe). Hausverwaltung &amp; Immobilien: Große Hausverwaltungen (IMV Immobilien, Rustler Gruppe), Gemeinnützige / GBV (GESIBA, ÖSW, SOZIALBAU, BWSG, Heimat Österreich) und Immobilien-Konzerne (Wiener Wohnen, WW Hausbetreuung, WrWKS, immOH!, CA Immo). Privatwirtschaft: Big 4 Österreich (Deloitte, KPMG, PwC, EY), AT-Banken (Erste Group, RBI &amp; Volksbank), Wiener Städtische, Lidl (nur Wien, nur Lehre &amp; Quereinstieg), FinTech &amp; RegTech (Wise, Adyen, Scalable Capital, N26, Stripe, Monzo, Mollie, ComplyAdvantage), Krypto-Firmen<span id="crfirms"></span> und AI-Firmen<span id="aiat"></span>. Ausgeschlossen sind Stellen aus Pflege, Medizin/Arzt/Chirurg, Psychologie/Therapie, Lehramt/Pädagogik und Anwalt/Recht. Ohne Frist = läuft bis Besetzung. Stand 25. 12. 2026.</p>
+    <p class="note"><strong>Quellen:</strong> EU &amp; International: eu-careers.europa.eu, EZB, EIB-Gruppe, ESM, ESMA, Europol, EPPO, FRA, AMLA, EBA, EIOPA, SRB, ACER, ENISA, eu-LISA sowie Internationale Organisationen in Wien &amp; Europa (UN/UNODC, UNIDO, IAEA, ICMPD, OPEC Fund/OFID, OSZE, IIASA). Österreich · Öffentlicher Dienst &amp; staatsnahe Betriebe: Bund (bund.jobboerse.gv.at, inkl. Gehalt/Einstufung), BRZ (brz-jobs.at), AMS, waff (Jobs PLUS Ausbildung), FMA, OeNB, E-Control, RTR, Schienen-Control, Statistik Austria, OeBFA, Stadt Wien (jobs.wien.gv.at), Wiener Stadtwerke (aufgeteilt nach WienIT, Wien Energie, Wiener Linien, Wiener Netze, immOH! u. a. inkl. KV-Gehalt), Wien Holding, AK Wien, ÖBB (14 Gesellschaften inkl. KV-Gehalt), ASFINAG, Österreichische Post &amp; bank99, VERBUND, ORF, Flughafen Wien (VIE), OMV, A1 Telekom Austria, Österreichische Lotterien / Casinos Austria, EVN, Staatsdruckerei (OeSD), Münze Österreich sowie die Sozialversicherungsträger (ITSV, BVAEB, SVS; ÖGK, PVA und AUVA sperren automatische Abrufe). Hausverwaltung &amp; Immobilien: Große Hausverwaltungen (IMV Immobilien, Rustler Gruppe), kleine und mittlere Hausverwaltungen (ViennaEstate, Limberg, Brichard, STRAUSS, Obermeier, Krenauer, Otto Friedrich &amp; Partner), Gemeinnützige / GBV (GESIBA, ÖSW, SOZIALBAU, BWSG, Heimat Österreich) und Immobilien-Konzerne (Wiener Wohnen, WW Hausbetreuung, WrWKS, immOH!, CA Immo). Privatwirtschaft: Big 4 Österreich (Deloitte, KPMG, PwC, EY), AT-Banken (Erste Group, RBI &amp; Volksbank), Wiener Städtische, Lidl (nur Wien, nur Lehre &amp; Quereinstieg), FinTech &amp; RegTech (Wise, Adyen, Scalable Capital, N26, Stripe, Monzo, Mollie, ComplyAdvantage), Krypto-Firmen<span id="crfirms"></span> und AI-Firmen<span id="aiat"></span>. Ausgeschlossen sind Stellen aus Pflege, Medizin/Arzt/Chirurg, Psychologie/Therapie, Lehramt/Pädagogik und Anwalt/Recht. Ohne Frist = läuft bis Besetzung. Stand 25. 12. 2026.</p>
     <p class="note" id="pdnote"><strong>Online seit &amp; Gehalt:</strong> Das Veröffentlichungsdatum stammt direkt von den jeweiligen Quellen (wo nicht ausgewiesen, gilt „erfasst seit“). „Neu“ heißt: erstmals im gewählten Zeitraum erfasst und höchstens 7 Tage vorher veröffentlicht. Österreichische Jahresgehälter (z. B. ÖBB <code>/Jahr</code>) werden beim Sortieren nach Gehalt automatisch durch 14 dividiert, um sie direkt mit Monatsgehältern (Bund, Wiener Stadtwerke) zu vergleichen.</p>
     </div>
     <!-- <<< AGY -->
@@ -1070,6 +1070,7 @@ const EMP_CATS=[
   {id:"sv",label:"Sozialversicherung"},
   {id:"wien",label:"Stadt Wien"},
   {id:"hv",label:"Große Hausverwaltungen"},
+  {id:"hv_km",label:"Kleine & mittlere Hausverwaltungen"},
   {id:"gbv",label:"Gemeinnützige (GBV)"},
   {id:"immo_konz",label:"Immobilien-Konzerne"},
   {id:"infra",label:"Energie & Infrastruktur"},
@@ -1081,9 +1082,10 @@ const EMP_CATS=[
   {id:"ai",label:"AI-Firmen"},
   {id:"handel",label:"Handel & Versicherung"}
 ];
-const IMMO_CATS=new Set(["hv","gbv","immo_konz"]);
+const IMMO_CATS=new Set(["hv","hv_km","gbv","immo_konz"]);
 const IMMO_TYPE_META={
   hv:{short:"Große Hausverwaltung",tip:"Private Groß-Hausverwaltung (Wohn- & Gewerbeimmobilien)",cls:"immo-hv"},
+  hv_km:{short:"Kleine/mittlere HV",tip:"Hausverwaltung mit Sitz in Wien, unter 250 Beschäftigte",cls:"immo-hv"},
   gbv:{short:"Gemeinnützige (GBV)",tip:"Gemeinnützige Wohnbaugenossenschaft / Wohnbauvereinigung (WGG)",cls:"immo-gbv"},
   immo_konz:{short:"Immobilien-Konzern",tip:"Immobilien-Konzern / öffentlicher Wohnbau- & Liegenschaftsbetrieb",cls:"immo-konz"}
 };
@@ -1118,6 +1120,7 @@ function classifyEmp(j){
     if(/WrWKS|Kundenservice/i.test(g))return {catId:"immo_konz",empLbl:"WrWKS"};
     if(/^BIG\b/i.test(g))return {catId:"immo_konz",empLbl:"BIG"};
     if(/^CA Immo\b/i.test(g))return {catId:"immo_konz",empLbl:"CA Immo"};
+    if(/Kleine\/mittlere Hausverwaltung/.test(g))return {catId:"hv_km",empLbl:canonOrg(j)};
     return {catId:"immo_konz",empLbl:canonOrg(j)};
   }
   if(tr==="Österreichische Post"){
@@ -1762,7 +1765,7 @@ function drawTabs(){
   const empMeta=$("empPanelMeta");
   if(empMeta){
     empMeta.hidden=empPanelOpen;
-    empMeta.textContent=S.emps.size?`${S.emps.size} aktiv`:S.tr==="Immo"?"3 HV-Kategorien":`${EMP_CATS.length} Kategorien`;
+    empMeta.textContent=S.emps.size?`${S.emps.size} aktiv`:S.tr==="Immo"?`${IMMO_CATS.size} HV-Kategorien`:`${EMP_CATS.length} Kategorien`;
     empMeta.classList.toggle("has-act",S.emps.size>0);
   }
   if($("btnEmpClr"))$("btnEmpClr").hidden=S.emps.size===0;
@@ -2006,7 +2009,7 @@ function immoBadge(j){
 }
 function empCardName(j){
   const d=String(j.d||"");
-  return IMMO_TYPE_META[j.catId]?d.replace(/\s*·\s*(?:Große HV|Gemeinnützige \(GBV\)|Immobilien-Konzern)\s*$/i,""):d;
+  return IMMO_TYPE_META[j.catId]?d.replace(/\s*·\s*(?:Große HV|Kleine\/mittlere HV|Gemeinnützige \(GBV\)|Immobilien-Konzern)\s*$/i,""):d;
 }
 function renderCrowHtml(j){
   const u=getU(j.uk),stCls=u.st==="applied"?" is-applied":u.st==="saved"?" is-saved":u.st==="hidden"?" is-hidden":"";
@@ -2199,11 +2202,11 @@ function applyQueryString(raw){
     p.get("emps").split("|").filter(id=>EMP_LBL_MAP.has(id)).forEach(id=>S.emps.add(id));
   }else if(p.get("ecats")){
     p.get("ecats").split("|").forEach(cid=>{
-      const mapped=cid==="wohnen"?["hv","gbv","immo_konz"]:[cid];
+      const mapped=cid==="wohnen"?[...IMMO_CATS]:[cid];
       mapped.forEach(k=>(EMP_BY_CAT.get(k)||[]).forEach(e=>S.emps.add(e.id)));
     });
   }else if(rawTr!=="Alle"&&rawTr!=="Neu"&&rawTr!=="Immo"){
-    const legacyCats={"EUINT":["eu","intorg"],"PRIV":["fintech","krypto"],"Wien":["wien"],"WIEN_ALL":["wien","hv","gbv","immo_konz"],"BUND_ALL":["bund"],"KONZ_ALL":["infra","konz","sv"]}[rawTr];
+    const legacyCats={"EUINT":["eu","intorg"],"PRIV":["fintech","krypto"],"Wien":["wien"],"WIEN_ALL":["wien",...IMMO_CATS],"BUND_ALL":["bund"],"KONZ_ALL":["infra","konz","sv"]}[rawTr];
     if(legacyCats)legacyCats.forEach(cid=>(EMP_BY_CAT.get(cid)||[]).forEach(e=>S.emps.add(e.id)));
     else if(rawTr==="AG")D.filter(j=>AG.includes(j.tr)).forEach(j=>S.emps.add(j.empId));
     else D.filter(j=>j.tr===rawTr).forEach(j=>S.emps.add(j.empId));

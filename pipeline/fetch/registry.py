@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 
 # >>> AGY [2026-12-18] Big 4 + Paket 1/2/4 + Hausverwaltung & Immobilien (immo)
-from . import at_leitbetriebe, aufsicht, big4, einstieg_quellen, eu_agencies, firms, immo, intorg_extra, portals, traeger
+from . import at_leitbetriebe, aufsicht, big4, einstieg_quellen, eu_agencies, firms, hausverwaltungen, immo, intorg_extra, portals, traeger
 # <<< AGY
 from .base import DiffSource, Part, RawReplace, RecordGroup, merke
 
@@ -116,6 +116,14 @@ SOURCES = [
         Part("Heimat Österreich", ("ho-",), immo.heimat_oe),
         Part("CA Immo", ("caimmo-",), immo.caimmo),
         # <<< AGY
+        # Kleine und mittlere Hausverwaltungen (Vorgabe von Jake, 25.12.2026)
+        Part("ViennaEstate", ("viennaestate-",), hausverwaltungen.viennaestate),
+        Part("Limberg", ("limberg-",), hausverwaltungen.limberg),
+        Part("Brichard", ("brichard-",), hausverwaltungen.brichard),
+        Part("STRAUSS", ("strauss-",), hausverwaltungen.strauss),
+        Part("Obermeier", ("obermeier-",), hausverwaltungen.obermeier),
+        Part("Krenauer", ("krenauer-",), hausverwaltungen.krenauer),
+        Part("Otto Friedrich & Partner", ("friedrich-",), hausverwaltungen.friedrich),
     ]),
     RecordGroup("wiener-stadtwerke", "manual:Wiener Stadtwerke", [Part("Wiener Stadtwerke", ("wstw-",), traeger.wstw)]),
     RecordGroup("wien-holding", "manual:Wien Holding", [Part("Wien Holding", ("wh-",), traeger.wienholding)]),
