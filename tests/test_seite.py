@@ -10,13 +10,14 @@ import mimetypes
 import os
 import unittest
 from pathlib import Path
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from playwright.sync_api import Page, Route, sync_playwright
 
 REPO = Path(__file__).resolve().parent.parent
 SEITE = "http://seite.test/"
 KI = "AI-Unternehmen"
+WARTEN_MS = 10_000  # fehlt ein Element, schlägt der Test schnell fehl
 
 
 def stelle(id_: str, **felder: object) -> dict[str, object]:
@@ -38,6 +39,7 @@ class SeitenTest(unittest.TestCase):
         context = self.browser.new_context()
         self.addCleanup(context.close)
         page = context.new_page()
+        page.set_default_timeout(WARTEN_MS)
         self.fehler: list[str] = []
         page.on("pageerror", lambda e: self.fehler.append(str(e)))
         page.on("console", lambda m: self.fehler.append(m.text) if m.type == "error" else None)
@@ -77,19 +79,39 @@ class SeitenTest(unittest.TestCase):
     def oeffi(self, **felder: object) -> list[str]:
         return self.lade([stelle("x", **felder)]).locator("#cards .jf-transit").all_inner_texts()
 
-    def test_oeffi_hinweis_nur_mit_postleitzahl_aus_dem_inserat(self) -> None:
-        self.assertEqual(self.oeffi(d="ÖBB-Infrastruktur AG", o="Wien-Leopoldstadt, Wien, Österreich"), [])
-        self.assertEqual(self.oeffi(d="FMA", g="Finanzmarktaufsicht", o="Wien"), [])
-        self.assertEqual(self.oeffi(d="Österreichische Post AG", o="1230 Wien, Halban-Kurz-Straße 11"), ["🚇 1230 Wien"])
+    def oeffi_ziel(self, **felder: object) -> tuple[str, str]:
+        """Ziel im Google-Maps-Link und Text des Dialogs."""
+        page = self.lade([stelle("x", **felder)])
+        page.click("#cards .jf-transit")
+        ziel = parse_qs(urlsplit(page.get_attribute("#jfGmaps", "href") or "").query)["destination"][0]
+        return ziel, page.locator("#jfInfoDlg").inner_text()
 
-    def test_oeffi_hinweis_nicht_bei_mehreren_orten(self) -> None:
-        self.assertEqual(self.oeffi(o="1030 Wien, 5020 Salzburg"), [])
-        self.assertEqual(self.oeffi(o="Gasse 6, 1210 Wien, Straße 2, 1100 Wien"), [])
+    def test_oeffi_hinweis_mit_postleitzahl_oder_wien_im_ort(self) -> None:
+        self.assertEqual(self.oeffi(o="1230 Wien, Halban-Kurz-Straße 11"), ["🚇 1230 Wien"])
+        self.assertEqual(self.oeffi(o="Wien"), ["🚇 Wien"])
+        self.assertEqual(self.oeffi(o="Vienna, Austria"), ["🚇 Wien"])
+        self.assertEqual(self.oeffi(o="Linz, Wien"), ["🚇 Wien"])
+        self.assertEqual(self.oeffi(o="Gasse 6, 1210 Wien, Straße 2, 1100 Wien"), ["🚇 Wien"])
+
+    def test_oeffi_hinweis_fehlt_ohne_wien_im_ort(self) -> None:
+        self.assertEqual(self.oeffi(d="Stadt Wien", g="Wien Energie", o="3 Standorte verfügbar"), [])
+        self.assertEqual(self.oeffi(d="Stadt Wien", g="Wien Energie", o="", os="unklar"), [])
+
+    def test_oeffi_hinweis_nennt_nie_die_zentrale(self) -> None:
+        self.assertEqual(self.oeffi(d="ÖBB-Infrastruktur AG", o="Wien-Leopoldstadt, Wien, Österreich"), ["🚇 Wien"])
+        self.assertEqual(self.oeffi_ziel(d="FMA", g="Finanzmarktaufsicht", o="Wien")[0], "Wien")
 
     def test_oeffi_ziel_ist_der_ort_aus_dem_inserat(self) -> None:
-        page = self.lade([stelle("x", d="Österreichische Post AG", o="1230 Wien, Halban-Kurz-Straße 11")])
-        page.click("#cards .jf-transit")
-        self.assertIn("destination=" + quote("1230 Wien, Halban-Kurz-Straße 11", safe=""), page.get_attribute("#jfGmaps", "href") or "")
+        for ort in ("1230 Wien, Halban-Kurz-Straße 11", "Wien-Leopoldstadt, Wien, Österreich", "Wien (Spittelauer Lände 45)"):
+            self.assertEqual(self.oeffi_ziel(o=ort)[0], ort)
+
+    def test_oeffi_ziel_ist_wien_bei_mehreren_orten(self) -> None:
+        for ort in ("Linz, Wien", "Wien (+4 weitere)", "1030 Wien, 5020 Salzburg"):
+            self.assertEqual(self.oeffi_ziel(o=ort)[0], "Wien, Österreich")
+
+    def test_oeffi_dialog_sagt_wenn_die_adresse_fehlt(self) -> None:
+        self.assertIn("nennt keine genaue Adresse", self.oeffi_ziel(o="Wien")[1])
+        self.assertNotIn("nennt keine genaue Adresse", self.oeffi_ziel(o="1230 Wien, Halban-Kurz-Straße 11")[1])
 
     def test_shortlist_link_gilt_auch_nach_neuer_nummerierung(self) -> None:
         a, b = "https://example.org/a?gh_jid=1&x=2", "https://example.org/b"

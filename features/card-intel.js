@@ -7,12 +7,15 @@
   const HOME_KEY = "jobs_home_v1", SYN_KEY = "jobs_syn_v1";
   let ctx = null, synOn = loadJson(SYN_KEY, true) !== false;
 
-  // #4 Öffi- & Pendel-Check (Wien): nur mit genau einer Postleitzahl im Inserat, sonst ist der Arbeitsort nicht belegt
+  // #4 Öffi- & Pendel-Check (Wien): nur der Ort aus dem Inserat, nie die Zentrale des Arbeitgebers
   const PLZ_RE = /\b[1-9]\d{3}\b/g, WIEN_PLZ_RE = /^1(?:0[1-9]|1\d|2[0-3])\d$/;
+  const EIN_ORT_WIEN_RE = /^(?:Wien|Vienna)(?:[-\s][^,+]*)?(?:, (?:Wien|Vienna|Österreich|Austria|AT))*$/;
   function getTransit(j) {
     if (j.os && j.os !== "wien") return null;
-    const plzs = new Set((j.o || "").match(PLZ_RE)), [plz] = plzs;
-    return plzs.size === 1 && WIEN_PLZ_RE.test(plz) ? { lbl: `${plz} Wien`, dest: j.o } : null;
+    const ort = j.o || "", plzs = new Set(ort.match(PLZ_RE)), [plz] = plzs;
+    if (plzs.size === 1 && WIEN_PLZ_RE.test(plz)) return { lbl: `${plz} Wien`, dest: ort };
+    if (!/wien|vienna/i.test(ort)) return null;
+    return { lbl: "Wien", dest: EIN_ORT_WIEN_RE.test(ort) ? ort : "Wien, Österreich" }; // mehrere Orte: Ziel ist nur die Stadt
   }
 
   // #5 Bürokratie ↔ Privatwirtschaft-Synonyme
@@ -136,6 +139,7 @@
     const saved = String(loadJson(HOME_KEY, "") || "");
     const body = openDlg(`🚇 Öffi-Check · ${tr.lbl}`,
       `<p class="jf-dlg-p"><strong>Ziel:</strong> ${esc(j.d || j.g)}<br><small>${esc(tr.dest)}</small></p>` +
+      (/\d/.test(tr.dest) ? "" : `<p class="jf-dlg-note">Das Inserat nennt keine genaue Adresse. Die Route führt nur ungefähr zum Arbeitsort.</p>`) +
       `<form id="jfHomeForm" class="jf-home-row"><input id="jfHomeInp" type="text" maxlength="80" placeholder="Wohn-PLZ oder Adresse (z. B. 1070)" value="${esc(saved)}"><button type="submit" class="sw-btn">Speichern</button></form>` +
       `<div class="jf-links"><a id="jfGmaps" class="jf-link-btn" target="_blank" rel="noopener">🗺️ Google Maps Öffi ↗</a><a id="jfVor" class="jf-link-btn is-sec" target="_blank" rel="noopener">🚆 VOR AnachB ↗</a></div>` +
       `<p class="jf-dlg-note">Wird nur lokal gespeichert (<code>${HOME_KEY}</code>).</p>`);
