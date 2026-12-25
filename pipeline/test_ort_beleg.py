@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from fetch import at_leitbetriebe, aufsicht, immo, traeger  # noqa: E402
+from fetch import base, at_leitbetriebe, aufsicht, immo, traeger  # noqa: E402
 from fetch.ortsregel import ort_status  # noqa: E402
 
 
@@ -62,6 +62,25 @@ class OhneOrtsangabe(unittest.TestCase):
         liste = '<li class="job_listing"><a href="/job/a"><h3>Controller:in</h3></a></li>'
         self.pruefe(eine(at_leitbetriebe.oesd(ctx(daten={"found_jobs": True, "max_num_pages": 1, "html": liste}))))
         self.pruefe(eine(at_leitbetriebe.muenze(ctx('<main><a href="/ueber-uns/offene-stellen/a">Controller:in</a></main>'))))
+
+
+class BekannteStelle(unittest.TestCase):
+    """Bis PR 37 setzten Skripte „Wien“ ein, wenn die Quelle keinen Ort nannte. Dieser Wert steht noch in jobs.json."""
+    def abgleich(self, alt, neu):
+        out, text = base.merge([{"id": "a-1", "t": "T", "l": "x", "o": alt}], [{"id": "a-1", "t": "T", "l": "x", "o": neu}], ("o",), ("f",))
+        return out[0]["o"], text
+
+    def test_wien_ohne_beleg_wird_geleert(self):
+        ort, text = self.abgleich("Wien", "")
+        self.assertEqual(ort, "")
+        self.assertIn("geändert 1", text)
+        self.assertIn("„Wien“ ohne Beleg geleert 1 (a-1)", text)
+
+    def test_belegter_oder_genauerer_ort_bleibt(self):
+        self.assertEqual(self.abgleich("Wien", "Wien")[0], "Wien")
+        self.assertEqual(self.abgleich("Wien", "Linz, Wien")[0], "Wien")
+        self.assertEqual(self.abgleich("1136 Wien (Hugo-Portisch-Gasse 1)", "")[0], "1136 Wien (Hugo-Portisch-Gasse 1)")
+        self.assertNotIn("Beleg", self.abgleich("Wien", "Wien")[1])
 
 
 class MitOrtsangabe(unittest.TestCase):
