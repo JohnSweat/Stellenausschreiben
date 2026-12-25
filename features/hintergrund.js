@@ -218,12 +218,12 @@
   const menue=document.getElementById('bgMenu');
   if(!menue) return;
   const KEY='jf-hintergrund',BILDER=['seifenhaut-hell','seifenhaut-dunkel','rifftag','riffnacht','qualle-hell','qualle-dunkel','strand'],
-    FRAKTALE=['goldspirale','nordlicht','glut','amethyst','kugeln','faecher','perlen','ketten','kristalle'],root=document.documentElement;
+    FRAKTALE=['goldspirale','nordlicht','glut','amethyst','kugeln','faecher','perlen','ketten','kristalle'],STANDARD='ketten',root=document.documentElement;
   let wahl='auto',lauf=null,laufDatei='',aktiv='',nr=0;
   try{wahl=localStorage.getItem(KEY)||'auto';}catch(e){}
-  // Seifenhaut (automatisch) und Fraktale folgen dem Farbschema der Seite.
+  // Fraktale folgen dem Farbschema der Seite.
   const ziel=()=>{
-    const folgt=wahl==='auto'?'seifenhaut':FRAKTALE.includes(wahl)?wahl:'';
+    const folgt=wahl==='auto'?STANDARD:FRAKTALE.includes(wahl)?wahl:'';
     return folgt?folgt+(root.dataset.theme==='dark'?'-dunkel':'-hell'):BILDER.includes(wahl)?wahl:'';
   };
   // Als <script> laden: fetch geht bei file:// nicht.
