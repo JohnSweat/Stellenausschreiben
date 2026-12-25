@@ -9,7 +9,6 @@ bekannten Aufbau, bricht die Quelle mit SourceError ab, statt eine Stelle still 
 from __future__ import annotations
 
 import datetime
-import json
 import re
 import urllib.parse
 from calendar import monthrange
@@ -26,7 +25,6 @@ MAX_ALTER = datetime.timedelta(days=365)
 
 VIENNAESTATE = "https://www.viennaestate.com"
 LIMBERG = "https://www.limberg.at/karriere/"
-BRICHARD = "https://www.brichard.at/ueber-uns/karriere-jobangebote/"
 STRAUSS = "https://karriere.porr.at/strauss-property-managment"  # Schreibweise der Quelle
 OBERMEIER = "https://www.obermeier.at/erfahrene-hausverwaltung-wien"
 KRENAUER = "https://krenauer.at/karriere/"
@@ -136,44 +134,6 @@ def limberg_liste(s: BeautifulSoup) -> list[dict]:
             for href, titel in links.items() if not INITIATIV.search(titel)]
 
 
-def brichard_liste(s: BeautifulSoup) -> list[dict]:
-    """Stellenkästen -> {t, l, o}. Der Kasten „Initiativbewerbung“ steht immer dort und belegt, dass die Liste geladen ist."""
-    stellen = []
-    for kasten in s.select(".talenthr-job-box-simple"):
-        titel, link = kasten.select_one(".talenthr-job-title-simple"), kasten.select_one('a[href*="jobs.talenthr.io/brichard/"]')
-        if titel is None or link is None:
-            raise SourceError(f"Brichard: Stellenkasten nicht lesbar: {clean(kasten.get_text(' '))!r}")
-        ort = kasten.select_one(".talenthr-location-simple strong")
-        stellen.append({"t": clean(titel.get_text(" ")), "l": link["href"], "o": clean(ort.get_text(" ")) if ort else ""})
-    if not stellen:
-        raise SourceError("Brichard: keine Stellenkästen, auch nicht „Initiativbewerbung“")
-    return [x for x in stellen if not INITIATIV.search(x["t"])]
-
-
-def _finde(daten, feld: str) -> dict:
-    """Erstes Objekt mit diesem Feld in verschachtelten JSON-Daten; {} wenn es fehlt."""
-    if isinstance(daten, dict) and feld in daten:
-        return daten
-    kinder = daten.values() if isinstance(daten, dict) else daten if isinstance(daten, list) else ()
-    return next((x for x in (_finde(k, feld) for k in kinder) if x), {})
-
-
-TALENTHR_ZEIT = {"full-time": "Vollzeit", "part-time": "Teilzeit"}
-
-
-def brichard_satz(stelle: dict, seite: str) -> dict:
-    """validThrough bleibt weg: Es ist Anlage + 2 Monate, die Seite zeigt es nicht als Bewerbungsfrist."""
-    skript = BeautifulSoup(seite, "lxml").select_one("script#__NEXT_DATA__")
-    x = _finde(json.loads(skript.string), "datePosted") if skript and skript.string else {}
-    if not x:
-        raise SourceError(f"Brichard: Stellenseite ohne Stellendaten: {stelle['l']}")
-    ort = clean(f"{x.get('postalCode') or ''} {x.get('city') or ''}") if x.get("city") else stelle["o"]
-    modus = x.get("employmentType")
-    return _satz("brichard", stelle["l"].rstrip("/").rsplit("/", 1)[-1], "Brichard Immobilien", t=stelle["t"], l=stelle["l"], o=ort,
-                 a=TALENTHR_ZEIT.get(str(x.get("employmentStatus") or "").lower(), ""), m=modus if modus in ("Hybrid", "Remote") else "",
-                 pd=iso_vienna(x["datePosted"]) or None, sal=gehalt(x.get("minSalary"), x.get("maxSalary"), x.get("salaryUnit")))
-
-
 def _merkmal(karte: Tag, name: str) -> str:
     dt = next((d for d in karte.select("dt") if clean(d.get_text(" ")) == name), None)
     dd = dt.find_next_sibling("dd") if dt else None
@@ -257,10 +217,6 @@ def viennaestate(ctx) -> list[dict]:
 
 def limberg(ctx) -> list[dict]:
     return _aktuelle("Limberg", limberg_liste(ctx.http.soup(LIMBERG)))
-
-
-def brichard(ctx) -> list[dict]:
-    return [brichard_satz(x, ctx.http.get(x["l"]).text) for x in brichard_liste(ctx.http.soup(BRICHARD))]
 
 
 def strauss(ctx) -> list[dict]:

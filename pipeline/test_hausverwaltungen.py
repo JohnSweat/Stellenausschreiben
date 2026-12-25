@@ -123,37 +123,6 @@ class Limberg(unittest.TestCase):
         self.assertEqual(hv.limberg_liste(soup("<p>Derzeit haben wir keine offenen Stellen.</p>")), [])
 
 
-class Brichard(unittest.TestCase):
-    URL = "https://jobs.talenthr.io/brichard/abteilungsleiter/8"
-
-    @staticmethod
-    def kasten(titel: str, link: str) -> str:
-        return (f'<div class="talenthr-job-box-simple"><h4 class="talenthr-job-title-simple">{titel}</h4>'
-                f'<p class="talenthr-location-simple">Location: <strong>Wien, 1190, AT</strong></p><a href="{link}">Apply Now</a></div>')
-
-    INITIATIV = kasten("Initiativbewerbung", "https://jobs.talenthr.io/brichard/initiativbewerbung/9")
-
-    def seite(self, **felder) -> str:
-        daten = {"props": {"pageProps": {"jobData": {"datePosted": "2026-11-11 11:06:50", **felder}}}}
-        return f'<script id="__NEXT_DATA__" type="application/json">{json.dumps(daten)}</script>'
-
-    def test_stelle_ohne_initiativbewerbung(self):
-        detail = self.seite(city="Wien", postalCode="1190", employmentStatus="Full-Time", employmentType="Hybrid", minSalary="6000.00",
-                            maxSalary=None, salaryUnit="month", validThrough="2027-01-11 23:59:59")
-        r, = hv.brichard(ctx({hv.BRICHARD: self.kasten("Abteilungsleiter*in", self.URL) + self.INITIATIV, self.URL: detail}))
-        self.assertEqual((r["id"], r["o"], r["a"], r["m"], r["pd"], r["sal"], r["f"]),
-                         ("brichard-8", "1190 Wien", "Vollzeit", "Hybrid", "2026-11-11", "ab € 6.000/Monat", ""))
-
-    def test_leer_nur_mit_kasten_initiativbewerbung(self):
-        self.assertEqual(hv.brichard(ctx({hv.BRICHARD: self.INITIATIV})), [])
-        with self.assertRaises(SourceError):
-            hv.brichard(ctx({hv.BRICHARD: "<p>Karriere</p>"}))
-
-    def test_stellenseite_ohne_daten_bricht_ab(self):
-        with self.assertRaises(SourceError):
-            hv.brichard_satz({"t": "x", "l": self.URL, "o": ""}, "<p>Seite nicht gefunden</p>")
-
-
 class Strauss(unittest.TestCase):
     URL = "https://karriere.porr.at/jobboerse/job/9830"
     KARTE = (f'<a data-vacancy-card data-vacancy-url="{URL}" data-vacancy-title="Assistent*in Property Management"><dl>'

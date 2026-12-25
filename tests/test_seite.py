@@ -77,9 +77,9 @@ class SeitenTest(unittest.TestCase):
         self.assertNotIn("Std.", text)
 
     def test_kleine_hausverwaltung_hat_eigene_kategorie(self) -> None:
-        hv = dict(tr="Wohnen & Immobilien", d="Brichard Immobilien · Kleine/mittlere HV",
-                  g="Brichard Immobilien – Kleine/mittlere Hausverwaltung (Wien)")
-        page = self.lade([stelle("brichard-8", **hv), stelle("b1")], "#tr=Immo")
+        hv = dict(tr="Wohnen & Immobilien", d="ViennaEstate · Kleine/mittlere HV",
+                  g="ViennaEstate – Kleine/mittlere Hausverwaltung (Wien)")
+        page = self.lade([stelle("viennaestate-a", **hv), stelle("b1")], "#tr=Immo")
         karte = page.locator("#cards article")
         self.assertEqual(karte.count(), 1)
         self.assertIn("Kleine/mittlere HV", karte.locator(".immo-b").inner_text())

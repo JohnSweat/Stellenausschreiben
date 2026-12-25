@@ -119,7 +119,6 @@ SOURCES = [
         # Kleine und mittlere Hausverwaltungen (Vorgabe von Jake, 25.12.2026)
         Part("ViennaEstate", ("viennaestate-",), hausverwaltungen.viennaestate),
         Part("Limberg", ("limberg-",), hausverwaltungen.limberg),
-        Part("Brichard", ("brichard-",), hausverwaltungen.brichard),
         Part("STRAUSS", ("strauss-",), hausverwaltungen.strauss),
         Part("Obermeier", ("obermeier-",), hausverwaltungen.obermeier),
         Part("Krenauer", ("krenauer-",), hausverwaltungen.krenauer),
