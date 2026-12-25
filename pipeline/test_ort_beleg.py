@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from fetch import base, at_leitbetriebe, aufsicht, immo, traeger  # noqa: E402
+from fetch import base, at_leitbetriebe, aufsicht, common, immo, traeger  # noqa: E402
 from fetch.ortsregel import ort_status  # noqa: E402
 
 
@@ -84,6 +84,18 @@ class BekannteStelle(unittest.TestCase):
 
 
 class MitOrtsangabe(unittest.TestCase):
+    def test_successfactors_nennt_den_ort_im_link(self):
+        for link, titel, ort in (("/job/Wien-Abteilungsleitung-Objekttechnik-1030/1380926357/", "Abteilungsleitung Objekttechnik", "1030 Wien"),
+                                 ("/job/Wien-LEHRE-K%C3%B6chin-bzw_-Koch/1379166455/", "LEHRE Köchin bzw. Koch", "Wien"),
+                                 ("/job/St_-P%C3%B6lten-Lehrling/1/", "Lehrling", "St. Pölten"),
+                                 ("/job/Wien-Forschungsassistenz/1/", "Anderer Titel", ""), ("/job/Wien-Energie-Techniker/1/", "Wien Energie Techniker", ""),
+                                 ("/job/Lehrling/5-de_DE", "Lehrling", ""), ("/karriere/Wien-Lehrling", "Lehrling", "")):
+            self.assertEqual(common.ort_im_link("https://x.at" + link, titel), ort, link)
+
+    def test_liste_ohne_ortsspalte(self):
+        html = '<span class="paginationLabel">1 bis 1 von 1</span><table><tr class="data-row"><td><a class="jobTitle-link" href="/job/Wien-Koch/1379166455/">Koch</a></td></tr></table>'
+        self.assertEqual(eine(traeger.akwien(ctx(html)))["o"], "Wien")
+
     def test_wiener_postleitzahl_belegt_wien(self):
         html = '<h1>X</h1><script type="application/ld+json">{"title": "Controller:in", "postalCode": "1040"}</script>'
         self.assertEqual(ort_status(immo.parse_imv_detail("1", "https://x/1", html))[0], "wien")
