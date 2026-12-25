@@ -4,17 +4,16 @@
 Jede Funktion bekommt ctx (ctx.http, ctx.browser) und liefert eine Liste von Datensätzen via traeger.rec(...).
 Vertrag: eine leere Liste nur, wenn das Portal/die API selbst 0 Stellen meldet; sonst SourceError.
 SmartRecruiters (Deloitte): api.smartrecruiters.com/robots.txt sperrt Programme (Ausnahme wie firms.py:_sr,
-Entscheidung des Nutzers am 15.12.2026 für private Nutzung -> check_robots=False).
+Entscheidung des Nutzers am 15.12.2026 für private Nutzung, siehe robots.AUSNAHMEN).
 """
 from __future__ import annotations
 
-import datetime
 import html
 import json
 import re
 
-from .common import SourceError, clean, csb_jobs, iso_vienna, parse_date, successfactors, today, vollstaendig
-from .traeger import INITIATIV, rec
+from .common import SourceError, clean, iso_vienna, parse_date, successfactors, vollstaendig
+from .traeger import INITIATIV, csb, rec
 
 
 def _de_city(s: str) -> str:
@@ -31,33 +30,6 @@ def _ey_ort(o: str) -> str:
     return clean(o) or "Österreich"
 
 
-def _kpmg_ort(locs) -> str:
-    seen, out = set(), []
-    for raw in locs or []:
-        s = re.sub(r"<[^>]+>", " ", str(raw or ""))
-        s = re.sub(r",\s*AUT(?:,\s*\d{4})?\b", "", s)
-        s = _de_city(s).strip(" ,")
-        if s and s not in seen:
-            seen.add(s)
-            out.append(s)
-    return ", ".join(out) if out else "Österreich"
-
-
-def _kpmg_date(s: str) -> str:
-    s = clean(s)
-    if not s:
-        return ""
-    m = re.fullmatch(r"(\d{1,2})\.(\d{1,2})\.(\d{2})", s)
-    if m:
-        try:
-            d = datetime.date(2000 + int(m[3]), int(m[2]), int(m[1])).isoformat()
-            return d if d <= today() else ""
-        except ValueError:
-            return ""
-    d = parse_date(s)
-    return d.isoformat() if d and d.isoformat() <= today() else ""
-
-
 def _pwc_ort(x: dict) -> str:
     seen, out = set(), []
     primary = clean(x.get("region") or "") or clean(str(x.get("location") or "").split(" - ", 1)[0])
@@ -70,12 +42,11 @@ def _pwc_ort(x: dict) -> str:
 
 
 def deloitte(ctx):
-    """Deloitte Österreich über SmartRecruiters-API (check_robots=False wie firms.py:_sr)."""
+    """Deloitte Österreich über SmartRecruiters-API (Ausnahme in robots.AUSNAHMEN)."""
     raw, off, total = [], 0, None
     while total is None or off < total:
         j = ctx.http.json(
             f"https://api.smartrecruiters.com/v1/companies/DeloitteAT/postings?limit=100&offset={off}",
-            check_robots=False,
         )
         if not isinstance(j, dict) or "totalFound" not in j or not isinstance(j.get("content"), list):
             raise SourceError("Deloitte: unerwartete SmartRecruiters-Antwort")
@@ -144,34 +115,8 @@ def ey(ctx):
 
 
 def kpmg(ctx):
-    """KPMG Österreich über SuccessFactors CSB im Browser (common.csb_jobs)."""
-    base = "https://bewerbung.kpmg.at/go/Alle-Stellen/9402055/"
-    out = []
-    for row in csb_jobs(ctx, base):
-        jid = str(row["id"])
-        t = html.unescape(clean(row.get("unifiedStandardTitle") or ""))
-        if not t:
-            continue
-        loc_code = (row.get("supportedLocales") or ["de_DE"])[0]
-        ut = html.unescape(str(row.get("urlTitle") or row.get("unifiedUrlTitle") or "")).strip("/")
-        link = f"https://bewerbung.kpmg.at/job/{ut}/{jid}-{loc_code}" if ut else base
-        b = ", ".join(clean(v) for v in (row.get("cust_function") or []) if clean(v))
-        r = rec(
-            id=f"kpmg-{jid}",
-            t=t,
-            d="KPMG Österreich",
-            o=_kpmg_ort(row.get("jobLocationShort")),
-            b=b,
-            g="KPMG Österreich",
-            l=link,
-        )
-        pd = _kpmg_date(row.get("unifiedStandardStart") or "")
-        if pd:
-            r["pd"] = pd
-        if INITIATIV.search(t):
-            r["_neu_ausfiltern"] = True
-        out.append(r)
-    return out
+    """KPMG Österreich über SuccessFactors CSB (common.csb_jobs)."""
+    return csb(ctx, "https://bewerbung.kpmg.at", "kpmg", d="KPMG Österreich", g="KPMG Österreich")
 
 
 def pwc(ctx):

@@ -571,6 +571,11 @@ def renumber(d):
             j["id"] = f"{pre}{n[pre]}"; n[pre] += 1
 # <<< AGY
 
+def maengel(d):
+    """(doppelte Kennungen, unvollständige Datensätze). Beides darf nie gespeichert werden."""
+    ids = collections.Counter((j["tr"], j["id"]) for j in d)
+    return [k for k, n in ids.items() if n > 1], [j["id"] for j in d if not j.get("t") or not j.get("tr") or not j.get("c")]
+
 def main(a):
     cmd = a[0]
     if cmd == "ids":
@@ -784,7 +789,10 @@ def main(a):
             r = find_rp(x, key(src, x), cur_all, hist, today)
             if r: x["rp"] = r; nrp += 1
             else: x.pop("rp", None)
-        d.extend(new); renumber(d); save(d); save_hist(hist, today)
+        d.extend(new); renumber(d)
+        dup, bad = maengel(d)
+        if dup or bad: raise SystemExit(f"Abbruch: {src} nicht gespeichert – doppelt {dup[:10]}, ohne Titel, Rubrik oder Kategorie {bad[:10]}")
+        save(d); save_hist(hist, today)
         nwa = len(back)
         print(f"{src}: {len(new)} {'ersetzt' if cmd == 'replace' else 'hinzugefügt'}, davon neu {len(fresh)} (wieder aufgetaucht {nwa}), Neu-Ausschreibungen {nrp}, Daueraufrufe {sum(1 for x in new if x.get('dauer'))}")
         for x in fresh: print("   +", key(src, x), "|", x.get("t", "")[:70], "| f", x.get("f") or "–", "| pd", x.get("pd") or "–", "| p", x.get("p", "–"), ("| rp " + x["rp"]) if x.get("rp") else "", ("| wieder aufgetaucht (fs " + x["fs"] + ")") if id(x) in back else "")
@@ -865,8 +873,7 @@ def main(a):
         print("Veröffentlichungsdatum je Rubrik (pd / pv / ohne):", {t: f"{cov[(t, 'pd')]}/{cov[(t, 'pv')]}/{cov[(t, '–')]}" for t in sorted({j['tr'] for j in d})})
         print(f"Daueraufrufe {sum(1 for j in d if j.get('dauer'))} | Neu-Ausschreibungen (rp) {sum(1 for j in d if j.get('rp'))} | ohne ls {sum(1 for j in d if not j.get('ls'))}")
         # Prüfungen
-        ids = collections.Counter((j["tr"], j["id"]) for j in d); dup = [k for k, v in ids.items() if v > 1]
-        bad = [j["id"] for j in d if not j.get("t") or not j.get("tr") or not j.get("c")]
+        dup, bad = maengel(d)
         exp = [j["id"] for j in d if isdate(j.get("f", "")) and datetime.date(*map(int, reversed(j["f"].split(".")))) < day]
         print("Gesamt", len(d), dict(collections.Counter(j["tr"] for j in d)))
         nw = [j for j in d if j.get("fs") == a[1]]

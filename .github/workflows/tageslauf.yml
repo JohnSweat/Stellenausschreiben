@@ -100,7 +100,9 @@ jobs:
           python pipeline/run.py $args
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          cat pipeline/last_run.md >> "$GITHUB_STEP_SUMMARY" || echo "Lauf ohne Bericht abgebrochen, siehe Protokoll." >> "$GITHUB_STEP_SUMMARY"
+          bericht=pipeline/last_run.md
+          [ "$PROBE" = "true" ] && bericht=pipeline/probelauf.md
+          cat "$bericht" >> "$GITHUB_STEP_SUMMARY" || echo "Lauf ohne Bericht abgebrochen, siehe Protokoll." >> "$GITHUB_STEP_SUMMARY"
           exit 0
 
       - name: Ergebnis speichern
@@ -118,7 +120,9 @@ jobs:
           art="Tageslauf"
           if [ -n "$QUELLEN" ]; then art="Teillauf"; fi
           git commit -q -m "$art $(TZ=Europe/Vienna date +'%F %H:%M')"
-          git push
+          # Hat sich main während des Laufs geändert (z. B. Merge), lehnt GitHub ab: Commit auf den neuen Stand setzen, einmal wiederholen.
+          # Änderte jemand dieselben Zeilen, bricht git ab und der Lauf wird rot.
+          git push || { git pull --rebase && git push; }
 
       # Ausfall einer Quelle: Warnung am Lauf; Nachricht im Issue erst bei 2 Ausfällen in den letzten 5 Läufen (Regeln: pipeline/melden.py).
       - name: Ausfälle melden (Issue)

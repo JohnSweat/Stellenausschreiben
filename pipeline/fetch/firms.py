@@ -3,7 +3,7 @@
 Python-Fassung des Snippets aus RUNBOOK Abschnitt 8, mit den Ergänzungen aus Abschnitt 11b.7.
 Filter und Firmenliste sind dieselben. Schlüssel jeder Stelle ist ihr Link.
 SmartRecruiters (Wise, Scalable Capital): die robots.txt von api.smartrecruiters.com sperrt Programme. Der Nutzer hat am
-15.12.2026 entschieden, trotzdem abzurufen (private Nutzung). Nur diese Abrufe laufen ohne robots.txt-Prüfung.
+15.12.2026 entschieden, trotzdem abzurufen (private Nutzung). Die Ausnahme steht in robots.AUSNAHMEN.
 """
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ def _wk(http, b):
 def _sr(http, b):
     out, off, total = [], 0, None
     while total is None or off < total:
-        j = http.json(f"https://api.smartrecruiters.com/v1/companies/{b}/postings?limit=100&offset={off}", check_robots=False)
+        j = http.json(f"https://api.smartrecruiters.com/v1/companies/{b}/postings?limit=100&offset={off}")
         total = j["totalFound"]
         if not j["content"]:
             break

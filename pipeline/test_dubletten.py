@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 
 PIPELINE_DIR = pathlib.Path(__file__).resolve().parent
 if str(PIPELINE_DIR) not in sys.path:
@@ -111,6 +112,7 @@ class _Ctx:
 
     def __init__(self, ordner, tag):
         self.work = pathlib.Path(ordner)
+        self.browser = SimpleNamespace(gesperrt=[])
         self.env = dict(os.environ, RUNDATE=tag, JOBS=str(self.work / "jobs.json"), HISTORY=str(self.work / "history.json"),
                         EXCLUDED=str(self.work / "excluded.json"))
 

@@ -79,8 +79,8 @@ class Erfassung(unittest.TestCase):
     def test_teilquellen_und_rueckgang(self):
         def kaputt(ctx):
             raise SourceError("HTTP 403")
-        alt = [{"id": f"r-{i}", "tr": "G", "t": f"Titel {i}", "l": f"l{i}"} for i in range(20)]
-        ctx = mock.Mock(teile={}, env={"RUNDATE": "2026-12-22"})
+        alt = [{"id": f"r-{i}", "tr": "G", "t": f"Titel {i}", "c": "Sonstiges", "l": f"l{i}"} for i in range(20)]
+        ctx = mock.Mock(teile={}, env={"RUNDATE": "2026-12-22"}, browser=mock.Mock(gesperrt=[]))
         ctx.jobs.return_value = alt
         ctx.tool.return_value = ""
         g = base.RecordGroup("g", "manual:G", [base.Part("R", ("r-",), lambda c: [dict(j) for j in alt[:5]]), base.Part("K", ("k-",), kaputt)])

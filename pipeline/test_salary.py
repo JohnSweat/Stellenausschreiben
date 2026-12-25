@@ -26,7 +26,7 @@ def ergaenze(j, antwort):
     else:
         ersatz = mock.patch.object(salary.requests, "get", side_effect=antwort)
     with ersatz as get:
-        salary.enrich_detail_salaries([j], {})
+        salary.enrich_detail_salaries([j], {}, SimpleNamespace(erlaubt=lambda url: True))
     return get.called
 
 

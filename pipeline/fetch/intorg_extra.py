@@ -396,9 +396,8 @@ def opec(ctx):
     out: dict[str, dict] = {}
     empty_pages = 0
     for url in OPEC_URLS:
-        # robots.txt liefert auf Cloud-IPs ebenfalls Cloudflare-403 -> direkt prüfen und Block sauber melden
         try:
-            r = ctx.http.get(url, check_robots=False, tries=1, timeout=25)
+            r = ctx.http.get(url, tries=1, timeout=25)
         except SourceError as e:
             if "HTTP 403" in str(e):
                 raise SourceError(f"OPEC Sekretariat: durch Cloudflare-WAF blockiert ({e})") from e

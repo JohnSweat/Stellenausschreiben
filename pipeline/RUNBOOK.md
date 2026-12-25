@@ -180,10 +180,10 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
    - **Wien Holding** (`manual:Wien Holding`, ID `wh-<yid>`): `https://www.wienholding.at/karriere/aktuelle-stellenangebote` (Rexx-Iframe `https://who-rexx.wienholding.at/de/`), aufgesplittet nach Tochtergesellschaft (`g`/`d`).
    - **BRZ – Bundesrechenzentrum** (`manual:BRZ`, ID `brz-<id>`): `https://www.brz-jobs.at/Jobs` (eRecruiter, eingebettetes JSON-Array im HTML mit `Id`, `Title`, `UrlEncodedTitle`, `OnlineDateCorrected` → `pd`).
    - **ÖBB-Konzern** (`manual:ÖBB`, ID `oebb-<uuid>`): `https://jobfeed.oebb.at/?language=de` – alle offenen Stellen im HTML (`div[data-posting]` + `data-filter-values`; KV-Jahresgehalt `sal` auf den Detailseiten).
-   - **ASFINAG** (`manual:ASFINAG`, ID `asfinag-<id>`): `https://karriere.asfinag.at/go/Alle-Stellenangebote/5055101/` (SAP SuccessFactors CSB, Initiativbewerbung weglassen).
+   - **ASFINAG** (`manual:ASFINAG`, ID `asfinag-<id>`): `https://karriere.asfinag.at/sitemap.xml` und Stellenseiten (SAP SuccessFactors CSB, `common.csb_jobs`, Initiativbewerbung weglassen).
    - **Österreichische Post AG & bank99** (`manual:Österreichische Post`, ID `post-<id>`): `https://karriere.post.at/search/?q=` (SuccessFactors; reine Zusteller-/Sortier-/Lager-/Filial-Hilfsjobs gefiltert, Zentrale/IT/Finanz/bank99/Verwaltung/Lehre behalten; nach `Österreichische Post AG`, `bank99`, `Post Business Solutions`, `Post Wertlogistik` aufgeteilt).
    - **VERBUND** (`manual:VERBUND`, ID `verbund-<slug>`): `https://jobs.verbund.com/api/joblist/GetJobs?culture=de-AT&currentPage=1..N` (JSON-API).
-   - **ORF** (`manual:ORF`, ID `orf-<id>`): `https://jobs.orf.at/search/?q=&searchResultView=LIST` (SAP SuccessFactors CSB, Initiativbewerbung weglassen).
+   - **ORF** (`manual:ORF`, ID `orf-<id>`): `https://jobs.orf.at/sitemap.xml` und Stellenseiten (SAP SuccessFactors CSB, `common.csb_jobs`, Initiativbewerbung weglassen).
    - **Sozialversicherung – ÖGK & weitere Kassen** (`manual:Sozialversicherung`, nach Träger in `g`/`d` aufgeteilt; medizinische/Pflege-/Therapie-Berufe automatisch via `is_excluded` entfernt):
      - **ÖGK** (`oegk-<StellenID>`): offizieller Umantis-XML-Export `https://recruitingapp-5692.de.umantis.com/XMLExport/180?Key=fbc5aef3-be5f-4726-9e0d-25f122eee1d9` (`OnlineSince` → `pd`, `PublicationURL` → `l`).
      - **PVA – Pensionsversicherung** (`pva-<id>`): `https://karriere.pv.at/Jobs/All` (Umantis).
@@ -208,7 +208,7 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 8. **Big 4 Österreich (`big4` / `manual:Big 4`, Erst-Erfassung 2026-12-16, Skript `fetch/big4.py`)**:
    - **Deloitte Österreich** (`deloitte-<id>`): SmartRecruiters-API `https://api.smartrecruiters.com/v1/companies/DeloitteAT/postings?limit=100&offset=…` (`check_robots=False` wie Wise/Scalable Capital; `releasedDate` → `pd`, `remote`/`hybrid` → `m`, Abteilung → `b`).
    - **EY Österreich** (`ey-<id>`): SAP SuccessFactors `https://careers.ey.com/ey/search/?q=&optionsFacetsDD_country=AT` (HTTP, Initiativbewerbungen ausgefiltert).
-   - **KPMG Österreich** (`kpmg-<id>`): SAP SuccessFactors CSB `https://bewerbung.kpmg.at/go/Alle-Stellen/9402055/?pageNumber=N&sortBy=date` (Headless-Chromium, strukturierte Antwort von `/services/recruiting/v1/jobs`, Initiativbewerbungen ausgefiltert).
+   - **KPMG Österreich** (`kpmg-<id>`): SAP SuccessFactors CSB `https://bewerbung.kpmg.at/sitemap.xml` und Stellenseiten (`common.csb_jobs`, Initiativbewerbungen ausgefiltert).
    - **PwC Österreich** (`pwc-<jobreqid>`): `https://www.pwc.at/de/karriere/jobsuche/suchergebnisse.html` (HTTP, eingebettetes `var jsondata = [...]`, `date` → `pd`, Link `stellenbeschreibung.html?wdjobreqid=…`).
 
 9. **Quereinstieg, Ausbildung, Lehre (Vorgabe von Jake, 22.12.2026; Erst-Erfassung 2026-12-22, Skript `fetch/einstieg_quellen.py`)**. robots.txt erlaubt alle Abrufe (geprüft 22.12.2026). Auf den genannten Seiten stand am 22.12.2026 kein Kopier- oder Datenbankverbot; das ist keine Rechtsberatung. Gespeichert werden nur Fakten und der Link:
@@ -234,9 +234,9 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
   Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf). Läufe mit ausgewählten Quellen heißen im Commit „Teillauf …“ und ersetzen den Tageslauf nicht.
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
   (diff → Details nur für neue Stellen → prune → add → update, bzw. replace), danach `finalize`.
-- Der Workflow schreibt `jobs.json`, `jobs-data.js`, `index.html`, `pipeline/history.json`, `pipeline/excluded.json` und den Bericht `pipeline/last_run.md` als Commit zurück.
+- Der Workflow schreibt `jobs.json`, `jobs-data.js`, `index.html`, `pipeline/history.json`, `pipeline/excluded.json` und den Bericht `pipeline/last_run.md` als Commit zurück. Ändert sich main während des Laufs, setzt er den Commit auf den neuen Stand und wiederholt das Hochladen einmal.
 - Ansehen: Repository holen (`git pull` oder ZIP herunterladen) und `index.html` per Doppelklick öffnen. `jobs-data.js` liefert die Daten für `file://`. Nichts davon ist öffentlich.
-- `.github/workflows/test.yml`: Probelauf bei jeder Änderung an `pipeline/` (Abgleich und finalize auf Kopien, kein Commit).
+- `.github/workflows/test.yml`: Probelauf bei jeder Änderung an `pipeline/` (Abgleich und finalize auf Kopien, kein Commit; Bericht `pipeline/probelauf.md`, nicht im Repository).
 
 ### Sicherungen
 - Wie bisher: `prune` bricht bei < 85 % oder bei falscher Gesamtzahl (Bund, Wien, EU) ab; der EU-Abruf bricht ohne gelesene Frist ab.
@@ -251,12 +251,14 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 Anlass: ASFINAG lieferte 11 von 25 Stellen. Ursache: Das Skript wartete nach dem Blättern fest 2,5 s. Während die Seite lud, war der
 Weiter-Knopf nicht da; das Skript hielt das für das Ende der Liste. Der 11. Eintrag war der Menü-Link „Initiativbewerbung“.
 - **Eine Prüfung für alle:** `common.vollstaendig(name, gelesen, gemeldet)`. Abweichung oder fehlende Gesamtzahl → Abbruch, Daten bleiben unverändert.
-- **Nie fest warten.** `common.warte_auf` wartet auf eine Bedingung, `common.csb_jobs` auf die Antwort der Seite, je höchstens `SEITE_MAX_S` = 90 s
+- **Nie fest warten.** `common.warte_auf` wartet auf eine Bedingung, höchstens `SEITE_MAX_S` = 90 s
   (gemessen: ASFINAG bis 30,0 s). Eine fehlende Seite ist ein Fehler, nie das Ende der Liste.
 - **Liste ändert sich beim Blättern** (Post: 431 → 432, eine Stelle doppelt, zwei fehlen): `common.successfactors` beginnt von vorn, höchstens 3-mal.
 - **Quellen ohne Gesamtzahl:** Eine fehlende Stelle ist dort nicht von einer nicht gelesenen zu unterscheiden. Sie verschwindet erst, wenn sie an
   zwei Tagen fehlt. Eine *neue* Stelle, die eine solche Quelle nicht liefert, kann das Skript **nicht** erkennen.
   Der Bericht nennt je Teil-Quelle „Gesamtzahl geprüft“ oder „Quelle nennt keine Gesamtzahl“.
+- **ASFINAG, KPMG, ORF (seit 25.12.2026):** Die Liste kommt aus der Sitemap, weil robots.txt die Schnittstelle der Seite (`/services/`) sperrt.
+  Die Sitemap nennt keine Gesamtzahl, kein Datum der Veröffentlichung und keinen Bereich. Jede Stellenseite muss lesbar sein; nur HTTP 404/410 gilt als „offline“.
 - **IAEA:** Der Server meldet eine Stelle mehr, als er liefert (22.12.2026: 19 gemeldet, 18 geliefert, in jeder Sortierung). Welche fehlt, sagt er nicht.
   Das Skript übernimmt die Liste nur, wenn zwei Sortierungen dieselben Stellen liefern, und zählt sie als „ohne Gesamtzahl“.
 - **Server nicht erreichbar (Verbindungsaufbau scheitert):** GitHub vergibt die Rechner für den Lauf zufällig, in Azure oder in AWS (Log, Schritt
@@ -271,11 +273,15 @@ Weiter-Knopf nicht da; das Skript hielt das für das Ende der Liste. Der 11. Ein
   (SuccessFactors-Portale zeigen ein Datum, das bei Neu-Veröffentlichung springt; Test 15.12.2026: BVAEB).
 - Zuordnung neu ↔ bekannt: gleiche `id`, sonst gleicher Link mit gleichem Titel, sonst gleiches Aktenzeichen (z. B. `Europol/2026/TA/AD7/786`), jeweils nur bei eindeutigem Treffer: dieselbe Stelle. Nur gleicher normalisierter Titel: neue Stelle mit `id`, Link, Ort und Frist der Quelle; die alte gilt als weggefallen. `g`, `b` und `c` gehen über, wenn genau eine alte und eine neue Stelle den Titel haben. Der Filter der Quelle gilt auch hier.
 - Nennt die Quelle keinen Ort, bleibt `o` leer (Seite: „Ort unklar“). Kein Skript setzt „Wien“ ein.
+- Datensätze ohne `id`, `t` oder `c`: Nur diese Teil-Quelle wird übersprungen. `tool.py add`/`replace` speichert keine unvollständigen oder doppelten Datensätze.
 - Filter (Post-Hilfsjobs, AT-Banken-Fachbereiche, BIG/WrWKS-Bereiche, Initiativbewerbungen) gelten nur für **neue** Stellen. Bekannte Stellen bleiben, solange sie online sind.
 - Neue Stellen: Gruppe `g` = Bereich laut Quelle, sonst Name des Trägers. Kategorie `c` aus dem Titel (`pipeline/fetch/cat.py`). `pd` nur, wenn die Quelle ein Datum zeigt.
 
 ### robots.txt
-Geprüft am 15.12.2026 aus GitHub Actions. Alle Abrufe beachten robots.txt (`Http.allowed`), mit diesen Ausnahmen:
+Alle Abrufe beachten robots.txt: Listen und Schnittstellen (`common.GepruefteSitzung`), Seiten und Datenabrufe im Browser (`common.Browser`), Detailseiten für Gehälter (`salary._nach_robots`).
+Regeln nach RFC 9309 (`pipeline/fetch/robots.py`): Platzhalter `*` und `$`, die längste passende Regel gilt. Keine Datei (HTTP 4xx): erlaubt. Nicht lesbar (Netzfehler, 429, 5xx): Die Quelle wird übersprungen und später nachgeholt.
+Meldet eine Quelle „robots.txt sperrt“, darf die Sperre nicht umgangen werden: Der Nutzer entscheidet über Ausnahme oder Entfernen. Der Lauf nennt im Protokoll auch Datenabrufe, die der Browser deshalb nicht geladen hat.
+Ausnahmen (geprüft am 15.12.2026 aus GitHub Actions):
 | Quelle | Host | robots.txt |
 |---|---|---|
 | ESMA | esmacareers.adequasys.com | `Disallow: /` |
@@ -284,9 +290,11 @@ Geprüft am 15.12.2026 aus GitHub Actions. Alle Abrufe beachten robots.txt (`Htt
 <!-- >>> AGY [2026-12-16] Big 4: Deloitte nutzt ebenfalls api.smartrecruiters.com -->
 | Wise, Scalable Capital, Deloitte | api.smartrecruiters.com | `Disallow: /` (nur LinkedInBot erlaubt) |
 <!-- <<< AGY -->
+| ENISA | opportunities.enisa.europa.eu | nicht lesbar (HTTP 500, 25.12.2026), keine Sperre bekannt; Entscheidung des Nutzers am 25.12.2026 |
 
-**Entscheidung des Nutzers am 15.12.2026: diese Quellen trotzdem abrufen (private Nutzung).** Im Code: `check_robots=False` nur an diesen Stellen.
+**Entscheidung des Nutzers am 15.12.2026: diese Quellen trotzdem abrufen (private Nutzung).** Im Code: `robots.AUSNAHMEN`.
 **Entscheidung des Nutzers am 22.12.2026: CTBTO (career2.successfactors.eu) und EPO (jobs.epo.org) entfernen**, weil robots.txt den Abruf sperrt. Beide werden nicht mehr abgerufen, ihre bisherigen Stellen entfernt der nächste Lauf.
+**Entscheidung des Nutzers am 25.12.2026: ASFINAG, KPMG und ORF über die Sitemap lesen**, weil robots.txt `/services/` sperrt. `/sitemap.xml` und `/job/` sind nicht gesperrt.
 Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitenabruf selbst funktioniert.
 
 ### Wenn ein Lauf fehlschlägt (hier kommt KI ins Spiel, nur dann)
@@ -302,9 +310,9 @@ Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitena
 | ezb, eib | ecb, eib | `fetch/portals.py` + Snippets Abschnitt 4–5 | Headless-Chromium |
 | eu-extra | eu-extra | `fetch/traeger.py`: esma, europol, esm, eppo, fra | HTTP / Chromium (Europol, EPPO, FRA) |
 | fma, oenb, e-control, rtr, statistik, oebfa, schienen-control | manual:… | `fetch/aufsicht.py` | HTTP |
-| int-org, wohnen, wiener-stadtwerke, wien-holding, brz, oebb, asfinag, post, verbund, orf, sozialversicherung, ak-wien, at-banken, coinfinity | manual:… / krypto-manual | `fetch/traeger.py` | HTTP / Chromium (GESIBA, ASFINAG, ORF) |
+| int-org, wohnen, wiener-stadtwerke, wien-holding, brz, oebb, asfinag, post, verbund, orf, sozialversicherung, ak-wien, at-banken, coinfinity | manual:… / krypto-manual | `fetch/traeger.py` | HTTP / Chromium (GESIBA) |
 <!-- >>> AGY [2026-12-16] Big 4 Österreich -->
-| big4 | manual:Big 4 | `fetch/big4.py`: deloitte, ey, kpmg, pwc | HTTP / Chromium (KPMG) |
+| big4 | manual:Big 4 | `fetch/big4.py`: deloitte, ey, kpmg, pwc | HTTP |
 <!-- <<< AGY -->
 | waff, ams, lidl, wiener-staedtische, Volksbank in at-banken | manual:… | `fetch/einstieg_quellen.py` | HTTP |
 | ai, krypto, fintech | ai, krypto, fintech | `fetch/firms.py` (Python-Fassung von Abschnitt 8 + 11b.7, dazu SmartRecruiters) | HTTP (Job-APIs) |
