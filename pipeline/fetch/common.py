@@ -8,13 +8,15 @@ import datetime
 import json
 import pathlib
 import re
+import threading
 import time
 import urllib.parse
-import urllib.robotparser
 from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
+
+from . import robots
 
 VIE = ZoneInfo("Europe/Vienna")
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 "
@@ -113,36 +115,74 @@ def iso_vienna(ts) -> str:
         return d.isoformat() if d else ""
 
 
-class Http:
-    """requests mit festen Kopfzeilen, Wiederholung bei Netzfehlern und robots.txt-Prüfung je Host."""
+class Robots:
+    """robots.txt je Host einmal lesen. Eine fehlende Datei (HTTP 4xx) erlaubt alles. Ist sie nicht lesbar (Netzfehler, 429, 5xx),
+    ist die Erlaubnis unbekannt: Der Abruf unterbleibt, der Fehler gilt als vorübergehend."""
+
+    VERSUCHE = 3
 
     def __init__(self):
-        self.s = requests.Session()
-        self.s.headers.update({"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9,en;q=0.8"})
-        self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self._regeln: dict[str, tuple[robots.Regel, ...]] = {}
+        self._schloss = threading.Lock()
 
-    def allowed(self, url: str) -> bool:
+    def erlaubt(self, url: str) -> bool:
         p = urllib.parse.urlsplit(url)
+        if p.hostname in robots.AUSNAHMEN:
+            return True
         host = f"{p.scheme}://{p.netloc}"
-        if host not in self._robots:
-            rp = urllib.robotparser.RobotFileParser()
-            try:
-                r = self.s.get(host + "/robots.txt", timeout=20)
-                rp.parse(r.text.splitlines() if r.status_code == 200 else [])
-            except requests.RequestException:
-                rp.parse([])
-            self._robots[host] = rp
-        return self._robots[host].can_fetch("*", url)
+        with self._schloss:
+            if host not in self._regeln:
+                self._regeln[host] = robots.lies(self._lade(host))
+        return robots.erlaubt(self._regeln[host], url)
 
-    def get(self, url, *, check_robots=True, tries=3, **kw) -> requests.Response:
-        return self._req("GET", url, check_robots, tries, **kw)
-
-    def post(self, url, *, check_robots=True, tries=3, **kw) -> requests.Response:
-        return self._req("POST", url, check_robots, tries, **kw)
-
-    def _req(self, meth, url, check_robots, tries, **kw):
-        if check_robots and not self.allowed(url):
+    def pruefe(self, url: str) -> None:
+        if not self.erlaubt(url):
             raise SourceError(f"robots.txt sperrt {url}")
+
+    def _lade(self, host: str) -> str:
+        grund = ""
+        for i in range(self.VERSUCHE):
+            if i:
+                time.sleep(3 * i)
+            try:
+                r = requests.get(host + "/robots.txt", headers={"User-Agent": UA}, timeout=20)
+            except requests.RequestException as e:
+                grund = f"Netzfehler {type(e).__name__}"
+                continue
+            if r.status_code == 429 or r.status_code >= 500:
+                grund = f"HTTP {r.status_code}"
+                continue
+            return r.content.decode("utf-8", "replace") if r.status_code == 200 else ""
+        raise SourceError(f"robots.txt von {host} nicht lesbar: {grund}")
+
+
+class GepruefteSitzung(requests.Session):
+    """requests-Sitzung mit festen Kopfzeilen, die vor jedem Abruf robots.txt prüft, auch bei Weiterleitungen."""
+
+    def __init__(self, regeln: Robots):
+        super().__init__()
+        self.regeln = regeln
+        self.headers.update({"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9,en;q=0.8"})
+
+    def send(self, request, **kw):
+        self.regeln.pruefe(request.url)
+        return super().send(request, **kw)
+
+
+class Http:
+    """Abrufe mit Wiederholung bei Netzfehlern und robots.txt-Prüfung."""
+
+    def __init__(self):
+        self.robots = Robots()
+        self.s = GepruefteSitzung(self.robots)
+
+    def get(self, url, *, tries=3, **kw) -> requests.Response:
+        return self._req("GET", url, tries, **kw)
+
+    def post(self, url, *, tries=3, **kw) -> requests.Response:
+        return self._req("POST", url, tries, **kw)
+
+    def _req(self, meth, url, tries, **kw):
         kw.setdefault("timeout", (15, 45))  # Verbindung, Antwort
         last = None
         for i in range(tries):
@@ -170,20 +210,48 @@ class Http:
 
 class Browser:
     """Ein Headless-Chromium (Playwright) für Quellen, die nur im Browser funktionieren.
-    Wird erst beim ersten Bedarf gestartet."""
+    Wird erst beim ersten Bedarf gestartet. Seiten und Datenabrufe, die robots.txt sperrt, lädt er nicht (gesperrt)."""
 
-    def __init__(self):
+    DATENABRUF = ("xhr", "fetch")
+
+    def __init__(self, regeln: Robots):
         self._pw = self._b = self._ctx = None
+        self.regeln = regeln
+        self.gesperrt: list[str] = []
+
+    def _leite(self, route) -> None:
+        req = route.request
+        pruefen = req.url.startswith("http") and (req.is_navigation_request() or self._daten_der_quelle(req))
+        try:
+            erlaubt = not pruefen or self.regeln.erlaubt(req.url)
+        except SourceError as e:  # Erlaubnis unbekannt: nicht laden. Die Quelle scheitert vorübergehend.
+            print(f"  {e}", flush=True)
+            return route.abort()
+        if not erlaubt:
+            self.gesperrt.append(req.url)
+            return route.abort()
+        route.continue_()
+
+    def _daten_der_quelle(self, req) -> bool:
+        """Datenabruf bei derselben Domain wie die Seite; fremde Dienste (z. B. Statistik) prüfen wir nicht."""
+        domain = lambda url: (urllib.parse.urlsplit(url).hostname or "").split(".")[-2:]
+        return req.resource_type in self.DATENABRUF and domain(req.url) == domain(req.frame.page.url)
 
     def page(self, url: str, wait_ms: int = 4000):
+        if url != "about:blank":
+            self.regeln.pruefe(url)
         if self._ctx is None:
             from playwright.sync_api import sync_playwright
             self._pw = sync_playwright().start()
             self._b = self._pw.chromium.launch()
-            self._ctx = self._b.new_context(locale="de-AT", timezone_id="Europe/Vienna", user_agent=UA)
+            self._ctx = self._b.new_context(locale="de-AT", timezone_id="Europe/Vienna", user_agent=UA,
+                                            service_workers="block")  # ihre Abrufe gingen sonst an _leite vorbei
+            self._ctx.route("**/*", self._leite)
         pg = self._ctx.new_page()
         pg.set_default_timeout(120_000)
         pg.goto(url, wait_until="domcontentloaded", timeout=90_000)
+        if url != "about:blank":
+            self.regeln.pruefe(pg.url)  # Ziel einer Weiterleitung: Playwright leitet es nicht über _leite
         pg.wait_for_timeout(wait_ms)
         dismiss_consent(pg)
         return pg
@@ -331,7 +399,7 @@ def csb_jobs(ctx, url: str) -> list[dict]:
 def _csb_durchgang(ctx, url: str) -> tuple[dict, int | None]:
     """Einmal alle Seiten lesen -> (Stellen je id, gemeldete Gesamtzahl); ({}, None), wenn sich die Gesamtzahl beim Blättern ändert."""
     pg = ctx.browser.page("about:blank", 0)
-    seiten, fehler = {}, []
+    seiten, fehler, sperren = {}, [], len(ctx.browser.gesperrt)
 
     def antwort(r):
         if "/services/recruiting/v1/jobs" not in r.url:
@@ -352,7 +420,7 @@ def _csb_durchgang(ctx, url: str) -> tuple[dict, int | None]:
             if nr not in seiten:  # die Seite lädt weitere Seiten oft schon vor
                 pg.goto(f"{url}{'&' if '?' in url else '?'}pageNumber={nr}&sortBy=date", wait_until="domcontentloaded", timeout=SEITE_MAX_S * 1000)
                 t0 = time.time()
-                while nr not in seiten and time.time() - t0 < SEITE_MAX_S:
+                while nr not in seiten and time.time() - t0 < SEITE_MAX_S and len(ctx.browser.gesperrt) == sperren:
                     pg.wait_for_timeout(300)
             if nr not in seiten:
                 raise SourceError(f"{url}: Seite {nr + 1} ohne Stellen-Antwort nach {SEITE_MAX_S} s {fehler[-2:] or ''}".rstrip())

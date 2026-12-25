@@ -15,6 +15,7 @@ Bei vorübergehenden Störungen einer Upstream-Skala greift der letzte verifizie
 """
 from __future__ import annotations
 
+import collections
 import concurrent.futures
 import datetime
 import io
@@ -29,7 +30,7 @@ import zlib
 import requests
 from bs4 import BeautifulSoup
 
-from .common import UA, clean, today
+from .common import UA, GepruefteSitzung, Robots, SourceError, clean, today
 
 VIENNA_ONEHR_DS_ID = "636b9e0899530c554d34b247"
 CELLAR_2026_COM = "52026DC0653"
@@ -74,12 +75,6 @@ CC_SHORT = {
     "Portugal": "PT", "Latvia": "LV", "Lithuania": "LT", "Romania": "RO", "Bulgaria": "BG",
     "Croatia": "HR", "Cyprus": "CY",
 }
-
-
-def _session() -> requests.Session:
-    s = requests.Session()
-    s.headers.update({"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9,en;q=0.8"})
-    return s
 
 
 def _fmt_eur(val: float, decimals: int = 0) -> str:
@@ -452,13 +447,13 @@ def fetch_ecb_bands(sess: requests.Session) -> dict:
     return {"url": url, "bands": bands}
 
 
-def refresh_scales(cache_path: pathlib.Path) -> tuple[dict, list[str]]:
+def refresh_scales(cache_path: pathlib.Path, robots: Robots) -> tuple[dict, list[str]]:
     """Lädt alle offiziellen Gehaltstabellen live neu; bei Einzelfehlern bleibt der Cache-Stand erhalten."""
     cached = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     out = dict(cached)
     out["updated"] = today()
     notes = []
-    sess = _session()
+    sess = GepruefteSitzung(robots)
     tasks = [
         ("fx", fetch_ecb_fx),
         ("un_pd", fetch_un_pd_base),
@@ -846,21 +841,41 @@ def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
     return jid, sal or None
 
 
-def enrich_detail_salaries(jobs: list[dict], scales: dict, max_at_fetch: int = 120) -> dict[str, int]:
+def _nach_robots(todo: list[dict], robots: Robots) -> tuple[list[dict], collections.Counter, collections.Counter]:
+    """Stellen, deren Detailseite gelesen werden darf; dazu je Host die Zahl der gesperrten und der Stellen ohne lesbare robots.txt."""
+    frei, gesperrt, unlesbar = [], collections.Counter(), collections.Counter()
+    for j in todo:
+        url = _detail_url_for(j)
+        host = urllib.parse.urlsplit(url).netloc
+        if host in unlesbar:
+            unlesbar[host] += 1
+            continue
+        try:
+            if not url or robots.erlaubt(url):
+                frei.append(j)
+            else:
+                gesperrt[host] += 1
+        except SourceError:
+            unlesbar[host] += 1
+    return frei, gesperrt, unlesbar
+
+
+def enrich_detail_salaries(jobs: list[dict], scales: dict, robots: Robots, max_at_fetch: int = 120) -> dict:
     """Holt fehlende Detail-Gehälter für UNIDO/OSZE/EZB (immer) sowie AT-Portale ohne sal (gedeckelt pro Lauf)."""
     intl_todo = [j for j in jobs if j.get("id", "").startswith(("unido-", "osce-", "ecb-")) and not j.get("_salMeta")]
     at_todo = [j for j in jobs if j.get("tr") in AT_DETAIL_TR and not j.get("sal") and (j.get("_salChecked") or "") < SAL_CHECKED_GUELTIG_AB]
     # PwC ist JS-SPA (Playwright) -> hier nicht per requests probieren
     at_todo = [j for j in at_todo if not j.get("id", "").startswith("pwc-")]
+    intl_todo, gesperrt_intl, unlesbar_intl = _nach_robots(intl_todo, robots)
+    at_todo, gesperrt, unlesbar = _nach_robots(at_todo, robots)
+    gesperrt, unlesbar = gesperrt + gesperrt_intl, unlesbar + unlesbar_intl
     if max_at_fetch is not None and len(at_todo) > max_at_fetch:
         at_todo = at_todo[:max_at_fetch]
 
     todo = intl_todo + at_todo
-    if not todo:
-        return {"fetched": 0, "intl_ok": 0, "at_ok": 0, "failed": 0}
-
     by_id = {j["id"]: j for j in jobs}
-    intl_ok, at_ok, failed = 0, 0, []
+    intl_ok, at_ok = 0, 0
+    failed = [f"{host}: robots.txt nicht lesbar" for host in unlesbar.elements()]
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
         for abruf in [ex.submit(_fetch_one_detail, j) for j in todo]:
             try:
@@ -885,20 +900,20 @@ def enrich_detail_salaries(jobs: list[dict], scales: dict, max_at_fetch: int = 1
         print(f"Gehalt: {len(failed)} Detailseiten nicht gelesen, nächster Versuch beim nächsten Lauf: {failed[:10]}")
     # Skalen-Formatierung inkl. neu geladener UNIDO/OSZE/EZB-Metadaten anwenden
     apply_scale_salaries(jobs, scales)
-    return {"fetched": len(todo), "intl_ok": intl_ok, "at_ok": at_ok, "failed": len(failed)}
+    return {"fetched": len(todo), "intl_ok": intl_ok, "at_ok": at_ok, "failed": len(failed), "gesperrt": dict(gesperrt)}
 
 
-def run_enrichment(jobs_path: pathlib.Path, scales_path: pathlib.Path, max_at_fetch: int = 120) -> str:
+def run_enrichment(jobs_path: pathlib.Path, scales_path: pathlib.Path, robots: Robots, max_at_fetch: int = 120) -> str:
     """Kompletter Tageslauf-Schritt: offizielle Skalen laden, Detail-Gehälter ergänzen, alle Skalen-Gehälter berechnen."""
-    scales, notes = refresh_scales(scales_path)
+    scales, notes = refresh_scales(scales_path, robots)
     jobs = json.loads(jobs_path.read_text(encoding="utf-8"))
-    det = enrich_detail_salaries(jobs, scales, max_at_fetch=max_at_fetch)
+    det = enrich_detail_salaries(jobs, scales, robots, max_at_fetch=max_at_fetch)
     st = apply_scale_salaries(jobs, scales)
     # Interne Hilfsfelder kompakt halten (nicht unnötig aufblähen)
     jobs_path.write_text(json.dumps(jobs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     total_sal = sum(1 for j in jobs if (j.get("sal") or "").strip())
     return (f"Skalen: {', '.join(notes)} | "
             f"Skalen-Gehälter: UN={st['un']}, UNIDO={st['unido']}, EU={st['eu']}, EZB={st['ecb']}, OSZE={st['osce']} | "
-            f"Details: {det['fetched']} geprüft (Intl +{det['intl_ok']}, AT +{det['at_ok']}, nicht gelesen {det['failed']}) | "
+            f"Details: {det['fetched']} geprüft (Intl +{det['intl_ok']}, AT +{det['at_ok']}, nicht gelesen {det['failed']}, robots.txt sperrt {det['gesperrt'] or 0}) | "
             f"Gesamt mit Gehalt: {total_sal}/{len(jobs)}")
 # <<< AGY

@@ -535,11 +535,11 @@ def coinfinity(ctx):
 
 
 # ---------- Quellen, deren robots.txt Programme sperrt ----------
-# Entscheidung des Nutzers am 15.12.2026: trotzdem abrufen (private Nutzung). Darum hier check_robots=False.
+# Entscheidung des Nutzers am 15.12.2026: trotzdem abrufen (private Nutzung). Die Hosts stehen in robots.AUSNAHMEN.
 
 def esma(ctx):
     base = "https://esmacareers.adequasys.com/"
-    s = ctx.http.soup(base, check_robots=False)
+    s = ctx.http.soup(base)
     out = []
     for a in s.select('a[href*="advertisement_display"]'):
         tr = a.find_parent("tr")
@@ -556,7 +556,7 @@ def esma(ctx):
 
 def oegk(ctx):
     import xml.etree.ElementTree as ET
-    r = ctx.http.get("https://recruitingapp-5692.de.umantis.com/XMLExport/180?Key=fbc5aef3-be5f-4726-9e0d-25f122eee1d9", check_robots=False)
+    r = ctx.http.get("https://recruitingapp-5692.de.umantis.com/XMLExport/180?Key=fbc5aef3-be5f-4726-9e0d-25f122eee1d9")
     root = ET.fromstring(r.content)
     out = []
     for j in root.findall("job"):

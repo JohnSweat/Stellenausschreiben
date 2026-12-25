@@ -34,6 +34,6 @@ jobs:
           set +e
           python pipeline/run.py --dry-run
           code=$?
-          cat pipeline/last_run.md >> "$GITHUB_STEP_SUMMARY"
-          cat pipeline/last_run.md
+          cat pipeline/probelauf.md >> "$GITHUB_STEP_SUMMARY"
+          cat pipeline/probelauf.md
           [ $code -eq 1 ] && exit 1 || exit 0

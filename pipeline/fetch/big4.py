@@ -4,7 +4,7 @@
 Jede Funktion bekommt ctx (ctx.http, ctx.browser) und liefert eine Liste von Datensätzen via traeger.rec(...).
 Vertrag: eine leere Liste nur, wenn das Portal/die API selbst 0 Stellen meldet; sonst SourceError.
 SmartRecruiters (Deloitte): api.smartrecruiters.com/robots.txt sperrt Programme (Ausnahme wie firms.py:_sr,
-Entscheidung des Nutzers am 15.12.2026 für private Nutzung -> check_robots=False).
+Entscheidung des Nutzers am 15.12.2026 für private Nutzung, siehe robots.AUSNAHMEN).
 """
 from __future__ import annotations
 
@@ -70,12 +70,11 @@ def _pwc_ort(x: dict) -> str:
 
 
 def deloitte(ctx):
-    """Deloitte Österreich über SmartRecruiters-API (check_robots=False wie firms.py:_sr)."""
+    """Deloitte Österreich über SmartRecruiters-API (Ausnahme in robots.AUSNAHMEN)."""
     raw, off, total = [], 0, None
     while total is None or off < total:
         j = ctx.http.json(
             f"https://api.smartrecruiters.com/v1/companies/DeloitteAT/postings?limit=100&offset={off}",
-            check_robots=False,
         )
         if not isinstance(j, dict) or "totalFound" not in j or not isinstance(j.get("content"), list):
             raise SourceError("Deloitte: unerwartete SmartRecruiters-Antwort")

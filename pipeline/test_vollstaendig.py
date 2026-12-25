@@ -48,6 +48,7 @@ def csb_seite(ids, total):
 def csb(antworten):
     ctx, pg = mock.Mock(), FakePage(antworten)
     ctx.browser.page.return_value = pg
+    ctx.browser.gesperrt = []
     with mock.patch.object(common, "SEITE_MAX_S", 0.01):
         return common.csb_jobs(ctx, "https://x/search/")
 

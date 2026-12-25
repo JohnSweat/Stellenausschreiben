@@ -108,6 +108,9 @@ class Part:
     drop: bool = False
 
 
+PFLICHT = ("id", "t", "c")  # fehlt eine Angabe, wird nur diese Teil-Quelle übersprungen, nicht der ganze Lauf
+
+
 # >>> AGY [2026-12-18] Imperative Shell: Delta-Abgleich + 2-Tage-Bestätigung statt starrem 85-%-Freeze
 def _reconcile_part(mine, recs, keep_fields, update_fields, today_iso, dub_ids=frozenset(), belegt=True):
     """Kombiniert merge (neue Stellen immer sofort) mit rein funktionalem reconcile_missing.
@@ -170,6 +173,9 @@ class RecordGroup:
                 recs = _fetch_retry(p, ctx)  # Vertrag: [] nur, wenn die Seite selbst „keine Stellen“ sagt; sonst SourceError
                 if not isinstance(recs, list):
                     raise SourceError(f"ungültige Rückgabe von fetch: {type(recs).__name__}")
+                leer = [x.get("id") or x.get("l") for x in recs if not all(x.get(f) for f in PFLICHT)]
+                if leer:
+                    raise SourceError(f"Datensätze ohne Kennung, Titel oder Kategorie: {leer[:10]}")
                 merged, ch = _reconcile_part(mine, recs, self.keep_fields, self.update_fields, today_iso,
                                              {i for i in dub_ids if self.owner({"id": i}) == p.name}, belegt=bool(BELEGE))
                 ch += "; Gesamtzahl geprüft" if BELEGE else f"; {UNBELEGT}"
@@ -197,16 +203,25 @@ class RecordGroup:
 
 
 # Feste Antworten der Seite (HTTP 4xx außer 429 „zu viele Anfragen“, robots.txt): ein zweiter Versuch ändert nichts.
-NO_RETRY = re.compile(r"HTTP 4(?!29)\d\d|robots\.txt")
+NO_RETRY = re.compile(r"HTTP 4(?!29)\d\d|robots\.txt sperrt")
 RETRY_PAUSE_S = 20
+
+
+def mit_sperren(e: Exception, neu_gesperrt: list[str]) -> str:
+    """Fehlertext; hat der Browser dabei Abrufe wegen robots.txt nicht geladen, steht diese Ursache vorne (kein zweiter Versuch)."""
+    return f"robots.txt sperrt {neu_gesperrt[0]} (Folge: {str(e)[:600]})" if neu_gesperrt else str(e)
 
 
 def _fetch_retry(p, ctx):
     """Teil-Quelle abrufen; bei vorübergehendem Fehler (Netz, Zeitüberschreitung, unvollständige Seite) einmal wiederholen."""
     BELEGE.clear()
+    gesperrt = ctx.browser.gesperrt if ctx else []
+    vorher = len(gesperrt)
     try:
         return p.fetch(ctx)
     except Exception as e:
+        if len(gesperrt) > vorher:
+            raise SourceError(mit_sperren(e, gesperrt[vorher:])) from e
         if NO_RETRY.search(str(e)):
             raise
         print(f"  {p.name}: Fehler, zweiter Versuch in {RETRY_PAUSE_S} s: {str(e)[:200]}", flush=True)

@@ -234,9 +234,9 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
   Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf). Läufe mit ausgewählten Quellen heißen im Commit „Teillauf …“ und ersetzen den Tageslauf nicht.
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
   (diff → Details nur für neue Stellen → prune → add → update, bzw. replace), danach `finalize`.
-- Der Workflow schreibt `jobs.json`, `jobs-data.js`, `index.html`, `pipeline/history.json`, `pipeline/excluded.json` und den Bericht `pipeline/last_run.md` als Commit zurück.
+- Der Workflow schreibt `jobs.json`, `jobs-data.js`, `index.html`, `pipeline/history.json`, `pipeline/excluded.json` und den Bericht `pipeline/last_run.md` als Commit zurück. Ändert sich main während des Laufs, setzt er den Commit auf den neuen Stand und wiederholt das Hochladen einmal.
 - Ansehen: Repository holen (`git pull` oder ZIP herunterladen) und `index.html` per Doppelklick öffnen. `jobs-data.js` liefert die Daten für `file://`. Nichts davon ist öffentlich.
-- `.github/workflows/test.yml`: Probelauf bei jeder Änderung an `pipeline/` (Abgleich und finalize auf Kopien, kein Commit).
+- `.github/workflows/test.yml`: Probelauf bei jeder Änderung an `pipeline/` (Abgleich und finalize auf Kopien, kein Commit; Bericht `pipeline/probelauf.md`, nicht im Repository).
 
 ### Sicherungen
 - Wie bisher: `prune` bricht bei < 85 % oder bei falscher Gesamtzahl (Bund, Wien, EU) ab; der EU-Abruf bricht ohne gelesene Frist ab.
@@ -271,11 +271,15 @@ Weiter-Knopf nicht da; das Skript hielt das für das Ende der Liste. Der 11. Ein
   (SuccessFactors-Portale zeigen ein Datum, das bei Neu-Veröffentlichung springt; Test 15.12.2026: BVAEB).
 - Zuordnung neu ↔ bekannt: gleiche `id`, sonst gleicher Link mit gleichem Titel, sonst gleiches Aktenzeichen (z. B. `Europol/2026/TA/AD7/786`), jeweils nur bei eindeutigem Treffer: dieselbe Stelle. Nur gleicher normalisierter Titel: neue Stelle mit `id`, Link, Ort und Frist der Quelle; die alte gilt als weggefallen. `g`, `b` und `c` gehen über, wenn genau eine alte und eine neue Stelle den Titel haben. Der Filter der Quelle gilt auch hier.
 - Nennt die Quelle keinen Ort, bleibt `o` leer (Seite: „Ort unklar“). Kein Skript setzt „Wien“ ein.
+- Datensätze ohne `id`, `t` oder `c`: Nur diese Teil-Quelle wird übersprungen. `tool.py add`/`replace` speichert keine unvollständigen oder doppelten Datensätze.
 - Filter (Post-Hilfsjobs, AT-Banken-Fachbereiche, BIG/WrWKS-Bereiche, Initiativbewerbungen) gelten nur für **neue** Stellen. Bekannte Stellen bleiben, solange sie online sind.
 - Neue Stellen: Gruppe `g` = Bereich laut Quelle, sonst Name des Trägers. Kategorie `c` aus dem Titel (`pipeline/fetch/cat.py`). `pd` nur, wenn die Quelle ein Datum zeigt.
 
 ### robots.txt
-Geprüft am 15.12.2026 aus GitHub Actions. Alle Abrufe beachten robots.txt (`Http.allowed`), mit diesen Ausnahmen:
+Alle Abrufe beachten robots.txt: Listen und Schnittstellen (`common.GepruefteSitzung`), Seiten und Datenabrufe im Browser (`common.Browser`), Detailseiten für Gehälter (`salary._nach_robots`).
+Regeln nach RFC 9309 (`pipeline/fetch/robots.py`): Platzhalter `*` und `$`, die längste passende Regel gilt. Keine Datei (HTTP 4xx): erlaubt. Nicht lesbar (Netzfehler, 429, 5xx): Die Quelle wird übersprungen und später nachgeholt.
+Meldet eine Quelle „robots.txt sperrt“, ist die Sperre nicht zu umgehen: Der Nutzer entscheidet über Ausnahme oder Entfernen. Der Lauf nennt im Protokoll auch Datenabrufe, die der Browser deshalb nicht geladen hat.
+Ausnahmen (geprüft am 15.12.2026 aus GitHub Actions):
 | Quelle | Host | robots.txt |
 |---|---|---|
 | ESMA | esmacareers.adequasys.com | `Disallow: /` |
@@ -285,7 +289,7 @@ Geprüft am 15.12.2026 aus GitHub Actions. Alle Abrufe beachten robots.txt (`Htt
 | Wise, Scalable Capital, Deloitte | api.smartrecruiters.com | `Disallow: /` (nur LinkedInBot erlaubt) |
 <!-- <<< AGY -->
 
-**Entscheidung des Nutzers am 15.12.2026: diese Quellen trotzdem abrufen (private Nutzung).** Im Code: `check_robots=False` nur an diesen Stellen.
+**Entscheidung des Nutzers am 15.12.2026: diese Quellen trotzdem abrufen (private Nutzung).** Im Code: `robots.AUSNAHMEN`.
 **Entscheidung des Nutzers am 22.12.2026: CTBTO (career2.successfactors.eu) und EPO (jobs.epo.org) entfernen**, weil robots.txt den Abruf sperrt. Beide werden nicht mehr abgerufen, ihre bisherigen Stellen entfernt der nächste Lauf.
 Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitenabruf selbst funktioniert.
 

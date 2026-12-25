@@ -10,7 +10,7 @@ Aufruf (im Repository-Wurzelverzeichnis):
 Ablauf je Quelle wie im RUNBOOK (diff -> Details nur für neue Stellen -> prune -> add -> update, bzw. replace).
 Scheitert eine Quelle, bleiben ihre Daten unverändert; die anderen Quellen laufen weiter.
 Am Ende: finalize. Schlägt finalize fehl, endet der Lauf mit Fehler und der Workflow schreibt nichts zurück.
-Ergebnis: pipeline/last_run.md (Bericht) und Exit-Code 0 (alles gut), 1 (finalize fehlgeschlagen), 2 (mindestens eine Quelle übersprungen).
+Ergebnis: pipeline/last_run.md (Bericht; im Probelauf pipeline/probelauf.md) und Exit-Code 0 (alles gut), 1 (finalize fehlgeschlagen), 2 (mindestens eine Quelle übersprungen).
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 
 from fetch.common import VIE, Browser, Http, SourceError, today  # noqa: E402
 from fetch import registry  # noqa: E402
-from fetch.base import NO_RETRY, RecordGroup  # noqa: E402
+from fetch.base import NO_RETRY, RecordGroup, mit_sperren  # noqa: E402
 # >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen & Gehaltsergänzung
 from fetch import salary  # noqa: E402
 # <<< AGY
@@ -38,6 +38,7 @@ import melden  # noqa: E402
 
 RUNDATE = os.environ.get("RUNDATE") or today()
 DATA = {"JOBS": "jobs.json", "INDEX": "index.html", "HISTORY": "pipeline/history.json", "EXCLUDED": "pipeline/excluded.json"}
+BERICHT, PROBE_BERICHT = "pipeline/last_run.md", "pipeline/probelauf.md"  # der Probelauf überschreibt den Tagesbericht nicht
 TOOL = [sys.executable, str(ROOT / "pipeline/tool.py")]
 
 
@@ -56,7 +57,7 @@ class Ctx:
             # <<< AGY
         self.env = dict(os.environ, RUNDATE=RUNDATE, **{k: str(self.data / v) for k, v in DATA.items()})
         self.http = Http()
-        self.browser = Browser()
+        self.browser = Browser(self.http.robots)
         self.work = work
         self.dry = dry
         self.log: list[str] = []
@@ -91,12 +92,12 @@ def main(argv):
     report = []  # (name, status, text, sekunden)
     try:
         for s in sources:
-            t0 = time.time()
+            t0, sperren = time.time(), len(ctx.browser.gesperrt)
             try:
                 msg = s.run(ctx)
                 report.append((s.name, "ok", msg, time.time() - t0))
             except SourceError as e:
-                report.append((s.name, "übersprungen", str(e), time.time() - t0))
+                report.append((s.name, "übersprungen", mit_sperren(e, ctx.browser.gesperrt[sperren:]), time.time() - t0))
             except Exception as e:  # unerwarteter Fehler im Skript: Quelle übersprungen, Lauf geht weiter
                 report.append((s.name, "übersprungen", f"Skriptfehler: {e!r}\n{traceback.format_exc()[-1500:]}", time.time() - t0))
             print(f"[{report[-1][1]:>12}] {s.name} ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
@@ -115,10 +116,12 @@ def main(argv):
             print(f"[{report[i][1]:>12}] {name} 2. Versuch ({report[i][3]:.0f} s)", flush=True)
     finally:
         ctx.browser.close()
+    for url in sorted(set(ctx.browser.gesperrt)):
+        print(f"robots.txt sperrt (im Browser nicht geladen): {url}", flush=True)
     # >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen (UN/ICSC, OneHR Wien, EU-Statut, EZB) & Detail-Gehälter aktualisieren
     t_sal = time.time()
     try:
-        sal_msg = salary.run_enrichment(ctx.data / "jobs.json", ctx.data / "pipeline/salary_scales.json")
+        sal_msg = salary.run_enrichment(ctx.data / "jobs.json", ctx.data / "pipeline/salary_scales.json", ctx.http.robots)
         report.append(("gehaelter", "ok", sal_msg, time.time() - t_sal))
     except Exception as e:
         report.append(("gehaelter", "übersprungen", f"Gehalt-Aktualisierung: {e!r}", time.time() - t_sal))
@@ -165,7 +168,7 @@ def write_report(report, fin_ok, fin_out, dry):
         if st == "ok" and t.strip():
             L.append(f"### {n}\n```\n{t.strip()[:6000]}\n```")
     L += ["", "## finalize", "```", fin_out.strip()[:8000], "```", ""]
-    (ROOT / "pipeline/last_run.md").write_text("\n".join(L), encoding="utf-8")
+    (ROOT / (PROBE_BERICHT if dry else BERICHT)).write_text("\n".join(L), encoding="utf-8")
 
 
 if __name__ == "__main__":
