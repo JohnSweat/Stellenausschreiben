@@ -53,6 +53,9 @@ class Nachholen(unittest.TestCase):
                  "x/Y": e("F", "HTTP 403 bei https://x"), "z": e("F", "robots.txt sperrt https://z"), "gehaelter": e("F", "Netzfehler"), "eu": e("Fo")}
         self.assertEqual(melden.nachzuholen(stand), ["asfinag", "wohnen"])
 
+    def test_zu_viele_anfragen_werden_nachgeholt(self):
+        self.assertEqual(melden.nachzuholen({"x/Y": {"verlauf": "F", "grund": "HTTP 429 bei https://x"}}), ["x"])
+
     def test_zweiter_abruf_ersetzt_ergebnis_des_tages(self):
         tag = "2026-12-22"
         alt = melden.neuer_stand({}, {"a/x": AUS, "a/y": OK, "b": AUS}, tag, True)

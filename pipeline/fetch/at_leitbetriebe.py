@@ -498,7 +498,7 @@ def oesd(ctx):
                 id=f"oesd-{jid}",
                 t=t,
                 d="Österreichische Staatsdruckerei (OeSD)",
-                o=clean(loc_el.get_text(" ")) if loc_el else "Wien",
+                o=clean(loc_el.get_text(" ")) if loc_el else "",
                 a=clean(type_el.get_text(" ")) if type_el else "",
                 g="Österreichische Staatsdruckerei (OeSD)",
                 l=link,
@@ -546,7 +546,6 @@ def muenze(ctx):
             id=f"muenze-{jid}",
             t=t,
             d="Münze Österreich AG",
-            o="Wien",
             g="Münze Österreich (Wien)",
             l=href,
         )

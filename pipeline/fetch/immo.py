@@ -134,7 +134,7 @@ def parse_imv_detail(jid: str, url: str, page_html: str) -> dict | None:
         return None
     ort_raw = _ld_str(ld, "addressLocality")
     plz = _ld_str(ld, "postalCode")
-    ort = _ort(ort_raw) or ("Wien" if plz.startswith("1") and len(plz) == 4 else "Wien")
+    ort = _ort(ort_raw) or plz  # fehlender Ort bleibt leer („Ort unklar“)
     emp_type = _EMP_MAP.get(_ld_str(ld, "employmentType").upper(), "")
     pd_raw = _ld_str(ld, "datePosted")
     pd_iso = iso_vienna(pd_raw) if pd_raw else ""
@@ -172,7 +172,7 @@ def parse_rustler_list(page_html: str) -> tuple[dict, ...]:
             continue
         card = a.parent.parent if a.parent and a.parent.parent else a.parent
         parts = [clean(x) for x in card.get_text("|", strip=True).split("|") if clean(x)] if card else []
-        ort = _ort(parts[1]) if len(parts) >= 2 else "Wien"
+        ort = _ort(parts[1]) if len(parts) >= 2 else ""
         art = parts[2] if len(parts) >= 3 else ""
         rows.append({"slug": job_slug, "url": url, "t": title, "o": ort, "a": art})
     return tuple(rows)
@@ -188,7 +188,7 @@ def parse_rustler_detail(item: dict, page_html: str) -> dict:
         id=f"rustler-{slug(item['slug'], 70)}",
         t=item["t"],
         d="Rustler Gruppe · Große HV",
-        o=item["o"] or "Wien",
+        o=item["o"],
         a=item["a"],
         b="Hausverwaltung & Immobilien",
         g="Rustler Gruppe – Große Hausverwaltung (Wien)",
@@ -213,7 +213,7 @@ def parse_bwsg_list(page_html: str) -> tuple[str, ...]:
 def _split_bwsg_heading(raw_h1: str) -> tuple[str, str, str]:
     """Zerlegt 'Titel (m/w/d) 20 Wochenstunden | Standort Salzburg' in (titel, art, ort)."""
     h1 = clean(raw_h1)
-    ort = "Wien"
+    ort = ""
     ort_m = re.search(r"\|\s*Standort\s+(.+)$", h1, re.I)
     if ort_m:
         ort = _ort(ort_m.group(1))
@@ -335,7 +335,7 @@ def parse_caimmo_list(page_html: str, base_url: str = "https://caimmo.onlyfy.job
                 id=f"caimmo-{jid[:12]}",
                 t=title,
                 d="CA Immo · Immobilien-Konzern",
-                o=ort or "Wien",
+                o=ort,
                 a=art,
                 b="Hausverwaltung & Immobilien",
                 g="CA Immo – Immobilien-Konzern",
@@ -433,7 +433,7 @@ def caimmo(ctx) -> list[dict]:
         raise SourceError("CA Immo: keine Stellen-Links und kein Hinweis auf leere Liste")
     soup = BeautifulSoup(list_html, "lxml")
     vollstaendig("CA Immo", len({x["href"].rstrip("/") for x in soup.select('a[href*="/job/"]')}), onlyfy_zahl(soup))
-    at_rows = only_austria(rows)
-    print(f"CA Immo: {len(rows)} Stellen gesamt, davon {len(at_rows)} in Österreich (Rest ausgefiltert)")
-    return list(at_rows)
+    at_rows = [r for r in rows if not r["o"] or is_at_ort(r["o"])]  # ohne Ortsangabe: „Ort unklar“, nicht verwerfen
+    print(f"CA Immo: {len(rows)} Stellen gesamt, davon {len(at_rows)} in Österreich oder ohne Ortsangabe (Rest ausgefiltert)")
+    return at_rows
 # <<< AGY

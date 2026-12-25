@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -195,8 +196,8 @@ class RecordGroup:
         return "\n".join(msgs)
 
 
-# Feste Antworten der Seite (HTTP 4xx, robots.txt): ein zweiter Versuch ändert nichts.
-NO_RETRY = re.compile(r"HTTP 4\d\d|robots\.txt")
+# Feste Antworten der Seite (HTTP 4xx außer 429 „zu viele Anfragen“, robots.txt): ein zweiter Versuch ändert nichts.
+NO_RETRY = re.compile(r"HTTP 4(?!29)\d\d|robots\.txt")
 RETRY_PAUSE_S = 20
 
 
@@ -233,8 +234,15 @@ def _of(src, j, tr):
     raise SourceError("unbekannte Quelle " + src)
 
 
+GEPFLEGT = ("g", "b", "c")  # von Hand gepflegte Einordnung: gilt auch für die Neu-Ausschreibung einer Stelle
+
+
 def merge(old, new, keep_fields, update_fields):
-    """Neue Datensätze mit bekannten abgleichen (immutabel — Eingaben werden nicht verändert)."""
+    """Neue Datensätze mit bekannten abgleichen (immutabel — Eingaben werden nicht verändert).
+
+    Gleiche id, gleicher Link mit gleichem Titel oder gleiches Aktenzeichen: dieselbe Stelle, sie behält ihre gepflegten Felder.
+    Nur gleicher Titel: Neu-Ausschreibung. Sie ist eine neue Stelle mit id, Link, Ort und Frist der Quelle; die alte gilt als
+    weggefallen, denn ihr Link führt nicht zur neuen. Die Einordnung (GEPFLEGT) geht nur bei eindeutigem Titel über."""
     by_id = {j["id"]: j for j in old}
     live_ids = {x["id"] for x in new}
     pool = [j for j in old if j["id"] not in live_ids]  # Kandidaten für die Zuordnung ohne gleiche id
@@ -246,7 +254,7 @@ def merge(old, new, keep_fields, update_fields):
                 if k:
                     m.setdefault(k, []).append(j)
         return m
-    links = index(lambda j: [j.get("l")])
+    links = index(lambda j: [(j["l"], ntitle(j.get("t")))] if j.get("l") else [])  # Titel nötig: manche Quellen haben einen Link für alle Stellen
     titles = index(lambda j: [ntitle(j.get("t"))])
     refs = index(lambda j: REF.findall((j.get("d") or "") + " " + (j.get("t") or "")))
     used, pairs = set(), []
@@ -259,12 +267,21 @@ def merge(old, new, keep_fields, update_fields):
         x = pr[0]
         if pr[1] is not None:
             continue
-        for cands in (links.get(x.get("l")) or [], titles.get(ntitle(x.get("t"))) or [],
+        for cands in (links.get((x.get("l"), ntitle(x.get("t")))) or [],
                       list({id(j): j for r in REF.findall((x.get("d") or "") + " " + (x.get("t") or "")) for j in refs.get(r, [])}.values())):
             free = [j for j in cands if j["id"] not in used]
             if len(cands) == 1 and free:
                 pr[1] = free[0]; used.add(free[0]["id"])
                 break
+    neue_titel = Counter(ntitle(x.get("t")) for x, o in pairs if o is None)
+
+    def einordnung(x):
+        """Gepflegte Einordnung der Vorgängerin, wenn genau eine alte und eine neue Stelle diesen Titel haben."""
+        titel = ntitle(x.get("t"))
+        alte = [j for j in titles.get(titel, []) if j["id"] not in used]
+        if len(alte) != 1 or neue_titel[titel] != 1:
+            return {}
+        return {f: alte[0][f] for f in GEPFLEGT if alte[0].get(f)}
     out, n_new, n_upd, n_skip = [], 0, 0, 0
     for x, o in pairs:
         clean_x = {k: v for k, v in x.items() if k != "_neu_ausfiltern"}
@@ -272,7 +289,7 @@ def merge(old, new, keep_fields, update_fields):
             if x.get("_neu_ausfiltern", False):  # passt nicht zum Filter der Quelle: neue Stelle nicht aufnehmen
                 n_skip += 1
                 continue
-            out.append(clear_miss_flag(clean_x)); n_new += 1
+            out.append(clear_miss_flag({**clean_x, **einordnung(x)})); n_new += 1
             continue
         y = clear_miss_flag(o)
         changed = False

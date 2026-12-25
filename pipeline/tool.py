@@ -341,6 +341,12 @@ def key(src, j):
     # <<< AGY
     return j["id"]
 
+def quelle(j):
+    """Quelle eines Datensatzes; außerhalb der eigenen Quellen gilt „manual:<Rubrik>“."""
+    for src in ("bund", "wien", "eu", "ecb", "eib", "ai", "krypto", "fintech", "krypto-manual", "eu-extra"):
+        if of(src, j): return src
+    return "manual:" + j.get("tr", "")
+
 # ---------- Normalisierer ----------
 BCAT = {"Bildungswesen": "Bildung & Soziales", "Wissenschaft und Forschung": "Bildung & Soziales", "Öffentlichkeitsarbeit/Service": "Verwaltung",
         "Administration/Organisation": "Verwaltung", "Personalwesen/HR": "Verwaltung", "EU/Internationales": "Verwaltung", "Sonstiges": "Verwaltung",
@@ -552,7 +558,7 @@ def expire(d, day):
     gone = [j for j in d if isdate(j.get("f", "")) and datetime.date(*map(int, reversed(j["f"].split(".")))) < day]
     if gone:
         h = load_hist()
-        for j in gone: h.append(to_hist(j, j.get("l") or j["id"], day.isoformat()) | {"why": "Frist abgelaufen " + j["f"]})
+        for j in gone: h.append(to_hist(j, key(quelle(j), j), day.isoformat()) | {"why": "Frist abgelaufen " + j["f"]})
         save_hist(h, day.isoformat())
         print(f"Frist abgelaufen, entfernt: {len(gone)}", [j["id"] for j in gone])
     return gone
@@ -789,12 +795,7 @@ def main(a):
         if ex_dropped:
             ex = load_excl()
             for j in ex_dropped:
-                for cand in ("bund", "wien", "eu", "ecb", "eib", "ai", "krypto", "fintech", "krypto-manual", "eu-extra"):
-                    if of(cand, j):
-                        ex.setdefault(cand, []).append(key(cand, j))
-                        break
-                else:
-                    ex.setdefault("manual:" + j.get("tr", ""), []).append(j.get("id", ""))
+                ex.setdefault(quelle(j), []).append(key(quelle(j), j))
             save_excl(ex)
             d = [j for j in d if not is_excluded(j)]
             renumber(d)
