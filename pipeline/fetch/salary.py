@@ -536,6 +536,9 @@ def _apply_un_scale(j: dict, scales: dict, grade: str, *, prefix: str = "") -> b
                         f"€ {_fmt_eur(info['net_eur'])}/J. netto (€ {_fmt_eur(info['gross_eur'])} brutto)")
         return True
     if g == "I-1":
+        if not j["id"].startswith("un-"):  # Regel nur des UN-Sekretariats; die IAEA zahlt zum Beispiel ein Stipendium
+            j.pop("sal", None); j.pop("salInfo", None)
+            return False
         j["sal"] = "unbezahlt · UN-Praktikum (I-1)"
         j["salInfo"] = "UN-Sekretariat: Praktika (I-1) sind gemäß ST/AI/2020/1 unbezahlt"
         return True
@@ -766,6 +769,14 @@ AT_DETAIL_TR = {
 }
 
 
+# Bis 25.12.2026 bekamen auch Stellen nach einem gescheiterten Abruf die Markierung _salChecked: ältere einmal neu prüfen.
+SAL_CHECKED_GUELTIG_AB = "2026-12-26"
+
+
+class DetailNichtGelesen(Exception):
+    """Vorübergehender Fehler beim Abruf einer Detailseite: beim nächsten Lauf wieder versuchen."""
+
+
 def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
     jid = j.get("id", "")
     url = _detail_url_for(j)
@@ -776,14 +787,16 @@ def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
         return jid, None
     try:
         r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9,en;q=0.8"}, timeout=8)
-        if r.status_code != 200:
-            return jid, None
-        soup = BeautifulSoup(r.text, "lxml")
-        for tag in soup(["script", "style", "noscript"]):
-            tag.decompose()
-        txt = clean(soup.get_text(" "))
-    except Exception:
+    except requests.RequestException as e:
+        raise DetailNichtGelesen(f"{jid}: {type(e).__name__}") from e
+    if r.status_code == 429 or r.status_code >= 500:
+        raise DetailNichtGelesen(f"{jid}: HTTP {r.status_code}")
+    if r.status_code != 200:  # feste Antwort der Seite: ein neuer Versuch ändert nichts
         return jid, None
+    soup = BeautifulSoup(r.text, "lxml")
+    for tag in soup(["script", "style", "noscript"]):
+        tag.decompose()
+    txt = clean(soup.get_text(" "))
 
     if jid.startswith("unido-"):
         gm = re.search(r"Grade:\s*([A-Z0-9\-]+)", txt)
@@ -836,7 +849,7 @@ def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
 def enrich_detail_salaries(jobs: list[dict], scales: dict, max_at_fetch: int = 120) -> dict[str, int]:
     """Holt fehlende Detail-Gehälter für UNIDO/OSZE/EZB (immer) sowie AT-Portale ohne sal (gedeckelt pro Lauf)."""
     intl_todo = [j for j in jobs if j.get("id", "").startswith(("unido-", "osce-", "ecb-")) and not j.get("_salMeta")]
-    at_todo = [j for j in jobs if j.get("tr") in AT_DETAIL_TR and not j.get("sal") and not j.get("_salChecked")]
+    at_todo = [j for j in jobs if j.get("tr") in AT_DETAIL_TR and not j.get("sal") and (j.get("_salChecked") or "") < SAL_CHECKED_GUELTIG_AB]
     # PwC ist JS-SPA (Playwright) -> hier nicht per requests probieren
     at_todo = [j for j in at_todo if not j.get("id", "").startswith("pwc-")]
     if max_at_fetch is not None and len(at_todo) > max_at_fetch:
@@ -844,12 +857,17 @@ def enrich_detail_salaries(jobs: list[dict], scales: dict, max_at_fetch: int = 1
 
     todo = intl_todo + at_todo
     if not todo:
-        return {"fetched": 0, "intl_ok": 0, "at_ok": 0}
+        return {"fetched": 0, "intl_ok": 0, "at_ok": 0, "failed": 0}
 
     by_id = {j["id"]: j for j in jobs}
-    intl_ok, at_ok = 0, 0
+    intl_ok, at_ok, failed = 0, 0, []
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
-        for jid, res in ex.map(_fetch_one_detail, todo):
+        for abruf in [ex.submit(_fetch_one_detail, j) for j in todo]:
+            try:
+                jid, res = abruf.result()
+            except DetailNichtGelesen as e:
+                failed.append(str(e))
+                continue
             j = by_id.get(jid)
             if not j:
                 continue
@@ -863,9 +881,11 @@ def enrich_detail_salaries(jobs: list[dict], scales: dict, max_at_fetch: int = 1
                     j["sal"] = res
                     at_ok += 1
 
+    if failed:
+        print(f"Gehalt: {len(failed)} Detailseiten nicht gelesen, nächster Versuch beim nächsten Lauf: {failed[:10]}")
     # Skalen-Formatierung inkl. neu geladener UNIDO/OSZE/EZB-Metadaten anwenden
     apply_scale_salaries(jobs, scales)
-    return {"fetched": len(todo), "intl_ok": intl_ok, "at_ok": at_ok}
+    return {"fetched": len(todo), "intl_ok": intl_ok, "at_ok": at_ok, "failed": len(failed)}
 
 
 def run_enrichment(jobs_path: pathlib.Path, scales_path: pathlib.Path, max_at_fetch: int = 120) -> str:
@@ -879,6 +899,6 @@ def run_enrichment(jobs_path: pathlib.Path, scales_path: pathlib.Path, max_at_fe
     total_sal = sum(1 for j in jobs if (j.get("sal") or "").strip())
     return (f"Skalen: {', '.join(notes)} | "
             f"Skalen-Gehälter: UN={st['un']}, UNIDO={st['unido']}, EU={st['eu']}, EZB={st['ecb']}, OSZE={st['osce']} | "
-            f"Details: {det['fetched']} geprüft (Intl +{det['intl_ok']}, AT +{det['at_ok']}) | "
+            f"Details: {det['fetched']} geprüft (Intl +{det['intl_ok']}, AT +{det['at_ok']}, nicht gelesen {det['failed']}) | "
             f"Gesamt mit Gehalt: {total_sal}/{len(jobs)}")
 # <<< AGY

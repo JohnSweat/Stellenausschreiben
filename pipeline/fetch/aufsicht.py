@@ -13,7 +13,7 @@ from . import cat
 
 
 def rec(**kw):
-    base = dict(id="", t="", d="", f="", o="Wien", a="", m="", b="", s="", u="", bef=False, c="", g="", l="")
+    base = dict(id="", t="", d="", f="", o="", a="", m="", b="", s="", u="", bef=False, c="", g="", l="")
     base.update({k: v for k, v in kw.items() if v is not None})
     if not base["c"]:
         base["c"] = cat.guess(base["t"])
@@ -58,7 +58,7 @@ def oenb(ctx):
     out = []
     for x in erecruiter_list(ctx.http, "https://karriere.oenb.at/Jobs"):
         t = clean(x["Title"])
-        out.append(rec(id=str(x["Id"]), t=t, d="Oesterreichische Nationalbank (OeNB)", o=clean(x.get("Location")) or "Wien",
+        out.append(rec(id=str(x["Id"]), t=t, d="Oesterreichische Nationalbank (OeNB)", o=clean(x.get("Location")),
                        a=clean(re.sub(r"\s*\(.*\)$", "", x.get("SubTitle") or "")), u=clean((re.search(r"\((Befristung[^)]*)\)", x.get("SubTitle") or "") or [None, ""])[1]),
                        b="Praktika" if re.search(r"Praktik", t) else "", g="Oesterreichische Nationalbank (OeNB)",
                        l=f"https://karriere.oenb.at/Job/{x['Id']}", pd=iso_vienna(x.get("OnlineDateCorrected", "").strip("/Date()") or "")))
@@ -97,7 +97,7 @@ def rtr(ctx):
         m = re.match(r"(.*\))\s*-\s*(.+)$", head)
         t, ausm = (m[1], m[2]) if m else (head, "")
         out.append(rec(id="rtr-" + a["href"].rsplit("/", 1)[-1].replace(".de.html", ""), t=t, d="RTR (Medien-, Telekom- und Postregulator)",
-                       o=parts[1] if len(parts) > 1 else "Wien", a=ausm, s=parts[2] if len(parts) > 2 else "", b="Regulierung",
+                       o=parts[1] if len(parts) > 1 else "", a=ausm, s=parts[2] if len(parts) > 2 else "", b="Regulierung",
                        g="RTR (Medien-, Telekom- und Postregulator)", l=urllib.parse.urljoin(base, a["href"])))
     seen = {}
     for x in out:

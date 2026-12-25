@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import datetime
 import json
 import os
 import pathlib
@@ -10,11 +11,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 PIPELINE_DIR = pathlib.Path(__file__).resolve().parent
 if str(PIPELINE_DIR) not in sys.path:
     sys.path.insert(0, str(PIPELINE_DIR))
 
+import tool
 from fetch.base import _reconcile_part, merge
 from fetch.reconcile import (
     DEFAULT_POLICY,
@@ -162,6 +165,57 @@ class TestReconcileShell(unittest.TestCase):
         self.assertEqual(len(merged), 1)
         self.assertNotIn("_miss", merged[0])
         self.assertNotIn("_frozen", merged[0])
+
+    def test_neue_ausschreibung_mit_gleichem_titel_ersetzt_die_alte(self):
+        alt = _job("x-1", t="Referent:in", l="https://example.org/alt", o="Graz", f="01.01.2027", sal="€ 1 /Mo.", g="Gepflegte Gruppe")
+        neu = _job("x-2", t="Referent:in", l="https://example.org/neu", o="Wien", g="Name laut Quelle")
+        del neu["fs"], neu["ls"]
+        merged, msg = merge([alt], [neu], ("t", "l", "o", "g"), ("f",))
+        self.assertEqual([(j["id"], j["l"], j["o"], j["f"], j["g"]) for j in merged],
+                         [("x-2", "https://example.org/neu", "Wien", "", "Gepflegte Gruppe")])
+        self.assertFalse({"fs", "ls", "sal"} & set(merged[0]), "Angaben der alten Ausschreibung gelten nicht weiter")
+        self.assertIn("neu 1, weggefallen 1", msg)
+
+    def test_viele_stellen_mit_gleichem_titel_sind_keine_nachfolger(self):  # Lidl 25.12.2026: 119 „Nachfolger“ einer Stelle
+        alt = _job("lidl-1", t="Lehrling", l="https://example.org/1", o="Wien", g="Gepflegte Gruppe")
+        neu = [_job(f"lidl-{i}", t="Lehrling", l=f"https://example.org/{i}", o=o, g="Lidl", **filt)
+               for i, o, filt in ((2, "Wien", {}), (3, "Graz", {"_neu_ausfiltern": True}), (4, "Wien", {}))]
+        merged, msg = merge([alt], neu, ("t", "l", "o", "g"), ("f",))
+        self.assertEqual([(j["id"], j["g"]) for j in merged], [("lidl-2", "Lidl"), ("lidl-4", "Lidl")])
+        self.assertIn("neu 2, weggefallen 1, geändert 0, nicht im Filter 1", msg)
+
+    def test_filter_gilt_auch_fuer_neu_ausschreibung(self):
+        merged, msg = merge([_job("x-1", t="Lehrling", l="https://example.org/1", o="Wien")],
+                            [_job("x-2", t="Lehrling", l="https://example.org/2", o="Graz", _neu_ausfiltern=True)], ("t", "l"), ("f",))
+        self.assertEqual(merged, [])
+        self.assertIn("nicht im Filter 1", msg)
+
+    def test_gleiches_aktenzeichen_bleibt_dieselbe_stelle(self):  # Europol: Titel und Link von Hand gepflegt
+        alt = _job("europol-efippp", t="EFIPPP Manager", d="Europol/2026/TA/AD7/786", l="https://example.org/liste")
+        neu = _job("europol-1102", t="Senior Specialist", d="Europol/2026/TA/AD7/786", l="https://example.org/1102")
+        merged, msg = merge([alt], [neu], ("t", "l", "d"), ("f",))
+        self.assertEqual([(j["id"], j["t"]) for j in merged], [("europol-efippp", "EFIPPP Manager")])
+        self.assertIn("neu 0, weggefallen 0", msg)
+
+    def test_andere_stelle_auf_gemeinsamer_seite_ist_neu(self):  # E-Control, OeBFA: ein Link für alle Stellen
+        alt = _job("ec-1", t="Jurist:in", l="https://example.org/stellen")
+        merged, _ = merge([alt], [_job("ec-2", t="Controller:in", l="https://example.org/stellen")], ("t", "l"), ("f",))
+        self.assertEqual([(j["id"], j["t"]) for j in merged], [("ec-2", "Controller:in")])
+
+    def test_gleicher_link_und_titel_bleibt_dieselbe_stelle(self):  # Quelle vergibt die id neu
+        alt = [_job(f"ec-{i}", t=t, l="https://example.org/stellen") for i, t in ((1, "Jurist:in"), (2, "Controller:in"))]
+        neu = [_job(f"ec-{i}", t=t, l="https://example.org/stellen") for i, t in ((8, "Jurist:in"), (9, "Controller:in"))]
+        merged, msg = merge(alt, neu, ("t", "l"), ("f",))
+        self.assertEqual([j["id"] for j in merged], ["ec-1", "ec-2"])
+        self.assertIn("neu 0, weggefallen 0", msg)
+
+    def test_expire_merkt_schluessel_der_quelle(self):  # EIB: alle Stellen haben denselben Sammel-Link
+        link = "https://example.org/sammel"
+        jobs = [dict(_job("eib-1"), tr="EU", l=link, f="01.12.2026"), dict(_job("eu-a_en"), tr="EU", l=link, f="01.12.2026"),
+                dict(_job("ai0"), tr="AI-Unternehmen", l="https://example.org/ai", f="01.12.2026"), dict(_job("gesiba-1"), f="01.12.2026")]
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(tool, "HIST", str(pathlib.Path(td) / "h.json")):
+            tool.expire(jobs, datetime.date(2026, 12, 2))
+            self.assertEqual([h["key"] for h in tool.load_hist()], ["eib-1", "a_en", "https://example.org/ai", "gesiba-1"])
 
     def test_tool_prune_two_day_confirmation_cli(self):
         with tempfile.TemporaryDirectory() as td:

@@ -229,7 +229,7 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 ### Ablauf
 - Workflow `.github/workflows/tageslauf.yml`: täglich (Mo–So), Ergebnis soll am Vormittag da sein (Wunsch des Nutzers 15.12.2026: 8:00 Wiener Zeit). Vier Cron-Zeilen ab 00:17 UTC (Wien: 01:17 Winter / 02:17 Sommer), weil GitHub geplante Starte verspätet (18.–21.12.2026: 5:39 bis 9:49 Stunden) oder auslässt; nur auf dem Standard-Branch `main`.
   Der erste Start des Tages holt alle Quellen. Spätere Starte holen nur Quellen nach, die dabei ausfielen (`melden.py --offen`, Commit „Teillauf …“), sonst enden sie sofort.
-  Lehnt eine Quelle den Abruf ab (HTTP 4xx, robots.txt), holen sie sie nicht nach. In `status.json` ersetzt das Nachholen das Ergebnis des Tages.
+  Lehnt eine Quelle den Abruf ab (HTTP 4xx außer 429, robots.txt), holen sie sie nicht nach. HTTP 429 („zu viele Anfragen“) gilt als vorübergehend. In `status.json` ersetzt das Nachholen das Ergebnis des Tages.
   Der erste Start des Tages macht den Lauf, spätere enden sofort, sobald der Commit „Tageslauf <heute>“ da ist. Läufe mit Exit-Code 1 speichern nichts, der nächste Start versucht es also erneut.
   Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf). Läufe mit ausgewählten Quellen heißen im Commit „Teillauf …“ und ersetzen den Tageslauf nicht.
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
@@ -269,7 +269,8 @@ Weiter-Knopf nicht da; das Skript hielt das für das Ende der Liste. Der 11. Ein
 - Bekannte Stellen behalten ihre gepflegten Felder (`t`, `g`, `d`, `b`, `c`, `a`, `m`, `s`, `u`, `o`, `bef`, `p`, `l`, `l2`) und ihre `id`.
   Übernommen werden die Frist `f` (wenn die Quelle eine nennt) und Felder, die bisher leer waren (z. B. `sal`, `o`). `pd` wird nur bei neuen Stellen gesetzt
   (SuccessFactors-Portale zeigen ein Datum, das bei Neu-Veröffentlichung springt; Test 15.12.2026: BVAEB).
-- Zuordnung neu ↔ bekannt: gleiche `id`, sonst gleicher Link, sonst gleicher normalisierter Titel, sonst gleiches Aktenzeichen (z. B. `Europol/2026/TA/AD7/786`), jeweils nur bei eindeutigem Treffer.
+- Zuordnung neu ↔ bekannt: gleiche `id`, sonst gleicher Link mit gleichem Titel, sonst gleiches Aktenzeichen (z. B. `Europol/2026/TA/AD7/786`), jeweils nur bei eindeutigem Treffer: dieselbe Stelle. Nur gleicher normalisierter Titel: neue Stelle mit `id`, Link, Ort und Frist der Quelle; die alte gilt als weggefallen. `g`, `b` und `c` gehen über, wenn genau eine alte und eine neue Stelle den Titel haben. Der Filter der Quelle gilt auch hier.
+- Nennt die Quelle keinen Ort, bleibt `o` leer (Seite: „Ort unklar“). Kein Skript setzt „Wien“ ein.
 - Filter (Post-Hilfsjobs, AT-Banken-Fachbereiche, BIG/WrWKS-Bereiche, Initiativbewerbungen) gelten nur für **neue** Stellen. Bekannte Stellen bleiben, solange sie online sind.
 - Neue Stellen: Gruppe `g` = Bereich laut Quelle, sonst Name des Trägers. Kategorie `c` aus dem Titel (`pipeline/fetch/cat.py`). `pd` nur, wenn die Quelle ein Datum zeigt.
 
@@ -307,6 +308,11 @@ Die robots.txt von erecruitment.eib.org war nicht lesbar (HTTP 403); der Seitena
 <!-- <<< AGY -->
 | waff, ams, lidl, wiener-staedtische, Volksbank in at-banken | manual:… | `fetch/einstieg_quellen.py` | HTTP |
 | ai, krypto, fintech | ai, krypto, fintech | `fetch/firms.py` (Python-Fassung von Abschnitt 8 + 11b.7, dazu SmartRecruiters) | HTTP (Job-APIs) |
+
+## Tests der Seite
+- `tests/test_seite.py` prüft `index.html` und `features/` in Chromium, ohne Netz. Der Workflow „Seitentest“ startet die Tests in jedem Pull-Request, der die Seite ändert.
+- Lokal: `python -m unittest discover -s tests`. Ein anderes Chromium wählt `CHROMIUM_PATH`.
+- Öffi-Hinweis (Vorgabe von Jake, 25.12.2026): wenn `o` eine Wiener Postleitzahl oder Wien nennt. Das Ziel ist der Ort aus dem Inserat, nie die Zentrale des Arbeitgebers.
 
 ## Hintergrundbild (Colour Cycling)
 - `features/hintergrund.js` zeichnet das Bild und steuert das Menü „Bild“. `features/fraktalflug.js` rechnet die endlosen Fraktalflüge, `features/fraktalformen.js` liefert dazu die Formen außer Mandelbrot. `hintergrund/seifenhaut.js` (hell und dunkel), `hintergrund/goldspirale.js`, `hintergrund/nordlicht.js`, `hintergrund/glut.js` und `hintergrund/amethyst.js` (endlose Flüge in die Mandelbrot-Menge), `hintergrund/kugeln.js`, `hintergrund/faecher.js`, `hintergrund/perlen.js`, `hintergrund/ketten.js` und `hintergrund/kristalle.js` (endlose Flüge durch andere Formen; alle Flüge werden live gerechnet und folgen dem Farbschema), `hintergrund/rifftag.js` und `hintergrund/riffnacht.js` (Riff bei Tag und Nacht), `hintergrund/qualle.js` (Rippenqualle, hell und dunkel) und `hintergrund/strand.js` (Pixelart) enthalten die Bilddaten. Die Seite lädt nur das gewählte Bild.
