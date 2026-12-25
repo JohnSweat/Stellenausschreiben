@@ -398,14 +398,17 @@ def csb_stelle(seite: str, url: str) -> dict:
         raise SourceError(f"{url}: Stellennummer nicht lesbar (kanonische Adresse {link!r})")
     titel_im_link = _nur_buchstaben(urllib.parse.unquote(kennung[1]))
     koepfe = [clean(h.get_text()) for h in s.select("h1, h2")]
-    titel = next((k for k in koepfe if k and _nur_buchstaben(k).startswith(titel_im_link)), "")  # nicht irgendeine Überschrift nehmen
-    if not titel:
-        raise SourceError(f"{url}: Titel nicht lesbar (Adresse {link!r}, Überschriften {koepfe[:5]})")
     for x in s(["script", "style"]):
         x.decompose()
     for x in s(["br", "p", "div", "li", "h1", "h2", "h3"]):
         x.append("\n")
-    text = "\n".join(clean(z) for z in s.get_text().split("\n"))
+    zeilen = [clean(z) for z in s.body.get_text().split("\n")]
+    # Nur ein Text, der zum Titel in der Adresse passt: Überschrift, sonst eine ganze Zeile (ASFINAG setzt den Titel nicht als Überschrift).
+    titel = next((k for k in koepfe if k and _nur_buchstaben(k).startswith(titel_im_link)), "") or \
+        next((z for z in zeilen if z and _nur_buchstaben(z) == titel_im_link), "")
+    if not titel:
+        raise SourceError(f"{url}: Titel nicht lesbar (Adresse {link!r}, Überschriften {koepfe[:5]}, Text {[z for z in zeilen if z][:60]})")
+    text = "\n".join(zeilen)
     beschriftet = CSB_ORT.search(text)
     return {"id": kennung[2], "sprache": kennung[3], "t": titel, "l": link.rstrip("/"),
             "o": clean(beschriftet[1]) if beschriftet else "; ".join(dict.fromkeys(CSB_PLZ_ORT.findall(text)))}

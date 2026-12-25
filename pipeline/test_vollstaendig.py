@@ -85,6 +85,10 @@ class CsbTest(unittest.TestCase):
         self.assertEqual([(j["id"], j["t"], j["o"], j["l"]) for j in jobs],
                          [("7", "Prüfer:in & Co", "Linz, Wien", "https://x/job/Prüferin-&-Co/7-de_DE"), ("8", "Lehrling", "Wien", "https://x/job/Lehrling/8-de_DE")])
 
+    def test_titel_ohne_ueberschrift(self):
+        seite = csb_html(5, "Karriere bei Y", "<div><span>Projektleiter:in</span></div><h2>Ihr Profil:</h2>", pfad="Projektleiterin")
+        self.assertEqual(self.lies({"https://x/job/a/1/": seite})[0]["t"], "Projektleiter:in")
+
     def test_orte_ohne_beschriftung(self):
         rest = "<ul><li>1030 Wien Austro-Tower</li><li>5020 Salzburg</li><li>2027 befristet</li></ul>"
         self.assertEqual(self.lies({"https://x/job/a/1/": csb_html(1, "A", rest)})[0]["o"], "1030 Wien Austro-Tower; 5020 Salzburg")
