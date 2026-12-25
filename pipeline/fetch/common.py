@@ -148,7 +148,7 @@ class Robots:
             try:
                 r = requests.get(host + "/robots.txt", headers={"User-Agent": UA}, timeout=20)
             except requests.RequestException as e:
-                grund = f"Netzfehler {type(e).__name__}"
+                grund = f"Netzfehler {type(e).__name__}: {str(e)[:300]}"
                 continue
             if r.status_code == 429 or r.status_code >= 500:
                 grund = f"HTTP {r.status_code}"
