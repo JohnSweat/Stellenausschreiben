@@ -209,7 +209,7 @@ WIEN_ORT = re.compile(r"Wien|Vienna|\b1[0-2]\d0\b")
 def wwhb(ctx):
     out = []
     for x in successfactors(ctx.http, "https://jobs.hausbetreuung-wien.at", "/search/?q="):
-        out.append(rec(id=f"wwhb-{x['id']}", t=x["t"], d="Wiener Wohnen Hausbetreuung", o=_ort(x["o"]) or "Wien", b="Wohnen & Immobilien",
+        out.append(rec(id=f"wwhb-{x['id']}", t=x["t"], d="Wiener Wohnen Hausbetreuung", o=_ort(x["o"]), b="Wohnen & Immobilien",
                        g="Wiener Wohnen Hausbetreuung GmbH (Wien)", l=x["l"]))
     return out
 
@@ -225,7 +225,7 @@ def wrwks(ctx):
     out = []
     for x in arr:
         t = BeautifulSoup(x["title"]["rendered"], "lxml").get_text()
-        r = rec(id=f"wrwks-{x['slug']}", t=t, d="Wiener Wohnen Kundenservice", o="Wien", b="Wohnen & Immobilien",
+        r = rec(id=f"wrwks-{x['slug']}", t=t, d="Wiener Wohnen Kundenservice", b="Wohnen & Immobilien",
                 g="Wiener Wohnen Kundenservice GmbH – WrWKS (Wien)", l=x.get("link") or f"https://www.wrwks.at/job/{x['slug']}/", pd=x["date"][:10])
         if not WRWKS_KEEP.search(t) or WRWKS_DROP.search(t):
             r["_neu_ausfiltern"] = True
@@ -271,7 +271,7 @@ def sozialbau(ctx):
     out = []
     for a in s.select('a[href*="karriere-bei-uns/"]'):
         h = urllib.parse.urljoin("https://www.sozialbau.at/", a["href"])
-        out.append(rec(id="sozialbau-" + h.rstrip("/").rsplit("/", 1)[-1], t=a.get_text(" "), d="SOZIALBAU AG", o="Wien", b="Wohnen & Immobilien",
+        out.append(rec(id="sozialbau-" + h.rstrip("/").rsplit("/", 1)[-1], t=a.get_text(" "), d="SOZIALBAU AG", b="Wohnen & Immobilien",
                        g="SOZIALBAU AG – GBV (Wien)", l=h))
     if not out and not re.search(r"keine offene|derzeit keine", s.get_text(" "), re.I):
         raise SourceError("SOZIALBAU: keine Stellen-Links und kein Hinweis „keine offenen Stellen“")
@@ -323,7 +323,7 @@ def wstw(ctx):
             cp = (jo.get("contractPeriod") or {}).get("name") or ""
             rc = x.get("renderedContent") or {}
             sal = _sal(" ".join((rc.get(k) or {}).get("body") or "" for k in ("weOffer", "position", "additionalInformation")))
-            r = rec(id=f"wstw-{x['id']}", t=x.get("position") or jo.get("name"), d=comp, o=f"Wien ({loc})" if loc else "Wien", m=wt, b=cats,
+            r = rec(id=f"wstw-{x['id']}", t=x.get("position") or jo.get("name"), d=comp, o=f"Wien ({loc})" if loc else "", m=wt, b=cats,
                     u="" if cp in ("", "unbefristet") else cp, bef=cp not in ("", "unbefristet"), g=comp, l=x.get("jobPublicationURL"),
                     f=dmy(parse_date(x.get("endDate"))) if x.get("endDate") else "", pd=iso_vienna(jo.get("createdDate")))
             if sal:
@@ -343,7 +343,7 @@ def wienholding(ctx):
             continue
         row = a.find_parent("tr") or a.parent
         cells = [clean(c.get_text(" ")) for c in row.find_all("td")] if row.name == "tr" else []
-        out[y] = rec(id=f"wh-{y}", t=a.get_text(" "), d=cells[1] if len(cells) > 1 else "Wien Holding", o="Wien",
+        out[y] = rec(id=f"wh-{y}", t=a.get_text(" "), d=cells[1] if len(cells) > 1 else "Wien Holding",
                      g=cells[1] if len(cells) > 1 else "Wien Holding", l=f"https://www.wienholding.at/Karriere/Stellenangebote?sel_language=de&yid={y}")
     if not out:
         raise SourceError("Wien Holding: keine Stellen-Links (yid=) gefunden")
@@ -354,7 +354,7 @@ def brz(ctx):
     from .aufsicht import erecruiter_list
     out = []
     for x in erecruiter_list(ctx.http, "https://www.brz-jobs.at/Jobs"):
-        out.append(rec(id=f"brz-{x['Id']}", t=x["Title"], d="BRZ – Bundesrechenzentrum", o=clean(x.get("Location")) or "Wien", b="IT",
+        out.append(rec(id=f"brz-{x['Id']}", t=x["Title"], d="BRZ – Bundesrechenzentrum", o=clean(x.get("Location")), b="IT",
                        g="BRZ – Bundesrechenzentrum", l=f"https://www.brz-jobs.at/Job/{x['Id']}/{x.get('UrlEncodedTitle', '')}",
                        pd=iso_vienna((x.get("OnlineDateCorrected") or "").strip("/Date()"))))
     return out

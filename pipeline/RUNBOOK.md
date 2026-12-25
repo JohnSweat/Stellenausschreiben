@@ -229,7 +229,7 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 ### Ablauf
 - Workflow `.github/workflows/tageslauf.yml`: täglich (Mo–So), Ergebnis soll am Vormittag da sein (Wunsch des Nutzers 15.12.2026: 8:00 Wiener Zeit). Vier Cron-Zeilen ab 00:17 UTC (Wien: 01:17 Winter / 02:17 Sommer), weil GitHub geplante Starte verspätet (18.–21.12.2026: 5:39 bis 9:49 Stunden) oder auslässt; nur auf dem Standard-Branch `main`.
   Der erste Start des Tages holt alle Quellen. Spätere Starte holen nur Quellen nach, die dabei ausfielen (`melden.py --offen`, Commit „Teillauf …“), sonst enden sie sofort.
-  Lehnt eine Quelle den Abruf ab (HTTP 4xx, robots.txt), holen sie sie nicht nach. In `status.json` ersetzt das Nachholen das Ergebnis des Tages.
+  Lehnt eine Quelle den Abruf ab (HTTP 4xx außer 429, robots.txt), holen sie sie nicht nach. HTTP 429 („zu viele Anfragen“) gilt als vorübergehend. In `status.json` ersetzt das Nachholen das Ergebnis des Tages.
   Der erste Start des Tages macht den Lauf, spätere enden sofort, sobald der Commit „Tageslauf <heute>“ da ist. Läufe mit Exit-Code 1 speichern nichts, der nächste Start versucht es also erneut.
   Von Hand: Actions → „Tageslauf“ → „Run workflow“ (Eingaben: nur bestimmte Quellen, Probelauf). Läufe mit ausgewählten Quellen heißen im Commit „Teillauf …“ und ersetzen den Tageslauf nicht.
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
@@ -269,7 +269,8 @@ Weiter-Knopf nicht da; das Skript hielt das für das Ende der Liste. Der 11. Ein
 - Bekannte Stellen behalten ihre gepflegten Felder (`t`, `g`, `d`, `b`, `c`, `a`, `m`, `s`, `u`, `o`, `bef`, `p`, `l`, `l2`) und ihre `id`.
   Übernommen werden die Frist `f` (wenn die Quelle eine nennt) und Felder, die bisher leer waren (z. B. `sal`, `o`). `pd` wird nur bei neuen Stellen gesetzt
   (SuccessFactors-Portale zeigen ein Datum, das bei Neu-Veröffentlichung springt; Test 15.12.2026: BVAEB).
-- Zuordnung neu ↔ bekannt: gleiche `id`, sonst gleicher Link, sonst gleicher normalisierter Titel, sonst gleiches Aktenzeichen (z. B. `Europol/2026/TA/AD7/786`), jeweils nur bei eindeutigem Treffer.
+- Zuordnung neu ↔ bekannt: gleiche `id`, sonst gleicher Link mit gleichem Titel: dieselbe Stelle. Nur gleicher normalisierter Titel oder gleiches Aktenzeichen (z. B. `Europol/2026/TA/AD7/786`), aber anderer Link: Neu-Ausschreibung mit `id`, Link, Ort und Frist der Quelle; die alte Stelle gilt als weggefallen. Nur bei eindeutigem Treffer.
+- Nennt die Quelle keinen Ort, bleibt `o` leer (Seite: „Ort unklar“). Kein Skript setzt „Wien“ ein.
 - Filter (Post-Hilfsjobs, AT-Banken-Fachbereiche, BIG/WrWKS-Bereiche, Initiativbewerbungen) gelten nur für **neue** Stellen. Bekannte Stellen bleiben, solange sie online sind.
 - Neue Stellen: Gruppe `g` = Bereich laut Quelle, sonst Name des Trägers. Kategorie `c` aus dem Titel (`pipeline/fetch/cat.py`). `pd` nur, wenn die Quelle ein Datum zeigt.
 

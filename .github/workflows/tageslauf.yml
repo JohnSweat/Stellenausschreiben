@@ -1,7 +1,7 @@
 # Tageslauf ohne KI: ruft alle Quellen ab, gleicht mit tool.py ab, schreibt jobs.json + jobs-data.js zurück ins Repository.
 # Zeitplan: täglich (Mo–So), Cron-Zeilen ab nachts: Vom 18. bis 21.12.2026 kamen die Starte 5:39 bis 9:49 Stunden zu spät an. Der erste Start, der an einem Tag ankommt, macht den Lauf;
 # spätere Starte holen nur die Quellen nach, die dabei ausfielen (z. B. Server nicht erreichbar), oder enden sofort.
-# Quellen, die den Abruf ablehnen (HTTP 4xx, robots.txt), holen sie nicht nach.
+# Quellen, die den Abruf ablehnen (HTTP 4xx außer 429, robots.txt), holen sie nicht nach.
 # Geplante Läufe startet GitHub nur auf dem Standard-Branch (main).
 name: Tageslauf
 

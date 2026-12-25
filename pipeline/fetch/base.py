@@ -195,8 +195,8 @@ class RecordGroup:
         return "\n".join(msgs)
 
 
-# Feste Antworten der Seite (HTTP 4xx, robots.txt): ein zweiter Versuch ändert nichts.
-NO_RETRY = re.compile(r"HTTP 4\d\d|robots\.txt")
+# Feste Antworten der Seite (HTTP 4xx außer 429 „zu viele Anfragen“, robots.txt): ein zweiter Versuch ändert nichts.
+NO_RETRY = re.compile(r"HTTP 4(?!29)\d\d|robots\.txt")
 RETRY_PAUSE_S = 20
 
 
@@ -233,8 +233,15 @@ def _of(src, j, tr):
     raise SourceError("unbekannte Quelle " + src)
 
 
+GEPFLEGT = ("g", "b", "c")  # von Hand gepflegte Einordnung: gilt auch für die Neu-Ausschreibung einer Stelle
+
+
 def merge(old, new, keep_fields, update_fields):
-    """Neue Datensätze mit bekannten abgleichen (immutabel — Eingaben werden nicht verändert)."""
+    """Neue Datensätze mit bekannten abgleichen (immutabel — Eingaben werden nicht verändert).
+
+    Gleiche id oder gleicher Link mit gleichem Titel: dieselbe Stelle, sie behält ihre gepflegten Felder.
+    Nur gleicher Titel oder gleiches Aktenzeichen: Neu-Ausschreibung. Sie bekommt id, Link, Ort und Frist der Quelle;
+    die alte gilt als weggefallen, denn ihr Link führt nicht zur neuen."""
     by_id = {j["id"]: j for j in old}
     live_ids = {x["id"] for x in new}
     pool = [j for j in old if j["id"] not in live_ids]  # Kandidaten für die Zuordnung ohne gleiche id
@@ -246,10 +253,10 @@ def merge(old, new, keep_fields, update_fields):
                 if k:
                     m.setdefault(k, []).append(j)
         return m
-    links = index(lambda j: [j.get("l")])
+    links = index(lambda j: [(j["l"], ntitle(j.get("t")))] if j.get("l") else [])  # Titel nötig: manche Quellen haben einen Link für alle Stellen
     titles = index(lambda j: [ntitle(j.get("t"))])
     refs = index(lambda j: REF.findall((j.get("d") or "") + " " + (j.get("t") or "")))
-    used, pairs = set(), []
+    used, pairs, neu_ausgeschrieben = set(), [], {}
     for x in new:  # 1. gleiche id
         o = by_id.get(x["id"])
         if o is not None:
@@ -259,15 +266,22 @@ def merge(old, new, keep_fields, update_fields):
         x = pr[0]
         if pr[1] is not None:
             continue
-        for cands in (links.get(x.get("l")) or [], titles.get(ntitle(x.get("t"))) or [],
+        for cands in (links.get((x.get("l"), ntitle(x.get("t")))) or [], titles.get(ntitle(x.get("t"))) or [],
                       list({id(j): j for r in REF.findall((x.get("d") or "") + " " + (x.get("t") or "")) for j in refs.get(r, [])}.values())):
             free = [j for j in cands if j["id"] not in used]
             if len(cands) == 1 and free:
-                pr[1] = free[0]; used.add(free[0]["id"])
+                if free[0].get("l") == x.get("l"):
+                    pr[1] = free[0]; used.add(free[0]["id"])
+                else:
+                    neu_ausgeschrieben[x["id"]] = free[0]
                 break
     out, n_new, n_upd, n_skip = [], 0, 0, 0
     for x, o in pairs:
         clean_x = {k: v for k, v in x.items() if k != "_neu_ausfiltern"}
+        alt = neu_ausgeschrieben.get(x["id"])
+        if alt is not None:
+            out.append(clear_miss_flag({**clean_x, **{f: alt[f] for f in GEPFLEGT if alt.get(f)}})); n_new += 1
+            continue
         if o is None:
             if x.get("_neu_ausfiltern", False):  # passt nicht zum Filter der Quelle: neue Stelle nicht aufnehmen
                 n_skip += 1

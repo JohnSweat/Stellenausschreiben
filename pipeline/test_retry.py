@@ -38,6 +38,10 @@ class RetryTest(unittest.TestCase):
             base._fetch_retry(p, None)
         self.assertEqual(p.calls, 1)
 
+    def test_http_429_retried_once(self):  # „zu viele Anfragen“ ist vorübergehend
+        p = FakePart([SourceError("HTTP 429 bei https://x")])
+        self.assertEqual(base._fetch_retry(p, None), [{"id": "x-1"}])
+
     def test_second_failure_raises(self):
         p = FakePart([TimeoutError("a"), TimeoutError("b")])
         with self.assertRaises(TimeoutError):

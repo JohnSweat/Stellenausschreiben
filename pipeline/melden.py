@@ -26,7 +26,7 @@ STATUS = "pipeline/status.json"
 TITEL = "Tageslauf: Quellen übersprungen oder Fehler"
 MARKE = re.compile(r"<!-- gemeldet: (.*?) -->")
 LAEUFE = 5
-FEST = re.compile(r"HTTP 4\d\d|robots\.txt")  # Die Quelle lehnt den Abruf ab: nicht nachholen
+FEST = re.compile(r"HTTP 4(?!29)\d\d|robots\.txt")  # Die Quelle lehnt den Abruf ab: nicht nachholen (429 „zu viele Anfragen“ ist vorübergehend)
 
 
 def ergebnisse(report, teile: dict) -> dict:
