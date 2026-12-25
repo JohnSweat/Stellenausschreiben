@@ -278,7 +278,7 @@ Weiter-Knopf nicht da; das Skript hielt das für das Ende der Liste. Der 11. Ein
 ### robots.txt
 Alle Abrufe beachten robots.txt: Listen und Schnittstellen (`common.GepruefteSitzung`), Seiten und Datenabrufe im Browser (`common.Browser`), Detailseiten für Gehälter (`salary._nach_robots`).
 Regeln nach RFC 9309 (`pipeline/fetch/robots.py`): Platzhalter `*` und `$`, die längste passende Regel gilt. Keine Datei (HTTP 4xx): erlaubt. Nicht lesbar (Netzfehler, 429, 5xx): Die Quelle wird übersprungen und später nachgeholt.
-Meldet eine Quelle „robots.txt sperrt“, ist die Sperre nicht zu umgehen: Der Nutzer entscheidet über Ausnahme oder Entfernen. Der Lauf nennt im Protokoll auch Datenabrufe, die der Browser deshalb nicht geladen hat.
+Meldet eine Quelle „robots.txt sperrt“, darf die Sperre nicht umgangen werden: Der Nutzer entscheidet über Ausnahme oder Entfernen. Der Lauf nennt im Protokoll auch Datenabrufe, die der Browser deshalb nicht geladen hat.
 Ausnahmen (geprüft am 15.12.2026 aus GitHub Actions):
 | Quelle | Host | robots.txt |
 |---|---|---|

@@ -396,13 +396,17 @@ def csb_jobs(ctx, url: str) -> list[dict]:
     return list(jobs.values())
 
 
+CSB_DATEN = "/services/recruiting/v1/jobs"  # Schnittstelle, aus der die Seite ihre Stellen lädt
+
+
 def _csb_durchgang(ctx, url: str) -> tuple[dict, int | None]:
     """Einmal alle Seiten lesen -> (Stellen je id, gemeldete Gesamtzahl); ({}, None), wenn sich die Gesamtzahl beim Blättern ändert."""
+    ctx.http.robots.pruefe(urllib.parse.urljoin(url, CSB_DATEN))
     pg = ctx.browser.page("about:blank", 0)
-    seiten, fehler, sperren = {}, [], len(ctx.browser.gesperrt)
+    seiten, fehler = {}, []
 
     def antwort(r):
-        if "/services/recruiting/v1/jobs" not in r.url:
+        if CSB_DATEN not in r.url:
             return
         try:
             nr = json.loads(r.request.post_data or "{}").get("pageNumber")
@@ -420,7 +424,7 @@ def _csb_durchgang(ctx, url: str) -> tuple[dict, int | None]:
             if nr not in seiten:  # die Seite lädt weitere Seiten oft schon vor
                 pg.goto(f"{url}{'&' if '?' in url else '?'}pageNumber={nr}&sortBy=date", wait_until="domcontentloaded", timeout=SEITE_MAX_S * 1000)
                 t0 = time.time()
-                while nr not in seiten and time.time() - t0 < SEITE_MAX_S and len(ctx.browser.gesperrt) == sperren:
+                while nr not in seiten and time.time() - t0 < SEITE_MAX_S:
                     pg.wait_for_timeout(300)
             if nr not in seiten:
                 raise SourceError(f"{url}: Seite {nr + 1} ohne Stellen-Antwort nach {SEITE_MAX_S} s {fehler[-2:] or ''}".rstrip())

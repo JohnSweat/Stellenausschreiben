@@ -118,18 +118,19 @@ class ImBrowser(unittest.TestCase):
             browser.page(HOST)
         browser.regeln.pruefe.assert_called_with(HOST + "/ziel")
 
-    def test_fehler_nach_sperre_nennt_robots_und_wird_nicht_wiederholt(self):
-        ctx = SimpleNamespace(browser=SimpleNamespace(gesperrt=[HOST + "/alt"]))
-        teil = mock.Mock()
-        teil.name = "X"
+    def test_nebensaechliche_sperre_ist_nur_ein_hinweis(self):
+        text = base.mit_sperren(SourceError("Seite ohne Stellen"), [HOST + "/zaehlung"])
+        self.assertEqual(text, "Seite ohne Stellen (wegen robots.txt nicht geladen: https://example.org/zaehlung)")
+        self.assertIsNone(base.NO_RETRY.search(text))
+        self.assertEqual(base.mit_sperren(SourceError("Seite ohne Stellen"), []), "Seite ohne Stellen")
 
-        def fetch(c):
-            c.browser.gesperrt.append(HOST + "/api")
-            raise SourceError("Seite ohne Stellen")
-        teil.fetch.side_effect = fetch
-        with self.assertRaisesRegex(SourceError, "robots.txt sperrt https://example.org/api.*Seite ohne Stellen"):
-            base._fetch_retry(teil, ctx)
-        self.assertEqual(teil.fetch.call_count, 1)
+    def test_gesperrte_stellen_schnittstelle_stoppt_vor_dem_oeffnen(self):
+        regeln = mock.Mock(pruefe=mock.Mock(side_effect=SourceError("robots.txt sperrt x")))
+        ctx = SimpleNamespace(http=SimpleNamespace(robots=regeln), browser=mock.Mock())
+        with self.assertRaisesRegex(SourceError, "robots.txt sperrt"):
+            common.csb_jobs(ctx, HOST + "/search/")
+        regeln.pruefe.assert_called_once_with(HOST + "/services/recruiting/v1/jobs")
+        ctx.browser.page.assert_not_called()
 
 
 class GehaltsDetails(unittest.TestCase):

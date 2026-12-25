@@ -208,20 +208,17 @@ RETRY_PAUSE_S = 20
 
 
 def mit_sperren(e: Exception, neu_gesperrt: list[str]) -> str:
-    """Fehlertext; hat der Browser dabei Abrufe wegen robots.txt nicht geladen, steht diese Ursache vorne (kein zweiter Versuch)."""
-    return f"robots.txt sperrt {neu_gesperrt[0]} (Folge: {str(e)[:600]})" if neu_gesperrt else str(e)
+    """Fehlertext mit dem Hinweis, was der Browser dabei wegen robots.txt nicht geladen hat. Nur ein Hinweis: Es kann auch
+    ein nebensächlicher Abruf sein (z. B. Zählung der Besuche bei KPMG und ORF), darum bleibt der zweite Versuch."""
+    return f"{e} (wegen robots.txt nicht geladen: {neu_gesperrt[0]})" if neu_gesperrt else str(e)
 
 
 def _fetch_retry(p, ctx):
     """Teil-Quelle abrufen; bei vorübergehendem Fehler (Netz, Zeitüberschreitung, unvollständige Seite) einmal wiederholen."""
     BELEGE.clear()
-    gesperrt = ctx.browser.gesperrt if ctx else []
-    vorher = len(gesperrt)
     try:
         return p.fetch(ctx)
     except Exception as e:
-        if len(gesperrt) > vorher:
-            raise SourceError(mit_sperren(e, gesperrt[vorher:])) from e
         if NO_RETRY.search(str(e)):
             raise
         print(f"  {p.name}: Fehler, zweiter Versuch in {RETRY_PAUSE_S} s: {str(e)[:200]}", flush=True)
