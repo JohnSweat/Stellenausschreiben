@@ -77,7 +77,7 @@ class SeitenTest(unittest.TestCase):
         self.assertNotIn("Std.", text)
 
     def test_kleine_hausverwaltung_hat_eigene_kategorie(self) -> None:
-        hv = dict(tr="Wohnen & Immobilien", d="ViennaEstate · Kleine/mittlere HV",
+        hv = dict(t="Immobilienverwalter*in (m/w/d)", tr="Wohnen & Immobilien", d="ViennaEstate · Kleine/mittlere HV",
                   g="ViennaEstate – Kleine/mittlere Hausverwaltung (Wien)")
         page = self.lade([stelle("viennaestate-a", **hv), stelle("b1")], "#tr=Immo")
         karte = page.locator("#cards article")
@@ -86,6 +86,51 @@ class SeitenTest(unittest.TestCase):
         self.assertNotIn("· Kleine/mittlere HV", karte.inner_text())
         self.assertIn("Kleine & mittlere Hausverwaltungen", page.locator("#empList").text_content() or "")
         self.assertEqual(self.fehler, [])
+
+    def test_immo_zeigt_nur_immobilienstellen_und_verliert_keine(self) -> None:
+        imv = dict(tr="Wohnen & Immobilien", d="IMV Immobilien · Große HV", g="IMV Immobilien Management – Große Hausverwaltung (Wien)")
+        gesiba = dict(tr="Wohnen & Immobilien", d="GESIBA", g="GESIBA – Gemeinnützige Siedlungs- und Baugesellschaft (Wien)")
+        wwhb = dict(tr="Wohnen & Immobilien", d="Wiener Wohnen Hausbetreuung", g="Wiener Wohnen Hausbetreuung GmbH (Wien)")
+        immoh = dict(tr="Wiener Stadtwerke", d="immOH!", g="immOH! (Gebäude & Infrastruktur)")
+        ww = dict(tr="Wien · Wiener Wohnen", d="Wiener Wohnen", g="Wiener Wohnen")
+        oebb = dict(tr="ÖBB", d="ÖBB-Immobilienmanagement GmbH", g="ÖBB-Immobilienmanagement GmbH")
+        infra = dict(tr="ÖBB", d="ÖBB-Infrastruktur AG", g="ÖBB-Infrastruktur AG")
+        faelle = {  # Titel aus echten Inseraten -> (Firma, Kategorie im Arbeitgeber-Filter)
+            "Assistent:in in der Hausverwaltung (w/m/x)": (imv, "hv"),
+            "Immobilienmanager:in Gewerbe(w/m/x)": (imv, "hv"),
+            "ImmobilienbuchhalterIn (w/m/x)": (imv, "hv"),
+            "Buchhalter:in (w/m/x)": (imv, "hv"),
+            "Mitarbeiter:in Kautions- und Zahlungsverkehr (w/m/x)": (imv, "hv"),
+            "Support Manager für Rücknahmen/Übergaben u. Hausbegehungen (m/w/d)": (imv, "hv"),
+            "Assistent*in Property Management": (imv, "hv"),
+            "Teamleiter Immobilienverwaltung (m/w/d)": (gesiba, "gbv"),
+            "Verwaltungspraktikum - Fachbereich Hausverwaltung und Kundenbetreuung": (ww, "immo_konz"),
+            "Junior Immobilienverwaltungsassistent:in": (oebb, "immo_konz"),
+            "Portfoliomanager:in Bestandsimmobilien": (oebb, "immo_konz"),
+            "Gebäude-, Liegenschafts- und Bahnhofsbetreuer:in vor Ort": (oebb, "infra"),
+            "Facility Monteur:in für ÖBB-Objekte": (oebb, "infra"),
+            "Senior Immobilienanalyst:in für Datenmanagement & Bestandsentwicklung": (infra, "infra"),
+            "Finanzbuchhalter:in (w/m/x)": (imv, "immo_sonst"),
+            "HR-Assistenz (w/m/x)": (imv, "immo_sonst"),
+            "Applikationsbetreuer:in in der Immobilienverwaltung (m/w/d)": (imv, "immo_sonst"),
+            "IT-Mitarbeiter*in Support & Betrieb (w/m/d)": (gesiba, "immo_sonst"),
+            "Objektreinigungskraft": (wwhb, "wien"),
+            "Kantinenkraft (w/d/m)": (immoh, "wien"),
+            "Objektleiter*in HKLS Facility Management (w/m/d)": (immoh, "wien"),
+            "Bautechniker*in - Fokus Befundung und Wartung": (ww, "wien"),
+        }
+        jobs = [stelle(f"x{i}", **firma, t=titel) for i, (titel, (firma, _)) in enumerate(faelle.items())]
+        rubriken = {"hv", "gbv", "immo_konz"}
+        self.assertEqual(self.titel(self.lade(jobs, "#tr=Immo")), {t for t, (_, kat) in faelle.items() if kat in rubriken})
+        self.assertEqual(self.titel(self.lade(jobs, "#tr=Alle")), set(faelle))
+        for kat in {kat for _, kat in faelle.values()}:
+            with self.subTest(kategorie=kat):
+                self.assertEqual(self.titel(self.lade(jobs, f"#tr=Alle&ecats={kat}")), {t for t, (_, k) in faelle.items() if k == kat})
+        self.assertEqual(self.fehler, [])
+
+    def titel(self, page: Page) -> set[str]:
+        jobs = {f"{j['tr']}::{j['id']}": j["t"] for j in page.evaluate("fetch('jobs.json').then(r => r.json())")}
+        return {jobs[uk] for uk in self.karten(page)}
 
     def oeffi(self, **felder: object) -> list[str]:
         return self.lade([stelle("x", **felder)]).locator("#cards .jf-transit").all_inner_texts()
