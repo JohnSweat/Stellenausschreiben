@@ -76,6 +76,17 @@ class SeitenTest(unittest.TestCase):
         self.assertNotIn("Min.", text)
         self.assertNotIn("Std.", text)
 
+    def test_kleine_hausverwaltung_hat_eigene_kategorie(self) -> None:
+        hv = dict(tr="Wohnen & Immobilien", d="ViennaEstate · Kleine/mittlere HV",
+                  g="ViennaEstate – Kleine/mittlere Hausverwaltung (Wien)")
+        page = self.lade([stelle("viennaestate-a", **hv), stelle("b1")], "#tr=Immo")
+        karte = page.locator("#cards article")
+        self.assertEqual(karte.count(), 1)
+        self.assertIn("Kleine/mittlere HV", karte.locator(".immo-b").inner_text())
+        self.assertNotIn("· Kleine/mittlere HV", karte.inner_text())
+        self.assertIn("Kleine & mittlere Hausverwaltungen", page.locator("#empList").text_content() or "")
+        self.assertEqual(self.fehler, [])
+
     def oeffi(self, **felder: object) -> list[str]:
         return self.lade([stelle("x", **felder)]).locator("#cards .jf-transit").all_inner_texts()
 
