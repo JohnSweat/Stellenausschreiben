@@ -93,6 +93,8 @@ class SeitenTest(unittest.TestCase):
         wwhb = dict(tr="Wohnen & Immobilien", d="Wiener Wohnen Hausbetreuung", g="Wiener Wohnen Hausbetreuung GmbH (Wien)")
         immoh = dict(tr="Wiener Stadtwerke", d="immOH!", g="immOH! (Gebäude & Infrastruktur)")
         ww = dict(tr="Wien · Wiener Wohnen", d="Wiener Wohnen", g="Wiener Wohnen")
+        oebb = dict(tr="ÖBB", d="ÖBB-Immobilienmanagement GmbH", g="ÖBB-Immobilienmanagement GmbH")
+        infra = dict(tr="ÖBB", d="ÖBB-Infrastruktur AG", g="ÖBB-Infrastruktur AG")
         faelle = {  # Titel aus echten Inseraten -> (Firma, Kategorie im Arbeitgeber-Filter)
             "Assistent:in in der Hausverwaltung (w/m/x)": (imv, "hv"),
             "Immobilienmanager:in Gewerbe(w/m/x)": (imv, "hv"),
@@ -103,6 +105,11 @@ class SeitenTest(unittest.TestCase):
             "Assistent*in Property Management": (imv, "hv"),
             "Teamleiter Immobilienverwaltung (m/w/d)": (gesiba, "gbv"),
             "Verwaltungspraktikum - Fachbereich Hausverwaltung und Kundenbetreuung": (ww, "immo_konz"),
+            "Junior Immobilienverwaltungsassistent:in": (oebb, "immo_konz"),
+            "Portfoliomanager:in Bestandsimmobilien": (oebb, "immo_konz"),
+            "Gebäude-, Liegenschafts- und Bahnhofsbetreuer:in vor Ort": (oebb, "infra"),
+            "Facility Monteur:in für ÖBB-Objekte": (oebb, "infra"),
+            "Senior Immobilienanalyst:in für Datenmanagement & Bestandsentwicklung": (infra, "infra"),
             "Finanzbuchhalter:in (w/m/x)": (imv, "immo_sonst"),
             "HR-Assistenz (w/m/x)": (imv, "immo_sonst"),
             "Applikationsbetreuer:in in der Immobilienverwaltung (m/w/d)": (imv, "immo_sonst"),
