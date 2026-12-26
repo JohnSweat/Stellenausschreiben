@@ -8676,5 +8676,18 @@
 "gone": "2026-12-26",
 "os": "wien",
 "why": "Frist abgelaufen 25.12.2026"
+},
+{
+"key": "oebb-b6bad708-5f2a-454c-a15b-f9497e975970",
+"tr": "ÖBB",
+"g": "ÖBB-Infrastruktur AG",
+"d": "ÖBB-Infrastruktur AG",
+"t": "InfoPoint Mitarbeiter:in Innsbruck Hbf (Teilzeit)",
+"o": "Innsbruck, Tirol, Österreich",
+"pd": "",
+"fs": "2026-12-15",
+"ls": "2026-12-26",
+"gone": "2026-12-26",
+"os": "aus"
 }
 ]

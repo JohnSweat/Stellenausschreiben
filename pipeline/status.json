@@ -1,5 +1,5 @@
 {
- "lauf": "2026-12-26T07:21:59+01:00",
+ "lauf": "2026-12-26T13:54:55+01:00",
  "quellen": {
   "a1": {
    "letzter_erfolg": "2026-12-26",
@@ -1072,6 +1072,34 @@
    "verlauf": "ooooo",
    "grund": ""
   },
+  "wohnen/Krenauer": {
+   "letzter_erfolg": "2026-12-26",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "wohnen/Limberg": {
+   "letzter_erfolg": "2026-12-26",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "wohnen/Obermeier": {
+   "letzter_erfolg": "2026-12-26",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "wohnen/Otto Friedrich & Partner": {
+   "letzter_erfolg": "2026-12-26",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
   "wohnen/Rustler Gruppe": {
    "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
@@ -1084,6 +1112,20 @@
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
+   "grund": ""
+  },
+  "wohnen/STRAUSS": {
+   "letzter_erfolg": "2026-12-26",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "wohnen/ViennaEstate": {
+   "letzter_erfolg": "2026-12-26",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
    "grund": ""
   },
   "wohnen/Wiener Wohnen Hausbetreuung": {
