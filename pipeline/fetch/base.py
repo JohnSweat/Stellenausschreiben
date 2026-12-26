@@ -249,6 +249,9 @@ def _of(src, j, tr):
 GEPFLEGT = ("g", "b", "c")  # von Hand gepflegte Einordnung: gilt auch für die Neu-Ausschreibung einer Stelle
 
 
+ERSATZORT = "Wien"  # bis 25.12.2026 von Skripten eingesetzt, wenn die Quelle keinen Ort nannte
+
+
 def merge(old, new, keep_fields, update_fields):
     """Neue Datensätze mit bekannten abgleichen (immutabel — Eingaben werden nicht verändert).
 
@@ -294,7 +297,7 @@ def merge(old, new, keep_fields, update_fields):
         if len(alte) != 1 or neue_titel[titel] != 1:
             return {}
         return {f: alte[0][f] for f in GEPFLEGT if alte[0].get(f)}
-    out, n_new, n_upd, n_skip = [], 0, 0, 0
+    out, n_new, n_upd, n_skip, ohne_beleg = [], 0, 0, 0, []
     for x, o in pairs:
         clean_x = {k: v for k, v in x.items() if k != "_neu_ausfiltern"}
         if o is None:
@@ -311,7 +314,11 @@ def merge(old, new, keep_fields, update_fields):
         for f, v in clean_x.items():
             if v not in ("", None, False) and not y.get(f) and (f not in keep_fields or f == "o"):  # fehlenden Ort immer ergänzen
                 y[f] = v; changed = True
+        if y.get("o") == ERSATZORT and not clean_x.get("o"):  # lieber „Ort unklar“ als ein Ort, den die Quelle nicht nennt
+            y["o"] = ""; changed = True
+            ohne_beleg.append(y["id"])
         n_upd += changed
         out.append(y)
     gone = len(old) - len(used)
-    return out, f"neu {n_new}, weggefallen {gone}, geändert {n_upd}" + (f", nicht im Filter {n_skip}" if n_skip else "")
+    return out, f"neu {n_new}, weggefallen {gone}, geändert {n_upd}" + (f", nicht im Filter {n_skip}" if n_skip else "") + \
+        (f", „{ERSATZORT}“ ohne Beleg geleert {len(ohne_beleg)} ({', '.join(ohne_beleg)})" if ohne_beleg else "")

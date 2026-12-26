@@ -283,7 +283,8 @@ Weiter-Knopf nicht da; das Skript hielt das für das Ende der Liste. Der 11. Ein
   Übernommen werden die Frist `f` (wenn die Quelle eine nennt) und Felder, die bisher leer waren (z. B. `sal`, `o`). `pd` wird nur bei neuen Stellen gesetzt
   (SuccessFactors-Portale zeigen ein Datum, das bei Neu-Veröffentlichung springt; Test 15.12.2026: BVAEB).
 - Zuordnung neu ↔ bekannt: gleiche `id`, sonst gleicher Link mit gleichem Titel, sonst gleiches Aktenzeichen (z. B. `Europol/2026/TA/AD7/786`), jeweils nur bei eindeutigem Treffer: dieselbe Stelle. Nur gleicher normalisierter Titel: neue Stelle mit `id`, Link, Ort und Frist der Quelle; die alte gilt als weggefallen. `g`, `b` und `c` gehen über, wenn genau eine alte und eine neue Stelle den Titel haben. Der Filter der Quelle gilt auch hier.
-- Nennt die Quelle keinen Ort, bleibt `o` leer (Seite: „Ort unklar“). Kein Skript setzt „Wien“ ein.
+- SuccessFactors: Fehlt der Ort in der Liste, gilt der Ort im Link der Quelle (`/job/Wien-<Titel>-1030/…`, `common.ort_im_link`).
+- Nennt die Quelle keinen Ort, bleibt `o` leer (Seite: „Ort unklar“). Kein Skript setzt „Wien“ ein. Steht bei einer bekannten Stelle nur „Wien“ und nennt die Quelle keinen Ort, wird `o` geleert (alter Ersatzwert); genauere Orte bleiben.
 - Datensätze ohne `id`, `t` oder `c`: Nur diese Teil-Quelle wird übersprungen. `tool.py add`/`replace` speichert keine unvollständigen oder doppelten Datensätze.
 - Filter (Post-Hilfsjobs, AT-Banken-Fachbereiche, BIG/WrWKS-Bereiche, Initiativbewerbungen) gelten nur für **neue** Stellen. Bekannte Stellen bleiben, solange sie online sind.
 - Neue Stellen: Gruppe `g` = Bereich laut Quelle, sonst Name des Trägers. Kategorie `c` aus dem Titel (`pipeline/fetch/cat.py`). `pd` nur, wenn die Quelle ein Datum zeigt.

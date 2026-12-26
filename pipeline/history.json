@@ -8623,5 +8623,58 @@
 "ls": "2026-12-25",
 "gone": "2026-12-25",
 "os": "wien"
+},
+{
+"key": "0050568463D31FD1BAAD56E431D92000",
+"tr": "Bund",
+"g": "Inneres (BMI, Polizei)",
+"d": "Landespolizeidirektion Kärnten",
+"t": "Koch/Köchin für die Polizeiküche in der Polizeikaserne Krumpendorf",
+"o": "Krumpendorf am Wörthersee",
+"pd": "2026-11-26",
+"fs": "2026-12-11",
+"ls": "2026-12-25",
+"gone": "2026-12-26",
+"os": "aus"
+},
+{
+"key": "00505684E5641FD1B8FF5CA068CBC000",
+"tr": "Bund",
+"g": "Inneres (BMI, Polizei)",
+"d": "Landespolizeidirektion Salzburg",
+"t": "LPD Salzburg KFZ Techniker*in Meister",
+"o": "Salzburg",
+"pd": "2026-11-19",
+"fs": "2026-12-11",
+"ls": "2026-12-25",
+"gone": "2026-12-26",
+"os": "aus"
+},
+{
+"key": "ofid-1368064557",
+"tr": "Internationale Org.",
+"g": "OPEC Fund – Entwicklungsbank (Wien)",
+"d": "OPEC Fund (OFID · Wien)",
+"t": "Senior Risk Policy Officer",
+"o": "Wien",
+"pd": "",
+"fs": "2026-12-14",
+"ls": "2026-12-25",
+"gone": "2026-12-26",
+"os": "wien"
+},
+{
+"key": "wstw-28569",
+"tr": "Wiener Stadtwerke",
+"g": "Bestattung & Friedhöfe Wien",
+"d": "Bestattung & Friedhöfe Wien",
+"t": "Friedhofsarbeiterin (m/w/d)",
+"o": "Friedhöfe Wien Friedhof Baumgarten, Waidhausenstraße 52, 1140 Wien, Friedhöfe Wien Friedhof Hietzing, Maxingstraße 1, 1130 Wien, Friedhöfe Wien Friedhof Neustift, Pötzleinsdorfer Höhe 2, 1180 Wien, Friedhöfe Wien Friedhof Stammersdorf, Stammersdorfer Straße 244-260, 1210 Wien",
+"pd": "2026-12-11",
+"fs": "2026-12-14",
+"ls": "2026-12-25",
+"gone": "2026-12-26",
+"os": "wien",
+"why": "Frist abgelaufen 25.12.2026"
 }
 ]

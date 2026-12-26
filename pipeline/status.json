@@ -1,1107 +1,1107 @@
 {
- "lauf": "2026-12-25T16:35:22+01:00",
+ "lauf": "2026-12-26T07:21:59+01:00",
  "quellen": {
   "a1": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "a1/A1 Telekom Austria": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/Anthropic": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/Black Forest Labs": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/Cohere": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/DeepL": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/ElevenLabs": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/Harvey AI": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/Hugging Face": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/Mistral AI": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/OpenAI": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/Perplexity": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/Scale AI": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/Synthesia": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ai/Wayve": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ak-wien": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ak-wien/AK Wien": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ams": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ams/AMS": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "asfinag": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "asfinag/ASFINAG": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "at-banken": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "at-banken/Erste Group": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "at-banken/RBI": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "at-banken/Volksbank": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "big4": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "big4/Deloitte": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "big4/EY": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "big4/KPMG": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "big4/PwC": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "brz": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "brz/BRZ": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "bund": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "coinfinity": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "coinfinity/Coinfinity": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "e-control": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "e-control/E-Control": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eib": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/ACER": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/AMLA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/EBA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/EIOPA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/ENISA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/EPPO": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/ESM": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/ESMA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/Europol": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/FRA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/SRB": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "eu-extra/eu-LISA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "evn": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "evn/EVN": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "ezb": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/Adyen": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/ComplyAdvantage": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/Hawk AI": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/Mollie": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/Monzo": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/N26": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/Notabene": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/Sardine": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/Scalable Capital": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/Stripe": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/Veriff": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fintech/Wise": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "flughafen-wien": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "flughafen-wien/Flughafen Wien (VIE)": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fma": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "fma/FMA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "gehaelter": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "int-org": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "int-org/IAEA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "int-org/ICMPD": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "int-org/IIASA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "int-org/OPEC Fund": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "int-org/OSZE": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "int-org/UN Wien": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "int-org/UNIDO": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Anchorage": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Binance": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Bitpanda": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Bitvavo": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Blockchain.com": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Bybit EU": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Chainalysis": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Circle": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Coinbase": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Consensys": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Copper": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Crypto.com": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Elliptic": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Fireblocks": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Gemini": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Kraken": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Ledger": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/MoonPay": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/OKX": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Paxos": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Ripple": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/TRM Labs": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "krypto/Upvest": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "lidl": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "lidl/Lidl Wien": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "lotterien": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "lotterien/Österr. Lotterien / Casinos Austria": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "muenze": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "muenze/Münze Österreich": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "oebb": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "oebb/ÖBB": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "oebfa": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "oebfa/OeBFA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "oenb": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "oenb/OeNB": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "oesd": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "oesd/Österr. Staatsdruckerei (OeSD)": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "omv": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "omv/OMV": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "orf": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "orf/ORF": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "post": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "post/Post & bank99": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "rtr": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "rtr/RTR": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "schienen-control": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "schienen-control/Schienen-Control": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "sozialversicherung": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "sozialversicherung/BVAEB": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "sozialversicherung/ITSV": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "sozialversicherung/SVS": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "statistik": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "statistik/Statistik Austria": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "verbund": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "verbund/VERBUND": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "waff": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "waff/waff": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wien": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wien-holding": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wien-holding/Wien Holding": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wiener-stadtwerke": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wiener-stadtwerke/Wiener Stadtwerke": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wiener-staedtische": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wiener-staedtische/Wiener Städtische": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen/BWSG": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen/CA Immo": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen/GESIBA": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen/Heimat Österreich": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen/IMV Immobilien": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen/Rustler Gruppe": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen/SOZIALBAU": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen/Wiener Wohnen Hausbetreuung": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen/WrWKS": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",
    "grund": ""
   },
   "wohnen/ÖSW": {
-   "letzter_erfolg": "2026-12-25",
+   "letzter_erfolg": "2026-12-26",
    "fehler_in_folge": 0,
    "fehler_seit": "",
    "verlauf": "ooooo",

@@ -325,6 +325,24 @@ def poll(page, expr: str, done_key: str = "done", timeout_s: int = 600, every_s:
 
 # ---------- Parser für verbreitete Karriereportale ----------
 
+def _nur_buchstaben(text: str) -> str:
+    return re.sub(r"[\W_]", "", text).casefold()
+
+
+def ort_im_link(link: str, titel: str) -> str:
+    """Ort aus einem SuccessFactors-Link /job/<Ort>-<Titel>[-<PLZ>]/<Nummer>/ (z. B. AK Wien, deren Liste keinen Ort zeigt).
+    '' wenn der Titel nicht passt oder kein Ort davor steht."""
+    m = re.search(r"/job/([^/?#]+)/\d+/?$", link)
+    teile, kern = urllib.parse.unquote(m[1]).split("-") if m else [], _nur_buchstaben(titel)
+    if not kern or _nur_buchstaben("".join(teile)).startswith(kern):  # kein Ort vor dem Titel
+        return ""
+    for i in range(1, len(teile)):
+        if _nur_buchstaben("".join(teile[i:])).startswith(kern):
+            plz = teile[-1] if re.fullmatch(r"\d{4}", teile[-1]) and not titel.endswith(teile[-1]) else ""
+            return f"{plz} {' '.join(teile[:i]).replace('_', '.')}".strip()
+    return ""
+
+
 def _sf_seite(s: BeautifulSoup, base: str):
     """Eine Seite der SuccessFactors-Liste -> (Zeilen, gemeldete Gesamtzahl oder None)."""
     lab = s.select_one(".paginationLabel")
@@ -344,7 +362,7 @@ def _sf_seite(s: BeautifulSoup, base: str):
         href = urllib.parse.urljoin(base, a["href"])
         m = re.search(r"/(\d{6,})/?$", href) or re.search(r"/(\d+)(?:-[a-z]{2}_[A-Z]{2})?/?$", href)
         g = lambda c: clean(r.select_one(f"td .{c}, span.{c}").get_text(" ", strip=True)) if r.select_one(f"td .{c}, span.{c}") else ""
-        out.append(dict(id=m[1] if m else href, t=clean(a.get_text()), l=href, o=g("jobLocation"), dept=g("jobDepartment"),
+        out.append(dict(id=m[1] if m else href, t=clean(a.get_text()), l=href, o=g("jobLocation") or ort_im_link(href, clean(a.get_text())), dept=g("jobDepartment"),
                         fac=g("jobFacility"), date=g("jobDate"), shift=g("jobShifttype")))
     return out, total
 
@@ -384,10 +402,6 @@ CSB_ORT = re.compile(r"(?:Standort\(e\)|Dienstort|Location for Posting)\s*:\s*([
 CSB_PLZ_ORT = re.compile(r"^\d{4} [A-ZÄÖÜ].*$", re.M)  # ASFINAG: je Ort eine Zeile „1030 Wien Austro-Tower“ ohne Beschriftung
 
 
-def _nur_buchstaben(text: str) -> str:
-    return re.sub(r"[\W_]", "", text).casefold()
-
-
 def csb_stelle(seite: str, url: str) -> dict:
     """Stellenseite -> {id, sprache, t, o, l}; o ist leer, wenn die Seite keinen Ort nennt."""
     s = BeautifulSoup(seite, "lxml")
@@ -411,7 +425,7 @@ def csb_stelle(seite: str, url: str) -> dict:
     text = "\n".join(zeilen)
     beschriftet = CSB_ORT.search(text)
     return {"id": kennung[2], "sprache": kennung[3], "t": titel, "l": link.rstrip("/"),
-            "o": clean(beschriftet[1]) if beschriftet else "; ".join(dict.fromkeys(CSB_PLZ_ORT.findall(text)))}
+            "o": clean(beschriftet[1]) if beschriftet else "; ".join(dict.fromkeys(CSB_PLZ_ORT.findall(text))) or ort_im_link(url, titel)}
 
 
 def csb_jobs(http: Http, base: str) -> list[dict]:

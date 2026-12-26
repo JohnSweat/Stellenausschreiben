@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from fetch import at_leitbetriebe, aufsicht, immo, traeger  # noqa: E402
+from fetch import base, at_leitbetriebe, aufsicht, common, immo, traeger  # noqa: E402
 from fetch.ortsregel import ort_status  # noqa: E402
 
 
@@ -64,7 +64,38 @@ class OhneOrtsangabe(unittest.TestCase):
         self.pruefe(eine(at_leitbetriebe.muenze(ctx('<main><a href="/ueber-uns/offene-stellen/a">Controller:in</a></main>'))))
 
 
+class BekannteStelle(unittest.TestCase):
+    """Bis PR 37 setzten Skripte „Wien“ ein, wenn die Quelle keinen Ort nannte. Dieser Wert steht noch in jobs.json."""
+    def abgleich(self, alt, neu):
+        out, text = base.merge([{"id": "a-1", "t": "T", "l": "x", "o": alt}], [{"id": "a-1", "t": "T", "l": "x", "o": neu}], ("o",), ("f",))
+        return out[0]["o"], text
+
+    def test_wien_ohne_beleg_wird_geleert(self):
+        ort, text = self.abgleich("Wien", "")
+        self.assertEqual(ort, "")
+        self.assertIn("geändert 1", text)
+        self.assertIn("„Wien“ ohne Beleg geleert 1 (a-1)", text)
+
+    def test_belegter_oder_genauerer_ort_bleibt(self):
+        self.assertEqual(self.abgleich("Wien", "Wien")[0], "Wien")
+        self.assertEqual(self.abgleich("Wien", "Linz, Wien")[0], "Wien")
+        self.assertEqual(self.abgleich("1136 Wien (Hugo-Portisch-Gasse 1)", "")[0], "1136 Wien (Hugo-Portisch-Gasse 1)")
+        self.assertNotIn("Beleg", self.abgleich("Wien", "Wien")[1])
+
+
 class MitOrtsangabe(unittest.TestCase):
+    def test_successfactors_nennt_den_ort_im_link(self):
+        for link, titel, ort in (("/job/Wien-Abteilungsleitung-Objekttechnik-1030/1380926357/", "Abteilungsleitung Objekttechnik", "1030 Wien"),
+                                 ("/job/Wien-LEHRE-K%C3%B6chin-bzw_-Koch/1379166455/", "LEHRE Köchin bzw. Koch", "Wien"),
+                                 ("/job/St_-P%C3%B6lten-Lehrling/1/", "Lehrling", "St. Pölten"),
+                                 ("/job/Wien-Forschungsassistenz/1/", "Anderer Titel", ""), ("/job/Wien-Energie-Techniker/1/", "Wien Energie Techniker", ""),
+                                 ("/job/Lehrling/5-de_DE", "Lehrling", ""), ("/karriere/Wien-Lehrling", "Lehrling", "")):
+            self.assertEqual(common.ort_im_link("https://x.at" + link, titel), ort, link)
+
+    def test_liste_ohne_ortsspalte(self):
+        html = '<span class="paginationLabel">1 bis 1 von 1</span><table><tr class="data-row"><td><a class="jobTitle-link" href="/job/Wien-Koch/1379166455/">Koch</a></td></tr></table>'
+        self.assertEqual(eine(traeger.akwien(ctx(html)))["o"], "Wien")
+
     def test_wiener_postleitzahl_belegt_wien(self):
         html = '<h1>X</h1><script type="application/ld+json">{"title": "Controller:in", "postalCode": "1040"}</script>'
         self.assertEqual(ort_status(immo.parse_imv_detail("1", "https://x/1", html))[0], "wien")
