@@ -1074,6 +1074,7 @@ const EMP_CATS=[
   {id:"hv_km",label:"Kleine & mittlere Hausverwaltungen"},
   {id:"gbv",label:"Gemeinnützige (GBV)"},
   {id:"immo_konz",label:"Immobilien-Konzerne"},
+  {id:"immo_sonst",label:"Immobilienfirmen: andere Berufe"},
   {id:"infra",label:"Energie & Infrastruktur"},
   {id:"konz",label:"Post, Telekom & Medien"},
   {id:"big4",label:"Big 4"},
@@ -1090,12 +1091,24 @@ const IMMO_TYPE_META={
   gbv:{short:"Gemeinnützige (GBV)",tip:"Gemeinnützige Wohnbaugenossenschaft / Wohnbauvereinigung (WGG)",cls:"immo-gbv"},
   immo_konz:{short:"Immobilien-Konzern",tip:"Immobilien-Konzern / öffentlicher Wohnbau- & Liegenschaftsbetrieb",cls:"immo-konz"}
 };
+// Vorgabe von Jake (26.12.2026): In die Immo-Rubriken gehören nur Immobilienstellen (Hausverwalter, Assistenz der Hausverwaltung und Gleichwertiges).
+// Der Arbeitgeber allein reicht nicht. Andere Berufe derselben Firmen stehen bei „Stadt Wien“ oder „Immobilienfirmen: andere Berufe“.
+// „Buchhalter“ ohne Zusatz ist bei Hausverwaltungen die Buchhaltung der Objekte; Finanzbuchhaltung ist die der Firma selbst.
+const IMMO_BERUF=/immobilien|hausverwalt|liegenschaft|(?:objekt|wohnungs|miet)(?:verwalt|manag|buchhalt)|wohnungs(?:überg|rückn)|rücknahme|vermiet|kaution|betriebskosten|property|real estate|asset[\s-]?manag|\bbuchhalt/i;
+const FACHFREMD=/\bIT\b|applikation|software|\bHR\b|personalverrechn|recruit|marketing|reinig/i;
+const isImmoBeruf=titel=>IMMO_BERUF.test(titel)&&!FACHFREMD.test(titel);
+const IMMO_STADT_WIEN=new Set(["Wiener Wohnen","WW Hausbetreuung","WrWKS","immOH!"]);
 let immoAutoSort=false;
 const EMP_CAT_LBL=Object.fromEntries(EMP_CATS.map(c=>[c.id,c.label]));
 const BUND_TR_LBL={"Bund":"Bund","AMS":"AMS","BRZ":"BRZ","FMA":"FMA","OeNB":"OeNB","AK Wien":"AK Wien","Statistik Austria":"Statistik Austria","RTR":"RTR","E-Control":"E-Control","Schienen-Control":"Schienen-Control","OeBFA":"OeBFA","OeSD":"OeSD","Münze Österreich":"Münze Österreich"};
 const INFRA_TR_LBL={"ÖBB":"ÖBB","VERBUND":"VERBUND","EVN":"EVN","Flughafen Wien":"Flughafen Wien (VIE)","ASFINAG":"ASFINAG","OMV":"OMV"};
 const KONZ_TR_LBL={"Lotterien & Casinos":"Lotterien & Casinos","A1 Telekom Austria":"A1 Telekom Austria","ORF":"ORF"};
 function classifyEmp(j){
+  const firma=classifyFirma(j);
+  if(!IMMO_CATS.has(firma.catId)||isImmoBeruf(j.t||""))return firma;
+  return {...firma,catId:IMMO_STADT_WIEN.has(firma.empLbl)?"wien":"immo_sonst"};
+}
+function classifyFirma(j){
   const tr=j.tr||"",g=String(j.g||"").trim(),d=String(j.d||"").trim();
   if(tr==="EU")return {catId:"eu",empLbl:canonOrg(j)};
   if(tr==="Internationale Org.")return {catId:"intorg",empLbl:canonOrg(j)};
@@ -2010,7 +2023,7 @@ function immoBadge(j){
 }
 function empCardName(j){
   const d=String(j.d||"");
-  return IMMO_TYPE_META[j.catId]?d.replace(/\s*·\s*(?:Große HV|Kleine\/mittlere HV|Gemeinnützige \(GBV\)|Immobilien-Konzern)\s*$/i,""):d;
+  return j.tr==="Wohnen & Immobilien"?d.replace(/\s*·\s*(?:Große HV|Kleine\/mittlere HV|Gemeinnützige \(GBV\)|Immobilien-Konzern)\s*$/i,""):d;
 }
 function renderCrowHtml(j){
   const u=getU(j.uk),stCls=u.st==="applied"?" is-applied":u.st==="saved"?" is-saved":u.st==="hidden"?" is-hidden":"";
