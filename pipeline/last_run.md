@@ -1,18 +1,21 @@
 # Tageslauf 2026-12-27
 
-- Quellen: 43, davon übersprungen: 2
+- Quellen: 3, davon übersprungen: 0
 - finalize: ok
-- Dauer der Abrufe: 1122 s
+- Dauer der Abrufe: 82 s
 
-## Übersprungene Quellen (Daten unverändert)
+## Quellen
+
+| Quelle | Status | Sekunden | Ergebnis |
+|---|---|---:|---|
+| wohnen | ok | 58 | GESIBA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
+| wien-holding | ok | 2 | Wien Holding: 16 Stellen live, bisher 16; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
+| gehaelter | ok | 22 | Skalen: fx: ok, un_pd: ok, un_pa: ok, un_gs_vienna: ok, eu: ok, ecb: ok / Skalen-Gehälter: UN=24, UNIDO=10, EU=125, EZB=13, OSZE=29 / Details: 0 geprüft (Intl +0, AT +0, nicht gelesen 0, robots.txt sp |
+
+## Details
 
 ### wohnen
 ```
-Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert):
-BWSG: robots.txt von https://www.bwsg.at nicht lesbar: Netzfehler ConnectTimeout: HTTPSConnectionPool(host='www.bwsg.at', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.bwsg.at', port=443) at 0x7fd0d1f7ecc0>, 'Connection to www.bwsg.at timed out. (connect timeout=20)'))
-Krenauer: robots.txt von https://krenauer.at nicht lesbar: Netzfehler ConnectTimeout: HTTPSConnectionPool(host='krenauer.at', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='krenauer.at', port=443) at 0x7fd0d1f95490>, 'Connection to krenauer.at timed out. (connect timeout=20)'))
-Otto Friedrich & Partner: Otto Friedrich & Partner: Stellenbereich nicht gefunden
----
 GESIBA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
 Wiener Wohnen Hausbetreuung: 12 Stellen live, bisher 12; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
 WrWKS: 16 Stellen live, bisher 7; neu 1, weggefallen 0, geändert 0, nicht im Filter 8; Gesamtzahl geprüft
@@ -21,329 +24,26 @@ SOZIALBAU: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle n
 ÖSW: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
 IMV Immobilien: 16 Stellen live, bisher 16; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
 Rustler Gruppe: 11 Stellen live, bisher 11; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
+BWSG: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
 Heimat Österreich: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
 CA Immo: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
 ViennaEstate: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
 Limberg: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
 STRAUSS: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
 Obermeier: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
+Krenauer: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
+Otto Friedrich & Partner: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
 manual:Wohnen & Immobilien: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
 manual:Wohnen & Immobilien: 58 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 1
 ```
 ### wien-holding
 ```
-Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert):
-Wien Holding: robots.txt von https://who-rexx.wienholding.at nicht lesbar: Netzfehler ConnectTimeout: HTTPSConnectionPool(host='who-rexx.wienholding.at', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='who-rexx.wienholding.at', port=443) at 0x7fd0d102c620>, 'Connection to who-rexx.wienholding.at timed out. (connect timeout=20)'))
----
+Wien Holding: 16 Stellen live, bisher 16; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
 manual:Wien Holding: 16 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-
-## Quellen
-
-| Quelle | Status | Sekunden | Ergebnis |
-|---|---|---:|---|
-| bund | ok | 17 | Liste: 266 Stellen, #total	266 |
-| wien | ok | 118 | Liste: 192 von 192 Stellen |
-| eu | ok | 10 | Liste: 130 Stellen; #total	131 / #excluded	1 / # gemeldet 134, davon abgelaufen/unsichtbar 3, je Seite 17/20/20/20/20/20/14 |
-| ezb | ok | 13 | ecb: 13 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0 |
-| eib | ok | 22 | eib: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json) |
-| eu-extra | ok | 48 | ESMA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| fma | ok | 3 | FMA: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| oenb | ok | 1 | OeNB: 7 Stellen live, bisher 7; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| e-control | ok | 2 | E-Control: 3 Stellen live, bisher 2; neu 1, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| rtr | ok | 2 | RTR: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| statistik | ok | 2 | Statistik Austria: 4 Stellen live, bisher 4; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| oebfa | ok | 1 | OeBFA: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| schienen-control | ok | 2 | Schienen-Control: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| int-org | ok | 24 | UN Wien: 20 Stellen live, bisher 20; neu 1, weggefallen 1, geändert 0; Gesamtzahl geprüft |
-| wohnen | übersprungen | 396 | Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert): |
-| wiener-stadtwerke | ok | 3 | Wiener Stadtwerke: 57 Stellen live, bisher 57; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| wien-holding | übersprungen | 158 | Teil-Quellen übersprungen (Daten dort unverändert, Rest aktualisiert): |
-| brz | ok | 4 | BRZ: 45 Stellen live, bisher 44; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| oebb | ok | 18 | ÖBB: 346 Stellen live, bisher 339; neu 7, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| asfinag | ok | 16 | ASFINAG: 23 Stellen live, bisher 22; neu 1, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| post | ok | 8 | Post & bank99: 447 Stellen live, bisher 90; neu 2, weggefallen 0, geändert 0, nicht im Filter 355; Gesamtzahl geprüft |
-| verbund | ok | 2 | VERBUND: 40 Stellen live, bisher 40; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| orf | ok | 9 | ORF: 9 Stellen live, bisher 8; neu 0, weggefallen 0, geändert 0, nicht im Filter 1; Quelle nennt keine Gesamtzahl |
-| flughafen-wien | ok | 9 | Flughafen Wien (VIE): 31 Stellen live, bisher 31; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| omv | ok | 9 | OMV: 15 Stellen live, bisher 15; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| a1 | ok | 2 | A1 Telekom Austria: 47 Stellen live, bisher 46; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| lotterien | ok | 2 | Österr. Lotterien / Casinos Austria: 73 Stellen live, bisher 73; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| evn | ok | 2 | EVN: 30 Stellen live, bisher 30; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| oesd | ok | 1 | Österr. Staatsdruckerei (OeSD): 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| muenze | ok | 2 | Münze Österreich: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| sozialversicherung | ok | 8 | ÖGK: nicht abgerufen (Portal sperrt Abrufe aus GitHub Actions (HTTP 403 seit 17.12.2026)); 0 Einträge entfernt |
-| ak-wien | ok | 5 | AK Wien: 7 Stellen live, bisher 6; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft |
-| at-banken | ok | 6 | Erste Group: 22 Stellen live, bisher 19; neu 0, weggefallen 0, geändert 0, nicht im Filter 3; Gesamtzahl geprüft |
-| waff | ok | 7 | waff: 13 Stellen live, bisher 4; neu 0, weggefallen 0, geändert 0, nicht im Filter 9; Gesamtzahl geprüft |
-| ams | ok | 30 | AMS: 19 Stellen live, bisher 14; neu 1, weggefallen 0, geändert 0, nicht im Filter 4; Gesamtzahl geprüft |
-| lidl | ok | 5 | Lidl Wien: 408 Stellen live, bisher 42; neu 0, weggefallen 0, geändert 0, nicht im Filter 366; Gesamtzahl geprüft |
-| wiener-staedtische | ok | 2 | Wiener Städtische: 25 Stellen live, bisher 25; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| big4 | ok | 121 | Deloitte: 108 Stellen live, bisher 104; neu 5, weggefallen 1, geändert 0; Gesamtzahl geprüft |
-| ai | ok | 1 | 30 passende Stellen |
-| krypto | ok | 4 | 102 passende Stellen |
-| fintech | ok | 2 | 117 passende Stellen |
-| coinfinity | ok | 0 | Coinfinity: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl |
-| gehaelter | ok | 28 | Skalen: fx: ok, un_pd: ok, un_pa: ok, un_gs_vienna: ok, eu: ok, ecb: ok / Skalen-Gehälter: UN=24, UNIDO=10, EU=125, EZB=13, OSZE=29 / Details: 1 geprüft (Intl +0, AT +1, nicht gelesen 0, robots.txt sp |
-
-## Details
-
-### bund
-```
-Liste: 266 Stellen, #total	266
-# bund: aktuell 266, bekannt 140, ausgeschlossen 127, neu 0, weggefallen 1
-bund: 1 entfernt (→ history.json), ls=2026-12-27 für 139
-bund: 0 aktualisiert
-```
-### wien
-```
-Liste: 192 von 192 Stellen
-# wien: aktuell 192, bekannt 50, ausgeschlossen 143, neu 0, weggefallen 1
-wien: 1 entfernt (→ history.json), ls=2026-12-27 für 49
-wien: 0 aktualisiert
-```
-### eu
-```
-Liste: 130 Stellen; #total	131 | #excluded	1 | # gemeldet 134, davon abgelaufen/unsichtbar 3, je Seite 17/20/20/20/20/20/14
-# eu: aktuell 130, bekannt 121, ausgeschlossen 9, neu 0, weggefallen 0
-eu: 0 entfernt (→ history.json), ls=2026-12-27 für 121
-eu: 0 aktualisiert
-```
-### ezb
-```
-ecb: 13 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### eib
-```
-eib: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-eib: 24 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### eu-extra
-```
-ESMA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-Europol: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-ESM: 4 Stellen live, bisher 3; neu 1, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-EPPO: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-FRA: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-AMLA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-EBA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-EIOPA: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-SRB: 1 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 1; Quelle nennt keine Gesamtzahl
-ACER: 5 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 2; Gesamtzahl geprüft
-ENISA: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-eu-LISA: 5 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0, bisher über das EU-Portal geführt 2; Quelle nennt keine Gesamtzahl
-eu-extra: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-eu-extra: 5 schon im EU-Portal, weggelassen: srb-administrative-specialist = eu-administrative-specialist_en, acer-2026-13 = eu-human-resources-officer_en, acer-2026-12 = eu-policy-officer-23_en, eulisa-240 = eu-security-officer-1_en, eulisa-238 = eu-security-officer_en
-eu-extra: 20 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 2
-```
-### fma
-```
-FMA: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-manual:FMA: 3 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### oenb
-```
-OeNB: 7 Stellen live, bisher 7; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-manual:OeNB: 7 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### e-control
-```
-E-Control: 3 Stellen live, bisher 2; neu 1, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-manual:E-Control: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:E-Control: 2 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### rtr
-```
-RTR: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-manual:RTR: 1 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### statistik
-```
-Statistik Austria: 4 Stellen live, bisher 4; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-manual:Statistik Austria: 4 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### oebfa
-```
-OeBFA: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-keine offenen Stellen
-```
-### schienen-control
-```
-Schienen-Control: 1 Stellen live, bisher 1; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-manual:Schienen-Control: 1 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### int-org
-```
-UN Wien: 20 Stellen live, bisher 20; neu 1, weggefallen 1, geändert 0; Gesamtzahl geprüft
-UNIDO: 11 Stellen live, bisher 10; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft
-OPEC Fund: 3 Stellen live, bisher 2; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft
-OSZE: 52 Stellen live, bisher 49; neu 3, weggefallen 0, geändert 0; Gesamtzahl geprüft
-IAEA: 13 Stellen live, bisher 8; neu 5, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-CTBTO: nicht abgerufen (robots.txt sperrt den Abruf, Quelle am 22.12.2026 entfernt); 0 Einträge entfernt
-ICMPD: 6 Stellen live, bisher 6; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-OPEC Sekretariat: nicht abgerufen (Cloudflare-WAF (HTTP 403 auf Cloud-IPs)); 0 Einträge unverändert
-EPO: nicht abgerufen (robots.txt sperrt den Abruf, Quelle am 22.12.2026 entfernt); 0 Einträge entfernt
-IIASA: 2 Stellen live, bisher 2; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-manual:Internationale Org.: 11 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:Internationale Org.: 96 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### wiener-stadtwerke
-```
-Wiener Stadtwerke: 57 Stellen live, bisher 57; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-manual:Wiener Stadtwerke: 57 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### brz
-```
-BRZ: 45 Stellen live, bisher 44; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft
-manual:BRZ: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:BRZ: 44 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### oebb
-```
-ÖBB: 346 Stellen live, bisher 339; neu 7, weggefallen 0, geändert 0; Gesamtzahl geprüft
-manual:ÖBB: 7 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:ÖBB: 339 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 1
-```
-### asfinag
-```
-ASFINAG: 23 Stellen live, bisher 22; neu 1, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-manual:ASFINAG: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:ASFINAG: 22 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### post
-```
-Post & bank99: 447 Stellen live, bisher 90; neu 2, weggefallen 0, geändert 0, nicht im Filter 355; Gesamtzahl geprüft
-manual:Österreichische Post: 2 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:Österreichische Post: 90 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### verbund
-```
-VERBUND: 40 Stellen live, bisher 40; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-manual:VERBUND: 40 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### orf
-```
-ORF: 9 Stellen live, bisher 8; neu 0, weggefallen 0, geändert 0, nicht im Filter 1; Quelle nennt keine Gesamtzahl
-manual:ORF: 8 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### flughafen-wien
-```
-Flughafen Wien (VIE): 31 Stellen live, bisher 31; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-manual:Flughafen Wien: 31 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### omv
-```
-OMV: 15 Stellen live, bisher 15; neu 0, weggefallen 0, geändert 0; Gesamtzahl geprüft
-manual:OMV: 15 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### a1
-```
-A1 Telekom Austria: 47 Stellen live, bisher 46; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft
-manual:A1 Telekom Austria: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:A1 Telekom Austria: 46 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### lotterien
-```
-Österr. Lotterien / Casinos Austria: 73 Stellen live, bisher 73; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-manual:Lotterien & Casinos: 73 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### evn
-```
-EVN: 30 Stellen live, bisher 30; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-manual:EVN: 30 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### oesd
-```
-Österr. Staatsdruckerei (OeSD): 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-keine offenen Stellen
-```
-### muenze
-```
-Münze Österreich: 0 Stellen live, bisher 0; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-keine offenen Stellen
-```
-### sozialversicherung
-```
-ÖGK: nicht abgerufen (Portal sperrt Abrufe aus GitHub Actions (HTTP 403 seit 17.12.2026)); 0 Einträge entfernt
-PVA: nicht abgerufen (Portal sperrt Abrufe aus GitHub Actions (HTTP 403 seit 17.12.2026)); 0 Einträge entfernt
-AUVA: nicht abgerufen (Portal sperrt Abrufe aus GitHub Actions (HTTP 403 seit 17.12.2026)); 0 Einträge entfernt
-BVAEB: 14 Stellen live, bisher 3; neu 10, weggefallen 0, geändert 0, nicht im Filter 1; Gesamtzahl geprüft
-SVS: 17 Stellen live, bisher 4; neu 8, weggefallen 0, geändert 0, nicht im Filter 5; Gesamtzahl geprüft
-ITSV: 12 Stellen live, bisher 11; neu 0, weggefallen 0, geändert 0, nicht im Filter 1; Gesamtzahl geprüft
-manual:Sozialversicherung: 18 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:Sozialversicherung: 18 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### ak-wien
-```
-AK Wien: 7 Stellen live, bisher 6; neu 1, weggefallen 0, geändert 0; Gesamtzahl geprüft
-manual:AK Wien: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:AK Wien: 6 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 1
-```
-### at-banken
-```
-Erste Group: 22 Stellen live, bisher 19; neu 0, weggefallen 0, geändert 0, nicht im Filter 3; Gesamtzahl geprüft
-RBI: 16 Stellen live, bisher 11; neu 1, weggefallen 0, geändert 0, nicht im Filter 4; Gesamtzahl geprüft
-Volksbank: 51 Stellen live, bisher 43; neu 0, weggefallen 0, geändert 0, nicht im Filter 8; Gesamtzahl geprüft
-manual:AT-Banken: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:AT-Banken: 73 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### waff
-```
-waff: 13 Stellen live, bisher 4; neu 0, weggefallen 0, geändert 0, nicht im Filter 9; Gesamtzahl geprüft
-manual:waff: 4 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### ams
-```
-AMS: 19 Stellen live, bisher 14; neu 1, weggefallen 0, geändert 0, nicht im Filter 4; Gesamtzahl geprüft
-manual:AMS: 1 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:AMS: 14 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### lidl
-```
-Lidl Wien: 408 Stellen live, bisher 42; neu 0, weggefallen 0, geändert 0, nicht im Filter 366; Gesamtzahl geprüft
-manual:Lidl: 42 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### wiener-staedtische
-```
-Wiener Städtische: 25 Stellen live, bisher 25; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-manual:Wiener Städtische: 25 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-```
-### big4
-```
-Deloitte: 108 Stellen live, bisher 104; neu 5, weggefallen 1, geändert 0; Gesamtzahl geprüft
-EY: 37 Stellen live, bisher 34; neu 1, weggefallen 0, geändert 0, nicht im Filter 2; Gesamtzahl geprüft
-KPMG: 72 Stellen live, bisher 66; neu 2, weggefallen 0, geändert 0, nicht im Filter 4; Quelle nennt keine Gesamtzahl
-PwC: 52 Stellen live, bisher 49; neu 3, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-manual:Big 4: 10 ausgeschlossene Stellen ignoriert (→ /home/runner/work/Stellenausschreiben/Stellenausschreiben/pipeline/excluded.json)
-manual:Big 4: 253 ersetzt, davon neu 1 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
-   + deloitte-744000169005700 | Junior Consultant (all genders) Digital Accounting | f – | pd 2026-12-26 | p 1
-```
-### ai
-```
-30 passende Stellen
-# ai: aktuell 30, bekannt 25, ausgeschlossen 5, neu 0, weggefallen 0
-ai: 0 entfernt (→ history.json), ls=2026-12-27 für 25
-```
-### krypto
-```
-102 passende Stellen
-# krypto: aktuell 102, bekannt 90, ausgeschlossen 12, neu 0, weggefallen 0
-krypto: 0 entfernt (→ history.json), ls=2026-12-27 für 90
-```
-### fintech
-```
-117 passende Stellen
-# fintech: aktuell 117, bekannt 105, ausgeschlossen 13, neu 0, weggefallen 1
-fintech: 0 entfernt (→ history.json), 1 fehlen heute und bleiben bis zur Bestätigung morgen, ls=2026-12-27 für 104
-```
-### coinfinity
-```
-Coinfinity: 3 Stellen live, bisher 3; neu 0, weggefallen 0, geändert 0; Quelle nennt keine Gesamtzahl
-krypto-manual: 3 ersetzt, davon neu 0 (wieder aufgetaucht 0), Neu-Ausschreibungen 0, Daueraufrufe 0
 ```
 ### gehaelter
 ```
-Skalen: fx: ok, un_pd: ok, un_pa: ok, un_gs_vienna: ok, eu: ok, ecb: ok | Skalen-Gehälter: UN=24, UNIDO=10, EU=125, EZB=13, OSZE=29 | Details: 1 geprüft (Intl +0, AT +1, nicht gelesen 0, robots.txt sperrt 0) | Gesamt mit Gehalt: 1266/2007
+Skalen: fx: ok, un_pd: ok, un_pa: ok, un_gs_vienna: ok, eu: ok, ecb: ok | Skalen-Gehälter: UN=24, UNIDO=10, EU=125, EZB=13, OSZE=29 | Details: 0 geprüft (Intl +0, AT +0, nicht gelesen 0, robots.txt sperrt 0) | Gesamt mit Gehalt: 1266/2007
 ```
 
 ## finalize
@@ -404,31 +104,23 @@ Ortsregel: gezeigt 962 von 2007 (Wien 871, Remote 8, Ort unklar 83), ausgeblende
   Ort unklar: 961 | Sachbearbeiter:in für die Außenhandelsstatistik | Quelle nennt keinen Ort
   Ort unklar: 960 | HR Spezialist:in Arbeitszeit & Zeiterfassung | Quelle nennt keinen Ort
   Ort unklar: osce-associate-programme-officer-roma-and-sinti-issues-s-5187 | Associate Programme Officer, Roma and Sinti Issues (S) | ungenaue oder unbekannte Ortsangabe: ODI - Office for Democratic Institutions and Human Ri
-  Ort unklar: wwhb-1376788857 | Lehrlinge ab September 27 gesucht: Elektrotechniker*in/Elekt | ungenaue Ortsangabe: Raum Wien
-  Ort unklar: wwhb-1376788957 | Lehrlinge ab September 27 gesucht: Doppellehre Bürokauffrau* | ungenaue Ortsangabe: Raum Wien
-  Ort unklar: wwhb-1376788557 | Lehrlinge für September 27 gesucht: Metalltechniker*in/Metal | ungenaue Ortsangabe: Raum Wien
-  Ort unklar: wwhb-1376788657 | Lehrling ab September 27 gesucht: Schädlingsbekämpfer*in (3  | ungenaue Ortsangabe: Raum Wien
-  Ort unklar: wrwks-architekturplanerin-hochbau | Architekturplaner*in Hochbau | Quelle nennt keinen Ort
-  Ort unklar: wrwks-hkls-technikerin | HKLS-Techniker*in | Quelle nennt keinen Ort
-  Ort unklar: wrwks-bauherrinnenvertretung | Bauherr*innenvertretung – Einzelbauvorhaben | Quelle nennt keinen Ort
-  Ort unklar: wrwks-projektleiterin-hkls | Projektleiter*in HKLS | Quelle nennt keinen Ort
-  Ort unklar: wrwks-projektleiterin-elektrotechnik | Projektleiter*in Elektrotechnik | Quelle nennt keinen Ort
-  Ort unklar: wrwks-leiterin-abteilung-brandschutz | Leiter*in Abteilung Brandschutz – Fokus Befundung | Quelle nennt keinen Ort
-  Ort unklar: wrwks-hkls-technikerin-im-aussendienst | HKLS-Techniker*in im Außendienst – Fokus Dekarbonisierung | Quelle nennt keinen Ort
-  Ort unklar: rustler-senior-buchhalter-immobilienverwaltung-m-w-d | Senior Buchhalter Immobilienverwaltung (m/w/d) | ungenaue oder unbekannte Ortsangabe: österreichweit
-  Ort unklar: limberg-2026-11-buchhalter | BuchhalterIn Immobilienverwaltung | Quelle nennt keinen Ort
   Ort unklar: wstw-28105 | Lehrberuf Gleisbautechnik | ungenaue oder unbekannte Ortsangabe: Wiener Stadtwerke- Gruppe
   Ort unklar: wstw-28108 | Lehrberuf Maschinenbautechnik | ungenaue oder unbekannte Ortsangabe: Wiener Stadtwerke- Gruppe
   Ort unklar: wstw-28110 | Lehrberuf Nutzfahrzeugtechnik | ungenaue oder unbekannte Ortsangabe: Wiener Stadtwerke- Gruppe
-  Ort unklar: wh-3555 | Ferialpraktikant*in (m/w/d) | Quelle nennt keinen Ort
-  Ort unklar: wh-3545 | Frontend-Developer*in (m/w/d) | Quelle nennt keinen Ort
-  Ort unklar: wh-3542 | Hallentechniker:in (m/w/d) | Quelle nennt keinen Ort
-  Ort unklar: wh-3553 | Hallentechniker:in (m/w/d, Vollzeit) | Quelle nennt keinen Ort
-  Ort unklar: wh-2961 | Hallenwart:in (m/w/d) | Quelle nennt keinen Ort
-  Ort unklar: wh-1563 | Lehre Matrose:in ab Sommer 2027 (all genders) | Quelle nennt keinen Ort
-  Ort unklar: wh-3552 | Lehrlingsausbildung zur*m Speditionskauffrau*mann | Quelle nennt keinen Ort
-  Ort unklar: wh-3554 | Multimedia-Redakteur*in (m/w/d) | Quelle nennt keinen Ort
-  Ort unklar: wh-3546 | Orchestermusiker*in für das Instrument Keyboard (m/w/d) | Quelle nennt keinen Ort
-  Ort unklar: wh-3557 | Orchestermusiker*in für das Instrument Wechselposaune (m/w/d | Quelle nennt keinen Ort
-  Ort unklar: w
+  Ort unklar: oebb-bad9e84c-3633-4f97-b306-dd90b3936bc7 | Initiativbewerbung | ungenaue oder unbekannte Ortsangabe: Österreich, Österreich, Österreich
+  Ort unklar: oebb-c4f77a6b-d23a-4769-a811-0b116b733299 | Senior Mitarbeiter:in Sicherheitsmanagement – Risiko- & Resi | ungenaue oder unbekannte Ortsangabe: Österreich, Österreich, Österreich
+  Ort unklar: oebb-fa87adf1-3122-4d1a-a7df-8cb1e61472d8 | Buslenker:in Schienenersatzverkehr österreichweit: Mobilität | ungenaue oder unbekannte Ortsangabe: 10 Standorte verfügbar
+  Ort unklar: oebb-28f585d5-8528-400e-8e06-e07199acb27e | Praktikant:innen mit wirtschaftlichem und rechtlichem Schwer | ungenaue oder unbekannte Ortsangabe: 4 Standorte verfügbar
+  Ort unklar: oebb-9bee5c53-801a-420e-b9ed-c0acfd84c93c | Praktikant:innen im Baubereich | ungenaue oder unbekannte Ortsangabe: 8 Standorte verfügbar
+  Ort unklar: oebb-982615a6-392f-4322-976e-5da72f00f783 | Praktikant:innen mit technischem Schwerpunkt | ungenaue oder unbekannte Ortsangabe: 8 Standorte verfügbar
+  Ort unklar: oebb-a8b5833a-caca-497e-8de7-cc9eea96cafc | Ausgebildete:r Lokführer:in mit Erfahrung | ungenaue oder unbekannte Ortsangabe: Österreich, Österreich, Österreich
+  Ort unklar: oebb-a86a6a18-9e25-4d1e-a054-c375eb61af1b | Servicetechniker:in betriebliche Telefonie | ungenaue oder unbekannte Ortsangabe: Österreich, Österreich, Österreich
+  Ort unklar: oebb-aebcd6ec-f7d6-4b1b-979c-9a528d68dd63 | Prüftechniker:in – BFZ für Eisenbahnsicherungstechnik- Betri | ungenaue oder unbekannte Ortsangabe: Österreich, Österreich, Österreich
+  Ort unklar: oebb-2b00aa85-99ac-4167-9bea-e3766ea6c337 | ÖBB Job Shop - Bewerbung vor Ort | ungenaue oder unbekannte Ortsangabe: Österreich, Österreich, Österreich
+  Ort unklar: a1-9716 | Produktmanager:in Cloud Communication (w/m/d) | ungenaue oder unbekannte Ortsangabe: Österreich
+  Ort unklar: a1-9646 | Produktmanager Conversational AI (w/m/d) | ungenaue oder unbekannte Ortsangabe: Österreich
+  Ort unklar: a1-9349 | UC-Expert Mitel OpenScape Enterprise österreichweit (w/m/d) | ungenaue oder unbekannte Ortsangabe: Österreich
+  Ort unklar: deloitte-744000162540539 | (Senior) Consultant (all genders) SAP Analytics & Reporting | ungenaue oder unbekannte Ortsangabe: An allen Standorten
+  Ort unklar: deloitte-744000162539410 | (Senior) Manager (all genders) SAP Analytics & Reporting | ungenaue oder unbekannte Ortsangabe: An allen Standorten
+  Ort unklar: deloitte-744000162538430 | (
 ```

@@ -996,11 +996,11 @@
    "grund": ""
   },
   "wien-holding/Wien Holding": {
-   "letzter_erfolg": "2026-12-26",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-27",
-   "verlauf": "ooooF",
-   "grund": "robots.txt von https://who-rexx.wienholding.at nicht lesbar: Netzfehler ConnectTimeout: HTTPSConnectionPool(host='who-rexx.wienholding.at', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='who-rexx.wienholding.at', port=443) at 0x7fd0d102c62"
+   "letzter_erfolg": "2026-12-27",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "wiener-stadtwerke": {
    "letzter_erfolg": "2026-12-27",
@@ -1038,11 +1038,11 @@
    "grund": ""
   },
   "wohnen/BWSG": {
-   "letzter_erfolg": "2026-12-26",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-27",
-   "verlauf": "ooooF",
-   "grund": "robots.txt von https://www.bwsg.at nicht lesbar: Netzfehler ConnectTimeout: HTTPSConnectionPool(host='www.bwsg.at', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.bwsg.at', port=443) at 0x7fd0d1f7ecc0>, 'Connection to www.bwsg.at timed"
+   "letzter_erfolg": "2026-12-27",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "ooooo",
+   "grund": ""
   },
   "wohnen/CA Immo": {
    "letzter_erfolg": "2026-12-27",
@@ -1073,11 +1073,11 @@
    "grund": ""
   },
   "wohnen/Krenauer": {
-   "letzter_erfolg": "2026-12-26",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-27",
-   "verlauf": "oF",
-   "grund": "robots.txt von https://krenauer.at nicht lesbar: Netzfehler ConnectTimeout: HTTPSConnectionPool(host='krenauer.at', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='krenauer.at', port=443) at 0x7fd0d1f95490>, 'Connection to krenauer.at timed"
+   "letzter_erfolg": "2026-12-27",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "oo",
+   "grund": ""
   },
   "wohnen/Limberg": {
    "letzter_erfolg": "2026-12-27",
@@ -1094,11 +1094,11 @@
    "grund": ""
   },
   "wohnen/Otto Friedrich & Partner": {
-   "letzter_erfolg": "2026-12-26",
-   "fehler_in_folge": 1,
-   "fehler_seit": "2026-12-27",
-   "verlauf": "oF",
-   "grund": "Otto Friedrich & Partner: Stellenbereich nicht gefunden"
+   "letzter_erfolg": "2026-12-27",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "oo",
+   "grund": ""
   },
   "wohnen/Rustler Gruppe": {
    "letzter_erfolg": "2026-12-27",
