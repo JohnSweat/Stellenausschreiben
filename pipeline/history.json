@@ -8689,5 +8689,57 @@
 "ls": "2026-12-26",
 "gone": "2026-12-26",
 "os": "aus"
+},
+{
+"key": "00505684ED691FD1BCF53CFC52334000",
+"tr": "Bund",
+"g": "Finanzamt Österreich",
+"d": "Finanzamt Österreich",
+"t": "Maturaabschluss? Das Finanzamt Österreich sucht Prüfer:innen in Salzburg!",
+"o": "Salzburg (Mitte IV)",
+"pd": "2026-12-11",
+"fs": "2026-12-11",
+"ls": "2026-12-26",
+"gone": "2026-12-27",
+"os": "aus"
+},
+{
+"key": "60627",
+"tr": "Wien · Wiener Wohnen",
+"g": "Wiener Wohnen",
+"d": "Wiener Wohnen",
+"t": "Bautechniker*in - Fokus Befundung und Wartung",
+"o": "1030 Wien, Rosa-Fischer-Gasse 2",
+"pd": "2026-12-22",
+"fs": "2026-12-22",
+"ls": "2026-12-26",
+"gone": "2026-12-27",
+"os": "wien"
+},
+{
+"key": "un-290470",
+"tr": "Internationale Org.",
+"g": "UN Wien / UNODC (UNO-City)",
+"d": "United Nations Office on Drugs and Crime · CON",
+"t": "International Consultant – Lions Quest Skills for Growing, Lions Quest Skills for Adolescence and Lions Quest Skills for Action Evaluator and Researcher",
+"o": "Wien",
+"pd": "2026-12-16",
+"fs": "2026-12-17",
+"ls": "2026-12-26",
+"gone": "2026-12-27",
+"os": "wien"
+},
+{
+"key": "deloitte-744000149263589",
+"tr": "Big 4",
+"g": "Deloitte Österreich",
+"d": "Deloitte Österreich",
+"t": "Junior Consultant/Praktikant:in (all genders) Digital Accounting ab 30 Stunden",
+"o": "Wien",
+"pd": "2026-09-14",
+"fs": "2026-12-16",
+"ls": "2026-12-26",
+"gone": "2026-12-27",
+"os": "wien"
 }
 ]
