@@ -181,6 +181,7 @@
     "00505684ED691FD1BFD813AFC9BBC000",
     "00505684ED691FD1BFD84BD4EA06C000",
     "00505684ED691FD1BFD8735B99104000",
+    "00505684ED691FD280D301A441E0C000",
     "00505684EFE71EDFACDEFA3A743FE108",
     "00505684EFE71FD09B8F41C64435A108"
   ],
@@ -490,6 +491,7 @@
     "wstw-28533"
   ],
   "manual:Wohnen & Immobilien": [
+    "imv-87750",
     "wrwks-juristin",
     "wrwks-leiterin-rechtsabteilung",
     "wrwks-unternehmensjuristin"
@@ -699,6 +701,8 @@
     "60669",
     "60672",
     "60674",
-    "60679"
+    "60679",
+    "60690",
+    "60708"
   ]
 }
