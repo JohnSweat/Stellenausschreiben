@@ -8741,5 +8741,71 @@
 "ls": "2026-12-26",
 "gone": "2026-12-27",
 "os": "wien"
+},
+{
+"key": "60282",
+"tr": "Wien · Gesundheitsverbund",
+"g": "AKH Wien",
+"d": "AKH Wien",
+"t": "Sachbearbeitung Referat Projektmanagement",
+"o": "AKH Wien",
+"pd": "2026-12-04",
+"fs": "2026-12-11",
+"ls": "2026-12-27",
+"gone": "2026-12-28",
+"os": "wien"
+},
+{
+"key": "60394",
+"tr": "Wien · Magistrat",
+"g": "MA 57 - Frauenservice Wien",
+"d": "MA 57 - Frauenservice Wien",
+"t": "Verwaltungspraktikant*in Referat Grundlagenarbeit",
+"o": "Wien",
+"pd": "2026-12-11",
+"fs": "2026-12-11",
+"ls": "2026-12-27",
+"gone": "2026-12-28",
+"os": "wien"
+},
+{
+"key": "osce-international-consultant-actuary-expert-ssa-5197",
+"tr": "Internationale Org.",
+"g": "OSZE / OSCE (Wien & Missionen)",
+"d": "OSZE / OSCE",
+"t": "International Consultant - Actuary Expert (SSA)",
+"o": "SEC - OSCE Secretariat, Wien",
+"pd": "",
+"fs": "2026-12-22",
+"ls": "2026-12-27",
+"gone": "2026-12-28",
+"os": "wien"
+},
+{
+"key": "https://job-boards.greenhouse.io/monzo/jobs/8476088",
+"tr": "FinTech & RegTech",
+"g": "Monzo",
+"d": "Monzo",
+"t": "Associate Lead Fincrime Analyst",
+"o": "Cardiff, London or Remote (UK)",
+"pd": "2026-12-16",
+"fs": "2026-12-17",
+"ls": "2026-12-26",
+"gone": "2026-12-28",
+"os": "aus"
+},
+{
+"key": "iaea-1298177",
+"tr": "Internationale Org.",
+"g": "IAEA (UNO-City Wien)",
+"d": "IAEA · P-4 · 2026/0139 (018563)",
+"t": "Radiotherapy Medical Physicist(P4)",
+"o": "Wien",
+"pd": "",
+"fs": "2026-12-17",
+"ls": "2026-12-27",
+"gone": "2026-12-28",
+"os": "wien",
+"why": "Frist abgelaufen 27.12.2026"
 }
 ]
