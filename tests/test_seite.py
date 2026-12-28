@@ -10,7 +10,7 @@ import mimetypes
 import os
 import unittest
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 from playwright.sync_api import Page, Route, sync_playwright
 
@@ -85,6 +85,14 @@ class SeitenTest(unittest.TestCase):
         self.assertIn("Kleine/mittlere HV", karte.locator(".immo-b").inner_text())
         self.assertNotIn("· Kleine/mittlere HV", karte.inner_text())
         self.assertIn("Kleine & mittlere Hausverwaltungen", page.locator("#empList").text_content() or "")
+        self.assertEqual(self.fehler, [])
+
+    def test_strauss_nennt_den_porr_konzern(self) -> None:
+        strauss = dict(tr="Wohnen & Immobilien", t="Assistent*in Property Management", d="STRAUSS Property Management · Kleine/mittlere HV",
+                       g="STRAUSS Property Management – Kleine/mittlere Hausverwaltung (Wien)")
+        page = self.lade([stelle("strauss-9830", **strauss), stelle("b1")], "#emps=" + quote("hv_km:STRAUSS (PORR-Konzern)"))
+        self.assertIn("STRAUSS Property Management (PORR-Konzern)", page.locator("#cards .c-emp").inner_text())
+        self.assertEqual(self.karten(page), ["Wohnen & Immobilien::strauss-9830"])  # Filter greift, Merkliste bleibt gültig
         self.assertEqual(self.fehler, [])
 
     def test_immo_zeigt_nur_immobilienstellen_und_verliert_keine(self) -> None:

@@ -888,7 +888,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
     <div class="foot-notes" hidden>
     <p class="note"><strong>Quellen:</strong> EU &amp; International: eu-careers.europa.eu, EZB, EIB-Gruppe, ESM, ESMA, Europol, EPPO, FRA, AMLA, EBA, EIOPA, SRB, ACER, ENISA, eu-LISA sowie Internationale Organisationen in Wien &amp; Europa (UN/UNODC, UNIDO, IAEA, ICMPD, OPEC Fund/OFID, OSZE, IIASA). Österreich · Öffentlicher Dienst &amp; staatsnahe Betriebe: Bund (bund.jobboerse.gv.at, inkl. Gehalt/Einstufung), BRZ (brz-jobs.at), AMS, waff (Jobs PLUS Ausbildung), FMA, OeNB, E-Control, RTR, Schienen-Control, Statistik Austria, OeBFA, Stadt Wien (jobs.wien.gv.at), Wiener Stadtwerke (aufgeteilt nach WienIT, Wien Energie, Wiener Linien, Wiener Netze, immOH! u. a. inkl. KV-Gehalt), Wien Holding, AK Wien, ÖBB (14 Gesellschaften inkl. KV-Gehalt), ASFINAG, Österreichische Post &amp; bank99, VERBUND, ORF, Flughafen Wien (VIE), OMV, A1 Telekom Austria, Österreichische Lotterien / Casinos Austria, EVN, Staatsdruckerei (OeSD), Münze Österreich sowie die Sozialversicherungsträger (ITSV, BVAEB, SVS; ÖGK, PVA und AUVA sperren automatische Abrufe). Hausverwaltung &amp; Immobilien: Große Hausverwaltungen (IMV Immobilien, Rustler Gruppe), Gemeinnützige / GBV (GESIBA, ÖSW, SOZIALBAU, BWSG, Heimat Österreich) und Immobilien-Konzerne (Wiener Wohnen, WW Hausbetreuung, WrWKS, immOH!, CA Immo, ÖBB-Immobilienmanagement). Privatwirtschaft: Big 4 Österreich (Deloitte, KPMG, PwC, EY), AT-Banken (Erste Group, RBI &amp; Volksbank), Wiener Städtische, Lidl (nur Wien, nur Lehre &amp; Quereinstieg), FinTech &amp; RegTech (Wise, Adyen, Scalable Capital, N26, Stripe, Monzo, Mollie, ComplyAdvantage), Krypto-Firmen<span id="crfirms"></span> und AI-Firmen<span id="aiat"></span>. Ausgeschlossen sind Stellen aus Pflege, Medizin/Arzt/Chirurg, Psychologie/Therapie, Lehramt/Pädagogik und Anwalt/Recht. Ohne Frist = läuft bis Besetzung. Stand 28. 12. 2026.</p>
     <p class="note" id="pdnote"><strong>Online seit &amp; Gehalt:</strong> Das Veröffentlichungsdatum stammt direkt von den jeweiligen Quellen (wo nicht ausgewiesen, gilt „erfasst seit“). „Neu“ heißt: erstmals im gewählten Zeitraum erfasst und höchstens 7 Tage vorher veröffentlicht. Österreichische Jahresgehälter (z. B. ÖBB <code>/Jahr</code>) werden beim Sortieren nach Gehalt automatisch durch 14 dividiert, um sie direkt mit Monatsgehältern (Bund, Wiener Stadtwerke) zu vergleichen.</p>
-    <p class="note"><strong>Kleine und mittlere Hausverwaltungen:</strong> ViennaEstate, Limberg, STRAUSS, Obermeier, Krenauer, Otto Friedrich &amp; Partner.</p>
+    <p class="note"><strong>Kleine und mittlere Hausverwaltungen:</strong> ViennaEstate, Limberg, STRAUSS (PORR-Konzern), Obermeier, Krenauer, Otto Friedrich &amp; Partner.</p>
     </div>
     <!-- <<< AGY -->
   </main>
@@ -1052,6 +1052,8 @@ const simBaseTitle=t=>String(t||"")
   .replace(/\s*[-–—(].*(?:case management|karenzvertretung|teilzeit|vollzeit).*$/i,"")
   .toLowerCase().replace(/[^a-zäöüß0-9]+/g," ").trim();
 const THEME_KEY="stellen_theme_v2",USER_KEY="stellen_user_v1",VIEW_KEY="stellen_view_v1",CHART_KEY="stellen_chart_v2",PRESET_KEY="stellen_presets_v1";
+// Konzern im Firmennamen zeigen (Jake, 28.12.2026). Hier statt im Abruf: Bekannte Stellen behalten dort ihren Namen.
+const mitKonzern=d=>String(d||"").replace(/^STRAUSS Property Management(?! \()/,"$& (PORR-Konzern)");
 const ORG_TR=new Set(["EU","Internationale Org.","Big 4","AT-Banken","FinTech & RegTech","Krypto-Firmen","AI-Unternehmen"]);
 const canonOrg=j=>{
   const raw=String(j.g||"").trim();
@@ -1087,7 +1089,7 @@ const EMP_CATS=[
 const IMMO_CATS=new Set(["hv","hv_km","gbv","immo_konz"]);
 const IMMO_TYPE_META={
   hv:{short:"Große Hausverwaltung",tip:"Private Groß-Hausverwaltung (Wohn- & Gewerbeimmobilien)",cls:"immo-hv"},
-  hv_km:{short:"Kleine/mittlere HV",tip:"Hausverwaltung mit Sitz in Wien, unter 250 Beschäftigte",cls:"immo-hv"},
+  hv_km:{short:"Kleine/mittlere HV",tip:"Hausverwaltung mit Sitz in Wien, unter 250 Beschäftigte in der Firma selbst (ohne Konzern)",cls:"immo-hv"},
   gbv:{short:"Gemeinnützige (GBV)",tip:"Gemeinnützige Wohnbaugenossenschaft / Wohnbauvereinigung (WGG)",cls:"immo-gbv"},
   immo_konz:{short:"Immobilien-Konzern",tip:"Immobilien-Konzern / öffentlicher Wohnbau- & Liegenschaftsbetrieb",cls:"immo-konz"}
 };
@@ -1136,6 +1138,7 @@ function classifyFirma(j){
     if(/WrWKS|Kundenservice/i.test(g))return {catId:"immo_konz",empLbl:"WrWKS"};
     if(/^BIG\b/i.test(g))return {catId:"immo_konz",empLbl:"BIG"};
     if(/^CA Immo\b/i.test(g))return {catId:"immo_konz",empLbl:"CA Immo"};
+    if(/^STRAUSS Property Management\b/.test(g))return {catId:"hv_km",empLbl:"STRAUSS (PORR-Konzern)"};
     if(/Kleine\/mittlere Hausverwaltung/.test(g))return {catId:"hv_km",empLbl:canonOrg(j)};
     return {catId:"immo_konz",empLbl:canonOrg(j)};
   }
@@ -2564,6 +2567,7 @@ function boot(data){
   const simCounts=new Map();
   ALLE.forEach(j=>{
     if(j.orte&&/standorte verfügbar/i.test(j.o||""))j.o=j.orte;
+    j.d=mitKonzern(j.d);
     j.ea=eaInData?(j.ea||""):eaFromTitle(j.t||"");
     j.org=canonOrg(j);
     const ce=classifyEmp(j);
