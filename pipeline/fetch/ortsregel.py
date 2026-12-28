@@ -46,7 +46,8 @@ ORT_AT = (r"(?:st\.?|sankt)\s*pölten|neunkirchen|w(?:r\.?|iener)\s*neustadt|mö
           r"hallein|bischofshofen|zell\s*am\s*see|tamsweg|altenmarkt|kaprun|schwarzach|radstadt|elixhausen|maishofen|st\.?\s*johann|pongau|lungau|"
           r"klagenfurt|villach|wolfsberg|spittal|velden|steindorf|kolbnitz|krumpendorf|feistritz|"
           r"bregenz|dornbirn|feldkirch|bludenz|hohenems|götzis|wolfurt|dalaas|"
-          r"eisenstadt|großpetersdorf")
+          r"eisenstadt|großpetersdorf|oberwart|"
+          r"göllersdorf")
 PLZ_AT = r"(?<![\d.])(?:1300|[2-9]\d{3})(?!\d)"  # nur im Ort, nicht im Titel (dort auch Jahreszahlen)
 LAND = (r"deutschland|germany|belgien|belgium|frankreich|france|niederlande|netherlands|luxemb(?:o)?urg|vereinigtes königreich|united kingdom|"
         r"\buk\b|irland|ireland|\bspain\b|spanien|hungary|ungarn|poland|polen|estland|estonia|slowenien|slovenia|schweden|sweden|italien|italy|"
@@ -57,7 +58,7 @@ ORT_AUSLAND = (r"frankfurt|berlin|münchen|munich|hamburg|\bbonn\b|freiburg|leon
                r"the hague|petten|london|cardiff|edinburgh|dublin|madrid|barcelona|budapest|warschau|warsaw|tallinn|ljubljana|stockholm|ispra|parma|"
                r"\bprag\b|prague|florence|florenz|valletta|sliema|athen|\bkabul\b|havana|\bturin\b|zürich|zurich|bukarest|bucharest|vilnius|töging|"
                # OSZE-Büros vor Ort und ODIHR (Warschau); das Sekretariat nennt „Vienna“
-               r"osce (?:mission|programme office|presence|project co|centre)|\bodihr\b")
+               r"osce (?:mission|programme office|presence|project co|centre)|\bodihr\b|office for democratic institutions and human rights")
 IM_AUSLAND = re.compile(f"{LAND}|{ORT_AUSLAND}", re.I)
 ANDERSWO = re.compile(f"{BUNDESLAND}|{ORT_AT}|{PLZ_AT}|{LAND}|{ORT_AUSLAND}", re.I)
 # Im Titel nur eindeutige Namen: Wörter wie „Horn“, „Stein“ oder „Ried“ können dort auch Personen oder Sachen meinen.

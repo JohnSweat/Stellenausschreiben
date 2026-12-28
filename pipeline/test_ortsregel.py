@@ -70,6 +70,13 @@ class Aus(unittest.TestCase):
                   "Oberösterreich, Oberösterreich, Österreich", "UK, Irland, Zypern, Portugal, Polen", "Raum Oberösterreich, Salzburg, Tirol und Vorarlberg"):
             self.assertEqual(st(o), "aus", o)
 
+    def test_orte_ohne_plz_und_bundesland(self):
+        # 28.12.2026: KPMG nannte nur „Oberwart“, Bund nur „Göllersdorf“, OSZE den abgeschnittenen Namen von ODIHR (Warschau).
+        self.assertEqual(st("Oberwart"), "aus")
+        self.assertEqual(st("Göllersdorf"), "aus")
+        self.assertEqual(st("ODI - Office for Democratic Institutions and Human Rights (O"), "aus")
+        self.assertEqual(st("Regierungsgebäude"), "unklar")  # kein Ort genannt: nicht raten
+
     def test_ungenauer_ort_titel_nennt_den_ort(self):
         self.assertEqual(st("3 Standorte verfügbar", t="Lokführer:in Quereinstieg, Tirol"), "aus")
         self.assertEqual(st("Österreich, Österreich, Österreich", t="KFZ-Techniker:in – Mobilitätsprogramm für Wolfurt (Vorarlberg)"), "aus")
