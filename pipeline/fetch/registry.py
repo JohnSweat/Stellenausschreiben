@@ -134,11 +134,11 @@ SOURCES = [
     RecordGroup("verbund", "manual:VERBUND", [Part("VERBUND", ("verbund-",), traeger.verbund)]),
     RecordGroup("orf", "manual:ORF", [Part("ORF", ("orf-",), traeger.orf)]),
     # >>> AGY [2026-12-17] Paket 4: Staatsnahe & große Wiener Leitbetriebe
-    RecordGroup("flughafen-wien", "manual:Flughafen Wien", [Part("Flughafen Wien (VIE)", ("vie-",), at_leitbetriebe.vie)], update_fields=("f", "o")),
-    RecordGroup("omv", "manual:OMV", [Part("OMV", ("omv-",), at_leitbetriebe.omv)]),
+    RecordGroup("flughafen-wien", "manual:Flughafen Wien", [Part("Flughafen Wien (VIE)", ("vie-",), at_leitbetriebe.vie)], update_fields=("f", "o", "sal")),
+    RecordGroup("omv", "manual:OMV", [Part("OMV", ("omv-",), at_leitbetriebe.omv)], update_fields=("f", "sal")),
     RecordGroup("a1", "manual:A1 Telekom Austria", [Part("A1 Telekom Austria", ("a1-",), at_leitbetriebe.a1)]),
     RecordGroup("lotterien", "manual:Lotterien & Casinos", [Part("Österr. Lotterien / Casinos Austria", ("lot-",), at_leitbetriebe.lotterien)]),
-    RecordGroup("evn", "manual:EVN", [Part("EVN", ("evn-",), at_leitbetriebe.evn)], update_fields=("f", "o")),
+    RecordGroup("evn", "manual:EVN", [Part("EVN", ("evn-",), at_leitbetriebe.evn)], update_fields=("f", "o", "sal")),
     RecordGroup("oesd", "manual:OeSD", [Part("Österr. Staatsdruckerei (OeSD)", ("oesd-",), at_leitbetriebe.oesd)]),
     RecordGroup("muenze", "manual:Münze Österreich", [Part("Münze Österreich", ("muenze-",), at_leitbetriebe.muenze)]),
     # <<< AGY
@@ -157,9 +157,9 @@ SOURCES = [
         Part("Volksbank", ("volksbank-",), einstieg_quellen.volksbank),
     ]),
     # Quereinstieg, Ausbildung, Lehre und Wiener Arbeitgeber (Vorgabe von Jake, 22.12.2026)
-    RecordGroup("waff", "manual:waff", [Part("waff", ("waff-",), einstieg_quellen.waff)]),
+    RecordGroup("waff", "manual:waff", [Part("waff", ("waff-",), einstieg_quellen.waff)], update_fields=("f", "sal")),
     RecordGroup("ams", "manual:AMS", [Part("AMS", ("ams-",), einstieg_quellen.ams)]),
-    RecordGroup("lidl", "manual:Lidl", [Part("Lidl Wien", ("lidl-",), einstieg_quellen.lidl)]),
+    RecordGroup("lidl", "manual:Lidl", [Part("Lidl Wien", ("lidl-",), einstieg_quellen.lidl)], update_fields=("f", "sal")),
     RecordGroup("wiener-staedtische", "manual:Wiener Städtische", [Part("Wiener Städtische", ("wstaedt-",), einstieg_quellen.wstaedtische)]),
     # >>> AGY [2026-12-16] Big 4 Österreich (Deloitte, EY, KPMG, PwC)
     RecordGroup("big4", "manual:Big 4", [
@@ -172,5 +172,5 @@ SOURCES = [
     _firms("ai", "ai"),
     _firms("krypto", "krypto"),
     _firms("fintech", "fintech"),
-    RecordGroup("coinfinity", "krypto-manual", [Part("Coinfinity", ("coinfinity-",), traeger.coinfinity)]),
+    RecordGroup("coinfinity", "krypto-manual", [Part("Coinfinity", ("coinfinity-",), traeger.coinfinity)], update_fields=("f", "sal")),
 ]

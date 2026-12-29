@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from fetch import base  # noqa: E402
+from fetch import base, common  # noqa: E402
 from fetch.common import SourceError  # noqa: E402
 
 
@@ -47,6 +47,13 @@ class RetryTest(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             base._fetch_retry(p, None)
         self.assertEqual(p.calls, 2)
+
+
+class Wartezeit(unittest.TestCase):
+    def test_server_bestimmt_die_wartezeit(self):
+        for angabe, erwartet in (("7", 7), ("3600", common.MAX_WARTEN_S), (None, 3), ("Wed, 30 Dec 2026 07:28:00 GMT", 3)):
+            with self.subTest(angabe):
+                self.assertEqual(common.wartezeit(angabe, 3), erwartet)
 
 
 if __name__ == "__main__":

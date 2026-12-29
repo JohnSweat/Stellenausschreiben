@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 
 from . import cat
 from .common import SourceError, clean, dmy, iso_vienna, parse_date, vollstaendig
+from .gehaltsangabe import lies_gehalt
 from .traeger import INITIATIV, rec, slug
 
 
@@ -46,7 +47,8 @@ def waff_detail(html: str) -> dict:
         x.decompose()
     t = _text((s.find("main") or s.body or s).get_text(" "))
     g = lambda rx: (re.search(rx, t) or [None, ""])[1]
-    geld = g(r"mindestens ([\d.]+(?:,\d+)?) Euro pro Monat")
+    # Die Seite trennt Wörter mitten im Text („minde sten s 1.415,80 Euro pro Monat“), darum ohne Leerzeichen suchen.
+    geld = (re.search(r"mindestens([\d.]+(?:,\d+)?)EuroproMonat", t.replace(" ", "")) or [None, ""])[1]
     alter = g(r"mindestens (\d\d) Jahre alt")
     return dict(f=dmy(parse_date(g(r"Bewerbungsfrist:\s*(\d{1,2}\.\s?[A-Za-zäÄ]+ \d{4})"))),
                 sal=f"€ {geld} /Mo. · während der Ausbildung" if geld else "",
@@ -132,6 +134,9 @@ def lidl_stelle(x: dict) -> dict:
     r = rec(id=f"lidl-{x['postingId']}", t=x.get("title"), l=(x.get("availableLanguages") or [{}])[0].get("href"), d="Lidl Österreich",
             o=", ".join(v for v in (_text(f"{plz} {ort.get('city') or ''}"), _text(ort.get("address"))) if v), b=val("employment_area"),
             a=val("contract_type"), g="Lidl Österreich", pd=iso_vienna(x.get("onlineFrom")), eaq="Lehre" if lehre else "Quereinstieg" if quer else None)
+    sal = lies_gehalt(BeautifulSoup(x.get("descResponsibilities") or "", "lxml").get_text(" "))
+    if sal:
+        r["sal"] = sal
     if not r["l"]:
         raise SourceError(f"Lidl: Stelle {x['postingId']} ohne Link")
     if not WIEN_PLZ.fullmatch(plz) or not (lehre or quer):

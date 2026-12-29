@@ -22,6 +22,7 @@ import io
 import json
 import pathlib
 import re
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
@@ -29,8 +30,11 @@ import zlib
 
 import requests
 from bs4 import BeautifulSoup
+from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
-from .common import UA, GepruefteSitzung, Robots, SourceError, clean, today
+from .common import UA, Browser, GepruefteSitzung, Robots, SourceError, clean, jsonld_jobposting, today, warte_auf, wartezeit
+from .gehaltsangabe import lies_gehalt
 
 VIENNA_ONEHR_DS_ID = "636b9e0899530c554d34b247"
 CELLAR_2026_COM = "52026DC0653"
@@ -675,7 +679,8 @@ def apply_scale_salaries(jobs: list[dict], scales: dict) -> dict[str, int]:
             sm = j.get("_salMeta") or {}
             if sm.get("osce_eur"):
                 g = sm.get("grade") or ""
-                j["sal"] = f"€ {_fmt_eur(sm['osce_eur'], 2)} /Mo. · {g}" if g else f"€ {_fmt_eur(sm['osce_eur'], 2)} /Mo."
+                betrag = f"{'rund ' if sm.get('ungefaehr') else ''}€ {_fmt_eur(sm['osce_eur'], 2)} /Mo."
+                j["sal"] = f"{betrag} · {g}" if g else betrag
                 j["salInfo"] = "OSZE · offizielles Monatsgehalt lt. Ausschreibung"
                 stats["osce"] += 1
             elif sm.get("seconded"):
@@ -692,106 +697,137 @@ def apply_scale_salaries(jobs: list[dict], scales: dict) -> dict[str, int]:
 
 # ---------- 3. Detailseiten-Extraktion (UNIDO, OSZE, EZB + AT-Mindestgehälter) ----------
 
-SAL_CTX = re.compile(
-    r"(?:brutto|mindest|jahres|monats|gehalt|entgelt|bezug|all[\-\s]?in|vollzeit|kv|kollektivvertrag|vergütung|entlohnung|entschädigung|dotier|bezahlung|gross\s+salary|annual\s+salary|monthly\s+salary|pro\s+monat|pro\s+jahr|im\s+jahr|jährlich|monatlich|p\.?\s*a\.?|/\s*jahr|/\s*monat)",
-    re.I,
-)
-STRONG_CTX = re.compile(
-    r"(?:mindest|brutto|kollektivvertrag|\bkv\b|jahresbrutto|monatsbrutto|jahresgehalt|monatsgehalt|gross\s+salary|entlohnung|dotier|entgelt)",
-    re.I,
-)
-BAD_CTX = re.compile(
-    r"(?:essens|zuschuss|gutschein|bons\b|ersparnis|bonuswelt|prämie|weiterbildung|umsatz|budget|investition|milliarde|million|mio\.?|mrd\.?|kapital|bilanz|förder|ticket|klimaticket|empfehl|referral|rabatt)",
-    re.I,
-)
-AMT_RE = re.compile(
-    r"(?:(?:€|EUR|Euro)\s*(\d{1,3}(?:[.,\s]\d{3})+(?:[.,]\d{1,2})?|\d{4,6}(?:,\d{1,2})?)\s*(?:,[-–]+)?|"
-    r"(\d{1,3}(?:[.,\s]\d{3})+(?:[.,]\d{1,2})?|\d{4,6}(?:,\d{1,2})?)\s*(?:,[-–]+\s*)?(?:€|EUR|Euro)\b)",
-    re.I,
-)
-
-
-def extract_at_salary(text: str) -> str:
-    """Extrahiert gesetzliches österreichisches Mindestgehalt (€ /Mo. oder € /Jahr) ohne Essensbons/Budgets."""
-    txt = re.sub(r"\s+", " ", text or "")
-    best = None
-    for m in AMT_RE.finditer(txt):
-        raw = (m.group(1) or m.group(2)).replace(" ", "").replace("\xa0", "")
-        if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?", raw):
-            num = float(raw.replace(",", ""))
-        else:
-            num = float(raw.replace(".", "").replace(",", "."))
-        if num < 450 or num > 250000:
-            continue
-        ctx = txt[max(0, m.start() - 130):min(len(txt), m.end() + 130)]
-        if not SAL_CTX.search(ctx):
-            continue
-        near = txt[max(0, m.start() - 55):min(len(txt), m.end() + 55)]
-        if BAD_CTX.search(near) and not re.search(r"mindest|brutto|jahresgehalt|monatsgehalt|kollektivvertrag|\bkv\b|gross\s+salary", near, re.I):
-            continue
-        is_month = bool(re.search(r"monat|mtl\.?|/\s*mo|monthly", near, re.I)) and num < 18000
-        is_year = (bool(re.search(r"jahr|jährl|p\.?\s*a\.?|14\s*(?:x|mal)|jahresbrutto|jahresgehalt|annual", ctx, re.I)) or num >= 18000) and not is_month
-        if is_year:
-            if num < 10000:
-                continue
-            s = f"€ {_fmt_eur(num, 2)} /Jahr"
-        else:
-            if num < 450 or num > 18000:
-                continue
-            s = f"€ {_fmt_eur(num, 2)} /Mo."
-        score = 2 if STRONG_CTX.search(near) else (1 if STRONG_CTX.search(ctx) else 0)
-        if best is None or score > best[0]:
-            best = (score, s)
-            if score == 2:
-                break
-    return best[1] if best else ""
-
-
 def _detail_url_for(j: dict) -> str:
     jid = j.get("id", "")
     if j.get("tr") == "FMA" and jid.isdigit():
         return f"https://karriere.fma.gv.at/de/?yid={jid}"
     if jid.startswith("wh-") and jid[3:].isdigit():
         return f"https://who-rexx.wienholding.at/de/?yid={jid[3:]}"
-    return j.get("l") or ""
+    if j.get("tr") == "OeNB" and jid.isdigit():
+        return f"https://karriere.oenb.at/Job/{jid}"
+    if j.get("tr", "").startswith("Wien ·") and jid.isdigit():
+        return f"https://jobs.wien.gv.at/stellenangebote/details.html?jobId={jid}"
+    url = j.get("l") or ""
+    onlyfy = re.match(r"(https://[\w-]+\.onlyfy\.jobs)/(?:\w\w/)?job/(\w+)", url)  # AMS: die Hauptseite lädt den Text in einem Rahmen
+    return f"{onlyfy[1]}/job/show/{onlyfy[2]}/full?lang=de&mode=candidate" if onlyfy else url
 
 
+# Rubriken, deren Gehalt nur auf der Stellenseite steht. OMV, EVN, Flughafen, Lidl, Stadtwerke und waff lesen es schon beim Abruf der Liste.
 AT_DETAIL_TR = {
     "BRZ", "VERBUND", "ASFINAG", "ORF", "OeNB", "RTR", "FMA", "Wien Holding",
     "AK Wien", "Österreichische Post", "AT-Banken", "Big 4", "Sozialversicherung",
-    "Flughafen Wien", "OMV", "A1 Telekom Austria", "Lotterien & Casinos", "EVN",
-    "OeSD", "Münze Österreich",
+    "A1 Telekom Austria", "Lotterien & Casinos", "OeSD", "Münze Österreich",
+    "Statistik Austria", "AMS", "Wiener Städtische", "ÖBB",
 }
+# In „Wohnen & Immobilien“ lesen die übrigen Quellen das Gehalt selbst.
+AT_DETAIL_PRAEFIXE = ("wwhb-", "wrwks-", "oesw-", "sozialbau-", "limberg-")
 
 
-# Bis 25.12.2026 bekamen auch Stellen nach einem gescheiterten Abruf die Markierung _salChecked: ältere einmal neu prüfen.
-SAL_CHECKED_GUELTIG_AB = "2026-12-26"
+# Arbeitgeber ändern Gehälter in laufenden Inseraten, zum Beispiel zum neuen Kollektivvertrag (BRZ, Stadtwerke, Dezember 2026).
+# Darum liest der Tageslauf auch bekannte Stellen wieder, sobald die letzte Prüfung so alt ist.
+PRUEFUNG_GILT_TAGE = 14
+
+
+# Stadt Wien und PwC laden das Inserat mit JavaScript nach. Das dauert etwa 7 Sekunden je Seite, darum die kleinere Obergrenze je Lauf.
+MAX_BROWSER_JE_LAUF = 30
+INSERAT_MAX_S = 20
+BETRAG_SICHTBAR = r"() => /€|\bEUR\b|\bEuro\b/.test(document.body.innerText)"
+MIN_ZEICHEN_INSERAT = 1300  # die PwC-Seite mit „no longer available“ hat 1.344 Zeichen, das kürzeste gelesene Inserat 2.545
+
+
+# karriere.post.at lehnte am 29.12.2026 parallele Abrufe mit HTTP 429 ab. Darum je Host nur eine Seite nach der anderen.
+PAUSE_JE_HOST_S = 0.4
+MAX_AUSFAELLE_JE_HOST = 3  # so viele Fehler hintereinander heißen: Der Server ist nicht erreichbar
+WARTEN_NACH_429_S = 10  # ohne Angabe des Servers
+
+
+class ZuVieleAnfragen(Exception):
+    """HTTP 429, auch nach dem Warten: Der Server wird in diesem Lauf nicht mehr abgefragt."""
 
 
 class DetailNichtGelesen(Exception):
     """Vorübergehender Fehler beim Abruf einer Detailseite: beim nächsten Lauf wieder versuchen."""
 
 
+def _seitentext(html: str) -> str:
+    soup = BeautifulSoup(html, "lxml")
+    for tag in soup(["script", "style", "noscript"]):
+        tag.decompose()
+    return clean(soup.get_text(" "))
+
+
+def _beschreibung(html: str) -> str:
+    """Text des Inserats aus den strukturierten Daten: ÖSW zeigt ihn erst mit JavaScript, liefert ihn dort aber mit."""
+    text = str(jsonld_jobposting(html).get("description") or "")
+    return _seitentext(_seitentext(text) if "&lt;" in text else text)
+
+
+def _pdf_text(inhalt: bytes) -> str:
+    """Text eines Inserats im PDF; „“, wenn die Datei keinen lesbaren Text enthält."""
+    try:
+        return clean(" ".join(seite.extract_text() or "" for seite in PdfReader(io.BytesIO(inhalt)).pages))
+    except PyPdfError as e:
+        print(f"Gehalt: PDF nicht lesbar: {e}")
+        return ""
+
+
+def osze_gehalt(text: str) -> dict:
+    """Monatsgehalt eines OSZE-Inserats: „Monthly remuneration is around EUR 7,800“ oder „… 1,062.33 EUR“."""
+    m = re.search(r"Monthly remuneration(?P<davor>[^0-9]{0,70})(?P<zahl>\d[\d,.]*)\s*(?P<danach>EUR)?", text, re.I)
+    if not m or not (m["danach"] or re.search(r"EUR\s*$", m["davor"], re.I)):
+        return {}
+    roh = m["zahl"].rstrip(".,")
+    dezimalkomma = re.fullmatch(r"\d+,\d{1,2}", roh)  # 750,17 statt 1,062.33
+    return {"osce_eur": round(float(roh.replace(",", "." if dezimalkomma else "")), 2),
+            **({"ungefaehr": True} if re.search(r"\baround\b|approx", m["davor"], re.I) else {})}
+
+
+def _hole_seite(jid: str, url: str) -> requests.Response:
+    try:
+        return requests.get(url, headers={"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9,en;q=0.8"}, timeout=8)
+    except requests.RequestException as e:
+        raise DetailNichtGelesen(f"{jid}: {type(e).__name__}") from e
+
+
+def _lies_host(stellen: list[dict]) -> tuple[list[tuple[str, dict | str | None]], list[str]]:
+    """Seiten eines Hosts nacheinander lesen: Ergebnisse und die nicht gelesenen Stellen mit Grund."""
+    gelesen, fehler, in_folge = [], [], 0
+    for i, j in enumerate(stellen):
+        if in_folge >= MAX_AUSFAELLE_JE_HOST:
+            return gelesen, fehler + [f"{x['id']}: Server nicht mehr abgefragt" for x in stellen[i:]]
+        if i:
+            time.sleep(PAUSE_JE_HOST_S)
+        try:
+            gelesen.append(_fetch_one_detail(j))
+            in_folge = 0
+        except DetailNichtGelesen as e:
+            fehler.append(str(e))
+            in_folge += 1
+        except ZuVieleAnfragen as e:
+            fehler.append(str(e))
+            in_folge = MAX_AUSFAELLE_JE_HOST
+    return gelesen, fehler
+
+
 def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
     jid = j.get("id", "")
     url = _detail_url_for(j)
-    if not url or url.lower().endswith(".pdf"):
+    if not url:
         return jid, None
     # Umantis-Portale (ÖGK/PVA/AUVA/BIG) sperren oft Cloud-IPs mit 403 -> direkt überspringen
     if "umantis.com" in url or "karriere.pv.at" in url or "jobs.big.at" in url:
         return jid, None
-    try:
-        r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9,en;q=0.8"}, timeout=8)
-    except requests.RequestException as e:
-        raise DetailNichtGelesen(f"{jid}: {type(e).__name__}") from e
-    if r.status_code == 429 or r.status_code >= 500:
+    r = _hole_seite(jid, url)
+    if r.status_code == 429:
+        time.sleep(wartezeit(r.headers.get("Retry-After"), WARTEN_NACH_429_S))
+        r = _hole_seite(jid, url)
+        if r.status_code == 429:
+            raise ZuVieleAnfragen(f"{jid}: HTTP 429")
+    if r.status_code >= 500:
         raise DetailNichtGelesen(f"{jid}: HTTP {r.status_code}")
     if r.status_code != 200:  # feste Antwort der Seite: ein neuer Versuch ändert nichts
         return jid, None
-    soup = BeautifulSoup(r.text, "lxml")
-    for tag in soup(["script", "style", "noscript"]):
-        tag.decompose()
-    txt = clean(soup.get_text(" "))
+    txt = _pdf_text(r.content) if url.lower().endswith(".pdf") else _seitentext(r.text)
 
     if jid.startswith("unido-"):
         gm = re.search(r"Grade:\s*([A-Z0-9\-]+)", txt)
@@ -815,17 +851,7 @@ def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
             grade = f"{grade[:-1]}-{grade[-1]}"
         jt = re.search(r"Job Type:\s*([A-Za-z \-]+?)(?:Number of posts|Location)", txt)
         sec = bool(jt and "seconded" in jt.group(1).lower()) or grade.startswith("S")
-        sm = re.search(r"Monthly remuneration[^0-9]{0,70}([\d,\.]+)\s*(EUR|USD)", txt, re.I)
-        meta = {"grade": grade, "seconded": sec}
-        if sm and sm.group(2).upper() == "EUR":
-            raw = sm.group(1)
-            # DE-Komma (750,17) vs EN-Komma (1,062.33)
-            if "," in raw and "." not in raw:
-                val = float(raw.replace(",", "."))
-            else:
-                val = float(raw.replace(",", ""))
-            meta["osce_eur"] = round(val, 2)
-        return jid, meta
+        return jid, {"grade": grade, "seconded": sec, **osze_gehalt(txt)}
 
     if jid.startswith("ecb-"):
         sm = (re.search(r"€\s*([\d,\.]+)\s*(?:plus benefits|per month|net)", txt, re.I)
@@ -837,8 +863,7 @@ def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
         return jid, None
 
     # Österreichische Portale (Mindestgehalt)
-    sal = extract_at_salary(txt)
-    return jid, sal or None
+    return jid, lies_gehalt(txt) or lies_gehalt(_beschreibung(r.text)) or None
 
 
 def _nach_robots(todo: list[dict], robots: Robots) -> tuple[list[dict], collections.Counter, collections.Counter]:
@@ -860,12 +885,50 @@ def _nach_robots(todo: list[dict], robots: Robots) -> tuple[list[dict], collecti
     return frei, gesperrt, unlesbar
 
 
+def _pruefung_faellig(j: dict) -> bool:
+    if j.get("os") == "aus":  # die Seite zeigt diese Stelle nicht (Ortsregel)
+        return False
+    geprueft = j.get("_salChecked")
+    return not geprueft or (datetime.date.fromisoformat(today()) - datetime.date.fromisoformat(geprueft)).days >= PRUEFUNG_GILT_TAGE
+
+
+def _nur_im_browser(j: dict) -> bool:
+    return j.get("id", "").startswith("pwc-") or (j.get("tr", "").startswith("Wien ·") and j.get("id", "").isdigit())
+
+
+def _nach_dringlichkeit(j: dict) -> tuple[bool, str]:
+    """Zuerst Stellen ohne Gehalt, dann die am längsten nicht geprüften."""
+    return bool(j.get("sal")), j.get("_salChecked") or ""
+
+
+def _uebernimm(j: dict, gehalt: str | None) -> bool:
+    """Gelesenes Gehalt eintragen; True bei einem neuen Wert. Ohne Betrag im Inserat bleibt der bisherige stehen."""
+    j["_salChecked"] = today()
+    if not gehalt or gehalt == j.get("sal"):
+        return False
+    j["sal"] = gehalt
+    return True
+
+
+def _intl_offen(j: dict) -> bool:
+    """UNIDO, OSZE, EZB: Angaben fehlen noch. Ein OSZE-Inserat ohne Betrag wird wie die österreichischen später wieder gelesen."""
+    meta = j.get("_salMeta")
+    ohne_betrag = j["id"].startswith("osce-") and meta and not meta.get("osce_eur") and not meta.get("seconded")
+    return not meta or bool(ohne_betrag and _pruefung_faellig(j))
+
+
+def _at_faellig(jobs: list[dict]) -> list[dict]:
+    """Österreichische Stellen, deren Seite zu lesen ist."""
+    # PwC liest _lies_im_browser
+    faellig = [j for j in jobs if not _nur_im_browser(j) and (j.get("tr") in AT_DETAIL_TR or j.get("id", "").startswith(AT_DETAIL_PRAEFIXE)) and _pruefung_faellig(j)]
+    return sorted(faellig, key=_nach_dringlichkeit)
+
+
 def enrich_detail_salaries(jobs: list[dict], scales: dict, robots: Robots, max_at_fetch: int = 120) -> dict:
-    """Holt fehlende Detail-Gehälter für UNIDO/OSZE/EZB (immer) sowie AT-Portale ohne sal (gedeckelt pro Lauf)."""
-    intl_todo = [j for j in jobs if j.get("id", "").startswith(("unido-", "osce-", "ecb-")) and not j.get("_salMeta")]
-    at_todo = [j for j in jobs if j.get("tr") in AT_DETAIL_TR and not j.get("sal") and (j.get("_salChecked") or "") < SAL_CHECKED_GUELTIG_AB]
-    # PwC ist JS-SPA (Playwright) -> hier nicht per requests probieren
-    at_todo = [j for j in at_todo if not j.get("id", "").startswith("pwc-")]
+    """Holt fehlende Detail-Gehälter für UNIDO/OSZE/EZB (immer) und liest fällige AT-Seiten (gedeckelt pro Lauf).
+    Nennt eine Seite keinen Betrag, bleibt der bisherige stehen."""
+    intl_todo = [j for j in jobs if j.get("id", "").startswith(("unido-", "osce-", "ecb-")) and _intl_offen(j)]
+    at_todo = _at_faellig(jobs)
     intl_todo, gesperrt_intl, unlesbar_intl = _nach_robots(intl_todo, robots)
     at_todo, gesperrt, unlesbar = _nach_robots(at_todo, robots)
     gesperrt, unlesbar = gesperrt + gesperrt_intl, unlesbar + unlesbar_intl
@@ -876,25 +939,24 @@ def enrich_detail_salaries(jobs: list[dict], scales: dict, robots: Robots, max_a
     by_id = {j["id"]: j for j in jobs}
     intl_ok, at_ok = 0, 0
     failed = [f"{host}: robots.txt nicht lesbar" for host in unlesbar.elements()]
+    je_host = collections.defaultdict(list)
+    for j in todo:
+        je_host[urllib.parse.urlsplit(_detail_url_for(j)).netloc].append(j)
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
-        for abruf in [ex.submit(_fetch_one_detail, j) for j in todo]:
-            try:
-                jid, res = abruf.result()
-            except DetailNichtGelesen as e:
-                failed.append(str(e))
-                continue
+        ergebnisse = list(ex.map(_lies_host, je_host.values()))
+    for gelesen, fehler in ergebnisse:
+        failed += fehler
+        for jid, res in gelesen:
             j = by_id.get(jid)
             if not j:
                 continue
             if jid.startswith(("unido-", "osce-", "ecb-")):
+                j["_salChecked"] = today()
                 if isinstance(res, dict) and res:
                     j["_salMeta"] = res
                     intl_ok += 1
             else:
-                j["_salChecked"] = today()
-                if isinstance(res, str) and res:
-                    j["sal"] = res
-                    at_ok += 1
+                at_ok += _uebernimm(j, res)
 
     if failed:
         print(f"Gehalt: {len(failed)} Detailseiten nicht gelesen, nächster Versuch beim nächsten Lauf: {failed[:10]}")
@@ -903,11 +965,51 @@ def enrich_detail_salaries(jobs: list[dict], scales: dict, robots: Robots, max_a
     return {"fetched": len(todo), "intl_ok": intl_ok, "at_ok": at_ok, "failed": len(failed), "gesperrt": dict(gesperrt)}
 
 
+def _browser_text(browser: Browser, url: str) -> str:
+    pg = browser.page(url, 0)
+    try:
+        warte_auf(pg, BETRAG_SICHTBAR, INSERAT_MAX_S)
+        text = clean(pg.inner_text("body"))
+    finally:
+        pg.close()
+    if len(text) < MIN_ZEICHEN_INSERAT:
+        raise DetailNichtGelesen(f"nur {len(text)} Zeichen geladen")
+    return text
+
+
+def _lies_im_browser(jobs: list[dict], browser: Browser) -> str:
+    """Fällige Inserate von Stadt Wien und PwC lesen, höchstens MAX_BROWSER_JE_LAUF. Gibt eine Zeile für den Bericht zurück."""
+    faellig = sorted((j for j in jobs if _nur_im_browser(j) and _pruefung_faellig(j)), key=_nach_dringlichkeit)
+    gelesen = neu = 0
+    fehler: list[str] = []
+    in_folge: collections.Counter[str] = collections.Counter()
+    for j in faellig[:MAX_BROWSER_JE_LAUF]:
+        url = _detail_url_for(j)
+        host = urllib.parse.urlsplit(url).netloc
+        if in_folge[host] >= MAX_AUSFAELLE_JE_HOST:
+            continue
+        try:
+            text = _browser_text(browser, url)
+        except Exception as e:  # auch Fehler von Playwright: Eine Seite darf den Schritt nicht abbrechen
+            in_folge[host] += 1
+            fehler.append(f"{j['id']}: {(str(e) or repr(e))[:150]}")
+            continue
+        in_folge[host] = 0
+        gelesen += 1
+        neu += _uebernimm(j, lies_gehalt(text))
+    return f"Browser (Stadt Wien, PwC): {gelesen} von {len(faellig)} fälligen gelesen, {neu} neu" + (f"; nicht gelesen: {fehler}" if fehler else "")
+
+
 def run_enrichment(jobs_path: pathlib.Path, scales_path: pathlib.Path, robots: Robots, max_at_fetch: int = 120) -> str:
     """Kompletter Tageslauf-Schritt: offizielle Skalen laden, Detail-Gehälter ergänzen, alle Skalen-Gehälter berechnen."""
     scales, notes = refresh_scales(scales_path, robots)
     jobs = json.loads(jobs_path.read_text(encoding="utf-8"))
     det = enrich_detail_salaries(jobs, scales, robots, max_at_fetch=max_at_fetch)
+    browser = Browser(robots)
+    try:
+        im_browser = _lies_im_browser(jobs, browser)
+    finally:
+        browser.close()
     st = apply_scale_salaries(jobs, scales)
     # Interne Hilfsfelder kompakt halten (nicht unnötig aufblähen)
     jobs_path.write_text(json.dumps(jobs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -915,5 +1017,6 @@ def run_enrichment(jobs_path: pathlib.Path, scales_path: pathlib.Path, robots: R
     return (f"Skalen: {', '.join(notes)} | "
             f"Skalen-Gehälter: UN={st['un']}, UNIDO={st['unido']}, EU={st['eu']}, EZB={st['ecb']}, OSZE={st['osce']} | "
             f"Details: {det['fetched']} geprüft (Intl +{det['intl_ok']}, AT +{det['at_ok']}, nicht gelesen {det['failed']}, robots.txt sperrt {det['gesperrt'] or 0}) | "
+            f"{im_browser} | "
             f"Gesamt mit Gehalt: {total_sal}/{len(jobs)}")
 # <<< AGY

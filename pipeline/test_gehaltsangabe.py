@@ -4,6 +4,8 @@ import sys
 import unittest
 from types import SimpleNamespace
 
+from bs4 import BeautifulSoup
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from fetch import immo, registry, traeger  # noqa: E402
@@ -45,6 +47,37 @@ FAELLE = {
     "Prämie ohne Gehaltswort": (
         "Bewerber:innen mit B2-Berechtigung: in Höhe von € 2.500,-- brutto nach mindestens 6 Monaten Betriebszugehörigkeit", ""),
     "keine Einheit genannt": ("Das Mindestgehalt beträgt € 3.100,00 brutto.", "€ 3.100,00"),
+    "Währung hinter dem Betrag, ohne Leerzeichen": (
+        "kann deutlich über dem Kollektivvertrag liegen und startet ab 75.000€ brutto pro Jahr (All-In)", "€ 75.000 /Jahr"),
+    "englisch": ("the minimum wage for this position is EUR 5.444,-- gross per month", "€ 5.444 /Mo."),
+    "englische Zahl": ("The minimum salary is EUR 2,619.73 gross per month", "€ 2.619,73 /Mo."),
+    "Jahresgehalt ohne genannte Einheit": ("the minimum salary for this position is EUR 76216,-- gross", "€ 76.216 /Jahr"),
+    "Einzahlung in die Pensionskasse davor": (
+        "Einzahlungen ab € 100,-/Monat in die Bundespensionskasse. ein Jahresbruttogehalt ab EUR 87.188,78 (inkl. 10 Stunden"
+        " Überstundenpauschale monatlich) vorgesehen", "€ 87.188,78 /Jahr"),
+    "Teilzeit": (
+        "Brutto-Monatsgehalt von € 1.277,- für 20 Stunden/Woche bzw. von € 1.526,- für 24 Stunden/Woche; auf Vollzeitbasis entspricht dies"
+        " einem Jahresbruttogehalt von € 34.300,-", "€ 1.277 /Mo. bei 20 Std./Woche"),
+    "Teilzeit in der Klammer": (
+        "Das Mindestgehalt beträgt für diese Stelle brutto 2.500,21 € (30 Wochenstunden, 14x jährlich)", "€ 2.500,21 bei 30 Std./Woche"),
+    "Vollzeit in der Klammer": ("für diese Stelle brutto 6.806,02 € (40 Wochenstunden, 14x jährlich)", "€ 6.806,02"),
+    "Stundenlohn bis zur Geringfügigkeitsgrenze": (
+        "Bezahlung ab € 14,67/Stunde bis zur Geringfügigkeitsgrenze von € 551,10 monatlich", "€ 14,67 /Std."),
+    "Stundenlohn": ("ein Mindestentgelt von € 15 brutto pro Stunde vorgesehen", "€ 15 /Std."),
+    "Spanne": ("Du erhältst ein Entgelt zwischen EUR 1.600,00 und EUR 2.350,00 brutto/Monat", "€ 1.600,00–2.350,00 /Mo."),
+    "Spanne mit einer Währung": ("ein Taschengeld in der Höhe von 500 bis 600 Euro pro Monat", "€ 500–600 /Mo."),
+    "Schüler:innen und Studierende": (
+        "Das Entgelt beträgt für Schüler:innen € 1.041 brutto/Monat, für Studierende € 1.557 brutto/Monat",
+        "€ 1.041 /Mo. (Schüler:innen), € 1.557 /Mo. (Studierende)"),
+    "höheres Gehalt erst nach einem Jahr": (
+        "Das KV-Bruttomonatsgehalt für diese Position beträgt EUR 2.716,14 für 40 Wochenstunden. Gehalt monatlich nach 1. Jahr"
+        " Unternehmenszugehörigkeit 3.017,57 Euro brutto", "€ 2.716,14 /Mo."),
+    "Ausbildungsbeitrag steigt später": (
+        "Der Ausbildungsbeitrag beträgt in den ersten 3 Monaten 1.871 Euro brutto, danach 3.119,25 Euro brutto.", "€ 1.871"),
+    "Stadt Wien, Lehre": (
+        "Das Lehrlingseinkommen beträgt im 1. Lehrjahr € 1.129,-- , im 2. Lehrjahr € 1.392,-- und im 3. Lehrjahr € 1.523,-- .",
+        "€ 1.129 im 1. Lehrjahr"),
+    "Umsatz des Unternehmens": ("a group with revenue of EUR 3.5 billion", ""),
     "ohne Betrag": ("Gehalt nach Vereinbarung", ""),
     "leer": ("", ""),
 }
@@ -73,6 +106,18 @@ class Quellen(unittest.TestCase):
     def test_bekannte_stadtwerke_stelle_bekommt_das_aktuelle_gehalt(self):
         gruppe = next(q for q in registry.SOURCES if q.name == "wiener-stadtwerke")
         self.assertIn("sal", gruppe.update_fields)
+
+    def test_listen_mit_gehalt_halten_bekannte_stellen_aktuell(self):
+        for name in ("lidl", "waff", "flughafen-wien", "omv", "evn", "coinfinity"):
+            with self.subTest(name):
+                self.assertIn("sal", next(q for q in registry.SOURCES if q.name == name).update_fields)
+
+    def test_coinfinity_ordnet_die_gehaelter_auf_der_gemeinsamen_seite_zu(self):
+        inserat = '<h3 class="careers">{}</h3><p>Vollzeit</p><p>Das Mindestgehalt beträgt {} € brutto pro Jahr.</p>'
+        seite = BeautifulSoup(inserat.format("DevOps", "50.000") + inserat.format("Support", "43.000")
+                              + '<h3 class="careers">Ohne Angabe</h3><p>Teilzeit</p>', "lxml")
+        ctx = SimpleNamespace(http=SimpleNamespace(soup=lambda url: seite))
+        self.assertEqual([j["sal"] for j in traeger.coinfinity(ctx)], ["€ 50.000 /Jahr", "€ 43.000 /Jahr", ""])
 
     def test_immo_lehrjahr_ist_kein_jahresgehalt(self):
         self.assertEqual(immo.extract_at_salary("Im 1. Lehrjahr € 1.100,00 brutto pro Monat"), "ab € 1.100/Monat")

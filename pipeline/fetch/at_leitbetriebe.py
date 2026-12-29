@@ -15,35 +15,11 @@ import urllib.parse
 from bs4 import BeautifulSoup
 
 from .common import SourceError, clean, dmy, iso_vienna, parse_date, successfactors, vollstaendig
+from .gehaltsangabe import lies_gehalt
 from .traeger import INITIATIV, rec, slug
 
 
-# ---------- Gemeinsame Hilfen (Gehalt, Orte, Österreich-Filter) ----------
-
-_SAL_POS = re.compile(
-    r"brutto|gehalt|lohn|entgelt|entschädigung|mindest|kollektivvertrag|\bkv\b|"
-    r"collective\s+agreement|salary|verdienst|vergütung",
-    re.I,
-)
-_SAL_NEG = re.compile(
-    r"prämie|bonus|führerschein|zuschuss|gutschein|essens|klimaticket|"
-    r"mitarbeiterbeteiligung|empfehlungs|lehrabschlussprüfung",
-    re.I,
-)
-_SAL_NUM = re.compile(
-    r"(?:(?:€|EUR)\s*(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d{1,6}(?:,\d{2})?)(?:,-{1,2})?|"
-    r"(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d{1,6}(?:,\d{2})?)(?:,-{1,2})?\s*(?:€|(?:EUR|Euro)\b))",
-    re.I,
-)
-_SAL_HOUR = re.compile(r"stundenlohn|stundensatz|/\s*std\.?|pro\s+stunde|je\s+stunde|hourly|/\s*h\b", re.I)
-_SAL_MONTH = re.compile(
-    r"monat|monatlich|bruttomonat|monatsbrutto|pro\s+monat|/\s*monat|lehrjahr|\bp\.\s*m\.",
-    re.I,
-)
-_SAL_YEAR = re.compile(
-    r"jährlich|bruttojahres|jahresbrutto|jahresgehalt|pro\s+jahr|per\s+year|annual|\bp\.\s*a\.",
-    re.I,
-)
+# ---------- Gemeinsame Hilfen (Orte, Österreich-Filter) ----------
 
 _AT_STATES = {
     "wien", "niederösterreich", "oberösterreich", "salzburg", "steiermark",
@@ -57,49 +33,6 @@ _DE_STATE_MAP = {
     "Carinthia": "Kärnten",
     "Tyrol": "Tirol",
 }
-
-
-def _fmt_eur(raw_num: str) -> tuple[str, float]:
-    """Formatiert eine österreichische Betragsangabe einheitlich (z. B. 5341,52 -> 5.341,52)."""
-    s = raw_num.replace(".", "")
-    if "," in s:
-        whole, frac = s.split(",", 1)
-    else:
-        whole, frac = s, ""
-    val = float(f"{whole}.{frac or '0'}")
-    whole_fmt = f"{int(whole):,}".replace(",", ".")
-    if frac and frac != "00":
-        return f"€ {whole_fmt},{frac}", val
-    return f"€ {whole_fmt}", val
-
-
-def _extract_sal(text: str) -> str:
-    """Österreichisches KV-Mindestgehalt deterministisch aus Text/HTML extrahieren; sonst ''."""
-    plain = clean(BeautifulSoup(text, "lxml").get_text(" ") if "<" in (text or "") else text)
-    if not plain:
-        return ""
-    for m in _SAL_NUM.finditer(plain):
-        raw = m[1] or m[2]
-        if not raw:
-            continue
-        start, end = m.span()
-        ctx_win = plain[max(0, start - 90):min(len(plain), end + 70)]
-        near_win = plain[max(0, start - 45):min(len(plain), end + 35)]
-        if _SAL_NEG.search(near_win):
-            continue
-        fmt, val = _fmt_eur(raw)
-        if val < 10:
-            continue
-        is_hour = val < 200 and bool(_SAL_HOUR.search(near_win))
-        if not is_hour and val < 500:
-            continue
-        if not _SAL_POS.search(ctx_win):
-            continue
-        is_month = bool(_SAL_MONTH.search(ctx_win))
-        is_year = (not is_hour) and (val >= 20_000 or (not is_month and bool(_SAL_YEAR.search(ctx_win))))
-        suffix = " /Std." if is_hour else (" /Jahr" if is_year else "")
-        return fmt + suffix
-    return ""
 
 
 def _de_state(s: str) -> str:
@@ -210,7 +143,7 @@ def vie(ctx):
             det = ctx.http.soup(link)
             ort = _vie_ort(det)
             det_txt = clean(det.get_text(" "))
-            sal = _extract_sal(det_txt)
+            sal = lies_gehalt(det_txt)
             mf = re.search(r"(?:Bewerbungsfrist|Frist|bis\s+zum)\s*:?\s*(\d{1,2}\.\s*\d{1,2}\.\s*\d{4})", det_txt, re.I)
             if mf:
                 frist = dmy(parse_date(mf[1]))
@@ -258,7 +191,7 @@ def omv(ctx):
         link = html.unescape(x["l"])
         sal = ""
         try:
-            sal = _extract_sal(ctx.http.soup(link).get_text(" "))
+            sal = lies_gehalt(ctx.http.soup(link).get_text(" "))
         except SourceError:
             pass
         r = rec(
@@ -421,7 +354,7 @@ def evn(ctx):
             occ = m_occ[1] if m_occ else ""
         start_txt = "ab sofort" if re.search(r"ab\s+sofort", sub, re.I) else ""
         loc = clean(x.get("location") or "")  # fehlt der Ort, bleibt er leer („Ort unklar“)
-        sal = _extract_sal((x.get("additionalText") or "") + " " + (x.get("content") or ""))
+        sal = lies_gehalt(BeautifulSoup(f'{x.get("additionalText") or ""} {x.get("content") or ""}', "lxml").get_text(" "))
         raw_url = clean(x.get("url") or "")
         link = re.sub(r"\?referrer=XML$", "", raw_url) if raw_url else f"https://evn.bewerberportal.at/job/{jid}"
 
