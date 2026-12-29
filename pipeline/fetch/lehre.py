@@ -51,7 +51,7 @@ _N = r"(\d{1,2}(?:,5)?|" + "|".join(sorted(_WORTZAHL, key=len, reverse=True)) + 
 _STRICH = "[-\u2010\u2011–]"
 _BILDUNG = r"(?:Lehre|Lehrzeit|Lehrausbildung|Ausbildung|Grundausbildung)"
 _DAUER = (
-    re.compile(rf"\b(?:Lehrzeit|Ausbildung|Lehre)\b[^.;:\d]{{0,70}}?\b(?:beträgt|dauert|von)\s+()()(?:insgesamt\s+)?{_N}\s+(Jahre?|Monate?)n?\b", re.I),
+    re.compile(rf"\b(?:Lehrzeit|Ausbildung|Lehre)\b[^.,;:\d]{{0,70}}?\b(?:beträgt|dauert|von)\s+()()(?:insgesamt\s+)?{_N}\s+(Jahre?|Monate?)n?\b", re.I),
     re.compile(rf"\bDauer der (?:Ausbildung|Lehre):?\s+()(){_N}\s+(Jahre?|Monate?)\b", re.I),
     re.compile(rf"(?<!abgeschlossene )(?<!abgeschlossenen )(?<!abgeschlossener )()()\b{_N}\s*{_STRICH}?\s*(jährige)[nr]?,?\s+(?:\w+e[nr]?\s+)?{_BILDUNG}\b", re.I),
     re.compile(rf"\bAusbildung\s+\((ca\.\s*)?(){_N}\s+(Jahre?|Monate?|Wochen)\b", re.I),

@@ -75,6 +75,10 @@ class Dauer(unittest.TestCase):
         self.pruefe("Dauer der Ausbildung 22 Monate , Vollzeit", "22 Monate")
         self.pruefe("deutlich kürzere Ausbildung (ca. 28 Wochen) als", "ca. 28 Wochen")
         self.pruefe("Elektro- und Gebäudetechnik (3,5 - 4 Jahre) Beschäftigungsausmaß", "3,5–4 Jahre")
+
+    def test_mindestalter_ist_keine_dauer(self):  # ÖBB, Quereinstieg Lokführer:in
+        text = "Eine abgeschlossene (Berufs-) Ausbildung ist vorhanden, und das Mindestalter von 20 Jahren wird zu Kursbeginn erreicht."
+        self.assertEqual({"ab": 20}, lies_lehre(text))
         self.pruefe("Ausbildungsverhältnis, welches auf maximal zwölf Monate befristet ist", "max. 12 Monate")
         self.pruefe("eine für die Dauer eines Jahres befristete Vorbereitungsausbildung", "1 Jahr")
 
