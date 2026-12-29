@@ -59,6 +59,86 @@ class DetailGehalt(unittest.TestCase):
         self.assertIn("3.100", j["sal"])
 
 
+    def test_bekanntes_gehalt_wird_nach_sieben_tagen_erneuert(self):
+        for geprueft, erwartet in (("2027-01-09", "€ 3.000,00 /Mo."), ("2027-01-08", "€ 3.100,00 /Mo.")):
+            with self.subTest(geprueft=geprueft):
+                j = stelle(sal="€ 3.000,00 /Mo.", _salChecked=geprueft)
+                ergaenze(j, (200, MIT_GEHALT))
+                self.assertEqual(j["sal"], erwartet)
+
+    def test_seite_ohne_betrag_loescht_das_gehalt_nicht(self):
+        j = stelle(sal="€ 3.000,00 /Mo.")
+        ergaenze(j, (200, "<p>Ohne Angabe</p>"))
+        self.assertEqual(j["sal"], "€ 3.000,00 /Mo.")
+
+    def test_ausgeblendete_stelle_wird_nicht_gelesen(self):
+        self.assertFalse(ergaenze(stelle(os="aus"), (200, MIT_GEHALT)))
+
+    def test_oenb_inserat_statt_der_liste(self):
+        self.assertEqual(salary._detail_url_for({"id": "77", "tr": "OeNB", "l": "https://example.org/liste"}), "https://karriere.oenb.at/Job/77")
+
+    def test_beschaedigtes_pdf_ergibt_keinen_text(self):
+        self.assertEqual(salary._pdf_text(b"%PDF-1.4 kaputt"), "")
+
+
+class Osze(unittest.TestCase):
+    def test_betrag_vor_und_hinter_der_waehrung(self):
+        for text, erwartet in {
+            "Monthly remuneration is around EUR 7,800, depending on post adjustment": {"osce_eur": 7800, "ungefaehr": True},
+            "Monthly remuneration, subject to social security deductions, is 1,062.33 EUR": {"osce_eur": 1062.33},
+            "Monthly remuneration is 750,17 EUR": {"osce_eur": 750.17},
+            "Monthly remuneration depends on 3 dependants": {},
+            "No remuneration": {},
+        }.items():
+            with self.subTest(text):
+                self.assertEqual(salary.osze_gehalt(text), erwartet)
+
+    def test_ungefaehrer_betrag_bleibt_als_solcher_erkennbar(self):
+        j = {"id": "osce-1", "_salMeta": {"grade": "P-3", "osce_eur": 7800, "ungefaehr": True}}
+        salary.apply_scale_salaries([j], {})
+        self.assertTrue(j["sal"].startswith("rund € 7.800"))
+
+
+class ImBrowser(unittest.TestCase):
+    """Stadt Wien und PwC: Browser mit festen Antworten (Text oder Fehler) statt echter Seiten."""
+
+    def lies(self, jobs, antwort):
+        self.gelesen = []
+
+        def page(url, wait_ms):
+            self.gelesen.append(url)
+            if isinstance(antwort, Exception):
+                raise antwort
+            return SimpleNamespace(wait_for_function=lambda *a, **k: None, inner_text=lambda sel: antwort, close=lambda: None)
+
+        with mock.patch.object(salary, "today", return_value="2027-01-15"):
+            return salary._lies_im_browser(jobs, SimpleNamespace(page=page))
+
+    def wien(self, nr=59336, **extra):
+        return {"id": str(nr), "tr": "Wien · Gesundheitsverbund", "t": "Lehre", "l": "", **extra}
+
+    def test_wien_und_pwc_bekommen_das_gehalt(self):
+        jobs = [self.wien(), {"id": "pwc-1WD", "tr": "Big 4", "l": "https://example.org/pwc"}, stelle()]
+        self.lies(jobs, "Aufgaben " * 200 + "Das Mindestgehalt beträgt € 3.119,00 brutto pro Monat")
+        self.assertEqual([j.get("sal") for j in jobs], ["€ 3.119,00 /Mo.", "€ 3.119,00 /Mo.", None])
+        self.assertEqual(self.gelesen, ["https://jobs.wien.gv.at/stellenangebote/details.html?jobId=59336", "https://example.org/pwc"])
+
+    def test_leere_seite_gilt_nicht_als_geprueft(self):
+        j = self.wien()
+        self.assertIn("nicht gelesen", self.lies([j], "Bitte warten"))
+        self.assertNotIn("_salChecked", j)
+
+    def test_ausfall_bricht_nach_drei_fehlern_ab(self):
+        self.lies([self.wien(n) for n in range(10)], RuntimeError("Timeout"))
+        self.assertEqual(len(self.gelesen), salary.MAX_BROWSER_AUSFAELLE)
+
+    def test_obergrenze_je_lauf_und_stellen_ohne_gehalt_zuerst(self):
+        jobs = [self.wien(n, sal="€ 1") for n in range(40)] + [self.wien(99)]
+        self.lies(jobs, "Aufgaben " * 200)
+        self.assertEqual(len(self.gelesen), salary.MAX_BROWSER_JE_LAUF)
+        self.assertTrue(self.gelesen[0].endswith("=99"))
+
+
 class Praktikum(unittest.TestCase):
     def test_unbezahlt_gilt_nur_fuer_das_un_sekretariat(self):
         un = {"id": "un-1", "tr": "Internationale Org.", "t": "Internship - Operations", "d": "UNODC"}

@@ -69,6 +69,12 @@ class SeitenTest(unittest.TestCase):
         self.assertGreater(len(self.karten(page)), 0)
         self.assertEqual(self.fehler, [])
 
+    def test_stundenlohn_zaehlt_nicht_als_monatsgehalt(self) -> None:
+        page = self.lade([stelle("b1", sal="€ 14,67 /Std."), stelle("b2", sal="€ 1.277 /Mo. bei 20 Std./Woche"), stelle("b3", sal="€ 70.000 /Jahr")])
+        kachel = page.locator('#radar [data-rd="sal"]').inner_text()
+        self.assertIn("2 von 3 Stellen", kachel)  # Median aus 1.277 und 70.000 / 14 = 5.000
+        self.assertRegex(kachel, r"3.139 /Mo\.")
+
     def test_kein_geschaetzter_bewerbungsaufwand(self) -> None:
         page = self.lade([stelle("b1"), stelle("ai0", tr=KI), stelle("eu-1", tr="EU")])
         self.assertEqual(len(self.karten(page)), 3)

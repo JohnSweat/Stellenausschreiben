@@ -36,7 +36,7 @@ _MONAT = re.compile(rf"{_JE}(?:Monat|month)\b|\bmonatlich(?:e[nrs]?)?\b|\bMonats
 _STUNDE = re.compile(rf"^\W*(?:brutto\s*)?{_JE}(?:Stunde|Std|hour)\b", re.I)
 _OFT_IM_JAHR = re.compile(r"\b1[24]\s?(?:x|×|-?\s?mal)\s*(?:jährlich|pro Jahr|im Jahr)", re.I)  # Zahl der Auszahlungen, keine Einheit
 _KLAMMER_MIT_BETRAG = re.compile(r"\([^)]*\d[^)]*\)")  # „(bzw. € 3.057,65 monatlich x 14)“ gehört nicht zum Betrag davor
-_TEILZEIT = re.compile(r"^\W*(?:brutto\s*)?(?:(?:für|bei)\s+)?(\d{1,2}(?:,\d)?)\s*(?:Wochens|S)tunden", re.I)
+_TEILZEIT = re.compile(r"^\W*(?:brutto\s*)?(?:(?:/|pro\b|im\b)\s*Monat\s*)?(?:(?:für|bei)\s+)?(\d{1,2}(?:,\d)?)\s*(?:Wochens|S)tunden", re.I)
 _VOLLZEIT_AB_STUNDEN = 35  # kürzeste Vollzeit in den gelesenen Kollektivverträgen
 
 _ZEICHEN_DAVOR = 140  # ITSV: „Monatsbruttogehalt für Angestellte im ITKV für 38,5 Wochenstunden beginnt für diese Position bei EUR 3954“

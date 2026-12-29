@@ -137,6 +137,8 @@ class Lidl(unittest.TestCase):
         self.assertEqual((a["o"], a["pd"], a["eaq"], a.get("_neu_ausfiltern")), ("1230 Wien, Teststraße 1", "2026-09-04", "Lehre", None))
         self.assertEqual(f(level="x", text="<li>Quereinsteiger/innen (w/m/d) willkommen</li>")["eaq"], "Quereinstieg")
         self.assertTrue(f(level="x")["_neu_ausfiltern"])
+        self.assertEqual(f(text="<li>ansprechendes Gehalt: 1. Lj. € 1.400,- / 2. Lj. € 1.600,-</li>")["sal"], "€ 1.400 im 1. Lehrjahr")
+        self.assertFalse(f(text="<li>Mitarbeiterrabatte</li>").get("sal"))
         for plz in ("2700", "6780", "1300", ""):
             self.assertTrue(f(plz=plz)["_neu_ausfiltern"], plz)
 

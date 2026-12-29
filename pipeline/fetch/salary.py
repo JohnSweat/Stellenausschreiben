@@ -839,6 +839,8 @@ def _nach_robots(todo: list[dict], robots: Robots) -> tuple[list[dict], collecti
 
 
 def _pruefung_faellig(j: dict) -> bool:
+    if j.get("os") == "aus":  # die Seite zeigt diese Stelle nicht (Ortsregel)
+        return False
     geprueft = j.get("_salChecked")
     return not geprueft or (datetime.date.fromisoformat(today()) - datetime.date.fromisoformat(geprueft)).days >= PRUEFUNG_GILT_TAGE
 
