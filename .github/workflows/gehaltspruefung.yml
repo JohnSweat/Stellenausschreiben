@@ -9,12 +9,16 @@ permissions:
 jobs:
   lesen:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: ["http 0 1", "browser 0 4", "browser 1 4", "browser 2 4", "browser 3 4"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: |
           pip install -q -r pipeline/requirements.txt pypdf
-          python -m playwright install --with-deps chromium > /dev/null
-      - run: python pruefung/lesen.py
+          case "${{ matrix.teil }}" in browser*) python -m playwright install --with-deps chromium > /dev/null;; esac
+      - run: python pruefung/lesen.py ${{ matrix.teil }}

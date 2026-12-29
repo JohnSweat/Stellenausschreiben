@@ -77,7 +77,7 @@ def raus(d): print("@@" + json.dumps(d, ensure_ascii=False), flush=True)
 def browser(jobs):
     b = Browser(http.robots)
     try:
-        for j in [x for x in jobs if x["tr"].startswith("Wien ·")] + [x for x in jobs if x["id"].startswith(("pwc-", "un-", "cr99"))]:
+        for j in jobs:
             d = {"id": j["id"], "tr": j["tr"], "t": j["t"][:70], "sal": j.get("sal", ""), "weg": "browser"}
             url = j.get("l") or f"https://jobs.wien.gv.at/stellenangebote/details.html?jobId={j['id']}"
             try:
@@ -98,14 +98,12 @@ def browser(jobs):
 
 J = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))
 V = [j for j in J if j.get("os") != "aus" and j["tr"] not in ("Bund",)]
-H = [j for j in V if not j["tr"].startswith("Wien ·") and not j["id"].startswith(("pwc-", "un-", "gesiba-"))]
-try:
-    q = urllib.parse.quote(json.dumps({"page": 1, "resultsPerPage": 100, "sortField": "", "sortOrder": "asc"}, separators=(",", ":")))
-    x = next(x for x in http.json(f"https://karriere.lidl.at/api/v1/search?general={q}")["jobs"] if x.get("entryLevelId") == "Apprenticeship")
-    print("LIDL-API", json.dumps(x, ensure_ascii=False)[:5000])
-    a = json.loads(re.search(r"var\s+jsondata\s*=\s*(\[.*?\])\s*;", http.get("https://www.pwc.at/de/karriere/jobsuche/suchergebnisse.html").text, re.S)[1])
-    print("PWC-JSON", json.dumps(a[0], ensure_ascii=False)[:4000])
-except Exception as e: print("Zusatz:", repr(e))
-with concurrent.futures.ThreadPoolExecutor(12) as ex:
-    for d in ex.map(eins, H): raus(d)
-browser(V)
+FERTIG = set(json.loads((ROOT / "pruefung/fertig.json").read_text()))
+teil, i, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+W = [j for j in V if j["tr"].startswith("Wien ·") or j["id"].startswith("pwc-")]
+if teil == "browser":
+    browser(W[i::n])
+else:
+    H = [j for j in V if j not in W and j["id"] not in FERTIG and not j["id"].startswith(("un-", "gesiba-"))]
+    with concurrent.futures.ThreadPoolExecutor(12) as ex:
+        for a in concurrent.futures.as_completed([ex.submit(eins, j) for j in H]): raus(a.result())
