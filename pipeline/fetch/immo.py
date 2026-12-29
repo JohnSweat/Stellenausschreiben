@@ -27,7 +27,7 @@ _NO_JOBS_RE = re.compile(
     r"derzeit keine offenen|aktuell keine offenen|keine offenen stellen|keine aktuellen stellen|no open positions|0 jobs found",
     re.I,
 )
-_SAL_UNIT_YEAR = re.compile(r"jahr|p\.?\s?a\.?|jährlich|bruttojahres|jahresbrutto", re.I)
+_SAL_UNIT_YEAR = re.compile(r"(?<!lehr)jahr|p\.?\s?a\.?|jährlich|bruttojahres|jahresbrutto", re.I)
 _SAL_UNIT_MONTH = re.compile(r"monat|mtl\.?|monatlich|monatsbrutto|bruttomonats", re.I)
 _SAL_RANGE_RE = re.compile(
     r"(?:€|EUR)\s*(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d{3,6}(?:,\d{2})?)\s*(?:bis|und|–|-)\s*(?:(?:€|EUR)\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d{3,6}(?:,\d{2})?)",
