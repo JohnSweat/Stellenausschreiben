@@ -36,6 +36,7 @@ Felder zum Veröffentlichungsdatum (alle optional, abwärtskompatibel):
   os    Ortsstatus wien/remote/unklar/aus (fetch/ortsregel.py) – finalize setzt es täglich; die Seite blendet „aus“ aus
   ea    Einstiegsart Quereinstieg/Ausbildung/Lehre/Trainee/Praktikum, erw = Lehre für Erwachsene (fetch/einstieg.py) – finalize
         setzt beide täglich aus eaq/erwq (Angabe der Quelle) oder aus dem Titel; ohne Beleg ist ea leer
+  leh   Angaben zu Lehre/Ausbildung/Quereinstieg: Einkommen je Lehrjahr, Dauer, Beginn, Alter (fetch/lehre.py) – setzt run.py täglich
   orte  Einzelorte von der Detailseite, wenn die Liste nur „N Standorte verfügbar“ nennt (ÖBB)
   p     Profilbezug 0/1/2 (Regel: calc_p) – alle Normalisierer setzen es, finalize ergänzt fehlende Werte
 Weggefallene Stellen landen in history.json (Umgebungsvariable HISTORY, Standard history.json im Arbeitsverzeichnis;

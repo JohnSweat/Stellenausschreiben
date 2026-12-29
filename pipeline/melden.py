@@ -28,6 +28,8 @@ MARKE = re.compile(r"<!-- gemeldet: (.*?) -->")
 LAEUFE = 5
 FEST = re.compile(r"HTTP 4(?!29)\d\d|robots\.txt sperrt")  # Die Quelle lehnt den Abruf ab: nicht nachholen (429 „zu viele Anfragen“ ist vorübergehend)
 
+KEINE_QUELLE = {"gehaelter", "lehrangaben"}  # Schritte, die jeder Lauf ohnehin wiederholt; run.py kennt sie nicht als Quelle
+
 
 def ergebnisse(report, teile: dict) -> dict:
     """Bericht je Quelle (name, status, text, sekunden) + Teil-Ergebnisse -> ein Eintrag je Quelle, Teil-Quelle, Firma."""
@@ -48,7 +50,7 @@ def warnung(name: str, t: dict) -> str:
 
 def nachzuholen(stand: dict) -> list:
     """Quellen (Namen für run.py), die im letzten Lauf ganz oder teilweise ausfielen und den Abruf nicht selbst ablehnen."""
-    return sorted({k.split("/")[0] for k, v in stand.items() if v["verlauf"].endswith("F") and not FEST.search(v["grund"])} - {"gehaelter"})
+    return sorted({k.split("/")[0] for k, v in stand.items() if v["verlauf"].endswith("F") and not FEST.search(v["grund"])} - KEINE_QUELLE)
 
 
 def neuer_stand(alt: dict, teile: dict, datum: str, voll: bool, nachholen: bool = False) -> dict:

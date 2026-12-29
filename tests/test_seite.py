@@ -140,6 +140,61 @@ class SeitenTest(unittest.TestCase):
         jobs = {f"{j['tr']}::{j['id']}": j["t"] for j in page.evaluate("fetch('jobs.json').then(r => r.json())")}
         return {jobs[uk] for uk in self.karten(page)}
 
+    LEHRE = dict(t="Lehrberuf Koch in Wien", ea="Lehre", s="", u="befristet", sal="€ 1.102,60 (1. Lehrjahr)", c="Praktikum & Lehre")
+    LEH = dict(lj=[[1, "1.102,60"], [2, "1.300,80"], [3, "1.527,40"]], dau="3 Jahre", beg="01.09.2027")
+
+    def test_ansicht_lehre_zeigt_lehre_quereinstieg_und_ausbildung(self) -> None:
+        jobs = [stelle("l", ea="Lehre"), stelle("q", ea="Quereinstieg"), stelle("a", ea="Ausbildung"), stelle("p", ea="Praktikum"), stelle("r", ea=""),
+                stelle("graz", ea="Lehre", os="aus")]
+        page = self.lade(jobs, "#olehre=1&ea=Praktikum")
+        page.click("#tabs [data-t=Lehre]")
+        self.assertEqual(set(self.karten(page)), {"Bund::l", "Bund::q", "Bund::a"})  # störende Filter sind aus
+        self.assertIn("3", page.locator("#tabs [data-t=Lehre] b").inner_text())
+        self.assertTrue(page.locator("#lehreHint").is_visible())
+        page.reload()
+        self.assertEqual(len(self.karten(page)), 3)  # die Adresse merkt sich die Ansicht
+        page.click("#tabs [data-t=Alle]")
+        self.assertEqual(len(self.karten(page)), 5)
+        self.assertFalse(page.locator("#lehreHint").is_visible())
+        self.assertEqual(self.fehler, [])
+
+    def test_lehrstelle_zeigt_einkommen_dauer_beginn_und_alter(self) -> None:
+        page = self.lade([stelle("l", **self.LEHRE, leh={**self.LEH, "ab": 15, "bis": 17})])
+        text = " ".join((page.locator("#cards article").text_content() or "").split())
+        for teil in ("1. Lehrjahr€ 1.102,60", "2. Lehrjahr€ 1.300,80", "3. Lehrjahr€ 1.527,40", "Ausbildungsdauer3 Jahre", "Start01.09.2027",
+                     "Alterab 15 Jahren, höchstens 17 Jahre", "Dauerbefristet"):
+            self.assertIn(teil, text)
+        self.assertEqual(text.count("1.102,60"), 1)  # das Abzeichen mit dem 1. Lehrjahr wäre doppelt
+
+    def test_lehrstelle_ohne_angaben_zeigt_keine_leeren_felder(self) -> None:
+        page = self.lade([stelle("l", **self.LEHRE)])
+        text = page.locator("#cards article").text_content() or ""
+        for wort in ("Lehrjahr€", "Ausbildungsdauer", "Start", "Alter"):
+            self.assertNotIn(wort, text)
+        self.assertIn("€ 1.102,60 (1. Lehrjahr)", text)
+
+    def test_jedes_alter_steht_auf_der_karte(self) -> None:
+        page = self.lade([stelle("l", **self.LEHRE, erw=True, leh={"jedes": True})], "#ea=Erwachsenenlehre")
+        self.assertIn("jedes Alter willkommen", page.locator("#cards article").text_content() or "")
+
+    def test_lehrangaben_in_kompakter_liste_und_im_vergleich(self) -> None:
+        page = self.lade([stelle("l", **self.LEHRE, leh=self.LEH), stelle("m", **self.LEHRE)])
+        for nr in (0, 1):
+            page.locator("#cards [data-act=cmp]").nth(nr).click()
+        page.click("#cmpOpen")
+        self.assertIn("3. Lehrjahr € 1.527,40", page.locator("#cmpBody").inner_text())
+        page.keyboard.press("Escape")
+        page.locator("[data-vw=compact]").click()
+        self.assertIn("1. Lehrjahr € 1.102,60 · 2. Lehrjahr € 1.300,80 · 3. Lehrjahr € 1.527,40 · Dauer 3 Jahre · Start 01.09.2027",
+                      page.locator("#cards .crow-leh").text_content() or "")
+
+    def test_ansicht_lehre_passt_auf_das_handy(self) -> None:
+        lj = [[n, "1.885,52"] for n in (1, 2, 3, 4)]
+        page = self.lade([stelle("l", **self.LEHRE, leh={**self.LEH, "lj": lj})], "#tr=Lehre")
+        page.set_viewport_size({"width": 360, "height": 800})
+        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 360)
+        self.assertTrue(page.locator("#cards .lj").evaluate("e => e.scrollWidth <= e.clientWidth"))
+
     def oeffi(self, **felder: object) -> list[str]:
         return self.lade([stelle("x", **felder)]).locator("#cards .jf-transit").all_inner_texts()
 
