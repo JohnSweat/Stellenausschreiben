@@ -199,7 +199,7 @@ class SeitenTest(unittest.TestCase):
     def fakten(self, **felder: object) -> dict[str, str]:
         """Angaben der Karte (dt → dd) für eine einzelne Stelle."""
         return self.lade([stelle("b1", **felder)]).locator("#cards article .facts > div").evaluate_all(
-            "d => Object.fromEntries(d.map(x => [x.querySelector('dt').innerText, x.querySelector('dd').innerText]))")
+            "d => Object.fromEntries(d.map(x => [x.querySelector('dt').textContent, x.querySelector('dd').textContent]))")
 
     def test_karte_nennt_veroeffentlichung_und_aufnahme_in_die_app(self) -> None:
         fakten = self.fakten(pd="2026-12-01", fs="2026-12-14")
@@ -216,12 +216,13 @@ class SeitenTest(unittest.TestCase):
 
     def test_neu_abzeichen_wiederholt_das_datum_nicht(self) -> None:
         page = self.lade([stelle("b1", fs="2026-12-14"), stelle("b2", fs="2026-12-14", pd="2026-11-01")])
-        self.assertEqual(sorted(page.locator("#cards .c-top > .nb, #cards .c-top > .bd").all_inner_texts()), ["neu", "neu erfasst"])
+        self.assertEqual(sorted(page.locator("#cards .c-top > .nb, #cards .c-top > .bd").all_text_contents()), ["neu", "neu erfasst"])
 
     def test_kompakte_liste_nennt_die_aufnahme_in_die_app(self) -> None:
         page = self.lade([stelle("b1", pd="2026-12-01", fs="2026-12-14"), stelle("b2", fs="2026-12-15"), stelle("b3", fs="")])
         page.click('[data-vw="compact"]')
-        zeile = {uk: page.locator(f'article.crow[data-uk="Bund::{uk}"]').inner_text() for uk in ("b1", "b2", "b3")}
+        # text_content statt inner_text: .crow hat content-visibility:auto, inner_text ist bis zum ersten Zeichnen leer
+        zeile = {uk: page.locator(f'article.crow[data-uk="Bund::{uk}"]').text_content() for uk in ("b1", "b2", "b3")}
         self.assertIn("in App seit 14.12.", zeile["b1"])
         self.assertEqual(zeile["b2"].count("15.12."), 1)
         self.assertNotIn("in App seit", zeile["b3"])
