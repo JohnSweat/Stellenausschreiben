@@ -186,8 +186,16 @@
     sortScore: j => { if (!activeRules.length) return 0; const { count, pct } = scoreJob(j); return count * 1000 + pct; },
     activeChips: chipFn => (state.onlyMatch && activeRules.length ? chipFn(`Skill-Match (${activeRules.length} ${activeRules.length === 1 ? "Skill" : "Skills"})`, "skills") : null),
     clearChip: k => (k === "skills" && state.onlyMatch ? (state.onlyMatch = false, save(), renderPanel(), true) : false),
-    onReset: () => { if (state.onlyMatch) { state.onlyMatch = false; save(); renderPanel(); } },
-    hasResettable: () => !!(state.onlyMatch && activeRules.length),
+    onReset: () => {
+      if (state.onlyMatch || state.selected.length || state.custom.length) {
+        state.onlyMatch = false;
+        state.selected = [];
+        state.custom = [];
+        save();
+        renderPanel();
+      }
+    },
+    hasResettable: () => !!(state.onlyMatch || state.selected.length || state.custom.length),
     onRender: L => { lastPool = Array.isArray(L) ? L : []; renderPanel(); }
   });
 })();

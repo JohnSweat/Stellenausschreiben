@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import collections
 import json
+import os
 import pathlib
 import urllib.parse
 from typing import Any, Mapping
@@ -89,7 +90,9 @@ class InseratLeser:
 def lauf(ctx, jobs_datei: pathlib.Path) -> str:
     """Schritt des Tageslaufs. Fällt eine ganze Rubrik aus, meldet das melden.py wie den Ausfall einer Quelle."""
     jobs, fehler = ergaenze(json.loads(jobs_datei.read_text(encoding="utf-8")), InseratLeser(ctx))
-    jobs_datei.write_text(json.dumps(jobs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp_datei = jobs_datei.with_name(f".{jobs_datei.name}.tmp")
+    tmp_datei.write_text(json.dumps(jobs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    os.replace(tmp_datei, jobs_datei)
     ziel = [j for j in jobs if betrifft(j)]
     je_rubrik = collections.Counter(j["tr"] for j in ziel)
     ohne = collections.Counter(j["tr"] for j in ziel if j["id"] in fehler)

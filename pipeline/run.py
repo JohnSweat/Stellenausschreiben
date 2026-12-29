@@ -88,64 +88,67 @@ def main(argv):
     if unknown:
         raise SystemExit(f"unbekannte Quelle(n): {sorted(unknown)}; bekannt: {[s.name for s in registry.SOURCES]}")
     work = pathlib.Path(tempfile.mkdtemp(prefix="lauf-"))
-    ctx = Ctx(work, dry)
-    report = []  # (name, status, text, sekunden)
     try:
-        for s in sources:
-            t0, sperren = time.time(), len(ctx.browser.gesperrt)
-            try:
-                msg = s.run(ctx)
-                report.append((s.name, "ok", msg, time.time() - t0))
-            except SourceError as e:
-                report.append((s.name, "übersprungen", mit_sperren(e, ctx.browser.gesperrt[sperren:]), time.time() - t0))
-            except Exception as e:  # unerwarteter Fehler im Skript: Quelle übersprungen, Lauf geht weiter
-                report.append((s.name, "übersprungen", f"Skriptfehler: {e!r}\n{traceback.format_exc()[-1500:]}", time.time() - t0))
-            print(f"[{report[-1][1]:>12}] {s.name} ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
-        # Zweiter Durchgang: vorübergehende Fehler (Netz, unvollständige Liste) einmal wiederholen.
-        # RecordGroups wiederholen ihre Teil-Quellen schon selbst (base._fetch_retry).
-        for i, (name, st, text, sec) in enumerate(report):
-            s = next(x for x in sources if x.name == name)
-            if st == "ok" or isinstance(s, RecordGroup) or NO_RETRY.search(text):
-                continue
-            t0 = time.time()
-            try:
-                msg = s.run(ctx)
-                report[i] = (name, "ok", f"(2. Versuch) {msg}\n1. Versuch: {text[:600]}", sec + time.time() - t0)
-            except Exception as e:
-                report[i] = (name, st, f"{text}\n2. Versuch: {str(e)[:600]}", sec + time.time() - t0)
-            print(f"[{report[i][1]:>12}] {name} 2. Versuch ({report[i][3]:.0f} s)", flush=True)
-        report.append(lehrangaben(ctx))
-        print(f"[{report[-1][1]:>12}] {report[-1][0]} ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
+        ctx = Ctx(work, dry)
+        report = []  # (name, status, text, sekunden)
+        try:
+            for s in sources:
+                t0, sperren = time.time(), len(ctx.browser.gesperrt)
+                try:
+                    msg = s.run(ctx)
+                    report.append((s.name, "ok", msg, time.time() - t0))
+                except SourceError as e:
+                    report.append((s.name, "übersprungen", mit_sperren(e, ctx.browser.gesperrt[sperren:]), time.time() - t0))
+                except Exception as e:  # unerwarteter Fehler im Skript: Quelle übersprungen, Lauf geht weiter
+                    report.append((s.name, "übersprungen", f"Skriptfehler: {e!r}\n{traceback.format_exc()[-1500:]}", time.time() - t0))
+                print(f"[{report[-1][1]:>12}] {s.name} ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
+            # Zweiter Durchgang: vorübergehende Fehler (Netz, unvollständige Liste) einmal wiederholen.
+            # RecordGroups wiederholen ihre Teil-Quellen schon selbst (base._fetch_retry).
+            for i, (name, st, text, sec) in enumerate(report):
+                s = next(x for x in sources if x.name == name)
+                if st == "ok" or isinstance(s, RecordGroup) or NO_RETRY.search(text):
+                    continue
+                t0 = time.time()
+                try:
+                    msg = s.run(ctx)
+                    report[i] = (name, "ok", f"(2. Versuch) {msg}\n1. Versuch: {text[:600]}", sec + time.time() - t0)
+                except Exception as e:
+                    report[i] = (name, st, f"{text}\n2. Versuch: {str(e)[:600]}", sec + time.time() - t0)
+                print(f"[{report[i][1]:>12}] {name} 2. Versuch ({report[i][3]:.0f} s)", flush=True)
+            report.append(lehrangaben(ctx))
+            print(f"[{report[-1][1]:>12}] {report[-1][0]} ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
+        finally:
+            ctx.browser.close()
+        for url in sorted(set(ctx.browser.gesperrt)):
+            print(f"robots.txt sperrt (im Browser nicht geladen): {url}", flush=True)
+        # >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen (UN/ICSC, OneHR Wien, EU-Statut, EZB) & Detail-Gehälter aktualisieren
+        t_sal = time.time()
+        try:
+            sal_msg = salary.run_enrichment(ctx.data / "jobs.json", ctx.data / "pipeline/salary_scales.json", ctx.http.robots)
+            report.append(("gehaelter", "ok", sal_msg, time.time() - t_sal))
+        except Exception as e:
+            report.append(("gehaelter", "übersprungen", f"Gehalt-Aktualisierung: {e!r}", time.time() - t_sal))
+        print(f"[{report[-1][1]:>12}] gehaelter ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
+        # <<< AGY
+        fin_ok, fin_out = True, ""
+        try:
+            fin_out = ctx.tool("finalize", RUNDATE)
+        except SourceError as e:
+            fin_ok, fin_out = False, str(e)
+        print(fin_out)
+        write_report(report, fin_ok, fin_out, dry)
+        teile = melden.ergebnisse(report, ctx.teile)
+        for name, t in sorted(teile.items()):
+            if t["fehler"] or t["warnung"]:
+                print(melden.warnung(name, t), flush=True)
+        if fin_ok and not dry:
+            melden.fortschreiben(ROOT / melden.STATUS, teile, RUNDATE, voll=not want, nachholen="--nachholen" in argv,
+                                 zeit=datetime.datetime.now(VIE).isoformat(timespec="seconds"))
+        if not fin_ok:
+            return 1
+        return 2 if any(r[1] != "ok" for r in report) else 0
     finally:
-        ctx.browser.close()
-    for url in sorted(set(ctx.browser.gesperrt)):
-        print(f"robots.txt sperrt (im Browser nicht geladen): {url}", flush=True)
-    # >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen (UN/ICSC, OneHR Wien, EU-Statut, EZB) & Detail-Gehälter aktualisieren
-    t_sal = time.time()
-    try:
-        sal_msg = salary.run_enrichment(ctx.data / "jobs.json", ctx.data / "pipeline/salary_scales.json", ctx.http.robots)
-        report.append(("gehaelter", "ok", sal_msg, time.time() - t_sal))
-    except Exception as e:
-        report.append(("gehaelter", "übersprungen", f"Gehalt-Aktualisierung: {e!r}", time.time() - t_sal))
-    print(f"[{report[-1][1]:>12}] gehaelter ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
-    # <<< AGY
-    fin_ok, fin_out = True, ""
-    try:
-        fin_out = ctx.tool("finalize", RUNDATE)
-    except SourceError as e:
-        fin_ok, fin_out = False, str(e)
-    print(fin_out)
-    write_report(report, fin_ok, fin_out, dry)
-    teile = melden.ergebnisse(report, ctx.teile)
-    for name, t in sorted(teile.items()):
-        if t["fehler"] or t["warnung"]:
-            print(melden.warnung(name, t), flush=True)
-    if fin_ok and not dry:
-        melden.fortschreiben(ROOT / melden.STATUS, teile, RUNDATE, voll=not want, nachholen="--nachholen" in argv,
-                             zeit=datetime.datetime.now(VIE).isoformat(timespec="seconds"))
-    if not fin_ok:
-        return 1
-    return 2 if any(r[1] != "ok" for r in report) else 0
+        shutil.rmtree(work, ignore_errors=True)
 
 
 def lehrangaben(ctx) -> tuple[str, str, str, float]:

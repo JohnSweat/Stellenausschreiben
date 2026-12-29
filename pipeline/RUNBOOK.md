@@ -200,7 +200,7 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
    - **VERBUND** (`manual:VERBUND`, ID `verbund-<slug>`): `https://jobs.verbund.com/api/joblist/GetJobs?culture=de-AT&currentPage=1..N` (JSON-API).
    - **ORF** (`manual:ORF`, ID `orf-<id>`): `https://jobs.orf.at/sitemap.xml` und Stellenseiten (SAP SuccessFactors CSB, `common.csb_jobs`, Initiativbewerbung weglassen).
    - **Sozialversicherung – ÖGK & weitere Kassen** (`manual:Sozialversicherung`, nach Träger in `g`/`d` aufgeteilt; medizinische/Pflege-/Therapie-Berufe automatisch via `is_excluded` entfernt):
-     - **ÖGK** (`oegk-<StellenID>`): offizieller Umantis-XML-Export `https://recruitingapp-5692.de.umantis.com/XMLExport/180?Key=fbc5aef3-be5f-4726-9e0d-25f122eee1d9` (`OnlineSince` → `pd`, `PublicationURL` → `l`).
+     - **ÖGK** (`oegk-<StellenID>`): offizieller Umantis-XML-Export `https://recruitingapp-5692.de.umantis.com/XMLExport/180?Key=<OEGK_UMANTIS_KEY>` (über Umgebungsvariable `OEGK_UMANTIS_KEY`; `OnlineSince` → `pd`, `PublicationURL` → `l`).
      - **PVA – Pensionsversicherung** (`pva-<id>`): `https://karriere.pv.at/Jobs/All` (Umantis).
      - **AUVA** (`auva-<id>`): `https://recruitingapp-5637.de.umantis.com/Jobs/All` (Umantis, verlinkt von `https://auvsteigen.at/`).
      - **BVAEB** (`bvaeb-<id>`): `https://karriere.bvaeb.at/search/?q=` (SuccessFactors).

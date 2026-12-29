@@ -94,10 +94,16 @@ jobs:
         run: |
           set +e
           rm -f pipeline/last_run.md   # bricht run.py ab, soll kein alter Bericht als neuer erscheinen
-          args="$QUELLEN"
-          [ -n "$NACHHOLEN" ] && args="--nachholen $NACHHOLEN"
-          [ "$PROBE" = "true" ] && args="--dry-run $args"
-          python pipeline/run.py $args
+          args=()
+          if [ -n "$PROBE" ] && [ "$PROBE" = "true" ]; then args+=("--dry-run"); fi
+          if [ -n "$NACHHOLEN" ]; then
+            read -r -a nach_arr <<< "$NACHHOLEN"
+            args+=("--nachholen" "${nach_arr[@]}")
+          elif [ -n "$QUELLEN" ]; then
+            read -r -a q_arr <<< "$QUELLEN"
+            args+=("${q_arr[@]}")
+          fi
+          python pipeline/run.py "${args[@]}"
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           bericht=pipeline/last_run.md

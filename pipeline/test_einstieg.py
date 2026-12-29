@@ -86,7 +86,7 @@ class Waff(unittest.TestCase):
         self.assertEqual(len(recs), 4)
         neu = [r for r in recs if not r.get("_neu_ausfiltern")]
         self.assertEqual([r["id"] for r in neu], ["waff-koch"])
-        self.assertEqual((neu[0]["f"], neu[0]["sal"], neu[0]["m"], neu[0]["eaq"], neu[0]["erwq"]),
+        self.assertEqual((neu[0]["f"], neu[0]["sal"], neu[0]["a"], neu[0]["eaq"], neu[0]["erwq"]),
                          ("28.02.2027", "€ 1.415,80 /Mo. · während der Ausbildung", "Vollzeit", "Ausbildung", True))
         self.assertEqual(http.geholt, [q.WAFF, "https://www.waff.at/ausbildung/koch/"])
 

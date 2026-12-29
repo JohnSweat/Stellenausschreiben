@@ -29,8 +29,8 @@ TEILWEISE = re.compile(r"teilweise\s+remote|\bhybrid\b|partly\s+remote|vor ort|\
 REMOTE_ODER = re.compile(r"\boder\s+(?:full\s+)?remote\b", re.I)  # „Graz oder remote“: Remote ist frei wählbar
 REGION = re.compile(r"\b(?:emea|europe|europa|eu-?weit|worldwide|weltweit|global|anywhere|österreich|austria)\b", re.I)
 
-# Angaben, die weitere, nicht genannte Orte offen lassen
-OFFEN = re.compile(r"\bweitere\b|standorte\s+verfügbar|\ballen\s+standorten\b|\bmehrere\b|\bverschiedende?\b|\bverschiedene\b|"
+# Angaben, die weitere, nicht genannte Orte offen lassen („verschiedende“ ist ein Tippfehler aus vorgelagerten Portalen)
+OFFEN = re.compile(r"\bweitere\b|standorte\s+verfügbar|\ballen\s+standorten\b|\bmehrere\b|\bverschiedend?e\b|"
                    r"\boffice-wide\b|\bemea\b|\beurope\b|\beuropa\b|österreichweit", re.I)
 
 BUNDESLAND = (r"niederösterreich|\bnö\b|oberösterreich|\boö\b|steiermark|\bstmk\b|\b(?:ost)?tirol\b|kärnten|vorarlberg|\bt/vbg\b|burgenland|\bsalzburg\b")

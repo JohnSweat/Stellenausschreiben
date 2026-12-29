@@ -63,8 +63,6 @@ button.jf-b:hover{border-color:var(--ink);background:var(--surface)}
 @media(max-width:920px){
   .jf-syn{display:none}
   .qbox:has(.jf-syn) input{padding-right:42px}
-  .top-utils{gap:4px}
-  .brand h1{font-size:18px}
 }
 /* <<< AGY */
 
@@ -76,7 +74,7 @@ button.jf-b:hover{border-color:var(--ink);background:var(--surface)}
 .datenstand ul{margin:8px 0 0;padding-left:20px}
 
 /* Animierter Hintergrund (features/hintergrund.js) */
-.cc-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;image-rendering:pixelated;pointer-events:none}
+.cc-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;image-rendering:auto;pointer-events:none}
 .cc-an .load-st{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-pill)}
 .cc-an .datenstand{background:linear-gradient(var(--red-soft),var(--red-soft)),var(--surface)}
 #bgMenu .u-pop{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
@@ -85,5 +83,4 @@ button.jf-b:hover{border-color:var(--ink);background:var(--surface)}
 .cc-nur .bg-zurueck{display:block}
 #bgMenu [aria-pressed=true]{background:var(--panel);font-weight:700}
 #bgNur{border-top:1px solid var(--rule);border-radius:0}
-/* Am Handy braucht der Bild-Knopf den Platz des Logos, sonst verdeckt er den Titel. */
 @media(max-width:480px){.cmd-bar .brand-mark{display:none}}

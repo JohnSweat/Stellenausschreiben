@@ -70,14 +70,15 @@
       dlg = document.createElement("dialog");
       dlg.id = id;
       dlg.className = `modal${cls ? ` ${cls}` : ""}`;
-      dlg.innerHTML = `<div class="md-hd"><h3></h3><button type="button" class="sw-btn">Schließen</button></div><div class="md-bd"></div>`;
+      dlg.innerHTML = `<div class="md-hd"><h3 id="${esc(id)}Title"></h3><button type="button" class="sw-btn">Schließen</button></div><div class="md-bd"></div>`;
+      dlg.setAttribute("aria-labelledby", `${id}Title`);
       document.body.appendChild(dlg);
       dlg.querySelector(".md-hd .sw-btn").addEventListener("click", () => dlg.close());
       dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
     }
     const titleEl = dlg.querySelector(".md-hd h3");
     const bodyEl = dlg.querySelector(".md-bd");
-    if (title !== undefined) titleEl.innerHTML = title;
+    if (title !== undefined) titleEl.textContent = String(title);
     return { dlg, titleEl, bodyEl };
   }
 

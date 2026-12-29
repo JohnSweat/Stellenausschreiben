@@ -11,6 +11,7 @@ from __future__ import annotations
 import html
 import itertools
 import json
+import os
 import re
 import urllib.parse
 
@@ -54,8 +55,13 @@ def _sf(ctx, base, query, pre, **fields):
     return out
 
 
+def _dedup_ort(o):
+    parts = [p.strip() for p in clean(o).split(",") if p.strip()]
+    return ", ".join(dict.fromkeys(parts))
+
+
 def _ort(o):
-    o = clean(o)
+    o = _dedup_ort(o)
     return "Wien" if re.fullmatch(r"(Wien|Vienna)(, (AT|Austria|Österreich))?(, \d{4})?", o) else o
 
 
@@ -89,13 +95,13 @@ def ofid(ctx):
 def osce(ctx):
     """OSZE: 10 Stellen je Seite. Die Suche bekommt beim ersten Aufruf eine Nummer (/jobs/search/<nr>), weitere Seiten: …/page2."""
     r = ctx.http.get("https://vacancies.osce.org/jobs/search/")
+    such_url = r.url.rstrip("/")
     out, total = {}, None
     for page in range(1, 40):
         if page > 1:
             r = ctx.http.get(f"{such_url}/page{page}")
         s = BeautifulSoup(r.content, "lxml")
         if page == 1:
-            such_url = r.url.rstrip("/")
             n = s.select_one(".total_results")
             total = zahl(r"(\d+)", n.get_text()) if n else None
         rows = s.select('[id^="job_list_"]')
@@ -321,7 +327,7 @@ def wstw(ctx):
             rc = x.get("renderedContent") or {}
             inserat = " ".join((rc.get(k) or {}).get("body") or "" for k in ("weOffer", "position", "additionalInformation"))
             sal = lies_gehalt(BeautifulSoup(inserat, "lxml").get_text(" "))
-            r = rec(id=f"wstw-{x['id']}", t=x.get("position") or jo.get("name"), d=comp, o=f"Wien ({loc})" if loc else "", m=wt, b=cats,
+            r = rec(id=f"wstw-{x['id']}", t=x.get("position") or jo.get("name"), d=comp, o=f"Wien ({loc})" if loc else "", a=wt, m="", b=cats,
                     u="" if cp in ("", "unbefristet") else cp, bef=cp not in ("", "unbefristet"), g=comp, l=x.get("jobPublicationURL"),
                     f=dmy(parse_date(x.get("endDate"))) if x.get("endDate") else "", pd=iso_vienna(jo.get("createdDate")))
             if sal:
@@ -368,7 +374,7 @@ def oebb(ctx):
         h = urllib.parse.urljoin("https://jobfeed.oebb.at/", a["href"])
         uid = re.search(r"/([0-9a-f\-]{36})", h)[1]
         t = p.select_one(".posting-title")
-        out.append(rec(id=f"oebb-{uid}", t=t.get_text(" ") if t else a.get_text(" "), d="ÖBB", o=clean((p.select_one("span.me-2") or a).get_text(" ")),
+        out.append(rec(id=f"oebb-{uid}", t=t.get_text(" ") if t else a.get_text(" "), d="ÖBB", o=_dedup_ort((p.select_one("span.me-2") or a).get_text(" ")),
                        g="ÖBB", l=h))
     vollstaendig("ÖBB", len({x["id"] for x in out}), zahl(r"(\d[\d.]*)\s+Stellen\b", s.get_text(" ")))
     return out
@@ -551,14 +557,17 @@ def esma(ctx):
 
 def oegk(ctx):
     import xml.etree.ElementTree as ET
-    r = ctx.http.get("https://recruitingapp-5692.de.umantis.com/XMLExport/180?Key=fbc5aef3-be5f-4726-9e0d-25f122eee1d9")
+    key = os.environ.get("OEGK_UMANTIS_KEY", "")
+    if not key:
+        raise SourceError("ÖGK: OEGK_UMANTIS_KEY nicht gesetzt")
+    r = ctx.http.get(f"https://recruitingapp-5692.de.umantis.com/XMLExport/180?Key={urllib.parse.quote(key, safe='')}")
     root = ET.fromstring(r.content)
     out = []
     for j in root.findall("job"):
         g = lambda k: clean(j.findtext(k) or "")
         t = g("Jobtitel")
         ct = g("ContractType")
-        r = rec(id=f"oegk-{g('StellenID')}", t=t, d="ÖGK", o=g("PlaceOfWork"), m=", ".join(v for v in [g("Employment"), ct] if v), b=g("AreaOfActivity"),
+        r = rec(id=f"oegk-{g('StellenID')}", t=t, d="ÖGK", o=g("PlaceOfWork"), a=g("Employment"), m="", b=g("AreaOfActivity"),
                 s=g("StartingDate"), bef=ct.lower() == "befristet", g="ÖGK", l=g("PublicationURL"))
         d = parse_date(g("OnlineSince"))
         if d:

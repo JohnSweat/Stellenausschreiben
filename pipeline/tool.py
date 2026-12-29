@@ -119,21 +119,34 @@ def excl_reason(j):
     return ""
 def is_excluded(j): return bool(excl_reason(j))
 def load_excl():
-    try: return json.load(open(EXCL_FILE, encoding="utf-8"))
-    except FileNotFoundError: return {}
+    try:
+        with open(EXCL_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
 def save_excl(ex):
-    json.dump({k: sorted(set(v)) for k, v in sorted(ex.items()) if v}, open(EXCL_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    with open(EXCL_FILE, "w", encoding="utf-8") as f:
+        json.dump({k: sorted(set(v)) for k, v in sorted(ex.items()) if v}, f, ensure_ascii=False, indent=2)
 # <<< AGY
 
-def load(): return json.load(open(J, encoding="utf-8"))
-def save(d): json.dump(d, open(J, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+def load():
+    with open(J, encoding="utf-8") as f:
+        return json.load(f)
+def save(d):
+    with open(J, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
 def load_hist():
-    try: return json.load(open(HIST, encoding="utf-8"))
-    except FileNotFoundError: return []
+    try:
+        with open(HIST, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
 def save_hist(h, today):
     lim = (datetime.date.fromisoformat(today) - datetime.timedelta(days=HIST_DAYS)).isoformat()
     h = [x for x in h if (x.get("gone") or "") >= lim]
-    json.dump(h, open(HIST, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    with open(HIST, "w", encoding="utf-8") as f:
+        json.dump(h, f, ensure_ascii=False, indent=0)
+    return h
 def rundate(): return os.environ.get("RUNDATE") or datetime.date.today().isoformat()
 
 # ---------- Datumswerte ----------
@@ -286,28 +299,30 @@ def to_hist(j, k, today):
     return {"key": k, "tr": j.get("tr", ""), "g": j.get("g", ""), "d": j.get("d", ""), "t": j.get("t", ""), "o": j.get("o", ""),
             "pd": j.get("pd", ""), "fs": j.get("fs", ""), "ls": j.get("ls", ""), "gone": today, **{f: j[f] for f in ("unit", "dub", "os") if j.get(f)}}
 def rows(fn):
-    if fn.endswith(".tsv"):
-        return [l.rstrip("\n").split("\t") for l in open(fn, encoding="utf-8") if l.strip()]
-    return [json.loads(l) for l in open(fn, encoding="utf-8") if l.strip()]
+    with open(fn, encoding="utf-8") as f:
+        if fn.endswith(".tsv"):
+            return [l.rstrip("\n").split("\t") for l in f if l.strip()]
+        return [json.loads(l) for l in f if l.strip()]
 def read_list(fn):
     """Listen-Datei lesen -> (Schlüssel-Liste, {Schlüssel: [weitere Felder]}, gemeldete Gesamtzahl oder None).
     Zeilen mit TAB: erstes Feld = Schlüssel; ohne TAB: Schlüssel durch Komma/Leerraum getrennt (altes Format).
     '#total<TAB>N' = Gesamtzahl laut Quelle, '#excluded<TAB>M' = davon bewusst ausgelassene Einträge (z. B. EZB-Stellen im EU-Portal,
     die Gesamtzahl gilt dann als N − M); andere #-Zeilen werden ignoriert."""
     keys, extra, total, excl = [], {}, None, 0
-    for l in open(fn, encoding="utf-8"):
-        l = l.rstrip("\n")
-        if not l.strip(): continue
-        if l.startswith("#"):
-            m = re.match(r"#\s*(total|excluded)\s+(\d+)", l.replace("\t", " "))
-            if m and m[1] == "total": total = int(m[2])
-            elif m: excl = int(m[2])
-            continue
-        if "\t" in l:
-            p = l.split("\t"); k = p[0].strip()
-            if k: keys.append(k); extra[k] = [x.strip() for x in p[1:]]
-        else:
-            keys.extend(x.strip() for x in re.split(r"[\s,]+", l) if x.strip())
+    with open(fn, encoding="utf-8") as f:
+        for l in f:
+            l = l.rstrip("\n")
+            if not l.strip(): continue
+            if l.startswith("#"):
+                m = re.match(r"#\s*(total|excluded)\s+(\d+)", l.replace("\t", " "))
+                if m and m[1] == "total": total = int(m[2])
+                elif m: excl = int(m[2])
+                continue
+            if "\t" in l:
+                p = l.split("\t"); k = p[0].strip()
+                if k: keys.append(k); extra[k] = [x.strip() for x in p[1:]]
+            else:
+                keys.extend(x.strip() for x in re.split(r"[\s,]+", l) if x.strip())
     return keys, extra, (total - excl if total is not None else None)
 def cur(fn): return set(read_list(fn)[0])
 
@@ -384,7 +399,7 @@ def norm_bund(r):
     # >>> AGY [2026-12-14] Item 3: Optionales Gehalt/Einstufung (sal) aus Bund-OData (Payment + Rating) übernehmen
     if len(r) > 12:
         parts = [re.sub(r"\s+", " ", str(v or "")).strip() for v in r[12:14] if str(v or "").strip()]
-        if parts: x["sal"] = " · ".join(parts)[:80]
+        if parts: x["sal"] = ohne_doppelte_einstufung(" · ".join(parts))[:80]
     # <<< AGY
     return x
 def _norm_bund(r):
@@ -584,7 +599,9 @@ def renumber(d):
 def maengel(d):
     """(doppelte Kennungen, unvollständige Datensätze). Beides darf nie gespeichert werden."""
     ids = collections.Counter((j["tr"], j["id"]) for j in d)
-    return [k for k, n in ids.items() if n > 1], [j["id"] for j in d if not j.get("t") or not j.get("tr") or not j.get("c")]
+    bad = [j["id"] for j in d if not j.get("t") or not j.get("tr") or not j.get("c")
+           or (j.get("l") and not str(j["l"]).startswith(("http://", "https://")))]
+    return [k for k, n in ids.items() if n > 1], bad
 
 def main(a):
     cmd = a[0]
@@ -671,6 +688,10 @@ def main(a):
                 diffs.append(f"t {j.get('t')!r} → {e[1]!r}"); j["t"] = re.sub(r"\s+", " ", e[1]).strip()
             if e[2] and src not in ("eu",) and e[2] != j.get("o"):
                 diffs.append(f"o {j.get('o')!r} → {e[2]!r}"); j["o"] = e[2]
+            if not j.get("l") and src in ("bund", "wien"):
+                url = (f"https://bund.jobboerse.gv.at/sap/bc/jobs/#/details/{k}" if src == "bund"
+                       else f"https://jobs.wien.gv.at/stellenangebote/details.html?jobId={k}")
+                diffs.append(f"l → {url}"); j["l"] = url
             if diffs:
                 j["ls"] = today; apply_dauer(j, today); ch.append((k, j.get("t", "")[:60], "; ".join(diffs)))
         save(d)
@@ -684,8 +705,9 @@ def main(a):
     elif cmd == "setpd":
         src, fn = a[1], a[2]; d = load(); force = "--force" in a
         m = {}
-        for l in open(fn, encoding="utf-8"):
-            if l.strip(): k, v = l.rstrip("\n").split("\t")[:2]; m[k.strip()] = v.strip()
+        with open(fn, encoding="utf-8") as f:
+            for l in f:
+                if l.strip(): k, v = l.rstrip("\n").split("\t")[:2]; m[k.strip()] = v.strip()
         n = bad = 0
         for j in d:
             if not of(src, j) or key(src, j) not in m: continue
@@ -699,10 +721,11 @@ def main(a):
     elif cmd == "setsal":
         src, fn = a[1], a[2]; d = load(); force = "--force" in a
         m = {}
-        for l in open(fn, encoding="utf-8"):
-            if l.strip() and "\t" in l:
-                k, v = l.rstrip("\n").split("\t")[:2]
-                if v.strip(): m[k.strip()] = re.sub(r"\s+", " ", v).strip()[:80]
+        with open(fn, encoding="utf-8") as f:
+            for l in f:
+                if l.strip() and "\t" in l:
+                    k, v = l.rstrip("\n").split("\t")[:2]
+                    if v.strip(): m[k.strip()] = re.sub(r"\s+", " ", v).strip()[:80]
         n = 0
         for j in d:
             if not of(src, j) or key(src, j) not in m: continue
@@ -822,10 +845,12 @@ def main(a):
         gone = expire(d, day)
         if gone: d = [j for j in d if j not in gone]
         MON = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
-        h = open(H, encoding="utf-8").read()
+        with open(H, encoding="utf-8") as f:
+            h = f.read()
         h = re.sub(r"Stand \d{1,2}\. [A-ZÄÖÜa-zäöü]+ \d{4}", f"Stand {day.day}. {MON[day.month - 1]} {day.year}", h)
         h = re.sub(r"Stand \d{1,2}\. \d{1,2}\. \d{4}", f"Stand {day.day}. {day.month}. {day.year}", h)
-        open(H, "w", encoding="utf-8").write(h)
+        with open(H, "w", encoding="utf-8") as f:
+            f.write(h)
         # Daueraufrufe (zentrale Regel) und EU-Altersstufe pb täglich neu bestimmen
         nofs = [j["id"] for j in d if not j.get("fs")]
         for j in d:
@@ -859,12 +884,13 @@ def main(a):
         print(einstieg_bericht(d))
         hist = load_hist()  # Verlauf der Seite folgt derselben Regel; vorhandene Werte stammen von der offenen Stelle
         apply_ort([h for h in hist if not h.get("os")])
-        save_hist(hist, a[1])
+        hist = save_hist(hist, a[1])
         save(d)
         # >>> AGY [2026-12-14] Lokaler file://-Fallback: jobs-data.js (inkl. history) neben jobs.json mitaktualisieren
         js_path = os.path.join(os.path.dirname(J) or ".", "jobs-data.js")
         js_safe = lambda obj: json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-        open(js_path, "w", encoding="utf-8").write("window.__JOBS__=" + js_safe(d) + ";\nwindow.__HIST__=" + js_safe(load_hist()) + ";\n")
+        with open(js_path, "w", encoding="utf-8") as f:
+            f.write("window.__JOBS__=" + js_safe(d) + ";\nwindow.__HIST__=" + js_safe(hist) + ";\n")
         # <<< AGY
         # Prüfungen Veröffentlichungsdatum (nur Warnungen)
         warn = []

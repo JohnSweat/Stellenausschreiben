@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = ["hintergrund/quelle/bau"]
+
+[tool.ruff.lint]
+# Konservative Basis-Regeln für echte Fehler (Altbestand bleibt ohne Groß-Refactoring grün).
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = false
+exclude = ["hintergrund/quelle/bau"]

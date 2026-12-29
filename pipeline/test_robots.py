@@ -129,8 +129,9 @@ class ImBrowser(unittest.TestCase):
 class GehaltsDetails(unittest.TestCase):
     def test_gesperrte_detailseite_wird_nicht_gelesen(self):
         jobs = [{"id": f"brz-{i}", "tr": "BRZ", "t": "Jurist:in", "d": "BRZ", "l": f"{HOST}/{p}"} for i, p in enumerate(("gesperrt", "frei"))]
-        regeln = SimpleNamespace(erlaubt=lambda u: "/gesperrt" not in u)
-        with mock.patch.object(salary.requests, "get", return_value=SimpleNamespace(status_code=200, text="")) as get:
+        erlaubt = lambda u: "/gesperrt" not in u
+        regeln = SimpleNamespace(erlaubt=erlaubt, pruefe=lambda u: None if erlaubt(u) else (_ for _ in ()).throw(SourceError(f"robots.txt sperrt {u}")))
+        with mock.patch.object(salary.GepruefteSitzung, "get", return_value=SimpleNamespace(status_code=200, text="")) as get:
             zahlen = salary.enrich_detail_salaries(jobs, {}, regeln, max_at_fetch=1)
         self.assertEqual([c.args[0] for c in get.call_args_list], [HOST + "/frei"])
         self.assertEqual(zahlen["gesperrt"], {"example.org": 1})

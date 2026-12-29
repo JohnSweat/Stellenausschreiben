@@ -262,7 +262,7 @@
     zeige();
   });
   document.getElementById('bgZurueck').addEventListener('click',()=>root.classList.remove('cc-nur'));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape') root.classList.remove('cc-nur');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){root.classList.remove('cc-nur');menue.open=false;}});
   document.addEventListener('click',e=>{if(!menue.contains(e.target)) menue.open=false;});
   new MutationObserver(zeige).observe(root,{attributes:true,attributeFilter:['data-theme']});
   zeige();
