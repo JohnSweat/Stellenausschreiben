@@ -31,7 +31,6 @@ import zlib
 import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
-from pypdf.errors import PyPdfError
 
 from .common import UA, Browser, GepruefteSitzung, Robots, SourceError, clean, jsonld_jobposting, today, warte_auf, wartezeit
 from .gehaltsangabe import lies_gehalt
@@ -766,8 +765,8 @@ def _pdf_text(inhalt: bytes) -> str:
     """Text eines Inserats im PDF; „“, wenn die Datei keinen lesbaren Text enthält."""
     try:
         return clean(" ".join(seite.extract_text() or "" for seite in PdfReader(io.BytesIO(inhalt)).pages))
-    except PyPdfError as e:
-        print(f"Gehalt: PDF nicht lesbar: {e}")
+    except Exception as e:  # pypdf wirft bei defekten Dateien auch AttributeError, KeyError u. a.: Ein PDF darf den Schritt nicht abbrechen
+        print(f"Gehalt: PDF nicht lesbar: {e!r}")
         return ""
 
 

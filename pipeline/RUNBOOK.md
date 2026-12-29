@@ -4,9 +4,10 @@ Artifact-Slug: `5082cd07-ef79-4231-b807-ea112dafef20`
 Dateien im Artifact: `index.html` (Seite), `jobs.json` (alle Stellen), `pipeline/tool.py`, `pipeline/RUNBOOK.md`, `pipeline/history.json` (weggefallene Stellen der letzten 180 Tage).
 Sprache aller Meldungen an den Nutzer: Deutsch.
 
-> **Seit 15.12.2026 läuft der Tageslauf automatisch und ohne KI** im privaten Repository `JohnSweat/Stellenausschreiben` (GitHub Actions).
+> **Seit 15.12.2026 läuft der Tageslauf automatisch und ohne KI** im öffentlichen Repository `JohnSweat/Stellenausschreiben` (GitHub Actions).
 > Die Abschnitte 0–11 beschreiben den bisherigen Ablauf von Hand im Browser. Sie gelten weiter als Referenz:
 > Die Skripte in `pipeline/fetch/` setzen genau diese Schritte um. Abschnitt 12 beschreibt die Automatik.
+> Jake benutzt die Webseite (GitHub Pages). Das Artifact wird seit 29.12.2026 nicht mehr abgeglichen; die Schritte dazu gelten nur, wenn er es verlangt.
 
 ## Grundsätze
 - `jobs.json` ist die einzige Datenquelle. Jede Quelle wird per **Diff** aktualisiert: aktuelle Liste (Schlüssel + Frist) holen → `tool.py diff` → Details nur für neue Stellen holen → `tool.py prune` + `tool.py add` → `tool.py update` (übernimmt geänderte Fristen, z. B. Fristverlängerungen, in bestehende Datensätze).
@@ -252,7 +253,7 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
   (diff → Details nur für neue Stellen → prune → add → update, bzw. replace), danach `finalize`.
 - Der Workflow schreibt `jobs.json`, `jobs-data.js`, `index.html`, `pipeline/history.json`, `pipeline/excluded.json` und den Bericht `pipeline/last_run.md` als Commit zurück. Ändert sich main während des Laufs, setzt er den Commit auf den neuen Stand und wiederholt das Hochladen einmal.
-- Ansehen: Repository holen (`git pull` oder ZIP herunterladen) und `index.html` per Doppelklick öffnen. `jobs-data.js` liefert die Daten für `file://`. Nichts davon ist öffentlich.
+- Ansehen: https://johnsweat.github.io/Stellenausschreiben/ (GitHub Pages, öffentlich). GitHub veröffentlicht jeden Commit auf `main` neu. Ohne Netz: Repository holen und `index.html` per Doppelklick öffnen; `jobs-data.js` liefert die Daten für `file://`.
 - `.github/workflows/test.yml`: Probelauf bei jeder Änderung an `pipeline/` (Abgleich und finalize auf Kopien, kein Commit; Bericht `pipeline/probelauf.md`, nicht im Repository).
 
 ### Sicherungen

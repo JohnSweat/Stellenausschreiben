@@ -257,6 +257,24 @@ class SeitenTest(unittest.TestCase):
         page = self.lade([stelle("ai0", tr=KI), stelle("b1"), stelle("b2")], "#shortlist=ai0,b1")
         self.assertEqual(self.karten(page), ["Bund::b1"])
 
+    def test_nur_webadressen_werden_zu_links(self) -> None:
+        boese = "javascript:window.x=1"
+        page = self.lade([stelle("b1", l=boese, l2=boese), stelle("b2", l="https://example.org/b2", l2="https://example.org/direkt")])
+        hrefs = "a => a.map(x => x.getAttribute('href')).filter(h => h !== null)"
+        self.assertEqual(sorted(page.locator("#cards a").evaluate_all(hrefs)), ["https://example.org/b2", "https://example.org/direkt"])
+        self.assertIn("Stelle b1", page.locator('article[data-uk="Bund::b1"]').text_content())
+        for uk in ("b1", "b2"):
+            page.locator(f'article[data-uk="Bund::{uk}"] [data-act="cmp"]').click()
+        page.click("#cmpOpen")
+        self.assertEqual(page.locator("#cmpBody a").evaluate_all(hrefs), ["https://example.org/b2"])
+        page.keyboard.press("Escape")
+        page.click('[data-vw="compact"]')
+        self.assertEqual(page.locator("#cards a").evaluate_all(hrefs), ["https://example.org/b2"])
+
+    def test_flagge_ist_fuer_vorleseprogramme_ein_bild_mit_namen(self) -> None:
+        page = self.lade([stelle("b1", tr="EU")])
+        self.assertGreater(page.locator("#cards").get_by_role("img", name="Österreich").count(), 0)
+
     def fakten(self, **felder: object) -> dict[str, str]:
         """Angaben der Karte (dt → dd) für eine einzelne Stelle."""
         return self.lade([stelle("b1", **felder)]).locator("#cards article .facts > div").evaluate_all(

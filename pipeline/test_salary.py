@@ -110,6 +110,17 @@ class DetailGehalt(unittest.TestCase):
     def test_beschaedigtes_pdf_ergibt_keinen_text(self):
         self.assertEqual(salary._pdf_text(b"%PDF-1.4 kaputt"), "")
 
+    def test_jeder_lesefehler_im_pdf_betrifft_nur_diese_stelle(self):
+        """pypdf wirft bei defekten Dateien auch Fehler, die nicht von PyPdfError erben."""
+        for fehler in (AttributeError, KeyError, ValueError, RecursionError):
+            with self.subTest(fehler.__name__), mock.patch.object(salary, "PdfReader", side_effect=fehler("defekt")):
+                pdf, andere = stelle(id="pdf-1", l="https://pdf.example/inserat.pdf"), stelle(id="brz-2", l="https://andere.example/2")
+                antwort = mock.Mock(status_code=200, headers={}, content=b"%PDF", text=MIT_GEHALT)
+                with mock.patch.object(salary, "_hole_seite", return_value=antwort):
+                    salary.enrich_detail_salaries([pdf, andere], {}, mock.Mock(erlaubt=lambda url: True))
+                self.assertFalse(pdf.get("sal"))
+                self.assertTrue(andere.get("sal"))
+
 
 class Osze(unittest.TestCase):
     def test_betrag_vor_und_hinter_der_waehrung(self):
