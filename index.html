@@ -1038,6 +1038,7 @@ const getWorkMode=j=>{
   return "";
 };
 const parseSalNum=s=>{
+  if(/\/Std\./.test(s||""))return 0; // Stundenlohn: nicht mit Monatsgehältern vergleichbar
   const m=/(?:€|EUR)\s*([\d.]+(?:,\d+)?)/i.exec(s||"");
   if(!m)return 0;
   let v=parseFloat(m[1].replace(/\./g,"").replace(",","."))||0;

@@ -9,11 +9,12 @@ Feld _neu_ausfiltern=True: Stelle passt nicht zum Filter der Quelle. Bekannte St
 from __future__ import annotations
 
 import html
+import itertools
 import json
 import re
 import urllib.parse
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 
 from .common import SourceError, clean, csb_jobs, dmy, iso_vienna, jsonld_jobposting, parse_date, successfactors, vollstaendig, warte_auf, zahl
 from . import cat
@@ -519,7 +520,9 @@ def coinfinity(ctx):
         t = clean(h.get_text(" "))
         sl = slug(re.sub(r"\s*\((m/w/d|w/m/d)\)", "", t, flags=re.I))
         nxt = h.find_next(string=re.compile(r"Vollzeit|Teilzeit"))
-        out.append(rec(id=f"coinfinity-{sl}", t=t, d="Coinfinity (Graz)", o="Graz oder remote", a=clean(nxt) if nxt else "", b="Krypto",
+        naechste = h.find_next("h3", class_="careers")
+        inserat = itertools.takewhile(lambda x: x is not naechste, h.next_elements)  # alle Inserate stehen auf einer Seite
+        out.append(rec(id=f"coinfinity-{sl}", t=t, sal=lies_gehalt(" ".join(x for x in inserat if type(x) is NavigableString)), d="Coinfinity (Graz)", o="Graz oder remote", a=clean(nxt) if nxt else "", b="Krypto",
                        g="Coinfinity (Graz)", l="https://coinfinity.co/karriere/"))
     if not out:
         raise SourceError("Coinfinity: keine Stellen (h3.careers) gefunden")
