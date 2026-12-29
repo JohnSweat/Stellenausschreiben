@@ -33,7 +33,7 @@
   --glass:rgba(255,255,255,.94);
   --glass-strong:rgba(255,255,255,.98);
   --ink:#000000;
-  --mut:#68727e;
+  --mut:#646e7a;
   --mut-2:#86909c;
   --rule:#e5e7eb;
   --rule-strong:#cfd5dd;
@@ -261,7 +261,7 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .catpill:hover{border-color:var(--ink);background:var(--surface)}
 .catpill[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:600}
 .catpill[aria-pressed=true] b{color:inherit;opacity:.82}
-.catpill.is-zero{opacity:.42}
+.catpill.is-zero{opacity:.62}
 
 .rail-hd-r{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
 .emp-panel-tog{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--rule);background:var(--surface-alt);color:var(--ink);border-radius:var(--r-sm);padding:6px 10px;min-height:34px;cursor:pointer;text-align:left;transition:background .13s,border-color .13s}
@@ -932,6 +932,8 @@ const TRLABEL={"Bund":"Bund","AMS":"AMS · Arbeitsmarktservice","waff":"waff · 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pd=s=>{const m=/(\d\d)\.(\d\d)\.(\d{4})/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]):null};
 const url=j=>j.l?j.l:j.tr==="Bund"?"https://bund.jobboerse.gv.at/sap/bc/jobs/#/details/"+encodeURIComponent(j.id):j.tr==="FMA"?"https://karriere.fma.gv.at/de/?yid="+encodeURIComponent(j.id):j.tr==="OeNB"?"https://karriere.oenb.at/Job/"+encodeURIComponent(j.id):"https://jobs.wien.gv.at/stellenangebote/details.html?jobId="+encodeURIComponent(j.id);
+// Links stammen aus fremden Inseraten: Nur Webadressen werden klickbar, „javascript:…“ nicht.
+const hrefAttr=u=>/^https?:\/\//i.test(u)?`href="${esc(u)}"`:"";
 // >>> AGY [2026-12-14] Items 1-10 (ohne 8): Zustand, Level/Sprache/Modus/Gehalt/Ähnlich-Erkennung, Presets, Vergleich, Kompakt-Ansicht, History & Theme
 const S={land:"",reg:"",ort:"",nw:"",tr:"Alle",collar:"",g:"",q:"",emps:new Set(),cats:new Set(),bef:"",on:"",fr:"",st:"",lvl:"",lang:"",mode:"",sim:"",eas:new Set(),showPrak:true,noLehre:false,wienRem:false,noDauer:false,noSne:false,sort:"f",show:48};
 const COLLAR_LBL={white:"White Collar (Büro · IT)",mixed:"Gemischt (Büro & Praxis)",blue:"Blue Collar (Handwerk · Betrieb)",w50:"Mind. 50 % Büro"};
@@ -1431,7 +1433,7 @@ function flagListFor(j){
 function flagHtml(j){
   const list=flagListFor(j);
   if(!list.length)return "";
-  return `<span class="cflags">${list.map(([code,lbl])=>`<span class="cflag" title="${esc(lbl)}" aria-label="${esc(lbl)}"><svg viewBox="0 0 24 16" aria-hidden="true">${FLAG_SVG[code]||""}</svg></span>`).join("")}</span>`;
+  return `<span class="cflags">${list.map(([code,lbl])=>`<span class="cflag" role="img" title="${esc(lbl)}" aria-label="${esc(lbl)}"><svg viewBox="0 0 24 16" aria-hidden="true">${FLAG_SVG[code]||""}</svg></span>`).join("")}</span>`;
 }
 // <<< AGY
 // >>> AGY [2026-12-16] Intelligenter Standort-Filter: kreuzgefiltert mit aktiven Filtern, blendet nicht filterbare Ebenen/Optionen aus
@@ -2001,7 +2003,7 @@ function openCompare(){
   const items=CMP.map(k=>D.find(x=>x.uk===k)).filter(Boolean);
   if(items.length<2)return;
   const rows=[
-    ["Titel",j=>`<a href="${esc(url(j))}" target="_blank" rel="noopener"><strong>${esc(j.t)}</strong></a>`,j=>j.t],
+    ["Titel",j=>`<a ${hrefAttr(url(j))} target="_blank" rel="noopener"><strong>${esc(j.t)}</strong></a>`,j=>j.t],
     ["Arbeitgeber",j=>`${esc(j.d)}<br><small style="color:var(--mut)">${esc(TRLABEL[j.tr]||j.tr)}</small>`,j=>j.d],
     /* >>> AGY [2026-12-17] Gehalt-Quelle (salInfo) auch im Vergleichsmodal anzeigen <<< AGY */
     ["Gehalt / Einstufung",j=>j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>${j.salInfo?`<br><small style="color:var(--mut)">${esc(j.salInfo)}</small>`:""}`:'<span class="na">nicht angegeben</span>',j=>j.sal||""],
@@ -2065,7 +2067,7 @@ function renderCrowHtml(j){
   const ageShort=j.age!==null?`${j.age} T.`:j.ageMin!==null?`≥${j.ageMin} T.`:"–",fsShort=fsTxt(j.fs);
   return `<article class="crow${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
     <div class="crow-main">
-      <div class="crow-t"><a href="${esc(url(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></div>
+      <div class="crow-t"><a ${hrefAttr(url(j))} target="_blank" rel="noopener">${esc(j.t)}</a></div>
       <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${j.ortB}${j.eaB}${immoBadge(j)}${collarBadge(j)}${JF?JF.cardBadges(j,true).join(""):""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(empCardName(j))}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}${j.leh?`<span class="crow-leh">${esc(lehreZeile(j))}</span>`:""}</div>
     </div>
     <div class="crow-meta">${fmtF(j)}</div>
@@ -2108,10 +2110,10 @@ function renderCardHtml(j){
   ].filter(Boolean).join("");
   return `<article class="card${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
   <div class="c-top"><span class="c-emp">${j.flags||""}${esc(empCardName(j))}${immoBadge(j)}<span class="tag"><i style="background:${COL[j.c]||"#999"}"></i>${esc(j.c)}</span></span>${neuB}</div>
-  <h3><a href="${esc(url(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></h3>
+  <h3><a ${hrefAttr(url(j))} target="_blank" rel="noopener">${esc(j.t)}</a></h3>
   ${sigs?`<div class="who">${sigs}</div>`:""}
   <dl class="facts">${facts}</dl>
-  ${j.unit||j.l2?`<p class="ort">${j.unit?`<span>Einheit: ${esc(j.unit)}</span>`:""}${j.l2?`<a href="${esc(j.l2)}" target="_blank" rel="noopener">Inserat direkt beim Arbeitgeber ↗</a>`:""}</p>`:""}
+  ${j.unit||j.l2?`<p class="ort">${j.unit?`<span>Einheit: ${esc(j.unit)}</span>`:""}${j.l2?`<a ${hrefAttr(j.l2)} target="_blank" rel="noopener">Inserat direkt beim Arbeitgeber ↗</a>`:""}</p>`:""}
   ${u.note&&!isEd?`<p class="cnote">✎ ${esc(u.note)}</p>`:""}
   ${isEd?`<form class="cnote-ed" data-nform="${esc(j.uk)}"><input type="text" maxlength="500" placeholder="Kurze Notiz (z. B. Unterlagen bis Fr)" value="${esc(u.note||"")}"><button type="submit">OK</button></form>`:""}
   <div class="cact">
