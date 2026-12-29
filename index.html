@@ -202,6 +202,9 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .emp-anchors .tab b{font-size:11px}
 .tab:hover{background:var(--panel-hover)}
 .emp-anchors .tab:not([aria-pressed=true]):hover{background:var(--surface)}
+/* zweite Zeile über die ganze Breite: Der lange Name passt nicht neben die drei kurzen */
+.emp-anchors .tab.tab-lehre{grid-column:1/-1}
+.emp-anchors:has(.tab-lehre){border-radius:22px}
 .tab[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .tab[aria-pressed=true] b{opacity:.85}
 /* Signature Jobright Green Pill ("button-green") */
@@ -511,6 +514,10 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .facts dd{margin:0;font-weight:600;line-height:1.3}
 .facts .na{font-weight:400;color:var(--mut)}
 .facts .wide{grid-column:1/-1}
+.lj{display:flex;flex-wrap:wrap;gap:6px 14px}
+.lj span{display:grid;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lj small{font-size:11px;font-weight:500;color:var(--mut)}
+.crow-leh{flex-basis:100%;color:var(--ink);font-variant-numeric:tabular-nums}
 .soon{color:var(--red);font-weight:700}
 .exp{color:var(--mut);text-decoration:line-through}
 .ort{font-size:12.5px;color:var(--mut);margin:0;display:flex;flex-wrap:wrap;gap:4px 10px}
@@ -876,6 +883,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
     <!-- >>> AGY [2026-12-14] Item 1: Hinweis auf weggefallene gemerkte/beworbene Stellen (Abgleich mit history.json) -->
     <div id="goneWrap"></div>
     <!-- <<< AGY -->
+    <p class="note" id="lehreHint" hidden>Die Karten zeigen Einkommen je Lehrjahr, Ausbildungsdauer, Start und Alter nur, wenn das Inserat sie nennt. Fehlt das Alter, sagt das Inserat nichts darüber, ob es Erwachsene aufnimmt.</p>
     <div class="cards" id="cards"></div>
     <!-- >>> AGY [2026-12-17] 75-%-Infinite-Scroll Statuszeile statt Mehr-anzeigen-Button <<< AGY -->
     <div class="load-st" id="loadSt" aria-live="polite" hidden></div>
@@ -931,7 +939,8 @@ const WIEN_TR_ALL=new Set(["Wien · Magistrat","Wien · Gesundheitsverbund","Wie
 const DE_TR=new Set(["Bund","AMS","waff","Lidl","Wiener Städtische","BRZ","FMA","OeNB","E-Control","RTR","Statistik Austria","OeBFA","Schienen-Control","Wien · Magistrat","Wien · Gesundheitsverbund","Wien · Wiener Wohnen","Wiener Stadtwerke","Wien Holding","ÖBB","ASFINAG","Österreichische Post","VERBUND","ORF","Flughafen Wien","A1 Telekom Austria","Lotterien & Casinos","EVN","OeSD","Münze Österreich","Sozialversicherung","AK Wien","Wohnen & Immobilien"]);
 // Einstiegsart: Feld ea aus der Pipeline. Eine Stelle ohne ea ist eine reguläre Stelle. „Erwachsenenlehre“ steht im Zusatzfeld erw.
 const EA_REG="Reguläre Stelle",EA_ERW="Erwachsenenlehre";
-const EA=[["Quereinstieg","Ausschreibung nennt Quereinstieg"],["Ausbildung","Bezahlte Ausbildung oder Grundausbildung beim Dienstgeber"],["Lehre","Lehrstellen und Lehrlinge"],[EA_ERW,"Lehre, die die Quelle ausdrücklich für Erwachsene oder den zweiten Bildungsweg nennt"],["Trainee","Trainee-Programme"],["Praktikum","Praktika und Ferialjobs"],[EA_REG,"Stellen ohne besondere Einstiegsart"]];
+const EA=[["Quereinstieg","Ausschreibung nennt Quereinstieg"],["Ausbildung","Bezahlte Ausbildung oder Grundausbildung beim Dienstgeber"],["Lehre","Lehrstellen und Lehrlinge"],[EA_ERW,"Lehre oder Ausbildung mit Lehrabschluss, die laut Quelle ausdrücklich Erwachsenen offensteht"],["Trainee","Trainee-Programme"],["Praktikum","Praktika und Ferialjobs"],[EA_REG,"Stellen ohne besondere Einstiegsart"]];
+const EA_LEHRE=new Set(["Lehre","Quereinstieg","Ausbildung"]); // Arten der Ansicht „Lehre & Quereinstieg“
 const EA_LBL=new Set(EA.map(x=>x[0]));
 let eaInData=false;
 // Daten von vor Einführung des Feldes ea: nur eindeutige Wörter im Titel zählen
@@ -939,6 +948,20 @@ const eaFromTitle=t=>/quereinst/i.test(t)?"Quereinstieg":/praktik|\bintern(?:shi
 const isPrak=j=>j.ea==="Praktikum"||j.ea==="Trainee";
 const isLehre=j=>j.ea==="Lehre"&&!j.erw;
 const matchEa=j=>!S.eas.size||S.eas.has(j.ea||EA_REG)||(!!j.erw&&S.eas.has(EA_ERW));
+// Angaben des Inserats aus pipeline/fetch/lehre.py (Feld leh). Was das Inserat nicht nennt, fehlt.
+const ljTeile=j=>((j.leh&&j.leh.lj)||[]).map(([jahr,betrag])=>[`${jahr}. Lehrjahr`,`€ ${betrag}`]);
+function alterTxt(j){
+  const {ab,bis,jedes}=j.leh||{};
+  return [jedes?"jedes Alter willkommen":"",ab?`ab ${ab} Jahren`:"",bis?`höchstens ${bis} Jahre`:""].filter(Boolean).join(", ");
+}
+const startTxt=j=>(j.leh&&j.leh.beg)||j.s||"";
+// Bei manchen Lehrstellen steht die Lehrzeit schon in u: nicht zweimal zeigen
+const vertragTxt=j=>j.leh&&j.leh.dau&&/^(?:Ausbildung:|Lehrzeit)/.test(j.u||"")?"":j.u||"";
+function lehreZeile(j){
+  if(!j.leh)return "";
+  const alter=alterTxt(j);
+  return [...ljTeile(j).map(x=>x.join(" ")),j.leh.dau?`Dauer ${j.leh.dau}`:"",startTxt(j)?`Start ${startTxt(j)}`:"",alter?`Alter: ${alter}`:""].filter(Boolean).join(" · ");
+}
 // Einstiegsart oder Berufsgruppe gewählt: einen Schnellfilter, der genau diese Stellen ausblendet, abschalten
 function unhideFor(v){
   if(v==="Praktikum"||v==="Trainee"||v==="Praktikum & Lehre")S.showPrak=true;
@@ -1257,7 +1280,7 @@ function countActiveFilters(includeSwitches){
   return n;
 }
 function hasAnyResettable(){
-  return !!(S.tr==="Neu"||S.tr==="Immo"||S.emps.size||S.cats.size||S.land||S.reg||S.ort||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||S.eas.size||!S.showPrak||S.noLehre||S.wienRem||S.noDauer||S.noSne||S.sort!=="f"||(JF&&JF.hasResettable()));
+  return !!(S.tr!=="Alle"||S.emps.size||S.cats.size||S.land||S.reg||S.ort||S.collar||S.lvl||S.fr||S.mode||S.lang||S.bef||S.on||S.st||S.g||S.sim||S.q||(S.nw&&(S.tr!=="Neu"||S.nw!=="last"))||S.eas.size||!S.showPrak||S.noLehre||S.wienRem||S.noDauer||S.noSne||S.sort!=="f"||(JF&&JF.hasResettable()));
 }
 function applyFiltVis(){
   const mob=isMob();
@@ -1627,7 +1650,9 @@ const fresh=j=>{const p=j.pd||j.pv;if(p)return p>=addD(j.fs,-7);return !!j.fs&&j
 const inWin=(j,w)=>!w||(fsIn(j,w)&&fresh(j));
 const isNew=j=>inWin(j,S.nw||"last");
 // >>> AGY [2026-12-18] Multi-Select Arbeitgeber- & Berufsgruppen-Pool + Neu Immo Scope + exaktes Facetten-Kreuzfiltern
-const scopeRaw=t=>t==="Neu"?D.filter(isNew):t==="Immo"?D.filter(j=>IMMO_CATS.has(j.catId)):D;
+const SCOPES=["Alle","Neu","Immo","Lehre"];
+const toScope=t=>SCOPES.includes(t)?t:"Alle";
+const scopeRaw=t=>t==="Lehre"?D.filter(j=>EA_LEHRE.has(j.ea)):t==="Neu"?D.filter(isNew):t==="Immo"?D.filter(j=>IMMO_CATS.has(j.catId)):D;
 const swOk=j=>(S.showPrak||!isPrak(j))&&(!S.noLehre||!isLehre(j))&&matchEa(j)&&(!S.wienRem||j.isWienRem)&&(!S.noDauer||!j.dauer)&&(!S.noSne||!(j.isSne||j.isRestr));
 function matchFacet(j,o){
   o=o||{};
@@ -1635,6 +1660,7 @@ function matchFacet(j,o){
   const sc=o.scope??S.tr;
   if(sc==="Neu"){if(!isNew(j))return false}
   else if(sc==="Immo"){if(!IMMO_CATS.has(j.catId)||!inWin(j,S.nw))return false}
+  else if(sc==="Lehre"){if(!EA_LEHRE.has(j.ea)||!inWin(j,S.nw))return false}
   else if(!inWin(j,S.nw))return false;
   if(!o.skipPrak&&!S.showPrak&&isPrak(j))return false;
   if(!o.skipLehre&&S.noLehre&&isLehre(j))return false;
@@ -1724,10 +1750,10 @@ function drawNote(){
 // >>> AGY [2026-12-18] Kombinierter 1-Klick-Hub: Alle / Neu / Neu Immo Rocker + Schnellfilter + Berufsgruppen + 15 Arbeitgeber-Kategorien
 function drawTabs(){
   // 1. Alle / Neu / Neu Immo Rocker
-  const scopeCls=t=>t==="Neu"?"tab-neu":t==="Immo"?"tab-immo":"tab-all";
-  const scopeTip=t=>t==="Immo"?"Eigener Feed für alle Hausverwaltungs- & Immobilien-Stellen (neueste zuerst, voll filterbar)":"";
+  const scopeCls=t=>t==="Neu"?"tab-neu":t==="Immo"?"tab-immo":t==="Lehre"?"tab-lehre":"tab-all";
+  const scopeTip=t=>t==="Immo"?"Eigener Feed für alle Hausverwaltungs- & Immobilien-Stellen (neueste zuerst, voll filterbar)":t==="Lehre"?"Lehrstellen, Quereinstieg und bezahlte Ausbildungen":"";
   const mkScope=(t,lbl)=>`<button type="button" class="tab ${scopeCls(t)}" data-t="${t}" aria-pressed="${S.tr===t}"${scopeTip(t)?` title="${scopeTip(t)}"`:""}><span>${lbl}</span><b>${cnt(t)}</b></button>`;
-  $("tabs").innerHTML=`<div class="emp-anchors">${mkScope("Alle","Alle")}${mkScope("Neu","Neu")}${mkScope("Immo","Neu Immo")}</div>`;
+  $("tabs").innerHTML=`<div class="emp-anchors">${mkScope("Alle","Alle")}${mkScope("Neu","Neu")}${mkScope("Immo","Neu Immo")}${mkScope("Lehre","Lehre &amp; Quereinstieg")}</div>`;
 
   // 2. Schnellfilter (1-Klick rein / raus) — exakt kreuzgefiltert nach allen anderen aktiven Filtern
   const nWienRem=D.filter(j=>matchFacet(j,{skipWienRem:true})&&j.isWienRem).length;
@@ -1983,6 +2009,7 @@ function openCompare(){
     ["Arbeitsart",j=>collarBadge(j)+(j.wcInfo?`<br><small style="color:var(--mut)">${esc(j.wcInfo)}</small>`:""),j=>String(j.wc??100)],
     ["Level",j=>j.lvl?esc(LVL_LBL[j.lvl]):'<span class="na">k. A.</span>',j=>j.lvl||""],
     ["Einstiegsart",j=>esc(j.erw?EA_ERW:j.ea||EA_REG),j=>j.erw?EA_ERW:j.ea||EA_REG],
+    ...(items.some(j=>j.leh)?[["Lehre / Ausbildung",j=>lehreZeile(j)?esc(lehreZeile(j)):'<span class="na">k. A.</span>',lehreZeile]]:[]),
     ["Bewerbungsfrist",j=>fmtF(j),j=>j.f||""],
     ["Ort",j=>(j.o?esc(j.o):'<span class="na">–</span>')+(j.ortB?" "+j.ortB:""),j=>j.o||""],
     ["Arbeitsmodus & Sprache",j=>`${j.wmode?esc(j.wmode):'<span class="na">k. A.</span>'} · ${esc(j.lang)}`,j=>`${j.wmode}|${j.lang}`],
@@ -2039,7 +2066,7 @@ function renderCrowHtml(j){
   return `<article class="crow${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
     <div class="crow-main">
       <div class="crow-t"><a href="${esc(url(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></div>
-      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${j.ortB}${j.eaB}${immoBadge(j)}${collarBadge(j)}${JF?JF.cardBadges(j,true).join(""):""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(empCardName(j))}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
+      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${j.ortB}${j.eaB}${immoBadge(j)}${collarBadge(j)}${JF?JF.cardBadges(j,true).join(""):""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(empCardName(j))}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}${j.leh?`<span class="crow-leh">${esc(lehreZeile(j))}</span>`:""}</div>
     </div>
     <div class="crow-meta">${fmtF(j)}</div>
     <div class="crow-meta" style="color:var(--mut)"><span title="Online seit">${esc(ageShort)}</span>${fsShort?`<span class="crow-fs">in App seit ${esc(fsShort)}</span>`:""}</div>
@@ -2055,11 +2082,12 @@ function renderCardHtml(j){
   const u=getU(j.uk),stCls=u.st==="applied"?" is-applied":u.st==="saved"?" is-saved":u.st==="hidden"?" is-hidden":"";
   const isEd=editNoteKey===j.uk,inCmp=CMP.includes(j.uk),ca=collarAttrs(j);
   const neuB=fsIn(j,"last")?(fresh(j)?`<span class="nb">neu</span>`:`<span class="bd" title="Erstmals am ${esc(dmy(j.fs))} erfasst, aber schon länger veröffentlicht">neu erfasst</span>`):"";
+  const lj=ljTeile(j),alter=alterTxt(j),start=startTxt(j),vertrag=vertragTxt(j);
   const sigs=[
     j.ortB,j.eaB,
     collarBadge(j),
     j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:"",
-    j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:"",
+    j.sal&&!lj.length?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:"",
     ...(JF?JF.cardBadges(j,false):[]),
     j.rp?`<span class="bd rp" title="Frühere, inzwischen weggefallene gleichartige Ausschreibung vom ${esc(dmy(j.rp))}">erneut ausgeschrieben</span>`:"",
     j.dauer?`<span class="bd" title="Laufender Aufruf, Initiativbewerbung oder Talentpool – nicht dringend">Daueraufruf</span>`:"",
@@ -2070,8 +2098,11 @@ function renderCardHtml(j){
     `<div><dt>Bewerbungsfrist</dt><dd>${fmtF(j)}</dd></div>`,
     j.o?`<div><dt>Ort</dt><dd>${esc(j.o)}</dd></div>`:(aus?`<div><dt>Ausmaß</dt><dd>${aus}</dd></div>`:""),
     j.o&&aus?`<div><dt>Ausmaß</dt><dd>${aus}</dd></div>`:"",
-    j.s?`<div><dt>Start</dt><dd>${esc(j.s)}</dd></div>`:"",
-    j.u?`<div><dt>Dauer</dt><dd>${esc(j.u)}</dd></div>`:"",
+    lj.length?`<div class="wide"><dt>Einkommen</dt><dd class="lj">${lj.map(([jahr,betrag])=>`<span><small>${jahr}</small>${esc(betrag)}</span>`).join("")}</dd></div>`:"",
+    j.leh&&j.leh.dau?`<div><dt>Ausbildungsdauer</dt><dd>${esc(j.leh.dau)}</dd></div>`:"",
+    start?`<div><dt>Start</dt><dd>${esc(start)}</dd></div>`:"",
+    alter?`<div><dt>Alter</dt><dd${j.leh.bis?' class="soon"':""}>${esc(alter)}</dd></div>`:"",
+    vertrag?`<div><dt>Dauer</dt><dd>${esc(vertrag)}</dd></div>`:"",
     `<div class="wide"><dt>Veröffentlichung</dt><dd>${onTxt(j)}</dd></div>`,
     dmy(j.fs)?`<div class="wide"><dt>In der App seit</dt><dd>${dmy(j.fs)}</dd></div>`:""
   ].filter(Boolean).join("");
@@ -2143,6 +2174,8 @@ function drawCards(keepRendered){
   const chip=(lbl,clr,val="")=>`<span class="chip">${esc(lbl)}<button type="button" data-clr="${clr}"${val?` data-val="${esc(val)}"`:""} aria-label="Filter entfernen">×</button></span>`;
   if(S.tr==="Neu")act.push(chip("Nur neue Stellen","neu"));
   if(S.tr==="Immo")act.push(chip("Neu Immo · Hausverwaltung & Immobilien","immo"));
+  if(S.tr==="Lehre")act.push(chip("Lehre & Quereinstieg","lehre"));
+  $("lehreHint").hidden=S.tr!=="Lehre";
   if(JF)act.push(...JF.activeChips(chip));
   if(S.emps.size){
     const rem=new Set(S.emps);
@@ -2218,7 +2251,7 @@ function writeHash(){
 function applyQueryString(raw){
   const p=new URLSearchParams(String(raw||"").replace(/^#/,""));
   const rawTr=p.get("tr")||"Alle";
-  S.tr=rawTr==="Neu"?"Neu":rawTr==="Immo"?"Immo":"Alle";
+  S.tr=toScope(rawTr);
   S.emps=new Set();
   if(p.get("emps")){
     p.get("emps").split("|").filter(id=>EMP_LBL_MAP.has(id)).forEach(id=>S.emps.add(id));
@@ -2227,7 +2260,7 @@ function applyQueryString(raw){
       const mapped=cid==="wohnen"?[...IMMO_CATS]:[cid];
       mapped.forEach(k=>(EMP_BY_CAT.get(k)||[]).forEach(e=>S.emps.add(e.id)));
     });
-  }else if(rawTr!=="Alle"&&rawTr!=="Neu"&&rawTr!=="Immo"){
+  }else if(!SCOPES.includes(rawTr)){
     const legacyCats={"EUINT":["eu","intorg"],"PRIV":["fintech","krypto"],"Wien":["wien"],"WIEN_ALL":["wien",...IMMO_CATS],"BUND_ALL":["bund"],"KONZ_ALL":["infra","konz","sv"]}[rawTr];
     if(legacyCats)legacyCats.forEach(cid=>(EMP_BY_CAT.get(cid)||[]).forEach(e=>S.emps.add(e.id)));
     else if(rawTr==="AG")D.filter(j=>AG.includes(j.tr)).forEach(j=>S.emps.add(j.empId));
@@ -2283,8 +2316,12 @@ $("tabs").addEventListener("click",e=>{
   const b=e.target.closest(".tab");
   if(!b)return;
   const prev=S.tr;
-  const next=b.dataset.t==="Neu"?"Neu":b.dataset.t==="Immo"?"Immo":"Alle";
+  const next=toScope(b.dataset.t);
   S.tr=next;
+  if(next==="Lehre"){ // Filter abschalten, die genau diese Stellen ausblenden
+    S.noLehre=false;
+    for(const v of [...S.eas]){if(!EA_LEHRE.has(v)&&v!==EA_ERW)S.eas.delete(v)}
+  }
   if(prev==="Neu"&&S.tr!=="Neu"&&S.nw==="last")S.nw="";
   if(next==="Immo"){
     // Nicht-Immo-Arbeitgeber bei Wechsel in Neu Immo sauber abwählen, damit der Feed sofort alle HV-Stellen zeigt
@@ -2342,7 +2379,7 @@ $("empList").addEventListener("click",e=>{
     const cid=allB.dataset.catall;
     const items=EMP_BY_CAT.get(cid)||[];
     const allSel=items.length>0&&items.every(x=>S.emps.has(x.id));
-    if(!allSel&&((S.tr==="Neu"&&!D.some(j=>j.catId===cid&&matchFacet(j,{skipEmp:true,skipG:true})))||(S.tr==="Immo"&&!IMMO_CATS.has(cid)))){
+    if(!allSel&&(((S.tr==="Neu"||S.tr==="Lehre")&&!D.some(j=>j.catId===cid&&matchFacet(j,{skipEmp:true,skipG:true})))||(S.tr==="Immo"&&!IMMO_CATS.has(cid)))){
       S.tr="Alle";if(S.nw==="last")S.nw="";if(immoAutoSort&&S.sort==="neu"){S.sort="f";immoAutoSort=false}
     }
     items.forEach(x=>allSel?S.emps.delete(x.id):S.emps.add(x.id));
@@ -2354,7 +2391,7 @@ $("empList").addEventListener("click",e=>{
     const cid=id.split(":")[0];
     if(S.emps.has(id)){S.emps.delete(id)}
     else{
-      if((S.tr==="Neu"&&!D.some(j=>j.empId===id&&matchFacet(j,{skipEmp:true,skipG:true})))||(S.tr==="Immo"&&!IMMO_CATS.has(cid))){
+      if(((S.tr==="Neu"||S.tr==="Lehre")&&!D.some(j=>j.empId===id&&matchFacet(j,{skipEmp:true,skipG:true})))||(S.tr==="Immo"&&!IMMO_CATS.has(cid))){
         S.tr="Alle";if(S.nw==="last")S.nw="";if(immoAutoSort&&S.sort==="neu"){S.sort="f";immoAutoSort=false}
       }
       S.emps.add(id);
@@ -2503,6 +2540,7 @@ $("act").addEventListener("click",e=>{
   if(JF&&JF.clearChip(k,b.dataset.val)){S.show=BATCH_SIZE;render();return}
   if(k==="neu"){S.tr="Alle";if(S.nw==="last")S.nw=""}
   else if(k==="immo"){S.tr="Alle";if(immoAutoSort&&S.sort==="neu"){S.sort="f";immoAutoSort=false}}
+  else if(k==="lehre")S.tr="Alle";
   else if(k==="emp")S.emps.delete(b.dataset.val);
   else if(k==="ecat")(EMP_BY_CAT.get(b.dataset.val)||[]).forEach(x=>S.emps.delete(x.id));
   else if(k==="emps")S.emps.clear();

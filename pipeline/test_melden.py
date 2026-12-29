@@ -50,7 +50,7 @@ class Nachholen(unittest.TestCase):
         def e(verlauf, grund=""):
             return {"verlauf": verlauf, "grund": grund}
         stand = {"wohnen/BWSG": e("oF", "Netzfehler: ConnectTimeout"), "wohnen/GESIBA": e("o"), "asfinag/ASFINAG": e("F", "Page.goto: Timeout"),
-                 "x/Y": e("F", "HTTP 403 bei https://x"), "z": e("F", "robots.txt sperrt https://z"), "gehaelter": e("F", "Netzfehler"), "eu": e("Fo")}
+                 "x/Y": e("F", "HTTP 403 bei https://x"), "z": e("F", "robots.txt sperrt https://z"), "gehaelter": e("F", "Netzfehler"), "lehrangaben/Lehrangaben Lidl": e("F", "Netzfehler"), "eu": e("Fo")}
         self.assertEqual(melden.nachzuholen(stand), ["asfinag", "wohnen"])
 
     def test_zu_viele_anfragen_werden_nachgeholt(self):
