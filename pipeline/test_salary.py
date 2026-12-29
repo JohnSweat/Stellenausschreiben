@@ -81,8 +81,8 @@ class DetailGehalt(unittest.TestCase):
         self.assertIn("3.100", j["sal"])
 
 
-    def test_bekanntes_gehalt_wird_nach_sieben_tagen_erneuert(self):
-        for geprueft, erwartet in (("2027-01-09", "€ 3.000,00 /Mo."), ("2027-01-08", "€ 3.100,00 /Mo.")):
+    def test_bekanntes_gehalt_wird_nach_vierzehn_tagen_erneuert(self):
+        for geprueft, erwartet in (("2027-01-02", "€ 3.000,00 /Mo."), ("2027-01-01", "€ 3.100,00 /Mo.")):
             with self.subTest(geprueft=geprueft):
                 j = stelle(sal="€ 3.000,00 /Mo.", _salChecked=geprueft)
                 ergaenze(j, (200, MIT_GEHALT))

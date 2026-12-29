@@ -725,7 +725,7 @@ AT_DETAIL_PRAEFIXE = ("wwhb-", "wrwks-", "oesw-", "sozialbau-", "limberg-")
 
 # Arbeitgeber ändern Gehälter in laufenden Inseraten, zum Beispiel zum neuen Kollektivvertrag (BRZ, Stadtwerke, Dezember 2026).
 # Darum liest der Tageslauf auch bekannte Stellen wieder, sobald die letzte Prüfung so alt ist.
-PRUEFUNG_GILT_TAGE = 7
+PRUEFUNG_GILT_TAGE = 14
 
 
 # Stadt Wien und PwC laden das Inserat mit JavaScript nach. Das dauert etwa 7 Sekunden je Seite, darum die kleinere Obergrenze je Lauf.
