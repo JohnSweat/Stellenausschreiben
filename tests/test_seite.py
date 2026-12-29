@@ -196,6 +196,45 @@ class SeitenTest(unittest.TestCase):
         page = self.lade([stelle("ai0", tr=KI), stelle("b1"), stelle("b2")], "#shortlist=ai0,b1")
         self.assertEqual(self.karten(page), ["Bund::b1"])
 
+    def fakten(self, **felder: object) -> dict[str, str]:
+        """Angaben der Karte (dt → dd) für eine einzelne Stelle."""
+        return self.lade([stelle("b1", **felder)]).locator("#cards article .facts > div").evaluate_all(
+            "d => Object.fromEntries(d.map(x => [x.querySelector('dt').textContent, x.querySelector('dd').textContent]))")
+
+    def test_karte_nennt_veroeffentlichung_und_aufnahme_in_die_app(self) -> None:
+        fakten = self.fakten(pd="2026-12-01", fs="2026-12-14")
+        self.assertIn("01.12.2026", fakten["Veröffentlichung"])
+        self.assertEqual(fakten["In der App seit"], "14.12.2026")
+
+    def test_karte_ohne_veroeffentlichungsdatum_nennt_die_aufnahme_nur_einmal(self) -> None:
+        fakten = self.fakten(fs="2026-12-14")
+        self.assertEqual(fakten["Veröffentlichung"], "unbekannt")
+        self.assertEqual(fakten["In der App seit"], "14.12.2026")
+
+    def test_karte_ohne_erfassungsdatum_laesst_die_angabe_weg(self) -> None:
+        self.assertNotIn("In der App seit", self.fakten(pd="2026-12-01", fs=""))
+
+    def test_neu_abzeichen_wiederholt_das_datum_nicht(self) -> None:
+        page = self.lade([stelle("b1", fs="2026-12-14"), stelle("b2", fs="2026-12-14", pd="2026-11-01")])
+        self.assertEqual(sorted(page.locator("#cards .c-top > .nb, #cards .c-top > .bd").all_text_contents()), ["neu", "neu erfasst"])
+
+    def test_kompakte_liste_nennt_die_aufnahme_in_die_app(self) -> None:
+        page = self.lade([stelle("b1", pd="2026-12-01", fs="2026-12-14"), stelle("b2", fs="2026-12-15"), stelle("b3", fs="")])
+        page.click('[data-vw="compact"]')
+        # text_content statt inner_text: .crow hat content-visibility:auto, inner_text ist bis zum ersten Zeichnen leer
+        zeile = {uk: page.locator(f'article.crow[data-uk="Bund::{uk}"]').text_content() for uk in ("b1", "b2", "b3")}
+        self.assertIn("in App seit 14.12.", zeile["b1"])
+        self.assertEqual(zeile["b2"].count("15.12."), 1)
+        self.assertNotIn("in App seit", zeile["b3"])
+
+    def test_vergleich_nennt_die_aufnahme_in_die_app(self) -> None:
+        page = self.lade([stelle("b1", fs="2026-12-14"), stelle("b2", fs="")])
+        for uk in ("b1", "b2"):
+            page.locator(f'article[data-uk="Bund::{uk}"] [data-act="cmp"]').click()
+        page.click("#cmpOpen")
+        zeile = page.locator("#cmpBody tr", has=page.locator("th", has_text="In der App seit"))
+        self.assertEqual(sorted(zeile.locator("td").all_inner_texts()), ["14.12.2026", "–"])
+
 
 if __name__ == "__main__":
     unittest.main()

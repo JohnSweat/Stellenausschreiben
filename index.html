@@ -563,6 +563,7 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .crow-t{font-family:var(--disp);font-weight:700;font-size:16.5px;line-height:1.25}.crow-t a{text-decoration:none}.crow-t a:hover{text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:2px}
 .crow-sub{font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}
 .crow-meta{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.crow-fs{display:block;font-size:11.5px;font-weight:400}
 .crow-act{display:flex;gap:5px;align-items:center}
 .crow-act .cb{padding:3px 9px;min-height:30px;font-size:12px}
 
@@ -887,7 +888,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
     <!-- >>> AGY [2026-12-16] Footer ausgeblendet (DOM-Anker für drawNote & tool.py Stand-Regex bleiben erhalten) -->
     <div class="foot-notes" hidden>
     <p class="note"><strong>Quellen:</strong> EU &amp; International: eu-careers.europa.eu, EZB, EIB-Gruppe, ESM, ESMA, Europol, EPPO, FRA, AMLA, EBA, EIOPA, SRB, ACER, ENISA, eu-LISA sowie Internationale Organisationen in Wien &amp; Europa (UN/UNODC, UNIDO, IAEA, ICMPD, OPEC Fund/OFID, OSZE, IIASA). Österreich · Öffentlicher Dienst &amp; staatsnahe Betriebe: Bund (bund.jobboerse.gv.at, inkl. Gehalt/Einstufung), BRZ (brz-jobs.at), AMS, waff (Jobs PLUS Ausbildung), FMA, OeNB, E-Control, RTR, Schienen-Control, Statistik Austria, OeBFA, Stadt Wien (jobs.wien.gv.at), Wiener Stadtwerke (aufgeteilt nach WienIT, Wien Energie, Wiener Linien, Wiener Netze, immOH! u. a. inkl. KV-Gehalt), Wien Holding, AK Wien, ÖBB (14 Gesellschaften inkl. KV-Gehalt), ASFINAG, Österreichische Post &amp; bank99, VERBUND, ORF, Flughafen Wien (VIE), OMV, A1 Telekom Austria, Österreichische Lotterien / Casinos Austria, EVN, Staatsdruckerei (OeSD), Münze Österreich sowie die Sozialversicherungsträger (ITSV, BVAEB, SVS; ÖGK, PVA und AUVA sperren automatische Abrufe). Hausverwaltung &amp; Immobilien: Große Hausverwaltungen (IMV Immobilien, Rustler Gruppe), Gemeinnützige / GBV (GESIBA, ÖSW, SOZIALBAU, BWSG, Heimat Österreich) und Immobilien-Konzerne (Wiener Wohnen, WW Hausbetreuung, WrWKS, immOH!, CA Immo, ÖBB-Immobilienmanagement). Privatwirtschaft: Big 4 Österreich (Deloitte, KPMG, PwC, EY), AT-Banken (Erste Group, RBI &amp; Volksbank), Wiener Städtische, Lidl (nur Wien, nur Lehre &amp; Quereinstieg), FinTech &amp; RegTech (Wise, Adyen, Scalable Capital, N26, Stripe, Monzo, Mollie, ComplyAdvantage), Krypto-Firmen<span id="crfirms"></span> und AI-Firmen<span id="aiat"></span>. Ausgeschlossen sind Stellen aus Pflege, Medizin/Arzt/Chirurg, Psychologie/Therapie, Lehramt/Pädagogik und Anwalt/Recht. Ohne Frist = läuft bis Besetzung. Stand 29. 12. 2026.</p>
-    <p class="note" id="pdnote"><strong>Online seit &amp; Gehalt:</strong> Das Veröffentlichungsdatum stammt direkt von den jeweiligen Quellen (wo nicht ausgewiesen, gilt „erfasst seit“). „Neu“ heißt: erstmals im gewählten Zeitraum erfasst und höchstens 7 Tage vorher veröffentlicht. Österreichische Jahresgehälter (z. B. ÖBB <code>/Jahr</code>) werden beim Sortieren nach Gehalt automatisch durch 14 dividiert, um sie direkt mit Monatsgehältern (Bund, Wiener Stadtwerke) zu vergleichen.</p>
+    <p class="note" id="pdnote"><strong>Online seit &amp; Gehalt:</strong> Das Veröffentlichungsdatum stammt direkt von den jeweiligen Quellen (wo nicht ausgewiesen, steht „unbekannt“). „In der App seit“ ist der Tag, an dem diese Übersicht die Stelle zum ersten Mal erfasst hat. Kam eine Quelle neu dazu, ist das für ihre damaligen Stellen der Tag der Aufnahme der Quelle. „Neu“ heißt: erstmals im gewählten Zeitraum erfasst und höchstens 7 Tage vorher veröffentlicht. Österreichische Jahresgehälter (z. B. ÖBB <code>/Jahr</code>) werden beim Sortieren nach Gehalt automatisch durch 14 dividiert, um sie direkt mit Monatsgehältern (Bund, Wiener Stadtwerke) zu vergleichen.</p>
     <p class="note"><strong>Kleine und mittlere Hausverwaltungen:</strong> ViennaEstate, Limberg, STRAUSS (PORR-Konzern), Obermeier, Krenauer, Otto Friedrich &amp; Partner.</p>
     </div>
     <!-- <<< AGY -->
@@ -1670,7 +1671,6 @@ function onTxt(j){
   if(j.age!==null)return j.age<0?`<span class="na">Veröffentlichung laut Quelle am ${esc(dmy(j.pd))} (Datum liegt in der Zukunft)</span>`:j.age===0?"online seit heute":`online seit ${daysTxt(j.age)} (seit ${dmy(j.pd)})`;
   if(j.ageMin!==null)return j.ageMin<0?`<span class="na">spätestens veröffentlicht am ${esc(dmy(j.pv))} (Datum liegt in der Zukunft)</span>`:j.ageMin===0?`online spätestens seit heute`:`online seit mind. ${daysTxt(j.ageMin)} (spätestens seit ${dmy(j.pv)})`;
   if(PB[j.pb])return `online seit ${PB[j.pb]}`;
-  if(j.fs)return `<span class="na">erfasst seit ${esc(fsTxt(j.fs))} · Veröffentlichung unbekannt</span>`;
   return '<span class="na">unbekannt</span>';
 }
 // sicher länger als n Tage online (Daueraufrufe ausgenommen)
@@ -1986,7 +1986,8 @@ function openCompare(){
     ["Ort",j=>(j.o?esc(j.o):'<span class="na">–</span>')+(j.ortB?" "+j.ortB:""),j=>j.o||""],
     ["Arbeitsmodus & Sprache",j=>`${j.wmode?esc(j.wmode):'<span class="na">k. A.</span>'} · ${esc(j.lang)}`,j=>`${j.wmode}|${j.lang}`],
     ["Dauer / Ausmaß",j=>`${j.u?esc(j.u):'<span class="na">k. A.</span>'}${j.a?" · "+esc(j.a):""}`,j=>`${j.u}|${j.a}`],
-    ["Veröffentlichung",j=>onTxt(j),j=>j.pd||j.pv||j.fs||""],
+    ["Veröffentlichung",j=>onTxt(j),j=>j.pd||j.pv||j.pb||""],
+    ["In der App seit",j=>dmy(j.fs)||'<span class="na">–</span>',j=>j.fs||""],
     ["Bereich / Einheit",j=>`${esc(j.c)}${j.unit?" · "+esc(j.unit):""}`,j=>`${j.c}|${j.unit||""}`],
     ["Mein Status / Notiz",j=>{const u=getU(j.uk);return `${u.st==="applied"?"✓ Beworben":u.st==="saved"?"★ Gemerkt":u.st==="hidden"?"Ausgeblendet":"–"}${u.note?" · "+esc(u.note):""}`},j=>getU(j.uk).st||""]
   ];
@@ -2033,14 +2034,14 @@ function empCardName(j){
 function renderCrowHtml(j){
   const u=getU(j.uk),stCls=u.st==="applied"?" is-applied":u.st==="saved"?" is-saved":u.st==="hidden"?" is-hidden":"";
   const inCmp=CMP.includes(j.uk),ca=collarAttrs(j);
-  const ageShort=j.age!==null?`${j.age} T.`:j.ageMin!==null?`≥${j.ageMin} T.`:j.fs?fsTxt(j.fs):"–";
+  const ageShort=j.age!==null?`${j.age} T.`:j.ageMin!==null?`≥${j.ageMin} T.`:"–",fsShort=fsTxt(j.fs);
   return `<article class="crow${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
     <div class="crow-main">
       <div class="crow-t"><a href="${esc(url(j))}" target="_blank" rel="noopener">${esc(j.t)}</a></div>
       <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${j.ortB}${j.eaB}${immoBadge(j)}${collarBadge(j)}${JF?JF.cardBadges(j,true).join(""):""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(empCardName(j))}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}</div>
     </div>
     <div class="crow-meta">${fmtF(j)}</div>
-    <div class="crow-meta" style="color:var(--mut)">${esc(ageShort)}</div>
+    <div class="crow-meta" style="color:var(--mut)"><span title="Online seit">${esc(ageShort)}</span>${fsShort?`<span class="crow-fs">in App seit ${esc(fsShort)}</span>`:""}</div>
     <div class="crow-act">
       <button type="button" class="cb" data-act="saved" aria-pressed="${u.st==="saved"}" title="Merken">${u.st==="saved"?"★":"☆"}</button>
       <button type="button" class="cb ap" data-act="applied" aria-pressed="${u.st==="applied"}" title="Beworben">✓</button>
@@ -2052,7 +2053,7 @@ function renderCrowHtml(j){
 function renderCardHtml(j){
   const u=getU(j.uk),stCls=u.st==="applied"?" is-applied":u.st==="saved"?" is-saved":u.st==="hidden"?" is-hidden":"";
   const isEd=editNoteKey===j.uk,inCmp=CMP.includes(j.uk),ca=collarAttrs(j);
-  const neuB=fsIn(j,"last")?(fresh(j)?`<span class="nb">neu ${esc(fsTxt(j.fs))}</span>`:`<span class="bd" title="Erstmals am ${esc(dmy(j.fs))} erfasst, aber schon länger veröffentlicht">neu erfasst ${esc(fsTxt(j.fs))}</span>`):"";
+  const neuB=fsIn(j,"last")?(fresh(j)?`<span class="nb">neu</span>`:`<span class="bd" title="Erstmals am ${esc(dmy(j.fs))} erfasst, aber schon länger veröffentlicht">neu erfasst</span>`):"";
   const sigs=[
     j.ortB,j.eaB,
     collarBadge(j),
@@ -2070,7 +2071,8 @@ function renderCardHtml(j){
     j.o&&aus?`<div><dt>Ausmaß</dt><dd>${aus}</dd></div>`:"",
     j.s?`<div><dt>Start</dt><dd>${esc(j.s)}</dd></div>`:"",
     j.u?`<div><dt>Dauer</dt><dd>${esc(j.u)}</dd></div>`:"",
-    `<div class="wide"><dt>Veröffentlichung</dt><dd>${onTxt(j)}</dd></div>`
+    `<div class="wide"><dt>Veröffentlichung</dt><dd>${onTxt(j)}</dd></div>`,
+    dmy(j.fs)?`<div class="wide"><dt>In der App seit</dt><dd>${dmy(j.fs)}</dd></div>`:""
   ].filter(Boolean).join("");
   return `<article class="card${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
   <div class="c-top"><span class="c-emp">${j.flags||""}${esc(empCardName(j))}${immoBadge(j)}<span class="tag"><i style="background:${COL[j.c]||"#999"}"></i>${esc(j.c)}</span></span>${neuB}</div>
