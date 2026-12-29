@@ -743,6 +743,104 @@
    "verlauf": "ooooo",
    "grund": ""
   },
+  "lehrangaben": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben A1 Telekom Austria": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben AK Wien": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben AMS": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben Big 4": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben Bund": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben Lidl": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben Wien Holding": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben Wien · Gesundheitsverbund": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben Wiener Stadtwerke": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben Wohnen & Immobilien": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben waff": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben ÖBB": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
+  "lehrangaben/Lehrangaben Österreichische Post": {
+   "letzter_erfolg": "2026-12-29",
+   "fehler_in_folge": 0,
+   "fehler_seit": "",
+   "verlauf": "o",
+   "grund": ""
+  },
   "lidl": {
    "letzter_erfolg": "2026-12-29",
    "fehler_in_folge": 0,
