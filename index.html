@@ -680,6 +680,12 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
   .top-utils .u-btn .cnt{position:absolute;top:-5px;right:-3px;padding:0 4px;font-size:9.5px;line-height:14px;border:1px solid var(--rule)}
   .top-utils .u-btn[aria-pressed=true] .cnt{background:var(--panel);color:var(--mut)}
 }
+/* Reserve für breite Ersatzschriften, wenn die Webschrift nicht lädt */
+@media(max-width:380px){
+  .cmd-bar .brand h1{font-size:16px}
+  .cmd-bar .top-utils{gap:3px}
+  .top-utils :is(.u-btn,.thm){width:30px}
+}
 /* <<< AGY */
 </style>
 <!-- >>> AGY [2026-12-18] Leverage Features 1-9 Stylesheet -->
