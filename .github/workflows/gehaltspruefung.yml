@@ -20,5 +20,4 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           pip install -q -r pipeline/requirements.txt
-          python -m playwright install --with-deps chromium > /dev/null
       - run: python pruefung/lesen.py

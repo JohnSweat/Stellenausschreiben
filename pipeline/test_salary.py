@@ -1,4 +1,5 @@
 """Tests: Gehalt nur mit Beleg, und fehlgeschlagene Abrufe gelten nicht als geprüft (fetch/salary.py)."""
+import json
 import pathlib
 import sys
 import unittest
@@ -70,6 +71,14 @@ class DetailGehalt(unittest.TestCase):
         j = stelle(sal="€ 3.000,00 /Mo.")
         ergaenze(j, (200, "<p>Ohne Angabe</p>"))
         self.assertEqual(j["sal"], "€ 3.000,00 /Mo.")
+
+    def test_gehalt_nur_in_den_strukturierten_daten(self):  # AMS, ÖSW
+        for text in ("<p>Einstiegsgehalt: brutto € 3.456,30 bis € 4.304,30</p>", "&lt;p&gt;Einstiegsgehalt: brutto € 3.456,30 bis € 4.304,30&lt;/p&gt;"):
+            with self.subTest(text):
+                j = stelle(tr="AMS")
+                daten = json.dumps({"@type": "JobPosting", "description": text})
+                ergaenze(j, (200, f'<script type="application/ld+json">{daten}</script><p>Alle Jobs</p>'))
+                self.assertEqual(j["sal"], "€ 3.456,30–4.304,30")
 
     def test_ausgeblendete_stelle_wird_nicht_gelesen(self):
         self.assertFalse(ergaenze(stelle(os="aus"), (200, MIT_GEHALT)))

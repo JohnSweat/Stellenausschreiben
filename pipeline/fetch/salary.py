@@ -32,7 +32,7 @@ from bs4 import BeautifulSoup
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
-from .common import UA, Browser, GepruefteSitzung, Robots, SourceError, clean, today, warte_auf
+from .common import UA, Browser, GepruefteSitzung, Robots, SourceError, clean, jsonld_jobposting, today, warte_auf
 from .gehaltsangabe import lies_gehalt
 
 VIENNA_ONEHR_DS_ID = "636b9e0899530c554d34b247"
@@ -744,6 +744,12 @@ def _seitentext(html: str) -> str:
     return clean(soup.get_text(" "))
 
 
+def _beschreibung(html: str) -> str:
+    """Text des Inserats aus den strukturierten Daten: AMS und ÖSW zeigen ihn erst mit JavaScript, liefern ihn dort aber mit."""
+    text = str(jsonld_jobposting(html).get("description") or "")
+    return _seitentext(_seitentext(text) if "&lt;" in text else text)
+
+
 def _pdf_text(inhalt: bytes) -> str:
     """Text eines Inserats im PDF; „“, wenn die Datei keinen lesbaren Text enthält."""
     try:
@@ -816,7 +822,7 @@ def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
         return jid, None
 
     # Österreichische Portale (Mindestgehalt)
-    return jid, lies_gehalt(txt) or None
+    return jid, lies_gehalt(txt) or lies_gehalt(_beschreibung(r.text)) or None
 
 
 def _nach_robots(todo: list[dict], robots: Robots) -> tuple[list[dict], collections.Counter, collections.Counter]:
