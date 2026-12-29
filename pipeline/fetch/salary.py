@@ -707,7 +707,9 @@ def _detail_url_for(j: dict) -> str:
         return f"https://karriere.oenb.at/Job/{jid}"
     if j.get("tr", "").startswith("Wien ·") and jid.isdigit():
         return f"https://jobs.wien.gv.at/stellenangebote/details.html?jobId={jid}"
-    return j.get("l") or ""
+    url = j.get("l") or ""
+    onlyfy = re.match(r"(https://[\w-]+\.onlyfy\.jobs)/(?:\w\w/)?job/(\w+)", url)  # AMS: die Hauptseite lädt den Text in einem Rahmen
+    return f"{onlyfy[1]}/job/show/{onlyfy[2]}/full?lang=de&mode=candidate" if onlyfy else url
 
 
 # Rubriken, deren Gehalt nur auf der Stellenseite steht. OMV, EVN, Flughafen, Lidl, Stadtwerke und waff lesen es schon beim Abruf der Liste.
@@ -755,7 +757,7 @@ def _seitentext(html: str) -> str:
 
 
 def _beschreibung(html: str) -> str:
-    """Text des Inserats aus den strukturierten Daten: AMS und ÖSW zeigen ihn erst mit JavaScript, liefern ihn dort aber mit."""
+    """Text des Inserats aus den strukturierten Daten: ÖSW zeigt ihn erst mit JavaScript, liefert ihn dort aber mit."""
     text = str(jsonld_jobposting(html).get("description") or "")
     return _seitentext(_seitentext(text) if "&lt;" in text else text)
 

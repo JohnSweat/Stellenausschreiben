@@ -8,7 +8,6 @@ from __future__ import annotations
 import collections
 import json
 import pathlib
-import re
 import urllib.parse
 from typing import Any, Mapping
 
@@ -40,9 +39,7 @@ def seitentext(html: str | bytes) -> str:
 
 def adresse(j: Mapping[str, Any]) -> str:
     """Seite, auf der der Text des Inserats steht."""
-    url = _detail_url_for(dict(j))
-    onlyfy = re.match(r"(https://[\w-]+\.onlyfy\.jobs)/(?:\w\w/)?job/(\w+)", url)
-    return f"{onlyfy[1]}/job/show/{onlyfy[2]}/full?lang=de&mode=candidate" if onlyfy else url  # die Hauptseite lädt den Text in einem Rahmen
+    return _detail_url_for(dict(j))
 
 
 class InseratLeser:

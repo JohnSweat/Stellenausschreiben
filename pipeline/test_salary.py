@@ -93,7 +93,7 @@ class DetailGehalt(unittest.TestCase):
         ergaenze(j, (200, "<p>Ohne Angabe</p>"))
         self.assertEqual(j["sal"], "€ 3.000,00 /Mo.")
 
-    def test_gehalt_nur_in_den_strukturierten_daten(self):  # AMS, ÖSW
+    def test_gehalt_nur_in_den_strukturierten_daten(self):  # ÖSW
         for text in ("<p>Einstiegsgehalt: brutto € 3.456,30 bis € 4.304,30</p>", "&lt;p&gt;Einstiegsgehalt: brutto € 3.456,30 bis € 4.304,30&lt;/p&gt;"):
             with self.subTest(text):
                 j = stelle(tr="AMS")
