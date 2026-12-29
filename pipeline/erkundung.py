@@ -1,13 +1,10 @@
-import json, sys
+"""Vorübergehend: nur den Schritt Lehrangaben ausführen und das Ergebnis zeigen."""
+import pathlib, shutil, sys
 sys.path.insert(0, "pipeline")
-from fetch.common import Http, Browser, clean
-http = Http(); br = Browser(http.robots)
-for j in json.load(open("jobs.json")):
-    if j["id"] not in ("a1-9101", "ams-j84ze5vu"): continue
-    try:
-        p = br.page(j["l"], 9000)
-        print("\n###", j["id"], p.url)
-        for f in p.frames: print("--", f.url[:120], "|", clean(f.evaluate("document.body?document.body.innerText:''"))[:5000])
-    except Exception as e: print("\n###", j["id"], "FEHLER", repr(e)[:300])
-print("gesperrt", br.gesperrt)
-br.close()
+from types import SimpleNamespace
+from fetch.common import Http, Browser
+from fetch import lehre_abruf
+http = Http(); ctx = SimpleNamespace(http=http, browser=Browser(http.robots), teile={})
+shutil.copy("jobs.json", "/tmp/jobs.json")
+print("ERGEBNIS"); print(lehre_abruf.lauf(ctx, pathlib.Path("/tmp/jobs.json"))); print({k: v for k, v in ctx.teile.items() if v["fehler"]})
+print("ENDE"); ctx.browser.close()

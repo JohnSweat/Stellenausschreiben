@@ -46,11 +46,13 @@ def titel_art(t: str) -> str:
 
 
 def einstieg(j: Mapping[str, Any]) -> tuple[str, bool]:
-    """(ea, erw) einer Stelle. Die Angabe der Quelle geht vor dem Titel."""
+    """(ea, erw) einer Stelle. Die Angabe der Quelle geht vor dem Titel. Für Erwachsene ist eine Lehre auch, wenn das Inserat
+    Lehrstellen-Suchende jeden Alters einlädt (leh.jedes, fetch/lehre.py). Eine fehlende Altersgrenze ist kein Beleg."""
     art = j.get("eaq") or titel_art(str(j.get("t") or ""))
     if art and art not in ARTEN:
         raise ValueError(f"unbekannte Einstiegsart {art!r} bei {j.get('id')}")
-    return art, bool(j.get("erwq"))
+    jedes_alter = art == "Lehre" and bool((j.get("leh") or {}).get("jedes"))
+    return art, bool(j.get("erwq")) or jedes_alter
 
 
 def apply_einstieg(d: Sequence[dict[str, Any]]) -> None:

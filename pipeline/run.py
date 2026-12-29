@@ -29,7 +29,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 from fetch.common import VIE, Browser, Http, SourceError, today  # noqa: E402
-from fetch import registry  # noqa: E402
+from fetch import lehre_abruf, registry  # noqa: E402
 from fetch.base import NO_RETRY, RecordGroup, mit_sperren  # noqa: E402
 # >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen & Gehaltsergänzung
 from fetch import salary  # noqa: E402
@@ -114,6 +114,8 @@ def main(argv):
             except Exception as e:
                 report[i] = (name, st, f"{text}\n2. Versuch: {str(e)[:600]}", sec + time.time() - t0)
             print(f"[{report[i][1]:>12}] {name} 2. Versuch ({report[i][3]:.0f} s)", flush=True)
+        report.append(lehrangaben(ctx))
+        print(f"[{report[-1][1]:>12}] {report[-1][0]} ({report[-1][3]:.0f} s): {report[-1][2][:400]}", flush=True)
     finally:
         ctx.browser.close()
     for url in sorted(set(ctx.browser.gesperrt)):
@@ -144,6 +146,15 @@ def main(argv):
     if not fin_ok:
         return 1
     return 2 if any(r[1] != "ok" for r in report) else 0
+
+
+def lehrangaben(ctx) -> tuple[str, str, str, float]:
+    """Angaben der Lehr-, Ausbildungs- und Quereinstiegsstellen nachführen. Ein Fehler hier lässt die Stellen unverändert."""
+    t0 = time.time()
+    try:
+        return lehre_abruf.NAME, "ok", lehre_abruf.lauf(ctx, ctx.data / "jobs.json"), time.time() - t0
+    except Exception as e:
+        return lehre_abruf.NAME, "übersprungen", f"Lehrangaben: {e!r}\n{traceback.format_exc()[-1500:]}", time.time() - t0
 
 
 def write_report(report, fin_ok, fin_out, dry):
