@@ -1,0 +1,20 @@
+# Vorübergehend: Wortlaut der Inserate für Lehre/Quereinstieg ansehen. Wird vor dem Pull Request entfernt.
+name: Erkundung
+on:
+  push:
+    branches: ["claude/project-thread-86liia"]
+permissions:
+  contents: read
+jobs:
+  lesen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q -r pipeline/requirements.txt
+          python -m playwright install --with-deps chromium >/dev/null
+      - run: python pipeline/erkundung.py
