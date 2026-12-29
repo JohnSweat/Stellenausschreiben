@@ -124,7 +124,8 @@ SOURCES = [
         Part("Krenauer", ("krenauer-",), hausverwaltungen.krenauer),
         Part("Otto Friedrich & Partner", ("friedrich-",), hausverwaltungen.friedrich),
     ]),
-    RecordGroup("wiener-stadtwerke", "manual:Wiener Stadtwerke", [Part("Wiener Stadtwerke", ("wstw-",), traeger.wstw)]),
+    RecordGroup("wiener-stadtwerke", "manual:Wiener Stadtwerke", [Part("Wiener Stadtwerke", ("wstw-",), traeger.wstw)],
+                update_fields=("f", "sal")),  # die Liste enthält das Gehalt jeder Stelle: bei bekannten Stellen aktuell halten
     RecordGroup("wien-holding", "manual:Wien Holding", [Part("Wien Holding", ("wh-",), traeger.wienholding)]),
     RecordGroup("brz", "manual:BRZ", [Part("BRZ", ("brz-",), traeger.brz)]),
     RecordGroup("oebb", "manual:ÖBB", [Part("ÖBB", ("oebb-",), _oebb)], update_fields=("f", "o", "orte")),

@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup
 
 from .common import SourceError, clean, csb_jobs, dmy, iso_vienna, jsonld_jobposting, parse_date, successfactors, vollstaendig, warte_auf, zahl
 from . import cat
+from .gehaltsangabe import lies_gehalt
 
 INITIATIV = re.compile(r"Initiativ|Inititiativ|Unsolicited|Open Application|Spontaneous Application", re.I)
 
@@ -305,11 +306,6 @@ def oesw(ctx):
 
 
 # ---------- Konzerne & Stadt (11b.4) ----------
-def _sal(html):
-    m = re.search(r"(?:€|EUR)\s?(\d{1,3}(?:\.\d{3})*,\d{2})", BeautifulSoup(html or "", "lxml").get_text(" "))
-    return f"€ {m[1]}" if m else ""
-
-
 def wstw(ctx):
     out = {}
     for url in ("https://jobs.wienerstadtwerke.at/jobPublication/list.json",
@@ -322,7 +318,8 @@ def wstw(ctx):
             loc = clean(jo.get("location"))
             cp = (jo.get("contractPeriod") or {}).get("name") or ""
             rc = x.get("renderedContent") or {}
-            sal = _sal(" ".join((rc.get(k) or {}).get("body") or "" for k in ("weOffer", "position", "additionalInformation")))
+            inserat = " ".join((rc.get(k) or {}).get("body") or "" for k in ("weOffer", "position", "additionalInformation"))
+            sal = lies_gehalt(BeautifulSoup(inserat, "lxml").get_text(" "))
             r = rec(id=f"wstw-{x['id']}", t=x.get("position") or jo.get("name"), d=comp, o=f"Wien ({loc})" if loc else "", m=wt, b=cats,
                     u="" if cp in ("", "unbefristet") else cp, bef=cp not in ("", "unbefristet"), g=comp, l=x.get("jobPublicationURL"),
                     f=dmy(parse_date(x.get("endDate"))) if x.get("endDate") else "", pd=iso_vienna(jo.get("createdDate")))
@@ -377,7 +374,7 @@ def oebb(ctx):
 
 
 def oebb_details(ctx, recs):
-    """Für neue ÖBB-Stellen: Gesellschaft und KV-Jahresgehalt von der Detailseite (wie AGY-Erfassung)."""
+    """Für neue ÖBB-Stellen: Gesellschaft und Gehalt von der Detailseite."""
     for r in recs:
         try:
             html = ctx.http.get(r["l"]).text
@@ -387,9 +384,9 @@ def oebb_details(ctx, recs):
         m = re.search(r"\b(ÖBB[- ][A-Za-zÄÖÜäöü.\- ]+?(?:AG|GmbH|Holding AG))\b", txt)
         if m:
             r["d"] = r["g"] = clean(m[1])
-        m = re.search(r"(?:€|EUR)\s?(\d{1,3}(?:\.\d{3})*,\d{2})[^\n]{0,40}(?:jährlich|Jahr|brutto pro Jahr)", txt)
-        if m:
-            r["sal"] = f"€ {m[1]} /Jahr"
+        sal = lies_gehalt(txt)
+        if sal:
+            r["sal"] = sal
     return recs
 
 
