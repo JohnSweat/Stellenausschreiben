@@ -77,13 +77,9 @@ def eu_list(ctx):
 def eu_details(ctx, new):
     pg = _page(ctx, EU_URL, 3000)
     try:
-        rows = pg.evaluate(js("eu_detail"), new)
+        return pg.evaluate(js("eu_detail"), new)
     except Exception as e:
         raise SourceError(f"EU-Details: {e}") from e
-    bad = [json.loads(r)[9] for r in rows.splitlines() if r.strip() and not json.loads(r)[0]]
-    if bad:
-        raise SourceError(f"EU-Details ohne Titel: {bad}")
-    return rows
 
 
 # ---------- EZB (RUNBOOK 4) und EIB (RUNBOOK 5) ----------

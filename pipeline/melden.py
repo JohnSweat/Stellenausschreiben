@@ -34,8 +34,9 @@ def ergebnisse(report, teile: dict) -> dict:
     out = dict(teile)
     for name, st, text, _ in report:
         teil_schuld = any(k.startswith(name + "/") and t["fehler"] for k, t in teile.items())
-        out[name] = {"fehler": "" if st == "ok" or teil_schuld else (text or "ohne Meldung"),
-                     "warnung": teile.get(name, {}).get("warnung", "")}
+        eigen = teile.get(name, {})  # auch eine gelesene Quelle kann einzelne neue Stellen auslassen: dann später nachholen
+        out[name] = {"fehler": eigen.get("fehler", "") if st == "ok" or teil_schuld else (text or "ohne Meldung"),
+                     "warnung": eigen.get("warnung", "")}
     return out
 
 

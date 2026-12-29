@@ -38,12 +38,24 @@ def _rundate(ctx) -> str:
     return env.get("RUNDATE") or vienna_today()
 
 
+def _trenne_fehler(zeilen: list[str]) -> tuple[list[str], list[str]]:
+    """JSONL-Zeilen der Detailseiten in gelesene Datensätze und Fehlertexte trennen."""
+    gelesen, fehler = [], []
+    for zeile in zeilen:
+        satz = json.loads(zeile)
+        if isinstance(satz, dict) and "fehler" in satz:
+            fehler.append(satz["fehler"])
+        else:
+            gelesen.append(zeile)
+    return gelesen, fehler
+
+
 @dataclass
 class DiffSource:
     name: str                      # Name für Aufruf und Bericht
     src: str                       # Quelle in tool.py
     listing: Callable              # ctx -> (tsv_text, info, protect_keys)
-    details: Callable              # (ctx, new_keys) -> jsonl_text
+    details: Callable              # (ctx, new_keys) -> jsonl_text, je neuer Stelle eine Zeile: der Datensatz oder {"k", "fehler"}
     update: bool = True
 
     def run(self, ctx) -> str:
@@ -54,20 +66,25 @@ class DiffSource:
         stat = [l for l in out.splitlines() if l.startswith("#")]
         msgs = [info] if info else []
         msgs += stat
-        jl = None
+        jl, ausgelassen = None, ""
         if new:
-            text = self.details(ctx, new).strip()
-            got = len([l for l in text.splitlines() if l.strip()])
-            if got != len(new):
-                raise SourceError(f"Details: {got} von {len(new)} neuen Stellen geholt")
-            jl = ctx.write(f"new_{self.src}.jsonl", text + "\n")
+            zeilen = [l for l in self.details(ctx, new).splitlines() if l.strip()]
+            if len(zeilen) != len(new):
+                raise SourceError(f"Details: {len(zeilen)} von {len(new)} neuen Stellen geholt")
+            gelesen, fehler = _trenne_fehler(zeilen)
+            if fehler:  # nicht gespeichert, also beim nächsten Lauf wieder „neu“
+                ausgelassen = f"{len(fehler)} von {len(new)} neuen Stellen ausgelassen, Detailseite nicht lesbar: " + "; ".join(fehler)
+                msgs.append(ausgelassen)
+                merke(ctx, self.name, fehler=ausgelassen)
+            if gelesen:
+                jl = ctx.write(f"new_{self.src}.jsonl", "\n".join(gelesen) + "\n")
         if protect:  # Stellen von Firmen, deren API scheiterte: weder weggefallen noch heute gesehen (prune lässt sie unverändert)
             live = {l.split("\t")[0] for l in tsv.splitlines()}
             cur = ctx.write(f"cur_{self.src}_prune.tsv", tsv.rstrip("\n") + "\n" + "".join(f"{k}\t#geschützt\n" for k in protect if k not in live))
         pr = ctx.tool("prune", self.src, cur).strip()
         msgs.append(pr)
         if "vorgemerkt" in pr:
-            merke(ctx, self.name, warnung=pr.splitlines()[0])
+            merke(ctx, self.name, fehler=ausgelassen, warnung=pr.splitlines()[0])
         if jl:
             msgs.append(ctx.tool("add", self.src, jl).strip())
         if self.update:

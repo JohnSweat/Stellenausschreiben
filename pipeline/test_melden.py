@@ -111,6 +111,68 @@ class Prune(unittest.TestCase):
             self.assertEqual([j["ls"] for j in json.loads((d / "jobs.json").read_text())], ["2026-12-22", "2026-12-20"])
 
 
+class NeueStelleNichtLesbar(unittest.TestCase):
+    LISTE = "#total\t3\n#excluded\t0\nalt\t01.03.2027\ngut\t02.03.2027\nkaputt\t03.03.2027\n"
+    FEHLER = json.dumps({"k": "kaputt", "fehler": "HTTP 503 bei https://x/jobs/kaputt"})
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.d = pathlib.Path(tmp.name)
+        (self.d / "jobs.json").write_text(json.dumps([self.stelle_alt()])); (self.d / "h.json").write_text("[]"); (self.d / "e.json").write_text("{}")
+
+    @staticmethod
+    def stelle_alt():
+        return {"id": "eu-alt", "tr": "EU", "t": "Alt", "c": "Verwaltung", "g": "EU", "f": "01.03.2027", "ls": "2026-12-28", "fs": "2026-12-20",
+                "l": "https://eu-careers.europa.eu/jobs/alt"}
+
+    @staticmethod
+    def zeile(slug):
+        return json.dumps(["Policy Officer " + slug, "FRA", "02.03.2027", "Vienna (Austria)", "", "", "AD 5", "", "", slug, "", ""])
+
+    def lauf(self, details):
+        env = dict(os.environ, JOBS=str(self.d / "jobs.json"), HISTORY=str(self.d / "h.json"), EXCLUDED=str(self.d / "e.json"), RUNDATE="2026-12-29")
+        gefragt = []
+
+        def tool(*a):
+            r = subprocess.run([sys.executable, str(pathlib.Path(melden.__file__).with_name("tool.py")), *map(str, a)], env=env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return r.stdout + r.stderr
+
+        def write(name, text):
+            (self.d / name).write_text(text, encoding="utf-8")
+            return self.d / name
+
+        def hole(_, neu):
+            gefragt.extend(neu)
+            return "\n".join(details[k] for k in neu)
+        ctx = mock.Mock(tool=tool, write=write, work=self.d, teile={})
+        text = base.DiffSource("eu", "eu", lambda c: (self.LISTE, "", []), hole).run(ctx)
+        titel = sorted(j["t"] for j in json.loads((self.d / "jobs.json").read_text()))
+        return text, titel, gefragt, melden.ergebnisse([("eu", "ok", text, 1)], ctx.teile)["eu"]["fehler"]
+
+    def test_nur_die_fehlerhafte_stelle_fehlt_und_kommt_spaeter_nach(self):
+        text, titel, _, fehler = self.lauf({"gut": self.zeile("gut"), "kaputt": self.FEHLER})
+        self.assertEqual(titel, ["Alt", "Policy Officer gut"])
+        self.assertIn("1 von 2 neuen Stellen ausgelassen, Detailseite nicht lesbar: HTTP 503 bei https://x/jobs/kaputt", text)
+        self.assertEqual(json.loads((self.d / "e.json").read_text()), {})
+        stand = melden.neuer_stand({}, {"eu": {"fehler": fehler, "warnung": ""}}, "2026-12-29", True)
+        self.assertEqual(melden.nachzuholen(stand), ["eu"])
+
+        _, titel, gefragt, fehler = self.lauf({"kaputt": self.zeile("kaputt")})
+        self.assertEqual((gefragt, fehler), (["kaputt"], ""))
+        self.assertEqual(titel, ["Alt", "Policy Officer gut", "Policy Officer kaputt"])
+
+    def test_alle_seiten_fehlerhaft_uebernimmt_nichts_neues(self):
+        _, titel, _, fehler = self.lauf({"gut": self.FEHLER, "kaputt": self.FEHLER})
+        self.assertEqual(titel, ["Alt"])
+        self.assertIn("2 von 2", fehler)
+
+    def test_fehlende_zeile_bricht_weiter_ab(self):
+        with self.assertRaisesRegex(SourceError, "Details: 1 von 2"):
+            self.lauf({"gut": self.zeile("gut"), "kaputt": ""})
+
+
 class Issue(unittest.TestCase):
     def lauf(self, stand, issues, *argv):
         rufe = []
