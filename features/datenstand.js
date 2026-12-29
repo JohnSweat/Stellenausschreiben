@@ -41,7 +41,7 @@
     }
     if (r.ausfaelle.length) {
       const n = r.ausfaelle.length;
-      teile.push(`<details><summary>${n === 1 ? "1 Quelle fällt" : `${n} Quellen fallen`} zurzeit aus. Die Stellen dort können veraltet sein.</summary><ul>`
+      teile.push(`<details><summary>${n === 1 ? "1 Quelle fällt" : `${n} Quellen fallen`} zurzeit ganz oder teilweise aus. Die Stellen dort können veraltet sein oder fehlen.</summary><ul>`
         + r.ausfaelle.map(a => `<li>${esc(a.name)}: ${a.erfolg ? `letzter Erfolg am ${dmy(a.erfolg)}` : "letzter Erfolg nicht erfasst"}</li>`).join("")
         + "</ul></details>");
     }

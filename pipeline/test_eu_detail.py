@@ -14,7 +14,7 @@ from unittest import mock
 from playwright.sync_api import Route, sync_playwright
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from fetch import base, portals  # noqa: E402
+from fetch import portals  # noqa: E402
 from fetch.common import SourceError  # noqa: E402
 
 PORTAL = "https://eu.test"  # Chromium baut die Verbindung schon vor der abgefangenen Antwort auf: darum nie der echte Server
@@ -31,7 +31,7 @@ class EuDetail(unittest.TestCase):
         cls.browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         cls.addClassCleanup(cls.browser.close)
 
-    def lies(self, stellen: dict[str, tuple[int, str]]) -> list[list[str]]:
+    def lies(self, stellen: dict[str, tuple[int, str]]) -> list[list[str] | dict[str, str]]:
         """eu_details mit vorgegebenen Antworten (Status, HTML) je Stelle ausführen."""
         page = self.browser.new_page()
         self.addCleanup(page.close)
@@ -41,6 +41,8 @@ class EuDetail(unittest.TestCase):
             if pfad.startswith("/node/"):
                 return route.fulfill(content_type="text/xml", body=FEED)
             status, html = stellen.get(pfad.removeprefix("/jobs/"), (200, LISTE))
+            if not status:
+                return route.abort()
             route.fulfill(status=status, content_type="text/html", body=html)
 
         page.route("**/*", antwort)
@@ -53,11 +55,19 @@ class EuDetail(unittest.TestCase):
         self.assertEqual((zeile[0], zeile[3], zeile[9]), ("Policy Officer", "Vienna", "policy-officer"))
 
     def test_fehlerseite_wird_nie_zur_stelle(self) -> None:
-        for status, wiederholen in ((429, True), (503, True), (403, False), (404, False)):
+        for status in (429, 503, 403, 404):
             with self.subTest(status=status):
-                with self.assertRaisesRegex(SourceError, f"HTTP {status} bei .*/jobs/kaputt") as e:
-                    self.lies({"policy-officer": (200, STELLE), "kaputt": (status, FEHLERSEITE)})
-                self.assertEqual(base.NO_RETRY.search(str(e.exception)) is None, wiederholen)
+                kaputt, gut = self.lies({"kaputt": (status, FEHLERSEITE), "policy-officer": (200, STELLE)})
+                self.assertEqual(kaputt, {"k": "kaputt", "fehler": f"HTTP {status} bei {PORTAL}/jobs/kaputt"})
+                self.assertEqual(gut[0], "Policy Officer")
+
+    def test_seite_ohne_titel_wird_nie_zur_stelle(self) -> None:
+        [zeile] = self.lies({"leer": (200, "<main></main>")})
+        self.assertEqual(zeile, {"k": "leer", "fehler": f"ohne Titel: {PORTAL}/jobs/leer"})
+
+    def test_abgebrochene_verbindung_ueberspringt_die_quelle(self) -> None:
+        with self.assertRaisesRegex(SourceError, "EU-Details: .*Failed to fetch"):
+            self.lies({"weg": (0, "")})
 
 
 if __name__ == "__main__":
