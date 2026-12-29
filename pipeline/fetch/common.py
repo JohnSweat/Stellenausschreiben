@@ -191,7 +191,8 @@ class Http:
                 r = self.s.request(meth, url, **kw)
                 if r.status_code >= 500 or r.status_code == 429:
                     last = SourceError(f"HTTP {r.status_code} bei {url}")
-                    time.sleep(3 * (i + 1))
+                    if i + 1 < tries:
+                        time.sleep(wartezeit(r.headers.get("Retry-After"), 3 * (i + 1)))
                     continue
                 if r.status_code >= 400:
                     raise SourceError(f"HTTP {r.status_code} bei {url}")
@@ -207,6 +208,14 @@ class Http:
 
     def json(self, url, **kw):
         return self.get(url, **kw).json()
+
+
+MAX_WARTEN_S = 60  # verlangt ein Server mehr, scheitert der Versuch und der nächste Lauf holt es nach
+
+
+def wartezeit(retry_after: str | None, sonst: float) -> float:
+    """Sekunden bis zum nächsten Versuch: so lange, wie der Server verlangt (Retry-After in Sekunden), höchstens MAX_WARTEN_S."""
+    return min(float(retry_after), MAX_WARTEN_S) if (retry_after or "").strip().isdigit() else sonst
 
 
 class Browser:

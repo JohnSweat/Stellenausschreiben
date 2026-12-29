@@ -22,6 +22,7 @@ import io
 import json
 import pathlib
 import re
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
@@ -32,7 +33,7 @@ from bs4 import BeautifulSoup
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
-from .common import UA, Browser, GepruefteSitzung, Robots, SourceError, clean, jsonld_jobposting, today, warte_auf
+from .common import UA, Browser, GepruefteSitzung, Robots, SourceError, clean, jsonld_jobposting, today, warte_auf, wartezeit
 from .gehaltsangabe import lies_gehalt
 
 VIENNA_ONEHR_DS_ID = "636b9e0899530c554d34b247"
@@ -727,10 +728,19 @@ PRUEFUNG_GILT_TAGE = 7
 
 # Stadt Wien und PwC laden das Inserat mit JavaScript nach. Das dauert etwa 7 Sekunden je Seite, darum die kleinere Obergrenze je Lauf.
 MAX_BROWSER_JE_LAUF = 30
-MAX_BROWSER_AUSFAELLE = 3  # so viele Fehler hintereinander heißen: Die Seite ist nicht erreichbar
 INSERAT_MAX_S = 20
 BETRAG_SICHTBAR = r"() => /€|\bEUR\b|\bEuro\b/.test(document.body.innerText)"
 MIN_ZEICHEN_INSERAT = 1300  # die PwC-Seite mit „no longer available“ hat 1.344 Zeichen, das kürzeste gelesene Inserat 2.545
+
+
+# karriere.post.at lehnte am 29.12.2026 parallele Abrufe mit HTTP 429 ab. Darum je Host nur eine Seite nach der anderen.
+PAUSE_JE_HOST_S = 0.4
+MAX_AUSFAELLE_JE_HOST = 3  # so viele Fehler hintereinander heißen: Der Server ist nicht erreichbar
+WARTEN_NACH_429_S = 10  # ohne Angabe des Servers
+
+
+class ZuVieleAnfragen(Exception):
+    """HTTP 429, auch nach dem Warten: Der Server wird in diesem Lauf nicht mehr abgefragt."""
 
 
 class DetailNichtGelesen(Exception):
@@ -770,6 +780,33 @@ def osze_gehalt(text: str) -> dict:
             **({"ungefaehr": True} if re.search(r"\baround\b|approx", m["davor"], re.I) else {})}
 
 
+def _hole_seite(jid: str, url: str) -> requests.Response:
+    try:
+        return requests.get(url, headers={"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9,en;q=0.8"}, timeout=8)
+    except requests.RequestException as e:
+        raise DetailNichtGelesen(f"{jid}: {type(e).__name__}") from e
+
+
+def _lies_host(stellen: list[dict]) -> tuple[list[tuple[str, dict | str | None]], list[str]]:
+    """Seiten eines Hosts nacheinander lesen: Ergebnisse und die nicht gelesenen Stellen mit Grund."""
+    gelesen, fehler, in_folge = [], [], 0
+    for i, j in enumerate(stellen):
+        if in_folge >= MAX_AUSFAELLE_JE_HOST:
+            return gelesen, fehler + [f"{x['id']}: Server nicht mehr abgefragt" for x in stellen[i:]]
+        if i:
+            time.sleep(PAUSE_JE_HOST_S)
+        try:
+            gelesen.append(_fetch_one_detail(j))
+            in_folge = 0
+        except DetailNichtGelesen as e:
+            fehler.append(str(e))
+            in_folge += 1
+        except ZuVieleAnfragen as e:
+            fehler.append(str(e))
+            in_folge = MAX_AUSFAELLE_JE_HOST
+    return gelesen, fehler
+
+
 def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
     jid = j.get("id", "")
     url = _detail_url_for(j)
@@ -778,11 +815,13 @@ def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
     # Umantis-Portale (ÖGK/PVA/AUVA/BIG) sperren oft Cloud-IPs mit 403 -> direkt überspringen
     if "umantis.com" in url or "karriere.pv.at" in url or "jobs.big.at" in url:
         return jid, None
-    try:
-        r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9,en;q=0.8"}, timeout=8)
-    except requests.RequestException as e:
-        raise DetailNichtGelesen(f"{jid}: {type(e).__name__}") from e
-    if r.status_code == 429 or r.status_code >= 500:
+    r = _hole_seite(jid, url)
+    if r.status_code == 429:
+        time.sleep(wartezeit(r.headers.get("Retry-After"), WARTEN_NACH_429_S))
+        r = _hole_seite(jid, url)
+        if r.status_code == 429:
+            raise ZuVieleAnfragen(f"{jid}: HTTP 429")
+    if r.status_code >= 500:
         raise DetailNichtGelesen(f"{jid}: HTTP {r.status_code}")
     if r.status_code != 200:  # feste Antwort der Seite: ein neuer Versuch ändert nichts
         return jid, None
@@ -898,13 +937,14 @@ def enrich_detail_salaries(jobs: list[dict], scales: dict, robots: Robots, max_a
     by_id = {j["id"]: j for j in jobs}
     intl_ok, at_ok = 0, 0
     failed = [f"{host}: robots.txt nicht lesbar" for host in unlesbar.elements()]
+    je_host = collections.defaultdict(list)
+    for j in todo:
+        je_host[urllib.parse.urlsplit(_detail_url_for(j)).netloc].append(j)
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
-        for abruf in [ex.submit(_fetch_one_detail, j) for j in todo]:
-            try:
-                jid, res = abruf.result()
-            except DetailNichtGelesen as e:
-                failed.append(str(e))
-                continue
+        ergebnisse = list(ex.map(_lies_host, je_host.values()))
+    for gelesen, fehler in ergebnisse:
+        failed += fehler
+        for jid, res in gelesen:
             j = by_id.get(jid)
             if not j:
                 continue
@@ -944,7 +984,7 @@ def _lies_im_browser(jobs: list[dict], browser: Browser) -> str:
     for j in faellig[:MAX_BROWSER_JE_LAUF]:
         url = _detail_url_for(j)
         host = urllib.parse.urlsplit(url).netloc
-        if in_folge[host] >= MAX_BROWSER_AUSFAELLE:
+        if in_folge[host] >= MAX_AUSFAELLE_JE_HOST:
             continue
         try:
             text = _browser_text(browser, url)

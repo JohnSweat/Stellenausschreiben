@@ -72,7 +72,7 @@ class InseratLeser:
         url = adresse(j)
         if not url:
             raise SourceError("kein Link")
-        return seitentext(self.ctx.http.get(url, tries=1).content)
+        return seitentext(self.ctx.http.get(url, tries=2).content)
 
     def _bund(self, guid: str) -> str:
         d = _page(self.ctx, BUND_URL, 5000).evaluate(BUND_JS, guid)

@@ -22,7 +22,7 @@ def stelle(**extra):
 def ergaenze(j, antwort):
     """Detail-Gehälter mit einer festen Antwort (Status, HTML) oder einem Fehler ergänzen."""
     if isinstance(antwort, tuple):
-        antwort = SimpleNamespace(status_code=antwort[0], text=antwort[1])
+        antwort = SimpleNamespace(status_code=antwort[0], text=antwort[1], headers={})
         ersatz = mock.patch.object(salary.requests, "get", return_value=antwort)
     else:
         ersatz = mock.patch.object(salary.requests, "get", side_effect=antwort)
@@ -33,9 +33,30 @@ def ergaenze(j, antwort):
 
 class DetailGehalt(unittest.TestCase):
     def setUp(self):
-        p = mock.patch.object(salary, "today", return_value="2027-01-15")
-        p.start()
-        self.addCleanup(p.stop)
+        for p in (mock.patch.object(salary, "today", return_value="2027-01-15"), mock.patch.object(salary.time, "sleep")):
+            self.schlaf = p.start()  # zuletzt: time.sleep
+            self.addCleanup(p.stop)
+
+    def lies(self, anzahl, antworten):
+        """Mehrere Stellen eines Servers mit einer Folge von Antworten lesen."""
+        jobs = [stelle(id=f"brz-{n}", l=f"https://example.org/{n}") for n in range(anzahl)]
+        folge = [SimpleNamespace(status_code=s, text=MIT_GEHALT, headers=h) for s, h in antworten]
+        with mock.patch.object(salary.requests, "get", side_effect=folge) as get:
+            salary.enrich_detail_salaries(jobs, {}, SimpleNamespace(erlaubt=lambda url: True))
+        return jobs, get.call_count
+
+    def test_zu_viele_anfragen_wartet_so_lange_wie_der_server_verlangt(self):
+        jobs, _ = self.lies(1, [(429, {"Retry-After": "7"}), (200, {})])
+        self.schlaf.assert_called_once_with(7)
+        self.assertEqual(jobs[0]["sal"], "€ 3.100,00 /Mo.")
+
+    def test_zweite_ablehnung_beendet_die_abrufe_bei_diesem_server(self):
+        jobs, abrufe = self.lies(5, [(200, {}), (429, {}), (429, {})])
+        self.assertEqual(abrufe, 3)
+        self.assertEqual([j["id"] for j in jobs if "_salChecked" in j], ["brz-0"])
+
+    def test_nicht_erreichbarer_server_kostet_nur_drei_versuche(self):
+        self.assertEqual(self.lies(10, [(503, {})] * 10)[1], 3)
 
     def test_voruebergehender_fehler_wird_spaeter_wiederholt(self):
         for antwort in (requests.ConnectTimeout("x"), (429, ""), (503, "")):
@@ -139,7 +160,7 @@ class ImBrowser(unittest.TestCase):
 
     def test_ausfall_bricht_nach_drei_fehlern_ab(self):
         self.lies([self.wien(n) for n in range(10)], RuntimeError("Timeout"))
-        self.assertEqual(len(self.gelesen), salary.MAX_BROWSER_AUSFAELLE)
+        self.assertEqual(len(self.gelesen), salary.MAX_AUSFAELLE_JE_HOST)
 
     def test_obergrenze_je_lauf_und_stellen_ohne_gehalt_zuerst(self):
         jobs = [self.wien(n, sal="€ 1") for n in range(40)] + [self.wien(99)]
