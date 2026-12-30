@@ -367,6 +367,15 @@ def bund_cat(t, b):
     if re.search(r"Psycholog", t) and not re.search(r"Sekretariat|Assistenz|Backoffice", t): return "Therapie & Labor"
     if is_handw(t): return "Handwerk & Service"
     return BCAT.get(b, "Verwaltung")
+def ohne_doppelte_einstufung(sal: str) -> str:
+    """„RIVIT 5 € 4.503,53 brutto · RIVIT 5“: Der Bund nennt die Einstufung oft schon im Gehaltstext. Dann entfällt sie am Ende."""
+    betrag, trenner, einstufung = sal.rpartition(" · ")
+    text = betrag.replace("RIVIT-Gruppe", "RIVIT")
+    genannt = all(re.search(rf"(?<![\w/]){re.escape(teil)}(?![\w/])", text, re.I) for teil in einstufung.split(" bzw "))
+    return betrag if trenner and genannt else sal
+def ohne_leere_angabe(dauer: str) -> str:
+    """„befristet oder unbefristet · -“: Ein Strich im Feld Befristung ist keine Angabe."""
+    return re.sub(r"(?:(?: ·|:)\s*|^)[-–—]+\s*$", "", dauer)
 def isdate(s): return bool(re.fullmatch(r"\d\d\.\d\d\.\d{4}", s or ""))
 def norm_bund(r):
     # [guid, titel, dienststelle, frist, ort, ausmass, fachbereich, beginn, vertragsart, befristung, ressort, (PublishedBegda), (Payment), (Rating)]
@@ -835,6 +844,9 @@ def main(a):
             if j.get("tr") == "EU" and not j.get("bef") and eu_is_bef(j.get("d"), j.get("t"), j.get("u")):
                 j["bef"] = True
             # <<< AGY
+            if j.get("tr") == "Bund":  # hier statt beim Einlesen: gilt so auch für bekannte Stellen, die kein Lauf neu liest
+                if j.get("sal"): j["sal"] = ohne_doppelte_einstufung(j["sal"])
+                if j.get("u"): j["u"] = ohne_leere_angabe(j["u"])
         # >>> AGY [2026-12-17] Deterministische White-/Blue-Collar-Einordnung (wc 0..100 & wcInfo) bei jedem finalize berechnen
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from fetch import collar as _collar

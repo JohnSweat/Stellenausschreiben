@@ -201,6 +201,56 @@ class SeitenTest(unittest.TestCase):
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 360)
         self.assertTrue(page.locator("#cards .lj").evaluate("e => e.scrollWidth <= e.clientWidth"))
 
+    def handy(self, breite: int = 390, jobs: list[dict[str, object]] | None = None) -> Page:
+        page = self.lade(jobs)
+        page.set_viewport_size({"width": breite, "height": 780})
+        return page
+
+    def test_handy_zeigt_die_erste_stelle_ohne_scrollen(self) -> None:
+        for breite in (360, 390, 480):
+            with self.subTest(breite=breite):
+                page = self.handy(breite)
+                self.assertLess(page.locator("#cards article").first.bounding_box()["y"], 500)
+                self.assertTrue(page.locator("#tabs").is_visible())
+                self.assertFalse(page.locator("#quickBar").is_visible())
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), breite)
+
+    def test_handy_titel_ist_ganz_lesbar(self) -> None:
+        for breite in (360, 390, 480):
+            with self.subTest(breite=breite):
+                page = self.handy(breite)
+                self.assertTrue(page.locator(".brand h1").evaluate("e => e.scrollWidth <= e.clientWidth"))
+                titel, knoepfe = (page.locator(s).bounding_box() for s in (".brand", ".top-utils"))
+                self.assertLessEqual(titel["x"] + titel["width"], knoepfe["x"])
+
+    def test_handy_filterknopf_oeffnet_alle_filter(self) -> None:
+        page = self.handy(jobs=[stelle("l", ea="Lehre"), stelle("r")])
+        page.click("#btnFilt")
+        for wahl in ("#quickBar", "#eaBar", "#catBar", "#btnEmpPanel", "#collar", "#jfMatcherTog"):
+            self.assertTrue(page.locator(wahl).is_visible(), wahl)
+        page.click("#eaBar [data-ea=Lehre]")
+        page.click("#sheetApply")
+        self.assertFalse(page.locator("#eaBar").is_visible())
+        self.assertEqual(self.karten(page), ["Bund::l"])
+        self.assertEqual(page.locator("#filtCnt").inner_text(), "1")
+        self.assertEqual(self.fehler, [])
+
+    def test_pc_zeigt_die_filter_weiter_neben_der_liste(self) -> None:
+        page = self.lade([stelle("b1")])
+        page.set_viewport_size({"width": 1400, "height": 900})
+        for wahl in ("#quickBar", "#eaBar", "#catBar", "#collar", "#jfMatcherTog"):
+            self.assertTrue(page.locator(wahl).is_visible(), wahl)
+
+    def test_filter_eu_sne_erscheint_nur_wenn_er_etwas_ausblendet(self) -> None:
+        sne = dict(tr="EU", t="Seconded National Expert (SNE)")
+        knopf = "#quickBar [data-qf=nosne]"
+        self.assertEqual(self.lade([stelle("b1"), stelle("eu-1", **sne, os="aus")]).locator(knopf).count(), 0)
+        page = self.lade([stelle("b1"), stelle("eu-1", **sne)])
+        self.assertEqual(page.locator(knopf + " b").inner_text(), "1")
+        page.click(knopf)
+        self.assertEqual(self.karten(page), ["Bund::b1"])
+        self.assertEqual(self.lade([stelle("b1")], "#nosne=1").locator(knopf).count(), 1)  # aktiver Filter bleibt abwählbar
+
     def oeffi(self, **felder: object) -> list[str]:
         return self.lade([stelle("x", **felder)]).locator("#cards .jf-transit").all_inner_texts()
 
