@@ -1,6 +1,7 @@
 # GitHub Pages per Artifact veröffentlichen: Nur Dateien für die Webseite landen im Webroot.
 # pipeline/*.py, RUNBOOK.md, tests/ und hintergrund/quelle/ bleiben außerhalb der Auslieferung.
-# workflow_run startet den Deploy auch nach Tageslauf-Commits (GITHUB_TOKEN löst kein push-Event aus).
+# workflow_run startet den Deploy auch nach Tageslauf-Commits (GITHUB_TOKEN löst kein push-Event aus). Auch nach einem roten Lauf:
+# Er kann Daten gespeichert haben und erst danach scheitern (z. B. beim Melden von Ausfällen). Veröffentlicht wird immer der Stand von main.
 name: GitHub Pages
 
 on:
@@ -22,7 +23,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
