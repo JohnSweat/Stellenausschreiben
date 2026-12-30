@@ -486,7 +486,7 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
 .cflags{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;margin-right:2px}
 .cflag{position:relative;display:inline-flex;width:25px;height:17px;border-radius:3px;overflow:hidden;flex-shrink:0;border-left:1.5px solid rgba(0,0,0,.22);box-shadow:0 1px 3px rgba(0,0,0,.16),inset 0 0 0 .5px rgba(0,0,0,.14);transform-origin:left center;will-change:transform;animation:flagWave 3.6s ease-in-out infinite;contain:layout paint}
 .cflag svg{width:100%;height:100%;display:block}
-.cflag::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(106deg,rgba(0,0,0,.13) 0%,rgba(255,255,255,.30) 24%,rgba(0,0,0,.11) 48%,rgba(255,255,255,.24) 72%,rgba(0,0,0,.09) 100%);background-size:240% 100%;animation:flagCloth 3.1s linear infinite}
+.cflag::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(106deg,rgba(0,0,0,.10) 0%,rgba(255,255,255,.22) 28%,rgba(0,0,0,.08) 56%,rgba(255,255,255,.16) 78%,rgba(0,0,0,.08) 100%)}
 .card:nth-child(3n+2) .cflag,.card:nth-child(3n+2) .cflag::after,.crow:nth-child(3n+2) .cflag,.crow:nth-child(3n+2) .cflag::after{animation-delay:-1.15s}
 .card:nth-child(3n) .cflag,.card:nth-child(3n) .cflag::after,.crow:nth-child(3n) .cflag,.crow:nth-child(3n) .cflag::after{animation-delay:-2.3s}
 .crow .cflag{width:19px;height:13px;border-radius:2px}
@@ -496,10 +496,6 @@ button.fg.hot[aria-pressed=true] b,button.fg.hot[aria-pressed=true] span{color:#
   25%{transform:perspective(70px) rotateY(-10deg) skewY(-2.3deg) scaleX(.985)}
   50%{transform:perspective(70px) rotateY(4deg) skewY(1.5deg) scaleX(1)}
   75%{transform:perspective(70px) rotateY(-6deg) skewY(-1.2deg) scaleX(.99)}
-}
-@keyframes flagCloth{
-  0%{background-position:120% 0}
-  100%{background-position:-120% 0}
 }
 @media (prefers-reduced-motion:reduce){.cflag,.cflag::after{animation:none!important}}
 /* <<< AGY */
@@ -603,7 +599,22 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
 .cmptbl th,.cmptbl td,.histtbl th,.histtbl td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
 .cmptbl th{width:155px;color:var(--mut);font-weight:600;white-space:nowrap}
 .cmptbl tr.diff td{background:var(--surface-alt)}
+.histtbl{table-layout:fixed}
 .histtbl th{color:var(--mut);font-weight:600;font-size:12.5px}
+.histtbl td,.histtbl th{overflow-wrap:anywhere;word-break:normal}
+.histtbl th:nth-child(1){width:96px}
+.histtbl th:nth-child(2){width:34%}
+.histtbl th:nth-child(3){width:20%}
+.histtbl th:nth-child(4){width:18%}
+.histtbl th:nth-child(5){width:168px}
+.histtbl td.hist-date,.histtbl td.hist-span{white-space:normal}
+@media(max-width:640px){
+  .histtbl,.histtbl thead,.histtbl tbody,.histtbl tr,.histtbl td{display:block;width:100%!important}
+  .histtbl thead{display:none}
+  .histtbl tr{padding:10px 0;border-bottom:1px solid var(--rule)}
+  .histtbl td{border-bottom:0;padding:2px 0}
+  .histtbl td::before{content:attr(data-lbl) ': ';font-weight:600;color:var(--mut);font-size:11.5px}
+}
 .foot-notes{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);display:grid;gap:10px}
 .foot-notes[hidden]{display:none}
 .note{font-size:13px;color:var(--mut);margin:0;max-width:85ch;line-height:1.5}
@@ -625,9 +636,11 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
 @media(max-width:920px){
   .cmd-inner{gap:8px;padding:9px 12px}
   .brand-mark{width:32px;height:32px;border-radius:9px}
-  .brand h1{font-size:18px}
-  .meta-stamp{font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
-  .top-utils{gap:4px}
+  .brand{min-width:0;overflow:hidden}
+  .brand-txt{min-width:0;overflow:hidden}
+  .brand h1{font-size:18px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .meta-stamp{font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top-utils{gap:4px;flex-shrink:0}
   .u-btn,.thm{min-height:32px;padding:4px 8px;font-size:12px;gap:4px}
   .thm{width:32px;padding:0;justify-content:center}
   .cmd-search{gap:6px}
@@ -801,20 +814,20 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
       <div class="rail-hd">
         <button type="button" class="emp-panel-tog" id="btnEmpPanel" aria-expanded="false" aria-controls="empList">
           <span class="rail-lbl" id="empLbl">Arbeitgeber</span>
-          <span class="emp-panel-meta" id="empPanelMeta">13 Kategorien</span>
+          <span class="emp-panel-meta" id="empPanelMeta">Kategorien</span>
           <svg class="seg-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
         </button>
         <div class="rail-hd-r">
           <button type="button" class="mini-pill" id="btnEmpClr" hidden>Leeren</button>
-          <button type="button" class="mini-pill" id="btnTabs" aria-expanded="false" hidden title="Alle 13 Kategorien mit allen Firmen auf einen Blick auf- oder zuklappen"><span id="btnTabsTxt">Aufklappen</span></button>
+          <button type="button" class="mini-pill" id="btnTabs" aria-expanded="false" hidden title="Alle sichtbaren Kategorien mit allen Firmen auf- oder zuklappen"><span id="btnTabsTxt">Aufklappen</span></button>
         </div>
       </div>
       <div class="emp-list" id="empList" hidden></div>
     </section>
 
-    <div class="filt-sheet" id="filtSheet" role="region" aria-label="Filter">
+    <div class="filt-sheet" id="filtSheet" role="dialog" aria-modal="true" aria-labelledby="filtSheetTitle">
       <div class="fs-hd">
-        <h3>Filter</h3>
+        <h3 id="filtSheetTitle">Filter</h3>
         <div class="fs-hd-r">
           <button type="button" class="sw-btn" id="sheetRst">Zurücksetzen</button>
           <button type="button" class="sw-btn" id="sheetClose" aria-label="Filter schließen">✕</button>
@@ -904,8 +917,8 @@ dialog.modal::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(5px)}
     <div class="load-st" id="loadSt" aria-live="polite" hidden></div>
     <!-- >>> AGY [2026-12-14] Item 2 & 10: Vergleichsleiste, Dialoge & Nach-oben-Button -->
     <div class="cmpbar" id="cmpbar" hidden></div>
-    <dialog class="modal" id="cmpDlg"><div class="md-hd"><h3>Stellen im Vergleich</h3><button type="button" class="sw-btn" id="cmpClose">Schließen</button></div><div class="md-bd" id="cmpBody"></div></dialog>
-    <dialog class="modal" id="histDlg"><div class="md-hd"><h3>Kürzlich weggefallene Stellen</h3><button type="button" class="sw-btn" id="histClose">Schließen</button></div><div class="md-bd" id="histBody"></div></dialog>
+    <dialog class="modal" id="cmpDlg" aria-labelledby="cmpDlgTitle"><div class="md-hd"><h3 id="cmpDlgTitle">Stellen im Vergleich</h3><button type="button" class="sw-btn" id="cmpClose">Schließen</button></div><div class="md-bd" id="cmpBody"></div></dialog>
+    <dialog class="modal" id="histDlg" aria-labelledby="histDlgTitle"><div class="md-hd"><h3 id="histDlgTitle">Kürzlich weggefallene Stellen</h3><button type="button" class="sw-btn" id="histClose">Schließen</button></div><div class="md-bd" id="histBody"></div></dialog>
     <button type="button" class="to-top" id="toTop" aria-label="Nach oben scrollen" title="Nach oben">↑</button>
     <!-- <<< AGY -->
     <!-- >>> AGY [2026-12-16] Footer ausgeblendet (DOM-Anker für drawNote & tool.py Stand-Regex bleiben erhalten) -->
@@ -948,7 +961,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const pd=s=>{const m=/(\d\d)\.(\d\d)\.(\d{4})/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]):null};
 const url=j=>j.l?j.l:j.tr==="Bund"?"https://bund.jobboerse.gv.at/sap/bc/jobs/#/details/"+encodeURIComponent(j.id):j.tr==="FMA"?"https://karriere.fma.gv.at/de/?yid="+encodeURIComponent(j.id):j.tr==="OeNB"?"https://karriere.oenb.at/Job/"+encodeURIComponent(j.id):"https://jobs.wien.gv.at/stellenangebote/details.html?jobId="+encodeURIComponent(j.id);
 // Links stammen aus fremden Inseraten: Nur Webadressen werden klickbar, „javascript:…“ nicht.
-const hrefAttr=u=>/^https?:\/\//i.test(u)?`href="${esc(u)}"`:"";
+const hrefAttr=u=>{const s=String(u||"").trim();return /^https?:\/\//i.test(s)?`href="${esc(s)}"`:""};
+const safeUrl=u=>{const s=String(u||"").trim();return /^https?:\/\//i.test(s)?s:"#"};
+const dedupSal=s=>{const parts=String(s||"").split(" · ").map(x=>x.trim()).filter(Boolean);const out=[];for(const p of parts){if(!out.some(x=>x.toLowerCase().includes(p.toLowerCase())))out.push(p)}return out.join(" · ")};
 // >>> AGY [2026-12-14] Items 1-10 (ohne 8): Zustand, Level/Sprache/Modus/Gehalt/Ähnlich-Erkennung, Presets, Vergleich, Kompakt-Ansicht, History & Theme
 const S={land:"",reg:"",ort:"",nw:"",tr:"Alle",collar:"",g:"",q:"",emps:new Set(),cats:new Set(),bef:"",on:"",fr:"",st:"",lvl:"",lang:"",mode:"",sim:"",eas:new Set(),showPrak:true,noLehre:false,wienRem:false,noDauer:false,noSne:false,sort:"f",show:48};
 const COLLAR_LBL={white:"White Collar (Büro · IT)",mixed:"Gemischt (Büro & Praxis)",blue:"Blue Collar (Handwerk · Betrieb)",w50:"Mind. 50 % Büro"};
@@ -1272,12 +1287,14 @@ function applyChartVis(){
   const txt=$("btnChartTxt");
   if(txt)txt.textContent="Diagramm";
 }
+const visEmpCats=()=>EMP_CATS.filter(c=>(S.tr!=="Immo"||IMMO_CATS.has(c.id))&&(EMP_BY_CAT.get(c.id)||[]).length>0);
 function applyTabsVis(){
   const pBtn=$("btnEmpPanel"),list=$("empList"),btn=$("btnTabs"),txt=$("btnTabsTxt");
   if(pBtn)pBtn.setAttribute("aria-expanded",String(empPanelOpen));
   if(list)list.hidden=!empPanelOpen;
   if(btn)btn.hidden=!empPanelOpen;
-  const allOpen=openCats.size>=EMP_CATS.length;
+  const vc=visEmpCats();
+  const allOpen=vc.length>0&&vc.every(c=>openCats.has(c.id));
   if(btn)btn.setAttribute("aria-expanded",String(allOpen));
   if(txt)txt.textContent=allOpen?"Zuklappen":"Aufklappen";
   if(D.length)drawTabs();
@@ -1349,14 +1366,15 @@ $("thm").addEventListener("click",()=>{applyTheme(document.documentElement.datas
 $("btnChart").addEventListener("click",()=>{chartHidden=!chartHidden;try{localStorage.setItem(CHART_KEY,chartHidden?"1":"0")}catch(e){}applyChartVis()});
 $("btnEmpPanel").addEventListener("click",()=>{empPanelOpen=!empPanelOpen;applyTabsVis()});
 $("btnTabs").addEventListener("click",()=>{
-  if(openCats.size>=EMP_CATS.length)openCats.clear();
-  else EMP_CATS.forEach(c=>openCats.add(c.id));
+  const vc=visEmpCats();
+  if(vc.length>0&&vc.every(c=>openCats.has(c.id)))openCats.clear();
+  else vc.forEach(c=>openCats.add(c.id));
   applyTabsVis();
 });
-$("btnFilt").addEventListener("click",()=>{filtOpen=!filtOpen;applyFiltVis()});
+$("btnFilt").addEventListener("click",()=>{filtOpen=!filtOpen;applyFiltVis();if(filtOpen&&isMob()){const c=$("sheetClose");if(c)c.focus()}});
 $("btnReset").addEventListener("click",()=>{resetFilters();render()});
-$("sheetClose").addEventListener("click",()=>{filtOpen=false;locOpen=false;applyFiltVis();drawLoc()});
-$("sheetApply").addEventListener("click",()=>{filtOpen=false;locOpen=false;applyFiltVis();drawLoc()});
+$("sheetClose").addEventListener("click",()=>{filtOpen=false;locOpen=false;applyFiltVis();drawLoc();if(isMob()){const f=$("btnFilt");if(f)f.focus()}});
+$("sheetApply").addEventListener("click",()=>{filtOpen=false;locOpen=false;applyFiltVis();drawLoc();if(isMob()){const f=$("btnFilt");if(f)f.focus()}});
 $("sheetRst").addEventListener("click",()=>{resetFilters();render()});
 $("mobMoreFilt").addEventListener("click",()=>{mobMoreOpen=!mobMoreOpen;applyFiltVis()});
 document.addEventListener("keydown",e=>{
@@ -1367,8 +1385,9 @@ document.addEventListener("keydown",e=>{
     }
   }
   if(e.key==="Escape"){
+    const dm=$("dataMenu");if(dm&&dm.open){dm.open=false;return}
     if(locOpen){locOpen=false;drawLoc();$("locBtn").focus();return}
-    if(isMob()&&filtOpen){filtOpen=false;applyFiltVis()}
+    if(isMob()&&filtOpen){filtOpen=false;applyFiltVis();const f=$("btnFilt");if(f)f.focus()}
   }
 });
 window.addEventListener("resize",()=>{applyTabsVis();applyFiltVis()},{passive:true});
@@ -1826,11 +1845,11 @@ function drawTabs(){
     empCounts.set(j.empId,(empCounts.get(j.empId)||0)+1);
     catTotals.set(j.catId,(catTotals.get(j.catId)||0)+1);
   });
-  const visCats=S.tr==="Immo"?EMP_CATS.filter(c=>IMMO_CATS.has(c.id)):EMP_CATS;
+  const visCats=visEmpCats();
   const empMeta=$("empPanelMeta");
   if(empMeta){
     empMeta.hidden=empPanelOpen;
-    empMeta.textContent=S.emps.size?`${S.emps.size} aktiv`:S.tr==="Immo"?`${IMMO_CATS.size} HV-Kategorien`:`${EMP_CATS.length} Kategorien`;
+    empMeta.textContent=S.emps.size?`${S.emps.size} aktiv`:S.tr==="Immo"?`${visCats.length} HV-Kategorien`:`${visCats.length} Kategorien`;
     empMeta.classList.toggle("has-act",S.emps.size>0);
   }
   if($("btnEmpClr"))$("btnEmpClr").hidden=S.emps.size===0;
@@ -2023,7 +2042,7 @@ function openCompare(){
     ["Titel",j=>`<a ${hrefAttr(url(j))} target="_blank" rel="noopener"><strong>${esc(j.t)}</strong></a>`,j=>j.t],
     ["Arbeitgeber",j=>`${esc(j.d)}<br><small style="color:var(--mut)">${esc(TRLABEL[j.tr]||j.tr)}</small>`,j=>j.d],
     /* >>> AGY [2026-12-17] Gehalt-Quelle (salInfo) auch im Vergleichsmodal anzeigen <<< AGY */
-    ["Gehalt / Einstufung",j=>j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>${j.salInfo?`<br><small style="color:var(--mut)">${esc(j.salInfo)}</small>`:""}`:'<span class="na">nicht angegeben</span>',j=>j.sal||""],
+    ["Gehalt / Einstufung",j=>j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(dedupSal(j.sal))}</span>${j.salInfo?`<br><small style="color:var(--mut)">${esc(j.salInfo)}</small>`:""}`:'<span class="na">nicht angegeben</span>',j=>dedupSal(j.sal||"")],
     /* >>> AGY [2026-12-17] White-/Blue-Collar-Anteil im Vergleichsmodal anzeigen <<< AGY */
     ["Arbeitsart",j=>collarBadge(j)+(j.wcInfo?`<br><small style="color:var(--mut)">${esc(j.wcInfo)}</small>`:""),j=>String(j.wc??100)],
     ["Level",j=>j.lvl?esc(LVL_LBL[j.lvl]):'<span class="na">k. A.</span>',j=>j.lvl||""],
@@ -2049,7 +2068,7 @@ function openHistory(){
   $("histBody").innerHTML=sorted.length
     ?`<p class="ort" style="margin-bottom:10px">${sorted.length} weggefallene Stellen der letzten 180 Tage aus <code>pipeline/history.json</code>.</p><div class="tbl-wrap"><table class="histtbl"><thead><tr><th>Weggefallen</th><th>Stelle</th><th>Arbeitgeber</th><th>Ort</th><th>Online-Zeitraum</th></tr></thead><tbody>${sorted.map(h=>{
       const dur=h.pd&&h.gone?Math.max(0,Math.round((isoD(h.gone)-isoD(h.pd))/864e5)):null;
-      return `<tr><td style="white-space:nowrap">${esc(dmy(h.gone)||h.gone||"–")}</td><td><strong>${esc(h.t||"")}</strong></td><td>${esc(h.d||h.g||"")}<br><small style="color:var(--mut)">${esc(h.tr||"")}</small></td><td>${esc(h.o||"–")}</td><td style="white-space:nowrap">${h.pd?`${esc(dmy(h.pd))} → ${esc(dmy(h.gone))}${dur!==null?` <small style="color:var(--mut)">(${daysTxt(dur)})</small>`:""}`:'<span class="na">k. A.</span>'}</td></tr>`;
+      return `<tr><td class="hist-date" data-lbl="Weggefallen">${esc(dmy(h.gone)||h.gone||"–")}</td><td data-lbl="Stelle"><strong>${esc(h.t||"")}</strong></td><td data-lbl="Arbeitgeber">${esc(h.d||h.g||"")}<br><small style="color:var(--mut)">${esc(h.tr||"")}</small></td><td data-lbl="Ort">${esc(h.o||"–")}</td><td class="hist-span" data-lbl="Online-Zeitraum">${h.pd?`${esc(dmy(h.pd))} → ${esc(dmy(h.gone))}${dur!==null?` <small style="color:var(--mut)">(${daysTxt(dur)})</small>`:""}`:'<span class="na">k. A.</span>'}</td></tr>`;
     }).join("")}</tbody></table></div>`
     :`<div class="empty">Keine Einträge in <code>pipeline/history.json</code> vorhanden.</div>`;
   $("histDlg").showModal();
@@ -2085,7 +2104,7 @@ function renderCrowHtml(j){
   return `<article class="crow${ca.cls}${stCls}"${ca.st} data-uk="${esc(j.uk)}">
     <div class="crow-main">
       <div class="crow-t"><a ${hrefAttr(url(j))} target="_blank" rel="noopener">${esc(j.t)}</a></div>
-      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${j.ortB}${j.eaB}${immoBadge(j)}${collarBadge(j)}${JF?JF.cardBadges(j,true).join(""):""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(empCardName(j))}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}${j.leh?`<span class="crow-leh">${esc(lehreZeile(j))}</span>`:""}</div>
+      <div class="crow-sub">${j.flags||""}${fsIn(j,"last")&&fresh(j)?`<span class="nb">neu</span>`:""}${j.ortB}${j.eaB}${immoBadge(j)}${collarBadge(j)}${JF?JF.cardBadges(j,true).join(""):""}${j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:""}${j.sal?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(dedupSal(j.sal))}</span>`:""}${j.simCnt>1&&!S.sim?`<button type="button" class="sim-b" data-sim="${esc(j.simKey)}" title="Alle ${j.simCnt} ähnlichen Stellen bei diesem Arbeitgeber anzeigen">+${j.simCnt-1} ähnlich</button>`:""}<span>${esc(empCardName(j))}</span>${j.o?`<span>· ${esc(j.o)}</span>`:""}${u.note?`<span>· ✎ ${esc(u.note)}</span>`:""}${j.leh?`<span class="crow-leh">${esc(lehreZeile(j))}</span>`:""}</div>
     </div>
     <div class="crow-meta">${fmtF(j)}</div>
     <div class="crow-meta" style="color:var(--mut)"><span title="Online seit">${esc(ageShort)}</span>${fsShort?`<span class="crow-fs">in App seit ${esc(fsShort)}</span>`:""}</div>
@@ -2106,7 +2125,7 @@ function renderCardHtml(j){
     j.ortB,j.eaB,
     collarBadge(j),
     j.lvl?`<span class="lvl">${esc(LVL_LBL[j.lvl])}</span>`:"",
-    j.sal&&!lj.length?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(j.sal)}</span>`:"",
+    j.sal&&!lj.length?`<span class="sal-b"${j.salInfo?` title="${esc(j.salInfo)}"`:""}>${esc(dedupSal(j.sal))}</span>`:"",
     ...(JF?JF.cardBadges(j,false):[]),
     j.rp?`<span class="bd rp" title="Frühere, inzwischen weggefallene gleichartige Ausschreibung vom ${esc(dmy(j.rp))}">erneut ausgeschrieben</span>`:"",
     j.dauer?`<span class="bd" title="Laufender Aufruf, Initiativbewerbung oder Talentpool – nicht dringend">Daueraufruf</span>`:"",
@@ -2117,7 +2136,7 @@ function renderCardHtml(j){
     `<div><dt>Bewerbungsfrist</dt><dd>${fmtF(j)}</dd></div>`,
     j.o?`<div><dt>Ort</dt><dd>${esc(j.o)}</dd></div>`:(aus?`<div><dt>Ausmaß</dt><dd>${aus}</dd></div>`:""),
     j.o&&aus?`<div><dt>Ausmaß</dt><dd>${aus}</dd></div>`:"",
-    lj.length?`<div class="wide"><dt>Einkommen</dt><dd class="lj">${lj.map(([jahr,betrag])=>`<span><small>${jahr}</small>${esc(betrag)}</span>`).join("")}</dd></div>`:"",
+    lj.length?`<div class="wide"><dt>Einkommen</dt><dd class="lj">${lj.map(([jahr,betrag])=>`<span><small>${esc(jahr)}</small>${esc(betrag)}</span>`).join("")}</dd></div>`:"",
     j.leh&&j.leh.dau?`<div><dt>Ausbildungsdauer</dt><dd>${esc(j.leh.dau)}</dd></div>`:"",
     start?`<div><dt>Start</dt><dd>${esc(start)}</dd></div>`:"",
     alter?`<div><dt>Alter</dt><dd${j.leh.bis?' class="soon"':""}>${esc(alter)}</dd></div>`:"",
@@ -2232,7 +2251,7 @@ function drawCards(keepRendered){
   if(S.sim)act.push(chip("Ähnliche Stellen","sim"));
   for(const v of S.eas)act.push(chip(v,"ea",v));
   if(!S.showPrak)act.push(chip("Ohne Praktika & Trainee","prak"));
-  if(S.noLehre)act.push(chip("Ohne Lehre","lehre"));
+  if(S.noLehre)act.push(chip("Ohne Lehre","nolehre"));
   if(S.wienRem)act.push(chip("Ort gesichert","wienrem"));
   if(S.noDauer)act.push(chip("Ohne Daueraufrufe","dauer"));
   if(S.noSne)act.push(chip("Ohne EU SNE/intern","sne"));
@@ -2433,8 +2452,9 @@ $("bars").addEventListener("click",e=>{
   else{if(S.emps.has(b.dataset.k))S.emps.delete(b.dataset.k);else S.emps.add(b.dataset.k);S.g=""}
   S.show=BATCH_SIZE;render();
 });
-$("q").addEventListener("input",e=>{S.q=e.target.value.trim();$("qClr").hidden=!S.q;if($("qKbd"))$("qKbd").hidden=!!S.q;S.show=BATCH_SIZE;drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash()});
-$("qClr").addEventListener("click",()=>{S.q="";$("q").value="";$("qClr").hidden=true;if($("qKbd"))$("qKbd").hidden=false;S.show=BATCH_SIZE;drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash();$("q").focus()});
+let qTimer=0;
+$("q").addEventListener("input",e=>{const v=e.target.value.trim();$("qClr").hidden=!v;if($("qKbd"))$("qKbd").hidden=!!v;clearTimeout(qTimer);qTimer=setTimeout(()=>{S.q=v;S.show=BATCH_SIZE;drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash()},120)});
+$("qClr").addEventListener("click",()=>{clearTimeout(qTimer);S.q="";$("q").value="";$("qClr").hidden=true;if($("qKbd"))$("qKbd").hidden=false;S.show=BATCH_SIZE;drawTabs();drawBars();drawLoc();applyFiltVis();drawCards();writeHash();$("q").focus()});
 ["collar","lvl","fr","lang","mode","bef","on","st","sort"].forEach(id=>$(id).addEventListener("change",e=>{S[id]=e.target.value;if(id==="sort")immoAutoSort=false;S.show=BATCH_SIZE;drawTabs();drawSwitches();drawBars();drawLoc(true);applyFiltVis();drawCards();writeHash()}));
 $("locBtn").addEventListener("click",e=>{
   e.stopPropagation();
@@ -2532,15 +2552,19 @@ $("impFile").addEventListener("change",e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=()=>{try{
-    const parsed=JSON.parse(String(r.result||""));
-    const items=parsed&&typeof parsed==="object"?(parsed.items||parsed):{};
+    const raw=String(r.result||"");
+    if(raw.length>2_000_000)throw new Error("Backup zu groß");
+    const parsed=JSON.parse(raw);
+    const items=parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?(parsed.items&&typeof parsed.items==="object"?parsed.items:parsed):{};
+    const BAD_KEYS=new Set(["__proto__","constructor","prototype"]);
     let n=0;
     for(const [k,v] of Object.entries(items)){
-      if(!v||typeof v!=="object")continue;
+      if(BAD_KEYS.has(k)||!v||typeof v!=="object"||Array.isArray(v))continue;
       const st=v.st==="saved"||v.st==="applied"||v.st==="hidden"?v.st:"";
       const note=typeof v.note==="string"?v.note.trim().slice(0,500):"";
       if(!st&&!note)continue;
-      U[k]={st,note,t:String(v.t||""),g:String(v.g||""),tr:String(v.tr||""),l:String(v.l||""),hk:String(v.hk||"")};n++;
+      const lnk=v.l?safeUrl(v.l):"";
+      U[k]={st,note,t:String(v.t||""),g:String(v.g||""),tr:String(v.tr||""),l:lnk==="#"?"":lnk,hk:String(v.hk||"")};n++;
     }
     if(Array.isArray(parsed?.presets)){
       PRESETS=parsed.presets.filter(p=>p&&typeof p.name==="string"&&typeof p.q==="string").map(p=>({name:p.name.slice(0,40),q:p.q.slice(0,400)}));
@@ -2566,7 +2590,7 @@ $("act").addEventListener("click",e=>{
   else if(k==="cat")S.cats.delete(b.dataset.val);
   else if(k==="ea")S.eas.delete(b.dataset.val);
   else if(k==="prak")S.showPrak=true;
-  else if(k==="lehre")S.noLehre=false;
+  else if(k==="nolehre")S.noLehre=false;
   else if(k==="wienrem")S.wienRem=false;
   else if(k==="dauer")S.noDauer=false;
   else if(k==="sne")S.noSne=false;
@@ -2693,7 +2717,8 @@ function boot(data){
   else fetch("pipeline/history.json").then(r=>r.ok?r.json():[]).then(h=>{if(Array.isArray(h)){HIST=h;drawSwitches();drawGoneSaved();if(JF)JF.onRender(list())}}).catch(()=>{});
 }
 function showLoadErr(){
-  $("figs").innerHTML='<div class="fg hot" style="grid-column:1/-1"><b>!</b><span>Daten konnten nicht geladen werden (lokale <code>file://</code>-Sicherheitsregel oder <code>jobs.json</code> nicht im selben Ordner). <button type="button" class="sw-btn" id="btnPickJobs" style="margin-left:8px">jobs.json auswählen …</button><input type="file" id="pickJobs" accept=".json,application/json" hidden></span></div>';
+  const host=$("cards")||document.querySelector("main")||document.body;
+  host.innerHTML='<div class="fg hot" style="grid-column:1/-1"><b>!</b><span>Daten konnten nicht geladen werden (lokale <code>file://</code>-Sicherheitsregel oder <code>jobs.json</code> nicht im selben Ordner). <button type="button" class="sw-btn" id="btnPickJobs" style="margin-left:8px">jobs.json auswählen …</button><input type="file" id="pickJobs" accept=".json,application/json" hidden></span></div>';
   const b=$("btnPickJobs"),inp=$("pickJobs");
   if(b&&inp){
     b.onclick=()=>inp.click();

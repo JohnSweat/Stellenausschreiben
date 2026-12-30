@@ -364,6 +364,78 @@ class SeitenTest(unittest.TestCase):
         zeile = page.locator("#cmpBody tr", has=page.locator("th", has_text="In der App seit"))
         self.assertEqual(sorted(zeile.locator("td").all_inner_texts()), ["14.12.2026", "–"])
 
+    def test_ohne_lehre_chip_entfernt_nur_ohne_lehre(self) -> None:
+        page = self.lade([stelle("b1", ea="Lehre"), stelle("b2", ea="")], "#tr=Lehre&olehre=1")
+        page.locator('#act button[data-clr="nolehre"]').click()
+        params = parse_qs(urlsplit(page.url).fragment)
+        self.assertEqual(params.get("tr"), ["Lehre"])
+        self.assertNotIn("olehre", params)
+
+    def test_reset_setzt_skill_matcher_komplett_zurueck(self) -> None:
+        page = self.lade([stelle("b1", t="Projektmanagement Referent"), stelle("b2", t="Sachbearbeitung")])
+        page.click("#jfMatcherTog")
+        page.locator("#jfSkList button", has_text="Projektmanagement").click()
+        only_btn = page.locator('#jfMatcherBody button[data-act="only"]')
+        only_btn.click()
+        self.assertEqual(self.karten(page), ["Bund::b1"])
+        self.assertFalse(page.locator("#btnReset").is_disabled())
+        page.click("#btnReset")
+        self.assertEqual(only_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(sorted(self.karten(page)), ["Bund::b1", "Bund::b2"])
+        self.assertEqual(page.locator("#jfMatcherMeta").inner_text(), "1 Skill")
+        self.assertEqual(page.locator(".jf-match").count(), 1)
+        self.assertTrue(page.locator("#btnReset").is_disabled())
+
+    def test_emp_panel_meta_entspricht_sichtbaren_kategorien(self) -> None:
+        page = self.lade(None)
+        meta = page.locator("#empPanelMeta").inner_text()
+        page.click("#btnEmpPanel")
+        cats = page.locator("#empList .emp-cat").count()
+        self.assertEqual(meta, f"{cats} Kategorien")
+
+    def test_hist_dialog_clippt_nicht_am_desktop(self) -> None:
+        page = self.lade(None)
+        page.set_viewport_size({"width": 1440, "height": 900})
+        page.click("#btnHist")
+        page.wait_for_selector("#histDlg[open]")
+        sizes = page.evaluate("""() => {
+            const w = document.querySelector('#histDlg .tbl-wrap');
+            const t = document.querySelector('#histDlg .histtbl');
+            return { wrap: w.clientWidth, table: t.scrollWidth };
+        }""")
+        self.assertLessEqual(sizes["table"], sizes["wrap"] + 1)
+
+    def test_sal_badge_dedupliziert_rivit(self) -> None:
+        page = self.lade([stelle("b1", sal="RIVIT 3 € 6.004,70 brutto · RIVIT 3")])
+        badge = page.locator("#cards .sal-b").inner_text()
+        self.assertEqual(badge, "RIVIT 3 € 6.004,70 brutto")
+
+    def test_ladefehler_zeigt_dateiauswahl_ohne_exception(self) -> None:
+        context = self.browser.new_context()
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.set_default_timeout(WARTEN_MS)
+        fehler: list[str] = []
+        page.on("pageerror", lambda e: fehler.append(str(e)))
+
+        def antwort(route: Route) -> None:
+            url = urlsplit(route.request.url)
+            if url.netloc != urlsplit(SEITE).netloc:
+                return route.fulfill(status=200, content_type="text/css", body="")
+            pfad = unquote(url.path).lstrip("/") or "index.html"
+            if pfad in ("jobs.json", "jobs-data.js"):
+                return route.fulfill(status=404, body="missing")
+            datei = REPO / pfad
+            if not datei.is_file():
+                return route.fulfill(status=404, body="")
+            mime = mimetypes.guess_type(datei.name)[0] or "application/octet-stream"
+            return route.fulfill(status=200, content_type=mime, body=datei.read_bytes())
+
+        page.route("**/*", antwort)
+        page.goto(SEITE)
+        page.wait_for_selector("#btnPickJobs")
+        self.assertEqual(fehler, [])
+
 
 if __name__ == "__main__":
     unittest.main()

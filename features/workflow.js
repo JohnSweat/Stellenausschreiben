@@ -93,6 +93,7 @@
       prevVisit = prev && typeof prev.date === "string" ? prev.date : "";
       saveJson(VISIT_KEY, { date: todayIso, ts: Date.now() });
       shareBtn = injectBtn("btnShareShortlist", "u-btn", "Merkliste als Shortlist-Link teilen", "🔗 <span>Shortlist teilen</span>", "btnSaved", ".top-utils", shareShortlist);
+      if (shareBtn) shareBtn.setAttribute("aria-label", "Merkliste als Shortlist-Link teilen");
       const radar = document.getElementById("radar");
       if (radar && !document.getElementById("jfBrief")) {
         briefEl = document.createElement("div");

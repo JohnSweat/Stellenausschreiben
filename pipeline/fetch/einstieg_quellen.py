@@ -52,7 +52,7 @@ def waff_detail(html: str) -> dict:
     alter = g(r"mindestens (\d\d) Jahre alt")
     return dict(f=dmy(parse_date(g(r"Bewerbungsfrist:\s*(\d{1,2}\.\s?[A-Za-zäÄ]+ \d{4})"))),
                 sal=f"€ {geld} /Mo. · während der Ausbildung" if geld else "",
-                m="Vollzeit" if re.search(r"kostenlose[^()]{0,60}Ausbildung \([^)]*Vollzeit\)", t) else "",
+                a="Vollzeit" if re.search(r"kostenlose[^()]{0,60}Ausbildung \([^)]*Vollzeit\)", t) else "",
                 arbeitslos="arbeitslos oder stehen vor einer beruflichen Veränderung" in t,
                 # Lehrabschluss und Mindestalter 18+ stehen beide auf der Seite: Lehre für Erwachsene
                 erw=bool(re.search(r"schließen mit einem Lehrabschluss", t)) and bool(alter) and int(alter) >= 18)
@@ -68,7 +68,7 @@ def waff(ctx):
             r["_neu_ausfiltern"] = True
         else:
             y = waff_detail(ctx.http.get(x["l"]).text)
-            r.update({k: y[k] for k in ("f", "sal", "m") if y[k]})
+            r.update({k: y[k] for k in ("f", "sal", "a") if y[k]})
             if y["arbeitslos"]:
                 r["d"] += " (für Arbeitslose oder vor beruflicher Veränderung, Hauptwohnsitz Wien)"
             if y["erw"]:

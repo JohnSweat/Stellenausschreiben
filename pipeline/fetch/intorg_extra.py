@@ -297,17 +297,29 @@ def icmpd(ctx):
                 return await Promise.all(urls.map(async (u) => {
                     try {
                         const r = await fetch(u);
-                        return r.ok ? await r.text() : "";
+                        return r.ok ? { ok: true, status: r.status, html: await r.text() }
+                                    : { ok: false, status: r.status, html: "" };
                     } catch (e) {
-                        return "";
+                        return { ok: false, status: 0, html: "", error: String(e) };
                     }
                 }));
             }""",
             detail_urls,
         )
+        failed_details = [
+            f"{href} ({'HTTP ' + str(res['status']) if res and res.get('status') else (res.get('error') if res else 'Netzwerkfehler')})"
+            for (_, href, _, _, _), res in zip(vienna_cards, detail_htmls)
+            if not res or not res.get("ok")
+        ]
+        if failed_details:
+            raise SourceError(
+                f"ICMPD: {len(failed_details)}/{len(vienna_cards)} Detailseiten nicht lesbar: "
+                + "; ".join(failed_details[:5])
+            )
 
         out = []
-        for (raw_title, href, list_loc, day_s, mon_s), det_html in zip(vienna_cards, detail_htmls):
+        for (raw_title, href, list_loc, day_s, mon_s), det_res in zip(vienna_cards, detail_htmls):
+            det_html = det_res.get("html", "") if isinstance(det_res, dict) else ""
             m_id = re.search(r"jobOpeningId=(\d+)", href, re.I)
             if not m_id:
                 continue

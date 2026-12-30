@@ -19,15 +19,19 @@ def stelle(**extra):
     return {"id": "brz-1", "tr": "BRZ", "t": "Jurist:in", "d": "BRZ", "l": "https://example.org/1", **extra}
 
 
+def _erlaubt_alles():
+    return SimpleNamespace(erlaubt=lambda url: True, pruefe=lambda url: None)
+
+
 def ergaenze(j, antwort):
     """Detail-Gehälter mit einer festen Antwort (Status, HTML) oder einem Fehler ergänzen."""
     if isinstance(antwort, tuple):
         antwort = SimpleNamespace(status_code=antwort[0], text=antwort[1], headers={})
-        ersatz = mock.patch.object(salary.requests, "get", return_value=antwort)
+        ersatz = mock.patch.object(salary.GepruefteSitzung, "get", return_value=antwort)
     else:
-        ersatz = mock.patch.object(salary.requests, "get", side_effect=antwort)
+        ersatz = mock.patch.object(salary.GepruefteSitzung, "get", side_effect=antwort)
     with ersatz as get:
-        salary.enrich_detail_salaries([j], {}, SimpleNamespace(erlaubt=lambda url: True))
+        salary.enrich_detail_salaries([j], {}, _erlaubt_alles())
     return get.called
 
 
@@ -41,8 +45,8 @@ class DetailGehalt(unittest.TestCase):
         """Mehrere Stellen eines Servers mit einer Folge von Antworten lesen."""
         jobs = [stelle(id=f"brz-{n}", l=f"https://example.org/{n}") for n in range(anzahl)]
         folge = [SimpleNamespace(status_code=s, text=MIT_GEHALT, headers=h) for s, h in antworten]
-        with mock.patch.object(salary.requests, "get", side_effect=folge) as get:
-            salary.enrich_detail_salaries(jobs, {}, SimpleNamespace(erlaubt=lambda url: True))
+        with mock.patch.object(salary.GepruefteSitzung, "get", side_effect=folge) as get:
+            salary.enrich_detail_salaries(jobs, {}, _erlaubt_alles())
         return jobs, get.call_count
 
     def test_zu_viele_anfragen_wartet_so_lange_wie_der_server_verlangt(self):

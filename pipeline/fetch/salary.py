@@ -20,6 +20,7 @@ import concurrent.futures
 import datetime
 import io
 import json
+import os
 import pathlib
 import re
 import time
@@ -781,34 +782,37 @@ def osze_gehalt(text: str) -> dict:
             **({"ungefaehr": True} if re.search(r"\baround\b|approx", m["davor"], re.I) else {})}
 
 
-def _hole_seite(jid: str, url: str) -> requests.Response:
+def _hole_seite(jid: str, url: str, sess: GepruefteSitzung) -> requests.Response:
     try:
-        return requests.get(url, headers={"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9,en;q=0.8"}, timeout=8)
+        return sess.get(url, timeout=8)
     except requests.RequestException as e:
         raise DetailNichtGelesen(f"{jid}: {type(e).__name__}") from e
 
 
-def _lies_host(stellen: list[dict]) -> tuple[list[tuple[str, dict | str | None]], list[str]]:
+def _lies_host(stellen: list[dict], robots: Robots) -> tuple[list[tuple[str, dict | str | None]], list[str]]:
     """Seiten eines Hosts nacheinander lesen: Ergebnisse und die nicht gelesenen Stellen mit Grund."""
     gelesen, fehler, in_folge = [], [], 0
-    for i, j in enumerate(stellen):
-        if in_folge >= MAX_AUSFAELLE_JE_HOST:
-            return gelesen, fehler + [f"{x['id']}: Server nicht mehr abgefragt" for x in stellen[i:]]
-        if i:
-            time.sleep(PAUSE_JE_HOST_S)
-        try:
-            gelesen.append(_fetch_one_detail(j))
-            in_folge = 0
-        except DetailNichtGelesen as e:
-            fehler.append(str(e))
-            in_folge += 1
-        except ZuVieleAnfragen as e:
-            fehler.append(str(e))
-            in_folge = MAX_AUSFAELLE_JE_HOST
+    with GepruefteSitzung(robots) as sess:
+        for i, j in enumerate(stellen):
+            if in_folge >= MAX_AUSFAELLE_JE_HOST:
+                return gelesen, fehler + [f"{x['id']}: Server nicht mehr abgefragt" for x in stellen[i:]]
+            if i:
+                time.sleep(PAUSE_JE_HOST_S)
+            try:
+                gelesen.append(_fetch_one_detail(j, sess))
+                in_folge = 0
+            except SourceError as e:
+                fehler.append(f"{j['id']}: {e}")
+            except DetailNichtGelesen as e:
+                fehler.append(str(e))
+                in_folge += 1
+            except ZuVieleAnfragen as e:
+                fehler.append(str(e))
+                in_folge = MAX_AUSFAELLE_JE_HOST
     return gelesen, fehler
 
 
-def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
+def _fetch_one_detail(j: dict, sess: GepruefteSitzung) -> tuple[str, dict | str | None]:
     jid = j.get("id", "")
     url = _detail_url_for(j)
     if not url:
@@ -816,10 +820,10 @@ def _fetch_one_detail(j: dict) -> tuple[str, dict | str | None]:
     # Umantis-Portale (ÖGK/PVA/AUVA/BIG) sperren oft Cloud-IPs mit 403 -> direkt überspringen
     if "umantis.com" in url or "karriere.pv.at" in url or "jobs.big.at" in url:
         return jid, None
-    r = _hole_seite(jid, url)
+    r = _hole_seite(jid, url, sess)
     if r.status_code == 429:
         time.sleep(wartezeit(r.headers.get("Retry-After"), WARTEN_NACH_429_S))
-        r = _hole_seite(jid, url)
+        r = _hole_seite(jid, url, sess)
         if r.status_code == 429:
             raise ZuVieleAnfragen(f"{jid}: HTTP 429")
     if r.status_code >= 500:
@@ -942,7 +946,7 @@ def enrich_detail_salaries(jobs: list[dict], scales: dict, robots: Robots, max_a
     for j in todo:
         je_host[urllib.parse.urlsplit(_detail_url_for(j)).netloc].append(j)
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
-        ergebnisse = list(ex.map(_lies_host, je_host.values()))
+        ergebnisse = list(ex.map(lambda s: _lies_host(s, robots), je_host.values()))
     for gelesen, fehler in ergebnisse:
         failed += fehler
         for jid, res in gelesen:
@@ -1011,7 +1015,9 @@ def run_enrichment(jobs_path: pathlib.Path, scales_path: pathlib.Path, robots: R
         browser.close()
     st = apply_scale_salaries(jobs, scales)
     # Interne Hilfsfelder kompakt halten (nicht unnötig aufblähen)
-    jobs_path.write_text(json.dumps(jobs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp_path = jobs_path.with_name(f".{jobs_path.name}.tmp")
+    tmp_path.write_text(json.dumps(jobs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    os.replace(tmp_path, jobs_path)
     total_sal = sum(1 for j in jobs if (j.get("sal") or "").strip())
     return (f"Skalen: {', '.join(notes)} | "
             f"Skalen-Gehälter: UN={st['un']}, UNIDO={st['unido']}, EU={st['eu']}, EZB={st['ecb']}, OSZE={st['osce']} | "

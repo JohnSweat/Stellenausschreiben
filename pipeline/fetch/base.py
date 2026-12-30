@@ -329,7 +329,7 @@ def merge(old, new, keep_fields, update_fields):
             if clean_x.get(f) and clean_x[f] != y.get(f, ""):  # leerer neuer Wert löscht nichts
                 y[f] = clean_x[f]; changed = True
         for f, v in clean_x.items():
-            if v not in ("", None, False) and not y.get(f) and (f not in keep_fields or f == "o"):  # fehlenden Ort immer ergänzen
+            if v not in ("", None, False) and not y.get(f) and (f not in keep_fields or f in ("o", "l")):  # fehlenden Ort/Link immer ergänzen
                 y[f] = v; changed = True
         if y.get("o") == ERSATZORT and not clean_x.get("o"):  # lieber „Ort unklar“ als ein Ort, den die Quelle nicht nennt
             y["o"] = ""; changed = True
