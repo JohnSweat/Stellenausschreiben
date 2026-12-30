@@ -1,0 +1,56 @@
+# GitHub Pages per Artifact veröffentlichen: Nur Dateien für die Webseite landen im Webroot.
+# pipeline/*.py, RUNBOOK.md, tests/ und hintergrund/quelle/ bleiben außerhalb der Auslieferung.
+# workflow_run startet den Deploy auch nach Tageslauf-Commits (GITHUB_TOKEN löst kein push-Event aus).
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Tageslauf"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Nur Webseiten-Dateien zusammenstellen
+        run: |
+          rm -rf _site
+          mkdir -p _site/features _site/hintergrund _site/pipeline
+          cp index.html jobs.json jobs-data.js robots.txt .nojekyll _site/
+          cp features/* _site/features/
+          cp hintergrund/*.js _site/hintergrund/
+          cp pipeline/status.json pipeline/history.json _site/pipeline/
+          if find _site -name '*.py' -o -name 'quelle' -o -name 'RUNBOOK.md' | grep -q .; then
+            echo "Unerwünschte Dateien in _site gefunden!"
+            find _site -name '*.py' -o -name 'quelle' -o -name 'RUNBOOK.md'
+            exit 1
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
