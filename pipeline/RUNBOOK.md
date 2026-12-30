@@ -253,7 +253,7 @@ Nachtragen von Daten: `python3 tool.py setpd SRC datei.tsv` (Zeilen `Schlüssel<
 - `pipeline/run.py` arbeitet die Quellen aus `pipeline/fetch/registry.py` nacheinander ab, mit denselben `tool.py`-Befehlen wie oben
   (diff → Details nur für neue Stellen → prune → add → update, bzw. replace), danach `finalize`.
 - Der Workflow schreibt `jobs.json`, `jobs-data.js`, `index.html`, `pipeline/history.json`, `pipeline/excluded.json` und den Bericht `pipeline/last_run.md` als Commit zurück. Ändert sich main während des Laufs, setzt er den Commit auf den neuen Stand und wiederholt das Hochladen einmal.
-- Ansehen: https://johnsweat.github.io/Stellenausschreiben/ (GitHub Pages, öffentlich). GitHub veröffentlicht jeden Commit auf `main` neu. Ohne Netz: Repository holen und `index.html` per Doppelklick öffnen; `jobs-data.js` liefert die Daten für `file://`.
+- Ansehen: https://johnsweat.github.io/Stellenausschreiben/ (GitHub Pages, öffentlich). `.github/workflows/pages.yml` veröffentlicht nur die Webseiten-Dateien per Artifact (bei `push` auf `main` und per `workflow_run` nach einem erfolgreichen `Tageslauf`; `pipeline/*.py`, `RUNBOOK.md`, `tests/` und `hintergrund/quelle/` bleiben außerhalb). Ohne Netz: Repository holen und `index.html` per Doppelklick öffnen; `jobs-data.js` liefert die Daten für `file://`.
 - `.github/workflows/test.yml`: Probelauf bei jeder Änderung an `pipeline/` (Abgleich und finalize auf Kopien, kein Commit; Bericht `pipeline/probelauf.md`, nicht im Repository).
 
 ### Sicherungen
