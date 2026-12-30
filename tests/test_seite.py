@@ -372,14 +372,19 @@ class SeitenTest(unittest.TestCase):
         self.assertNotIn("olehre", params)
 
     def test_reset_setzt_skill_matcher_komplett_zurueck(self) -> None:
-        page = self.lade([stelle("b1", t="Projektmanagement Referent")])
+        page = self.lade([stelle("b1", t="Projektmanagement Referent"), stelle("b2", t="Sachbearbeitung")])
         page.click("#jfMatcherTog")
         page.locator("#jfSkList button", has_text="Projektmanagement").click()
+        only_btn = page.locator('#jfMatcherBody button[data-act="only"]')
+        only_btn.click()
+        self.assertEqual(self.karten(page), ["Bund::b1"])
         self.assertFalse(page.locator("#btnReset").is_disabled())
         page.click("#btnReset")
+        self.assertEqual(only_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(sorted(self.karten(page)), ["Bund::b1", "Bund::b2"])
+        self.assertEqual(page.locator("#jfMatcherMeta").inner_text(), "1 Skill")
+        self.assertEqual(page.locator(".jf-match").count(), 1)
         self.assertTrue(page.locator("#btnReset").is_disabled())
-        self.assertEqual(page.locator("#jfMatcherMeta").inner_text(), "Profil wählen")
-        self.assertEqual(page.locator(".jf-match").count(), 0)
 
     def test_emp_panel_meta_entspricht_sichtbaren_kategorien(self) -> None:
         page = self.lade(None)

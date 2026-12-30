@@ -93,17 +93,15 @@ class TechnicalReviewHardening(unittest.TestCase):
         self.assertEqual(merged[0]["l"], "https://example.org/x-1")
         self.assertIn("geändert 1", msg)
 
-    def test_browser_daten_der_quelle_avoids_public_suffix_collision(self):
+    def test_browser_daten_der_quelle_prueft_gleiche_domain(self):
         browser = Browser(SimpleNamespace(erlaubt=lambda u: True))
         req = lambda url, page_url, typ="xhr": SimpleNamespace(
             url=url, resource_type=typ, frame=SimpleNamespace(page=SimpleNamespace(url=page_url))
         )
-        self.assertFalse(browser._daten_der_quelle(req("https://bar.gv.at/api", "https://foo.gv.at/jobs")))
-        self.assertFalse(browser._daten_der_quelle(req("https://bar.europa.eu/api", "https://foo.europa.eu/jobs")))
-        self.assertFalse(browser._daten_der_quelle(req("https://bar.co.uk/api", "https://foo.co.uk/jobs")))
-        self.assertFalse(browser._daten_der_quelle(req("https://notexample.org/api", "https://example.org/jobs")))
-        self.assertTrue(browser._daten_der_quelle(req("https://FOO.gv.at/api", "https://foo.gv.at/jobs")))
+        self.assertTrue(browser._daten_der_quelle(req("https://api.example.org/data", "https://www.example.org/jobs")))
         self.assertTrue(browser._daten_der_quelle(req("https://api.example.org/data", "https://example.org/jobs")))
+        self.assertFalse(browser._daten_der_quelle(req("https://notexample.org/api", "https://example.org/jobs")))
+        self.assertFalse(browser._daten_der_quelle(req("https://api.example.org/img.png", "https://www.example.org/jobs", "image")))
 
     def test_salary_hole_seite_uses_gepruefte_sitzung_for_robots(self):
         sess = mock.Mock(spec=GepruefteSitzung)

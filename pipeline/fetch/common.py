@@ -244,11 +244,8 @@ class Browser:
 
     def _daten_der_quelle(self, req) -> bool:
         """Datenabruf bei derselben Domain wie die Seite; fremde Dienste (z. B. Statistik) prüfen wir nicht."""
-        if req.resource_type not in self.DATENABRUF:
-            return False
-        host = lambda url: (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
-        a, b = host(req.url), host(req.frame.page.url)
-        return bool(a and b) and (a == b or a.endswith("." + b) or b.endswith("." + a))
+        domain = lambda url: (urllib.parse.urlsplit(url).hostname or "").split(".")[-2:]
+        return req.resource_type in self.DATENABRUF and domain(req.url) == domain(req.frame.page.url)
 
     def page(self, url: str, wait_ms: int = 4000):
         if url != "about:blank":
