@@ -618,19 +618,6 @@
 "os": "unklar"
 },
 {
-"key": "wrwks-technikerin-rechnungspruefung",
-"tr": "Wohnen & Immobilien",
-"g": "Wiener Wohnen Kundenservice GmbH – WrWKS (Wien)",
-"d": "Wiener Wohnen Kundenservice",
-"t": "Techniker*in Rechnungsprüfung – Gewerk Maler*in",
-"o": "Wien",
-"pd": "2026-11-05",
-"fs": "2026-12-13",
-"ls": "2026-12-14",
-"gone": "2026-12-15",
-"os": "wien"
-},
-{
 "key": "wrwks-fachexpertin-projektleiterin-bauwesen",
 "tr": "Wohnen & Immobilien",
 "g": "Wiener Wohnen Kundenservice GmbH – WrWKS (Wien)",
@@ -9796,5 +9783,31 @@
 "ls": "2026-12-28",
 "gone": "2026-12-30",
 "os": "aus"
+},
+{
+"key": "svs-1381498555",
+"tr": "Sozialversicherung",
+"g": "SVS",
+"d": "SVS",
+"t": "Sachbearbeiter:in im VersicherungsService (m/w/d)",
+"o": "St. Pölten, AT, 3100",
+"pd": "2026-12-18",
+"fs": "2026-12-18",
+"ls": "2026-12-30",
+"gone": "2026-12-30",
+"os": "aus"
+},
+{
+"key": "deloitte-744000162532046",
+"tr": "Big 4",
+"g": "Deloitte Österreich",
+"d": "Deloitte Österreich",
+"t": "(Junior) Consultant (all genders) - Advisory/Quantitative Finance",
+"o": "Wien",
+"pd": "2026-11-19",
+"fs": "2026-12-16",
+"ls": "2026-12-30",
+"gone": "2026-12-30",
+"os": "wien"
 }
 ]
