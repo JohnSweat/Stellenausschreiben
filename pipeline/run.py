@@ -124,7 +124,8 @@ def main(argv):
         # >>> AGY [2026-12-17] Tagesaktuelle Gehaltsskalen (UN/ICSC, OneHR Wien, EU-Statut, EZB) & Detail-Gehälter aktualisieren
         t_sal = time.time()
         try:
-            sal_msg = salary.run_enrichment(ctx.data / "jobs.json", ctx.data / "pipeline/salary_scales.json", ctx.http.robots)
+            sal_msg, skalen_fehler = salary.run_enrichment(ctx.data / "jobs.json", ctx.data / "pipeline/salary_scales.json", ctx.http.robots)
+            ctx.teile.update({f"gehaelter/{salary.SKALA_NAME[k]}": {"fehler": v, "warnung": ""} for k, v in skalen_fehler.items()})
             report.append(("gehaelter", "ok", sal_msg, time.time() - t_sal))
         except Exception as e:
             report.append(("gehaelter", "übersprungen", f"Gehalt-Aktualisierung: {e!r}", time.time() - t_sal))
