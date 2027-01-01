@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "fx": {
-    "usd_per_eur": 1.0597,
-    "date": "2026-12-30",
+    "usd_per_eur": 1.0585,
+    "date": "2026-12-31",
     "source": "ECB eurofxref"
   },
   "un_pd": {
@@ -201,63 +201,63 @@
     "url": "https://www.ecb.europa.eu/careers/what-we-offer/contract/html/minimum_net_salary.en.html",
     "bands": {
       "A": {
-        "fixed_net": 3071,
-        "short_net": 4007
+        "fixed_net": 3158,
+        "short_net": 4210
       },
       "B": {
-        "fixed_net": 3332,
-        "short_net": 4818
+        "fixed_net": 3426,
+        "short_net": 4561
       },
       "C": {
-        "fixed_net": 3709,
-        "short_net": 4817
+        "fixed_net": 3813,
+        "short_net": 5059
       },
       "D": {
-        "fixed_net": 4278,
-        "short_net": 5526
+        "fixed_net": 4399,
+        "short_net": 5800
       },
       "E": {
-        "fixed_net": 4982,
-        "short_net": 6390
+        "fixed_net": 5123,
+        "short_net": 6701
       },
       "E/F": {
-        "fixed_net": 4982,
-        "short_net": 6390
+        "fixed_net": 5123,
+        "short_net": 6701
       },
       "F": {
-        "fixed_net": 5876,
-        "short_net": 7465
+        "fixed_net": 6041,
+        "short_net": 7821
       },
       "F/G": {
-        "fixed_net": 5876,
-        "short_net": 7465
+        "fixed_net": 6041,
+        "short_net": 7821
       },
       "G": {
-        "fixed_net": 6895,
-        "short_net": 8665
+        "fixed_net": 7089,
+        "short_net": 9065
       },
       "H": {
-        "fixed_net": 8318,
-        "short_net": 10223
+        "fixed_net": 8552,
+        "short_net": 10676
       },
       "I": {
-        "fixed_net": 8948,
-        "short_net": 10924
+        "fixed_net": 9199,
+        "short_net": 11411
       },
       "J": {
-        "fixed_net": 9657,
-        "short_net": 11776
+        "fixed_net": 9928,
+        "short_net": 12306
       },
       "K": {
-        "fixed_net": 12510,
+        "fixed_net": 12861,
         "short_net": null
       },
       "L": {
-        "fixed_net": 14345,
+        "fixed_net": 14747,
         "short_net": null
       },
       "M": {
-        "fixed_net": 18103,
+        "fixed_net": 18610,
         "short_net": null
       }
     }
