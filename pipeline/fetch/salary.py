@@ -27,7 +27,6 @@ import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
-import zlib
 
 import requests
 from bs4 import BeautifulSoup
@@ -150,45 +149,61 @@ def fetch_ecb_fx(sess: requests.Session) -> dict:
     return {"usd_per_eur": round(usd, 6), "date": date_str or today(), "source": "ECB eurofxref"}
 
 
-def fetch_un_pd_base(sess: requests.Session) -> dict:
-    """Holt die neueste offizielle UN ICSC Professional & Higher Base Salary Scale (PDF)."""
+# Namen für die Meldung eines Ausfalls (GitHub-Issue und Warnung auf der Seite)
+SKALA_NAME = {
+    "fx": "EZB-Wechselkurs", "un_pd": "Gehaltstabelle UN (Grundgehalt)", "un_pa": "Gehaltstabelle UN (Wien-Zuschlag)",
+    "un_gs_vienna": "Gehaltstabelle UN Wien (G-Stufen)", "eu": "Gehaltstabelle EU", "ecb": "Gehaltstabelle EZB",
+}
+
+UN_STUFEN = ("USG", "ASG", "D-2", "D-1", "P-5", "P-4", "P-3", "P-2", "P-1")
+
+
+def lies_un_grundgehaelter(text: str) -> dict:
+    """Text der ICSC-Tabelle -> Jahresgehalt in USD je Stufe (Schritt I). Tausender mit Komma (bis 2026) oder Leerzeichen (ab 2027)."""
+    tabelle = text.split("Pay points")[0]  # darunter stehen dieselben Stufen noch einmal mit höheren Beträgen
+    betrag = r"(\d{2,3})[,\s](\d{3})\b"
+    grades = {}
+    for stufe in UN_STUFEN:
+        m = re.search(rf"^\s*{stufe}\s+Gross\s+{betrag}[^\n]*\n\s*Net\s+{betrag}", tabelle, re.M)
+        if m:
+            grades[stufe] = {"gross_usd": int(m[1] + m[2]), "net_usd": int(m[3] + m[4])}
+    return grades
+
+
+def _jahr(text: str) -> int:
+    """Jahr aus einer Angabe wie „January 2027“ oder „Effective 1 December 2026“, 0 = keines genannt."""
+    m = re.search(r"\b20\d\d\b", text or "")
+    return int(m[0]) if m else 0
+
+
+def fetch_un_pd_base(sess: requests.Session, zuschlag_jahr: int) -> dict:
+    """Holt die UN ICSC Professional & Higher Base Salary Scale (PDF), die im Jahr des Wien-Zuschlags gilt.
+
+    Neue Tabellen gelten ab 1. Jänner und stehen oft vor dem ersten Zuschlag des Jahres im Netz. Die UN stimmt beide
+    aufeinander ab, darum zählt die neue Tabelle erst mit dem Zuschlag desselben Jahres."""
+    if not zuschlag_jahr:
+        raise RuntimeError("ICSC Base Scale: Jahr des Wien-Zuschlags unbekannt")
     r = sess.get("https://icsc.un.org/Home/DataSalaryScales", timeout=25)
     r.raise_for_status()
-    soup = BeautifulSoup(r.text, "lxml")
-    href, label = "", ""
-    for a in soup.select("a[href*='GetDataFile']"):
-        t = clean(a.get_text(" "))
-        if re.search(r"\b20[2-9]\d\b", t):
-            href, label = a["href"], t
-            break
-    if not href:
-        raise RuntimeError("ICSC: kein aktueller Base-Scale-Link gefunden")
+    links = [(clean(a.get_text(" ")), a["href"]) for a in BeautifulSoup(r.text, "lxml").select("a[href*='GetDataFile']")]
+    passend = [(label, href) for label, href in links if 0 < _jahr(label) <= zuschlag_jahr]
+    if not passend:
+        raise RuntimeError(f"ICSC: kein Base-Scale-Link bis {zuschlag_jahr} gefunden")
+    label, href = max(passend, key=lambda x: _jahr(x[0]))
     pdf_url = urllib.parse.urljoin("https://icsc.un.org", href)
     rpdf = sess.get(pdf_url, timeout=30)
     rpdf.raise_for_status()
-    tokens = []
-    for st in re.findall(rb"stream\r?\n(.*?)\r?\nendstream", rpdf.content, re.S):
-        try:
-            dec = zlib.decompress(st).decode("latin-1", errors="ignore")
-        except Exception:
-            continue
-        for m in re.finditer(r"\[(.*?)\]\s*TJ|\(([^()]*)\)\s*Tj", dec, re.S):
-            s = "".join(re.findall(r"\(([^()]*)\)", m.group(1))) if m.group(1) is not None else m.group(2)
-            s = s.strip()
-            if s:
-                tokens.append(s)
-    txt = " ".join(tokens)
-    grades = {}
-    for lvl in ("USG", "ASG", "D-2", "D-1", "P-5", "P-4", "P-3", "P-2", "P-1"):
-        m = re.search(rf"\b{lvl}\b\s+Gross\s+([\d,]+).*?\bNet\s+([\d,]+)", txt)
-        if m:
-            grades[lvl] = {
-                "gross_usd": int(m.group(1).replace(",", "")),
-                "net_usd": int(m.group(2).replace(",", "")),
-            }
-    if len(grades) < 7 or "P-3" not in grades:
+    text = "\n".join(seite.extract_text() for seite in PdfReader(io.BytesIO(rpdf.content)).pages)
+    grades = lies_un_grundgehaelter(text)
+    if len(grades) < len(UN_STUFEN):
         raise RuntimeError(f"ICSC Base Scale: nur {len(grades)} Stufen erkannt")
-    return {"effective": label, "url": pdf_url, "grades": grades}
+    return {"effective": label, "url": pdf_url, "zuschlag_jahr": zuschlag_jahr, "grades": grades}
+
+
+def un_staende_passen(pd_data: dict, pa_data: dict) -> bool:
+    """Grundgehalt und Wien-Zuschlag nur aus demselben Jahr verrechnen. Ohne das Feld zuschlag_jahr (alter Speicher) zählt das Jahr der Tabelle."""
+    jahr = pd_data.get("zuschlag_jahr") or _jahr(pd_data.get("effective", ""))
+    return bool(jahr) and jahr == _jahr(pa_data.get("effective", ""))
 
 
 def fetch_un_post_adjustment(sess: requests.Session) -> dict:
@@ -451,17 +466,18 @@ def fetch_ecb_bands(sess: requests.Session) -> dict:
     return {"url": url, "bands": bands}
 
 
-def refresh_scales(cache_path: pathlib.Path, robots: Robots) -> tuple[dict, list[str]]:
-    """Lädt alle offiziellen Gehaltstabellen live neu; bei Einzelfehlern bleibt der Cache-Stand erhalten."""
+def refresh_scales(cache_path: pathlib.Path, robots: Robots) -> tuple[dict, dict[str, str]]:
+    """Lädt alle offiziellen Gehaltstabellen live neu; bei Einzelfehlern bleibt der Cache-Stand erhalten.
+    Zweiter Wert: Fehler je Tabelle, leer = geladen."""
     cached = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     out = dict(cached)
     out["updated"] = today()
-    notes = []
+    fehler = {}
     sess = GepruefteSitzung(robots)
     tasks = [
         ("fx", fetch_ecb_fx),
-        ("un_pd", fetch_un_pd_base),
-        ("un_pa", fetch_un_post_adjustment),
+        ("un_pa", fetch_un_post_adjustment),  # vor un_pd: sein Jahr bestimmt die Tabelle
+        ("un_pd", lambda s: fetch_un_pd_base(s, _jahr((out.get("un_pa") or {}).get("effective", "")))),
         ("un_gs_vienna", fetch_un_gs_vienna),
         ("eu", fetch_eu_staff_regulations),
         ("ecb", fetch_ecb_bands),
@@ -469,15 +485,12 @@ def refresh_scales(cache_path: pathlib.Path, robots: Robots) -> tuple[dict, list
     for key, fn in tasks:
         try:
             out[key] = fn(sess)
-            notes.append(f"{key}: ok")
+            fehler[key] = ""
         except Exception as e:
-            if key in cached:
-                notes.append(f"{key}: Cache ({e})")
-            else:
-                notes.append(f"{key}: FEHLER ({e})")
+            fehler[key] = f"{'Cache' if key in cached else 'FEHLER'} ({e})"
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return out, notes
+    return out, fehler
 
 
 # ---------- 2. Skalenzuordnung für UN, UNIDO, EU, EZB, OSZE ----------
@@ -519,6 +532,9 @@ def _apply_un_scale(j: dict, scales: dict, grade: str, *, prefix: str = "") -> b
     # L-1..L-5 (UNIDO Project Personnel) entsprechen P-1..P-5 der ICSC-Skala
     icsc_g = "P-" + g[2:] if g.startswith("L-") else g
     if icsc_g in (pd_data.get("grades") or {}) and vienna_pa is not None:
+        if not un_staende_passen(pd_data, pa_data):
+            j.pop("sal", None); j.pop("salInfo", None)
+            return False
         net_base = pd_data["grades"][icsc_g]["net_usd"]
         net_annual_usd = net_base * (1.0 + vienna_pa / 100.0)
         eur_mo = net_annual_usd / fx / 12.0
@@ -1003,9 +1019,10 @@ def _lies_im_browser(jobs: list[dict], browser: Browser) -> str:
     return f"Browser (Stadt Wien, PwC): {gelesen} von {len(faellig)} fälligen gelesen, {neu} neu" + (f"; nicht gelesen: {fehler}" if fehler else "")
 
 
-def run_enrichment(jobs_path: pathlib.Path, scales_path: pathlib.Path, robots: Robots, max_at_fetch: int = 120) -> str:
-    """Kompletter Tageslauf-Schritt: offizielle Skalen laden, Detail-Gehälter ergänzen, alle Skalen-Gehälter berechnen."""
-    scales, notes = refresh_scales(scales_path, robots)
+def run_enrichment(jobs_path: pathlib.Path, scales_path: pathlib.Path, robots: Robots, max_at_fetch: int = 120) -> tuple[str, dict[str, str]]:
+    """Kompletter Tageslauf-Schritt: offizielle Skalen laden, Detail-Gehälter ergänzen, alle Skalen-Gehälter berechnen.
+    Ergebnis: Bericht und Fehler je Gehaltstabelle (leer = geladen)."""
+    scales, skalen_fehler = refresh_scales(scales_path, robots)
     jobs = json.loads(jobs_path.read_text(encoding="utf-8"))
     det = enrich_detail_salaries(jobs, scales, robots, max_at_fetch=max_at_fetch)
     browser = Browser(robots)
@@ -1019,9 +1036,11 @@ def run_enrichment(jobs_path: pathlib.Path, scales_path: pathlib.Path, robots: R
     tmp_path.write_text(json.dumps(jobs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     os.replace(tmp_path, jobs_path)
     total_sal = sum(1 for j in jobs if (j.get("sal") or "").strip())
-    return (f"Skalen: {', '.join(notes)} | "
-            f"Skalen-Gehälter: UN={st['un']}, UNIDO={st['unido']}, EU={st['eu']}, EZB={st['ecb']}, OSZE={st['osce']} | "
-            f"Details: {det['fetched']} geprüft (Intl +{det['intl_ok']}, AT +{det['at_ok']}, nicht gelesen {det['failed']}, robots.txt sperrt {det['gesperrt'] or 0}) | "
-            f"{im_browser} | "
-            f"Gesamt mit Gehalt: {total_sal}/{len(jobs)}")
+    skalen = ", ".join(f"{k}: {v or 'ok'}" for k, v in skalen_fehler.items())
+    bericht = (f"Skalen: {skalen} | "
+               f"Skalen-Gehälter: UN={st['un']}, UNIDO={st['unido']}, EU={st['eu']}, EZB={st['ecb']}, OSZE={st['osce']} | "
+               f"Details: {det['fetched']} geprüft (Intl +{det['intl_ok']}, AT +{det['at_ok']}, nicht gelesen {det['failed']}, robots.txt sperrt {det['gesperrt'] or 0}) | "
+               f"{im_browser} | "
+               f"Gesamt mit Gehalt: {total_sal}/{len(jobs)}")
+    return bericht, skalen_fehler
 # <<< AGY
