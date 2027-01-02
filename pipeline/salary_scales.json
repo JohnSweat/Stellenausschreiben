@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "fx": {
     "usd_per_eur": 1.0585,
     "date": "2026-12-31",
@@ -8,6 +8,7 @@
   "un_pd": {
     "effective": "January 2026",
     "url": "https://icsc.un.org/Home/GetDataFile/8956",
+    "zuschlag_jahr": 2026,
     "grades": {
       "USG": {
         "gross_usd": 239200,
